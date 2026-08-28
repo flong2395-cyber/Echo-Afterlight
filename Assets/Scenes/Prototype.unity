@@ -450,6 +450,9 @@ MonoBehaviour:
   jumpBufferTime: 0.12
   jumpCutMultiplier: 0.5
   fallGravityMultiplier: 1.75
+  dashSpeed: 16
+  dashDuration: 0.15
+  dashCooldown: 0.35
   groundCheckDistance: 0.08
   groundLayerMask:
     serializedVersion: 2

@@ -21,6 +21,11 @@ namespace EchoAfterlight.Player
         [SerializeField] private float jumpCutMultiplier = 0.5f;
         [SerializeField] private float fallGravityMultiplier = 1.75f;
 
+        [Header("Dash")]
+        [SerializeField] private float dashSpeed = 16f;
+        [SerializeField] private float dashDuration = 0.15f;
+        [SerializeField] private float dashCooldown = 0.35f;
+
         [Header("Ground Check")]
         [SerializeField] private float groundCheckDistance = 0.08f;
         [SerializeField] private LayerMask groundLayerMask = ~0;
@@ -31,10 +36,17 @@ namespace EchoAfterlight.Player
         private Collider2D bodyCollider;
         private InputAction moveAction;
         private InputAction jumpAction;
+        private InputAction dashAction;
         private float defaultGravityScale;
         private float lastGroundedTime = float.NegativeInfinity;
         private float lastJumpPressedTime = float.NegativeInfinity;
+        private float lastHorizontalDirection = 1f;
+        private float dashDirection;
+        private float dashEndTime;
+        private float nextDashTime;
         private bool jumpCutRequested;
+        private bool dashRequested;
+        private bool isDashing;
 
         private void Awake()
         {
@@ -53,22 +65,36 @@ namespace EchoAfterlight.Player
             jumpAction = new InputAction("Jump", InputActionType.Button);
             jumpAction.AddBinding("<Keyboard>/space");
             jumpAction.AddBinding("<Gamepad>/buttonSouth");
+
+            dashAction = new InputAction("Dash", InputActionType.Button);
+            dashAction.AddBinding("<Keyboard>/leftShift");
+            dashAction.AddBinding("<Keyboard>/rightShift");
+            dashAction.AddBinding("<Gamepad>/buttonEast");
         }
 
         private void OnEnable()
         {
             moveAction.Enable();
             jumpAction.Enable();
+            dashAction.Enable();
             jumpAction.performed += OnJumpPerformed;
             jumpAction.canceled += OnJumpCanceled;
+            dashAction.performed += OnDashPerformed;
         }
 
         private void OnDisable()
         {
+            dashAction.performed -= OnDashPerformed;
             jumpAction.canceled -= OnJumpCanceled;
             jumpAction.performed -= OnJumpPerformed;
+            dashAction.Disable();
             jumpAction.Disable();
             moveAction.Disable();
+
+            if (body != null)
+            {
+                body.gravityScale = defaultGravityScale;
+            }
         }
 
         private void FixedUpdate()
@@ -80,6 +106,21 @@ namespace EchoAfterlight.Player
             }
 
             Vector2 moveInput = moveAction.ReadValue<Vector2>();
+            UpdateLastHorizontalDirection(moveInput.x);
+
+            if (dashRequested)
+            {
+                TryStartDash(moveInput.x);
+            }
+
+            dashRequested = false;
+
+            if (isDashing)
+            {
+                ApplyDash();
+                return;
+            }
+
             ApplyHorizontalMovement(moveInput.x, grounded);
 
             if (CanUseBufferedJump())
@@ -99,6 +140,11 @@ namespace EchoAfterlight.Player
         private void OnJumpCanceled(InputAction.CallbackContext context)
         {
             jumpCutRequested = true;
+        }
+
+        private void OnDashPerformed(InputAction.CallbackContext context)
+        {
+            dashRequested = true;
         }
 
         private void ApplyHorizontalMovement(float inputX, bool grounded)
@@ -122,6 +168,54 @@ namespace EchoAfterlight.Player
             }
 
             return hasHorizontalInput ? airAcceleration : airDeceleration;
+        }
+
+        private void UpdateLastHorizontalDirection(float inputX)
+        {
+            if (Mathf.Abs(inputX) > 0.01f)
+            {
+                lastHorizontalDirection = Mathf.Sign(inputX);
+            }
+        }
+
+        private void TryStartDash(float inputX)
+        {
+            if (isDashing || Time.time < nextDashTime)
+            {
+                return;
+            }
+
+            dashDirection = Mathf.Abs(inputX) > 0.01f
+                ? Mathf.Sign(inputX)
+                : lastHorizontalDirection;
+            dashEndTime = Time.time + dashDuration;
+            nextDashTime = Time.time + dashCooldown;
+            isDashing = true;
+            jumpCutRequested = false;
+            ApplyDashVelocity();
+        }
+
+        private void ApplyDash()
+        {
+            if (Time.time >= dashEndTime)
+            {
+                EndDash();
+                return;
+            }
+
+            ApplyDashVelocity();
+        }
+
+        private void ApplyDashVelocity()
+        {
+            body.gravityScale = 0f;
+            body.linearVelocity = new Vector2(dashDirection * dashSpeed, 0f);
+        }
+
+        private void EndDash()
+        {
+            isDashing = false;
+            body.gravityScale = defaultGravityScale;
         }
 
         private bool CanUseBufferedJump()
