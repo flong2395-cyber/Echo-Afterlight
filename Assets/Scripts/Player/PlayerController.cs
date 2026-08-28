@@ -26,11 +26,21 @@ namespace EchoAfterlight.Player
         [SerializeField] private float dashDuration = 0.15f;
         [SerializeField] private float dashCooldown = 0.35f;
 
+        [Header("Wall")]
+        [SerializeField] private float wallSlideSpeed = 2.5f;
+        [SerializeField] private float wallJumpHorizontalForce = 8f;
+        [SerializeField] private float wallJumpVerticalForce = 12f;
+        [SerializeField] private float wallJumpControlLockTime = 0.15f;
+        [SerializeField] private float wallCheckDistance = 0.08f;
+
         [Header("Ground Check")]
         [SerializeField] private float groundCheckDistance = 0.08f;
         [SerializeField] private LayerMask groundLayerMask = ~0;
 
+        public float FacingDirection => lastHorizontalDirection;
+
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
+        private readonly RaycastHit2D[] wallHits = new RaycastHit2D[4];
 
         private Rigidbody2D body;
         private Collider2D bodyCollider;
@@ -44,6 +54,7 @@ namespace EchoAfterlight.Player
         private float dashDirection;
         private float dashEndTime;
         private float nextDashTime;
+        private float horizontalControlLockedUntil = float.NegativeInfinity;
         private bool jumpCutRequested;
         private bool dashRequested;
         private bool isDashing;
@@ -121,15 +132,31 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            ApplyHorizontalMovement(moveInput.x, grounded);
+            int wallDirection = GetWallDirection();
+            bool wallSliding = ShouldWallSlide(grounded, moveInput.x, wallDirection);
 
-            if (CanUseBufferedJump())
+            if (Time.time >= horizontalControlLockedUntil)
+            {
+                ApplyHorizontalMovement(moveInput.x, grounded);
+            }
+
+            if (wallSliding && CanUseBufferedJump())
+            {
+                WallJump(wallDirection);
+                wallSliding = false;
+            }
+            else if (CanUseBufferedJump())
             {
                 Jump();
             }
 
+            if (wallSliding)
+            {
+                ApplyWallSlide();
+            }
+
             ApplyJumpCut();
-            ApplyFallGravity();
+            ApplyFallGravity(wallSliding);
         }
 
         private void OnJumpPerformed(InputAction.CallbackContext context)
@@ -218,6 +245,54 @@ namespace EchoAfterlight.Player
             body.gravityScale = defaultGravityScale;
         }
 
+        private int GetWallDirection()
+        {
+            bool touchingLeft = IsTouchingWall(Vector2.left);
+            bool touchingRight = IsTouchingWall(Vector2.right);
+
+            if (touchingLeft)
+            {
+                return -1;
+            }
+
+            return touchingRight ? 1 : 0;
+        }
+
+        private bool IsTouchingWall(Vector2 direction)
+        {
+            return bodyCollider.Cast(direction, CreateWorldFilter(), wallHits, wallCheckDistance) > 0;
+        }
+
+        private bool ShouldWallSlide(bool grounded, float inputX, int wallDirection)
+        {
+            bool pushingIntoWall = wallDirection != 0
+                && Mathf.Abs(inputX) > 0.01f
+                && Mathf.Sign(inputX) == wallDirection;
+            return !grounded
+                && pushingIntoWall
+                && body.linearVelocity.y <= 0f;
+        }
+
+        private void ApplyWallSlide()
+        {
+            body.gravityScale = defaultGravityScale;
+            body.linearVelocity = new Vector2(
+                body.linearVelocity.x,
+                Mathf.Max(body.linearVelocity.y, -wallSlideSpeed));
+        }
+
+        private void WallJump(int wallDirection)
+        {
+            body.gravityScale = defaultGravityScale;
+            body.linearVelocity = new Vector2(
+                -wallDirection * wallJumpHorizontalForce,
+                wallJumpVerticalForce);
+            horizontalControlLockedUntil = Time.time + wallJumpControlLockTime;
+            lastJumpPressedTime = float.NegativeInfinity;
+            lastGroundedTime = float.NegativeInfinity;
+            jumpCutRequested = false;
+        }
+
         private bool CanUseBufferedJump()
         {
             bool hasBufferedJump = Time.time - lastJumpPressedTime <= jumpBufferTime;
@@ -246,23 +321,26 @@ namespace EchoAfterlight.Player
             jumpCutRequested = false;
         }
 
-        private void ApplyFallGravity()
+        private void ApplyFallGravity(bool wallSliding)
         {
-            body.gravityScale = body.linearVelocity.y < 0f
+            body.gravityScale = !wallSliding && body.linearVelocity.y < 0f
                 ? defaultGravityScale * fallGravityMultiplier
                 : defaultGravityScale;
         }
 
         private bool IsGrounded()
         {
-            var filter = new ContactFilter2D
+            return bodyCollider.Cast(Vector2.down, CreateWorldFilter(), groundHits, groundCheckDistance) > 0;
+        }
+
+        private ContactFilter2D CreateWorldFilter()
+        {
+            return new ContactFilter2D
             {
                 useLayerMask = true,
                 layerMask = groundLayerMask,
                 useTriggers = false
             };
-
-            return bodyCollider.Cast(Vector2.down, filter, groundHits, groundCheckDistance) > 0;
         }
     }
 }
