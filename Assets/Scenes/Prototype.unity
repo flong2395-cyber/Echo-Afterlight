@@ -440,8 +440,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ddb2a7f136433c95f2f9fd6131d7a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 6
+  maxMoveSpeed: 7
+  groundAcceleration: 45
+  groundDeceleration: 55
+  airAcceleration: 25
+  airDeceleration: 15
   jumpForce: 12
+  coyoteTime: 0.12
+  jumpBufferTime: 0.12
+  jumpCutMultiplier: 0.5
+  fallGravityMultiplier: 1.75
   groundCheckDistance: 0.08
   groundLayerMask:
     serializedVersion: 2
