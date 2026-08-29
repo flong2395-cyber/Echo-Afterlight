@@ -193,7 +193,9 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsInKnockback)
             {
-                ClearAlertState();
+                CancelDetectionReaction();
+                CancelPatrolWait();
+                CancelSearchPause();
                 CancelTurnDelay();
                 CancelTelegraph();
                 return;
@@ -201,7 +203,9 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsStaggered)
             {
-                ClearAlertState();
+                CancelDetectionReaction();
+                CancelPatrolWait();
+                CancelSearchPause();
                 CancelTurnDelay();
                 CancelTelegraph();
                 return;
