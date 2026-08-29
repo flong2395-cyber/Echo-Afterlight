@@ -19,7 +19,7 @@ namespace EchoAfterlight.Player
             Down
         }
 
-        private enum ChargedSlashState
+        private enum ChargedEnergyBeamState
         {
             None,
             Charging,
@@ -153,39 +153,46 @@ namespace EchoAfterlight.Player
         [SerializeField] private Vector2 energySlashVisualLocalScale = new Vector2(2.6f, 0.35f);
         [SerializeField] private Color energySlashColor = new Color(0.15f, 0.9f, 1f, 1f);
 
-        [Header("Charged Slash")]
-        [SerializeField] private float chargedSlashChargeTime = 0.65f;
-        [SerializeField] private float chargedSlashCost = 35f;
-        [SerializeField] private int chargedSlashDamage = 3;
-        [SerializeField] private float chargedSlashRange = 1.8f;
-        [SerializeField] private float chargedSlashHeight = 1.3f;
-        [SerializeField] private float chargedSlashActiveTime = 0.18f;
-        [SerializeField] private float chargedSlashRecoveryTime = 0.45f;
-        [SerializeField] private float chargedSlashCooldown = 0.6f;
-        [SerializeField] private float chargedSlashKnockbackMultiplier = 2f;
-        [SerializeField] private float chargedSlashStaggerDuration = 0.3f;
-        [SerializeField] private Vector2 chargedSlashVisualLocalPosition = new Vector2(1.25f, 0.05f);
-        [SerializeField] private Vector2 chargedSlashVisualLocalScale = new Vector2(3.1f, 0.42f);
-        [SerializeField] private Color chargedSlashChargeColor = new Color(0.15f, 0.75f, 0.9f, 0.45f);
-        [SerializeField] private Color chargedSlashFullChargeColor = new Color(0.65f, 1f, 1f, 1f);
+        [Header("Charged Energy Beam")]
+        [SerializeField] private Transform chargedEnergyBeamVisual;
+        [SerializeField] private float chargedEnergyBeamChargeTime = 0.65f;
+        [SerializeField] private float chargedEnergyBeamCost = 35f;
+        [SerializeField] private int chargedEnergyBeamDamage = 3;
+        [SerializeField] private float chargedEnergyBeamRange = 5f;
+        [SerializeField] private float chargedEnergyBeamHeight = 1.3f;
+        [SerializeField] private float chargedEnergyBeamActiveTime = 0.12f;
+        [SerializeField] private float chargedEnergyBeamRecoveryTime = 0.45f;
+        [SerializeField] private float chargedEnergyBeamCooldown = 0.65f;
+        [SerializeField] private float chargedEnergyBeamKnockbackMultiplier = 2f;
+        [SerializeField] private float chargedEnergyBeamStaggerDuration = 0.3f;
+        [SerializeField] private float chargedEnergyBeamMuzzleOffset = 0.15f;
+        [SerializeField] private float chargedEnergyBeamMuzzleHeight = 0.15f;
+        [SerializeField] private float chargedEnergyBeamVisualThickness = 0.35f;
+        [SerializeField] private Vector2 chargedEnergyBeamChargeMinSize = new Vector2(0.2f, 0.2f);
+        [SerializeField] private Vector2 chargedEnergyBeamChargeMaxSize = new Vector2(0.55f, 0.55f);
+        [SerializeField] private LayerMask chargedEnergyBeamLayerMask = ~0;
+        [SerializeField] private Color chargedEnergyBeamChargeColor = new Color(0.15f, 0.75f, 0.9f, 0.45f);
+        [SerializeField] private Color chargedEnergyBeamFullChargeColor = new Color(0.65f, 1f, 1f, 1f);
 
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
+        private readonly RaycastHit2D[] chargedEnergyBeamHits = new RaycastHit2D[16];
         private Collider2D bodyCollider;
         private PlayerController playerController;
         private PlayerHealth playerHealth;
         private PlayerEnergy playerEnergy;
         private SpriteRenderer swordSwingRenderer;
+        private SpriteRenderer chargedEnergyBeamRenderer;
         private InputAction attackAction;
         private InputAction attackDirectionAction;
         private InputAction energySlashAction;
-        private InputAction chargedSlashAction;
+        private InputAction chargedEnergyBeamAction;
         private SwordAttackStep currentAttack;
         private AttackDirection currentAttackDirection;
         private AttackDirection bufferedAttackDirection;
         private float nextAttackTime;
         private float nextEnergySlashTime;
-        private float nextChargedSlashTime;
+        private float nextChargedEnergyBeamTime;
         private float attackEndTime;
         private float swordSwingVisualEndTime;
         private float comboResetAt;
@@ -194,7 +201,8 @@ namespace EchoAfterlight.Player
         private float currentEnergyGain;
         private float currentAttackRange;
         private float currentAttackHeight;
-        private float chargedSlashChargeElapsed;
+        private float chargedEnergyBeamChargeElapsed;
+        private float chargedEnergyBeamVisualEndTime;
         private float timeScaleBeforeHitStop = 1f;
         private Color swordSwingNormalColor;
         private Color currentAttackVisualColor;
@@ -205,9 +213,10 @@ namespace EchoAfterlight.Player
         private bool hitStopAppliedThisAttack;
         private bool pogoAppliedThisAttack;
         private bool currentAttackGeneratesEnergy;
+        private bool isChargedEnergyBeamActive;
         private bool resetComboWhenAttackEnds;
         private bool hasBufferedAttack;
-        private ChargedSlashState chargedSlashState;
+        private ChargedEnergyBeamState chargedEnergyBeamState;
 
         private void Awake()
         {
@@ -225,6 +234,11 @@ namespace EchoAfterlight.Player
                 }
             }
 
+            if (chargedEnergyBeamVisual != null)
+            {
+                chargedEnergyBeamRenderer = chargedEnergyBeamVisual.GetComponent<SpriteRenderer>();
+            }
+
             attackAction = new InputAction("Attack", InputActionType.Button);
             attackAction.AddBinding("<Keyboard>/j");
             attackAction.AddBinding("<Gamepad>/buttonWest");
@@ -233,9 +247,9 @@ namespace EchoAfterlight.Player
             energySlashAction.AddBinding("<Keyboard>/k");
             energySlashAction.AddBinding("<Gamepad>/buttonNorth");
 
-            chargedSlashAction = new InputAction("Charged Slash", InputActionType.Button);
-            chargedSlashAction.AddBinding("<Keyboard>/l");
-            chargedSlashAction.AddBinding("<Gamepad>/rightShoulder");
+            chargedEnergyBeamAction = new InputAction("Charged Energy Beam", InputActionType.Button);
+            chargedEnergyBeamAction.AddBinding("<Keyboard>/l");
+            chargedEnergyBeamAction.AddBinding("<Gamepad>/rightShoulder");
 
             attackDirectionAction = new InputAction(
                 "Attack Direction",
@@ -254,11 +268,11 @@ namespace EchoAfterlight.Player
             attackDirectionAction.Enable();
             attackAction.Enable();
             energySlashAction.Enable();
-            chargedSlashAction.Enable();
+            chargedEnergyBeamAction.Enable();
             attackAction.performed += OnAttackPerformed;
             energySlashAction.performed += OnEnergySlashPerformed;
-            chargedSlashAction.started += OnChargedSlashStarted;
-            chargedSlashAction.canceled += OnChargedSlashCanceled;
+            chargedEnergyBeamAction.started += OnChargedEnergyBeamStarted;
+            chargedEnergyBeamAction.canceled += OnChargedEnergyBeamCanceled;
             if (playerHealth != null)
             {
                 playerHealth.Damaged += HandlePlayerDamaged;
@@ -269,12 +283,12 @@ namespace EchoAfterlight.Player
         {
             attackAction.performed -= OnAttackPerformed;
             energySlashAction.performed -= OnEnergySlashPerformed;
-            chargedSlashAction.started -= OnChargedSlashStarted;
-            chargedSlashAction.canceled -= OnChargedSlashCanceled;
+            chargedEnergyBeamAction.started -= OnChargedEnergyBeamStarted;
+            chargedEnergyBeamAction.canceled -= OnChargedEnergyBeamCanceled;
             attackAction.Disable();
             attackDirectionAction.Disable();
             energySlashAction.Disable();
-            chargedSlashAction.Disable();
+            chargedEnergyBeamAction.Disable();
             if (playerHealth != null)
             {
                 playerHealth.Damaged -= HandlePlayerDamaged;
@@ -289,8 +303,9 @@ namespace EchoAfterlight.Player
 
             ResetCombo();
             ClearAttackBuffer();
-            CancelChargedSlashCharge();
+            CancelChargedEnergyBeamCharge();
             HideSwordSwingVisual();
+            HideChargedEnergyBeamVisual();
         }
 
         private void Update()
@@ -299,7 +314,8 @@ namespace EchoAfterlight.Player
             UpdateAttackBuffer();
             UpdateHitConfirmFlash();
             UpdateSwordSwingVisual();
-            UpdateChargedSlashCharge();
+            UpdateChargedEnergyBeamVisual();
+            UpdateChargedEnergyBeamCharge();
 
             if (!isAttacking)
             {
@@ -309,7 +325,9 @@ namespace EchoAfterlight.Player
             if (Time.time >= attackEndTime)
             {
                 isAttacking = false;
+                isChargedEnergyBeamActive = false;
                 HideSwordSwingVisual();
+                HideChargedEnergyBeamVisual();
                 if (resetComboWhenAttackEnds)
                 {
                     ResetCombo();
@@ -318,12 +336,15 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            HitDamageablesInRange();
+            if (!isChargedEnergyBeamActive)
+            {
+                HitDamageablesInRange();
+            }
         }
 
         private void OnAttackPerformed(InputAction.CallbackContext context)
         {
-            if (chargedSlashState != ChargedSlashState.None)
+            if (chargedEnergyBeamState != ChargedEnergyBeamState.None)
             {
                 return;
             }
@@ -342,7 +363,7 @@ namespace EchoAfterlight.Player
 
         private void OnEnergySlashPerformed(InputAction.CallbackContext context)
         {
-            if (chargedSlashState != ChargedSlashState.None)
+            if (chargedEnergyBeamState != ChargedEnergyBeamState.None)
             {
                 return;
             }
@@ -384,66 +405,45 @@ namespace EchoAfterlight.Player
                 energySlashColor);
         }
 
-        private void OnChargedSlashStarted(InputAction.CallbackContext context)
+        private void OnChargedEnergyBeamStarted(InputAction.CallbackContext context)
         {
-            if (chargedSlashState != ChargedSlashState.None
+            if (chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || isAttacking
                 || Time.time < nextAttackTime
-                || Time.time < nextChargedSlashTime)
+                || Time.time < nextChargedEnergyBeamTime
+                || !playerEnergy.HasEnergy(chargedEnergyBeamCost))
             {
                 return;
             }
 
-            chargedSlashState = ChargedSlashState.Charging;
-            chargedSlashChargeElapsed = 0f;
-            ShowChargedSlashChargeVisual(0f);
+            chargedEnergyBeamState = ChargedEnergyBeamState.Charging;
+            chargedEnergyBeamChargeElapsed = 0f;
+            ShowChargedEnergyBeamChargeVisual(0f);
         }
 
-        private void OnChargedSlashCanceled(InputAction.CallbackContext context)
+        private void OnChargedEnergyBeamCanceled(InputAction.CallbackContext context)
         {
-            if (chargedSlashState == ChargedSlashState.Charging)
+            if (chargedEnergyBeamState == ChargedEnergyBeamState.Charging)
             {
-                CancelChargedSlashCharge();
+                CancelChargedEnergyBeamCharge();
                 return;
             }
 
-            if (chargedSlashState != ChargedSlashState.FullyCharged)
+            if (chargedEnergyBeamState != ChargedEnergyBeamState.FullyCharged)
             {
                 return;
             }
 
-            if (!playerEnergy.TrySpendEnergy(chargedSlashCost))
+            if (!playerEnergy.TrySpendEnergy(chargedEnergyBeamCost))
             {
-                CancelChargedSlashCharge();
+                CancelChargedEnergyBeamCharge();
                 return;
             }
 
             ClearAttackBuffer();
-            nextChargedSlashTime = Time.time + chargedSlashCooldown;
-            chargedSlashState = ChargedSlashState.None;
-            SwordAttackStep chargedSlash = new SwordAttackStep
-            {
-                damage = chargedSlashDamage,
-                activeTime = chargedSlashActiveTime,
-                recoveryTime = chargedSlashRecoveryTime,
-                knockbackMultiplier = chargedSlashKnockbackMultiplier,
-                hitStopDuration = 0f,
-                staggerDuration = chargedSlashStaggerDuration,
-                cameraShakeIntensity = 0f,
-                cameraShakeDuration = 0f,
-                visualLocalPosition = chargedSlashVisualLocalPosition,
-                visualLocalScale = chargedSlashVisualLocalScale,
-                visualRotationDegrees = 0f
-            };
-            BeginAttack(
-                chargedSlash,
-                AttackDirection.Horizontal,
-                0f,
-                chargedSlashRange,
-                chargedSlashHeight,
-                false,
-                false,
-                chargedSlashFullChargeColor);
+            nextChargedEnergyBeamTime = Time.time + chargedEnergyBeamCooldown;
+            chargedEnergyBeamState = ChargedEnergyBeamState.None;
+            FireChargedEnergyBeam();
         }
 
         private AttackDirection ReadRequestedAttackDirection()
@@ -490,7 +490,7 @@ namespace EchoAfterlight.Player
 
         private void UpdateAttackBuffer()
         {
-            if (chargedSlashState != ChargedSlashState.None)
+            if (chargedEnergyBeamState != ChargedEnergyBeamState.None)
             {
                 return;
             }
@@ -568,6 +568,7 @@ namespace EchoAfterlight.Player
             Color visualColor)
         {
             isAttacking = true;
+            isChargedEnergyBeamActive = false;
             currentAttack = attack;
             currentAttackDirection = direction;
             currentEnergyGain = energyGain;
@@ -589,80 +590,196 @@ namespace EchoAfterlight.Player
             HitDamageablesInRange();
         }
 
-        private void UpdateChargedSlashCharge()
+        private void UpdateChargedEnergyBeamCharge()
         {
-            if (chargedSlashState == ChargedSlashState.None)
+            if (chargedEnergyBeamState == ChargedEnergyBeamState.None)
             {
                 return;
             }
 
             if (playerController.IsDashing)
             {
-                CancelChargedSlashCharge();
+                CancelChargedEnergyBeamCharge();
                 return;
             }
 
-            if (chargedSlashState == ChargedSlashState.Charging)
+            if (chargedEnergyBeamState == ChargedEnergyBeamState.Charging)
             {
-                chargedSlashChargeElapsed += Time.unscaledDeltaTime;
-                float normalizedCharge = chargedSlashChargeTime > 0f
-                    ? Mathf.Clamp01(chargedSlashChargeElapsed / chargedSlashChargeTime)
+                chargedEnergyBeamChargeElapsed += Time.unscaledDeltaTime;
+                float normalizedCharge = chargedEnergyBeamChargeTime > 0f
+                    ? Mathf.Clamp01(chargedEnergyBeamChargeElapsed / chargedEnergyBeamChargeTime)
                     : 1f;
-                ShowChargedSlashChargeVisual(normalizedCharge);
+                ShowChargedEnergyBeamChargeVisual(normalizedCharge);
                 if (normalizedCharge >= 1f)
                 {
-                    chargedSlashState = ChargedSlashState.FullyCharged;
-                    ShowChargedSlashChargeVisual(1f);
+                    chargedEnergyBeamState = ChargedEnergyBeamState.FullyCharged;
+                    ShowChargedEnergyBeamChargeVisual(1f);
                 }
             }
         }
 
-        private void CancelChargedSlashCharge()
+        private void CancelChargedEnergyBeamCharge()
         {
-            chargedSlashState = ChargedSlashState.None;
-            chargedSlashChargeElapsed = 0f;
-            HideSwordSwingVisual();
+            chargedEnergyBeamState = ChargedEnergyBeamState.None;
+            chargedEnergyBeamChargeElapsed = 0f;
+            HideChargedEnergyBeamVisual();
         }
 
         private void HandlePlayerDamaged()
         {
-            if (chargedSlashState != ChargedSlashState.None)
+            if (chargedEnergyBeamState != ChargedEnergyBeamState.None)
             {
-                CancelChargedSlashCharge();
+                CancelChargedEnergyBeamCharge();
             }
         }
 
-        private void ShowChargedSlashChargeVisual(float normalizedCharge)
+        private void ShowChargedEnergyBeamChargeVisual(float normalizedCharge)
         {
-            if (swordSwingVisual == null)
+            if (chargedEnergyBeamVisual == null)
             {
                 return;
             }
 
             float facingDirection = Mathf.Sign(playerController.FacingDirection);
-            float sizeMultiplier = Mathf.Lerp(0.65f, 1f, normalizedCharge);
-            Vector2 visualPosition = chargedSlashVisualLocalPosition;
-            Vector2 visualScale = chargedSlashVisualLocalScale * sizeMultiplier;
-            swordSwingVisual.localPosition = new Vector3(
-                Mathf.Abs(visualPosition.x) * facingDirection,
-                visualPosition.y,
-                0f);
-            swordSwingVisual.localScale = new Vector3(
-                Mathf.Abs(visualScale.x),
-                visualScale.y,
-                1f);
-            swordSwingVisual.localRotation = Quaternion.identity;
-            swordSwingVisualEndTime = float.PositiveInfinity;
-            RestoreSwordSwingColor();
-            if (swordSwingRenderer != null)
+            Bounds bounds = bodyCollider.bounds;
+            chargedEnergyBeamVisual.position = new Vector3(
+                bounds.center.x + facingDirection * (bounds.extents.x + chargedEnergyBeamMuzzleOffset),
+                bounds.center.y + chargedEnergyBeamMuzzleHeight,
+                transform.position.z);
+            SetChargedEnergyBeamWorldSize(Vector2.Lerp(
+                chargedEnergyBeamChargeMinSize,
+                chargedEnergyBeamChargeMaxSize,
+                normalizedCharge));
+            chargedEnergyBeamVisual.rotation = Quaternion.identity;
+            chargedEnergyBeamVisualEndTime = float.PositiveInfinity;
+            if (chargedEnergyBeamRenderer != null)
             {
-                swordSwingRenderer.color = Color.Lerp(
-                    chargedSlashChargeColor,
-                    chargedSlashFullChargeColor,
+                chargedEnergyBeamRenderer.color = Color.Lerp(
+                    chargedEnergyBeamChargeColor,
+                    chargedEnergyBeamFullChargeColor,
                     normalizedCharge);
             }
 
-            swordSwingVisual.gameObject.SetActive(true);
+            chargedEnergyBeamVisual.gameObject.SetActive(true);
+        }
+
+        private void FireChargedEnergyBeam()
+        {
+            float facingDirection = Mathf.Sign(playerController.FacingDirection);
+            Vector2 direction = Vector2.right * facingDirection;
+            Bounds bounds = bodyCollider.bounds;
+            Vector2 origin = new Vector2(
+                bounds.center.x + facingDirection * (bounds.extents.x + chargedEnergyBeamMuzzleOffset),
+                bounds.center.y + chargedEnergyBeamMuzzleHeight);
+            ContactFilter2D contactFilter = new ContactFilter2D
+            {
+                useLayerMask = true,
+                layerMask = chargedEnergyBeamLayerMask,
+                useTriggers = false
+            };
+            int hitCount = Physics2D.BoxCast(
+                origin,
+                new Vector2(0.05f, chargedEnergyBeamHeight),
+                0f,
+                direction,
+                contactFilter,
+                chargedEnergyBeamHits,
+                chargedEnergyBeamRange);
+
+            RaycastHit2D nearestHit = default;
+            float beamLength = chargedEnergyBeamRange;
+            for (int i = 0; i < hitCount; i++)
+            {
+                RaycastHit2D hit = chargedEnergyBeamHits[i];
+                if (hit.collider == null
+                    || hit.collider == bodyCollider
+                    || hit.transform == transform
+                    || hit.transform.IsChildOf(transform)
+                    || hit.distance >= beamLength)
+                {
+                    continue;
+                }
+
+                nearestHit = hit;
+                beamLength = hit.distance;
+            }
+
+            isAttacking = true;
+            isChargedEnergyBeamActive = true;
+            attackEndTime = Time.time + chargedEnergyBeamActiveTime;
+            nextAttackTime = Time.time + chargedEnergyBeamRecoveryTime;
+            hitTargets.Clear();
+
+            if (nearestHit.collider != null)
+            {
+                IDamageable damageable = nearestHit.collider.GetComponentInParent<IDamageable>();
+                if (damageable != null && hitTargets.Add(damageable))
+                {
+                    damageable.TakeDamage(new DamageInfo(
+                        chargedEnergyBeamDamage,
+                        direction,
+                        chargedEnergyBeamKnockbackMultiplier,
+                        chargedEnergyBeamStaggerDuration,
+                        transform));
+                }
+            }
+
+            ShowChargedEnergyBeamFireVisual(origin, direction, beamLength);
+        }
+
+        private void ShowChargedEnergyBeamFireVisual(
+            Vector2 origin,
+            Vector2 direction,
+            float beamLength)
+        {
+            if (chargedEnergyBeamVisual == null)
+            {
+                return;
+            }
+
+            chargedEnergyBeamVisual.position = origin + direction * (beamLength * 0.5f);
+            chargedEnergyBeamVisual.rotation = Quaternion.identity;
+            SetChargedEnergyBeamWorldSize(new Vector2(
+                Mathf.Max(0.01f, beamLength),
+                chargedEnergyBeamVisualThickness));
+            chargedEnergyBeamVisualEndTime = Time.time + chargedEnergyBeamActiveTime;
+            if (chargedEnergyBeamRenderer != null)
+            {
+                chargedEnergyBeamRenderer.color = chargedEnergyBeamFullChargeColor;
+            }
+
+            chargedEnergyBeamVisual.gameObject.SetActive(true);
+        }
+
+        private void SetChargedEnergyBeamWorldSize(Vector2 worldSize)
+        {
+            Transform parent = chargedEnergyBeamVisual.parent;
+            Vector3 parentScale = parent != null ? parent.lossyScale : Vector3.one;
+            float parentScaleX = Mathf.Max(0.0001f, Mathf.Abs(parentScale.x));
+            float parentScaleY = Mathf.Max(0.0001f, Mathf.Abs(parentScale.y));
+            chargedEnergyBeamVisual.localScale = new Vector3(
+                Mathf.Abs(worldSize.x) / parentScaleX,
+                Mathf.Abs(worldSize.y) / parentScaleY,
+                1f);
+        }
+
+        private void UpdateChargedEnergyBeamVisual()
+        {
+            if (chargedEnergyBeamVisual != null
+                && chargedEnergyBeamVisual.gameObject.activeSelf
+                && Time.time >= chargedEnergyBeamVisualEndTime)
+            {
+                HideChargedEnergyBeamVisual();
+            }
+        }
+
+        private void HideChargedEnergyBeamVisual()
+        {
+            chargedEnergyBeamVisualEndTime = 0f;
+            if (chargedEnergyBeamVisual != null)
+            {
+                chargedEnergyBeamVisual.gameObject.SetActive(false);
+            }
         }
 
         private void HitDamageablesInRange()
