@@ -485,6 +485,7 @@ MonoBehaviour:
   attackHeight: 1
   verticalInputThreshold: 0.5
   groundCheckDistance: 0.08
+  attackBufferTime: 0.12
   damageLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295

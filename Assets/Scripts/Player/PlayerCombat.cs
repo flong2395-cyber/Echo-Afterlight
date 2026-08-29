@@ -35,6 +35,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private float attackHeight = 1f;
         [SerializeField] private float verticalInputThreshold = 0.5f;
         [SerializeField] private float groundCheckDistance = 0.08f;
+        [SerializeField] private float attackBufferTime = 0.12f;
         [SerializeField] private LayerMask damageLayerMask = ~0;
 
         [Header("Combo")]
@@ -108,10 +109,12 @@ namespace EchoAfterlight.Player
         private InputAction attackDirectionAction;
         private SwordAttackStep currentAttack;
         private AttackDirection currentAttackDirection;
+        private AttackDirection bufferedAttackDirection;
         private float nextAttackTime;
         private float attackEndTime;
         private float swordSwingVisualEndTime;
         private float comboResetAt;
+        private float attackBufferExpiresAt;
         private float timeScaleBeforeHitStop = 1f;
         private Coroutine hitStopRoutine;
         private int nextComboIndex;
@@ -119,6 +122,7 @@ namespace EchoAfterlight.Player
         private bool hitStopAppliedThisAttack;
         private bool pogoAppliedThisAttack;
         private bool resetComboWhenAttackEnds;
+        private bool hasBufferedAttack;
 
         private void Awake()
         {
@@ -162,12 +166,14 @@ namespace EchoAfterlight.Player
             }
 
             ResetCombo();
+            ClearAttackBuffer();
             HideSwordSwingVisual();
         }
 
         private void Update()
         {
             ResetComboIfExpired();
+            UpdateAttackBuffer();
             UpdateSwordSwingVisual();
 
             if (!isAttacking)
@@ -192,25 +198,87 @@ namespace EchoAfterlight.Player
 
         private void OnAttackPerformed(InputAction.CallbackContext context)
         {
+            AttackDirection requestedDirection = ReadRequestedAttackDirection();
+
             if (Time.time < nextAttackTime)
             {
+                BufferAttack(requestedDirection);
                 return;
             }
 
+            ClearAttackBuffer();
+            ExecuteRequestedAttack(requestedDirection);
+        }
+
+        private AttackDirection ReadRequestedAttackDirection()
+        {
             float verticalInput = attackDirectionAction.ReadValue<float>();
             if (verticalInput >= verticalInputThreshold)
+            {
+                return AttackDirection.Up;
+            }
+
+            return verticalInput <= -verticalInputThreshold
+                ? AttackDirection.Down
+                : AttackDirection.Horizontal;
+        }
+
+        private void ExecuteRequestedAttack(AttackDirection requestedDirection)
+        {
+            if (requestedDirection == AttackDirection.Up)
             {
                 StartDirectionalAttack(upAttack, AttackDirection.Up);
                 return;
             }
 
-            if (verticalInput <= -verticalInputThreshold && !IsGrounded())
+            if (requestedDirection == AttackDirection.Down && !IsGrounded())
             {
                 StartDirectionalAttack(downAttack, AttackDirection.Down);
                 return;
             }
 
             StartHorizontalAttack();
+        }
+
+        private void BufferAttack(AttackDirection requestedDirection)
+        {
+            if (attackBufferTime <= 0f)
+            {
+                return;
+            }
+
+            bufferedAttackDirection = requestedDirection;
+            attackBufferExpiresAt = Time.time + attackBufferTime;
+            hasBufferedAttack = true;
+        }
+
+        private void UpdateAttackBuffer()
+        {
+            if (!hasBufferedAttack)
+            {
+                return;
+            }
+
+            if (Time.time > attackBufferExpiresAt)
+            {
+                ClearAttackBuffer();
+                return;
+            }
+
+            if (Time.time < nextAttackTime)
+            {
+                return;
+            }
+
+            AttackDirection requestedDirection = bufferedAttackDirection;
+            ClearAttackBuffer();
+            ExecuteRequestedAttack(requestedDirection);
+        }
+
+        private void ClearAttackBuffer()
+        {
+            hasBufferedAttack = false;
+            attackBufferExpiresAt = 0f;
         }
 
         private void StartHorizontalAttack()
