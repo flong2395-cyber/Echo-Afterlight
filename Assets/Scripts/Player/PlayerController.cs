@@ -142,6 +142,9 @@ namespace EchoAfterlight.Player
 
             int wallDirection = GetWallDirection();
             bool wallSliding = ShouldWallSlide(grounded, moveInput.x, wallDirection);
+            bool canWallJump = !grounded
+                && wallDirection != 0
+                && body.linearVelocity.y <= 0f;
 
             if (Time.time >= horizontalControlLockedUntil
                 && Time.unscaledTime >= damageControlLockedUntil)
@@ -149,7 +152,7 @@ namespace EchoAfterlight.Player
                 ApplyHorizontalMovement(moveInput.x, grounded);
             }
 
-            if (wallSliding && CanUseBufferedJump())
+            if (canWallJump && HasBufferedJumpInput())
             {
                 WallJump(wallDirection);
                 wallSliding = false;
@@ -332,9 +335,14 @@ namespace EchoAfterlight.Player
 
         private bool CanUseBufferedJump()
         {
-            bool hasBufferedJump = Time.time - lastJumpPressedTime <= jumpBufferTime;
+            bool hasBufferedJump = HasBufferedJumpInput();
             bool hasCoyoteTime = Time.time - lastGroundedTime <= coyoteTime;
             return hasBufferedJump && hasCoyoteTime;
+        }
+
+        private bool HasBufferedJumpInput()
+        {
+            return Time.time - lastJumpPressedTime <= jumpBufferTime;
         }
 
         private void Jump()
