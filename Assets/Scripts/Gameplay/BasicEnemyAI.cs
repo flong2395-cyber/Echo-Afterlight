@@ -41,6 +41,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float attackCooldown = 1f;
         [SerializeField] private float telegraphTime = 0.3f;
         [SerializeField] private float attackActiveTime = 0.12f;
+        [SerializeField] private float recoveryTime = 0.45f;
         [SerializeField] private Vector2 attackVisualLocalPosition = new Vector2(0.9f, 0.05f);
         [SerializeField] private Vector2 attackVisualLocalScale = new Vector2(1.25f, 0.18f);
         [SerializeField] private float telegraphVisualScaleMultiplier = 0.75f;
@@ -66,9 +67,11 @@ namespace EchoAfterlight.Gameplay
         private float nextAttackTime;
         private float telegraphEndTime;
         private float attackEndTime;
+        private float recoveryEndTime;
         private float attackDirection = 1f;
         private bool isTelegraphing;
         private bool isAttacking;
+        private bool isRecovering;
         private bool hitPlayerThisAttack;
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
@@ -122,10 +125,19 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (isRecovering)
+            {
+                UpdateRecovery();
+                if (isRecovering)
+                {
+                    return;
+                }
+            }
+
             UpdateState();
             UpdateAttack();
 
-            if (isTelegraphing || isAttacking || state == EnemyState.Stop)
+            if (isTelegraphing || isAttacking || isRecovering || state == EnemyState.Stop)
             {
                 return;
             }
@@ -163,6 +175,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             isDead = true;
+            isRecovering = false;
             CancelAttack();
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
         }
@@ -311,7 +324,17 @@ namespace EchoAfterlight.Gameplay
         {
             isAttacking = false;
             HideAttackVisual();
-            nextAttackTime = Time.time + attackCooldown;
+            isRecovering = recoveryTime > 0f;
+            recoveryEndTime = Time.time + recoveryTime;
+            nextAttackTime = Time.time + Mathf.Max(attackCooldown, recoveryTime);
+        }
+
+        private void UpdateRecovery()
+        {
+            if (Time.time >= recoveryEndTime)
+            {
+                isRecovering = false;
+            }
         }
 
         private void CancelAttack()

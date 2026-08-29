@@ -1197,6 +1197,7 @@ MonoBehaviour:
   attackCooldown: 1
   telegraphTime: 0.3
   attackActiveTime: 0.12
+  recoveryTime: 0.45
   attackVisualLocalPosition: {x: 0.9, y: 0.05}
   attackVisualLocalScale: {x: 1.25, y: 0.18}
   telegraphVisualScaleMultiplier: 0.75
