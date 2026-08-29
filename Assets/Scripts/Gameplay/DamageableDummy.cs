@@ -25,6 +25,8 @@ namespace EchoAfterlight.Gameplay
         private float knockbackElapsedTime;
         private bool isKnockingBack;
 
+        public bool IsInKnockback => isKnockingBack;
+
         private void Awake()
         {
             currentHealth = maxHealth;
