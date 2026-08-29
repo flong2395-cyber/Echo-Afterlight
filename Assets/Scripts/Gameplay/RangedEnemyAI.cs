@@ -37,6 +37,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float groundCheckDistance = 0.25f;
         [SerializeField] private float contactSeparationDistance = 0.05f;
         [SerializeField] private LayerMask worldLayerMask = ~0;
+        [SerializeField] private float noisePriorityMemory = 0.5f;
 
         [Header("Attack")]
         [SerializeField] private Transform telegraphVisual;
@@ -83,6 +84,8 @@ namespace EchoAfterlight.Gameplay
         private bool isSearchingLastKnownPosition;
         private bool isHearingReaction;
         private bool isInvestigatingNoise;
+        private NoisePriority currentNoisePriority;
+        private float noisePriorityMemoryEndsAt = float.NegativeInfinity;
         private bool isWaitingAtPatrolEnd;
         private Vector2 lastKnownPlayerPosition;
         private bool hasLastKnownPlayerPosition;
@@ -566,8 +569,7 @@ namespace EchoAfterlight.Gameplay
         {
             if (isDead || damageable.IsInKnockback || damageable.IsStaggered
                 || hasCurrentLineOfSight
-                || (target != null && HasLineOfSightToTarget())
-                || (isAlerted && !isInvestigatingNoise))
+                || (target != null && HasLineOfSightToTarget()))
             {
                 return;
             }
@@ -582,9 +584,18 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (isInvestigatingNoise
+                && Time.unscaledTime < noisePriorityMemoryEndsAt
+                && (int)noise.Priority < (int)currentNoisePriority)
+            {
+                return;
+            }
+
             lastKnownPlayerPosition = noise.Position;
             hasLastKnownPlayerPosition = true;
             isInvestigatingNoise = true;
+            currentNoisePriority = noise.Priority;
+            noisePriorityMemoryEndsAt = Time.unscaledTime + noisePriorityMemory;
             isHearingReaction = true;
             hearingReactionEndsAt = Time.unscaledTime + hearingReactionTime;
             CancelSearchPause();
@@ -632,6 +643,8 @@ namespace EchoAfterlight.Gameplay
             isHearingReaction = false;
             isInvestigatingNoise = false;
             hearingReactionEndsAt = float.NegativeInfinity;
+            currentNoisePriority = default;
+            noisePriorityMemoryEndsAt = float.NegativeInfinity;
         }
 
         private void FinishSearchPause()

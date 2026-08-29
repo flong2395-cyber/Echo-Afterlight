@@ -345,7 +345,7 @@ namespace EchoAfterlight.Player
             hitConfirmAppliedThisAttack = false;
             hitStopAppliedThisAttack = false;
             pogoAppliedThisAttack = false;
-            NoiseEmitter.Emit(transform.position, attackNoiseRadius);
+            NoiseEmitter.Emit(transform.position, attackNoiseRadius, NoisePriority.Attack);
             ShowSwordSwingVisual(attack);
             HitDamageablesInRange();
         }

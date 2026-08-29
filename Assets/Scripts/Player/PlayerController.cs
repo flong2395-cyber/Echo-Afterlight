@@ -151,7 +151,7 @@ namespace EchoAfterlight.Player
                     && lastAirborneVerticalVelocity <= -hardLandingMinFallSpeed
                     && fallDistance >= hardLandingMinFallDistance)
                 {
-                    NoiseEmitter.Emit(transform.position, hardLandingNoiseRadius);
+                    NoiseEmitter.Emit(transform.position, hardLandingNoiseRadius, NoisePriority.HardLanding);
                 }
 
                 hasRecordedFallStart = false;
@@ -287,7 +287,7 @@ namespace EchoAfterlight.Player
             dashEndTime = Time.time + dashDuration;
             nextDashTime = Time.time + dashCooldown;
             isDashing = true;
-            NoiseEmitter.Emit(transform.position, dashNoiseRadius);
+            NoiseEmitter.Emit(transform.position, dashNoiseRadius, NoisePriority.Dash);
             jumpCutRequested = false;
             SetDashFeedbackVisible(true);
             ApplyDashVelocity();

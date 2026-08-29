@@ -1657,6 +1657,7 @@ MonoBehaviour:
   worldLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  noisePriorityMemory: 0.5
   telegraphVisual: {fileID: 732001}
   projectileTemplate: {fileID: 733004}
   attackCooldown: 1.5
@@ -2497,6 +2498,7 @@ MonoBehaviour:
   worldLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  noisePriorityMemory: 0.5
   attackVisual: {fileID: 650001}
   attackVisualRenderer: {fileID: 650002}
   attackDamage: 1
