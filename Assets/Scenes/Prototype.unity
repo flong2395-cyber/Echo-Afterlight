@@ -859,6 +859,7 @@ MonoBehaviour:
   moveSpeed: 1.75
   turnDelay: 0.1
   detectionReactionTime: 0.22
+  alertMemoryTime: 0.75
   wallCheckDistance: 0.05
   edgeLookAhead: 0.15
   groundCheckDistance: 0.25
@@ -1693,6 +1694,7 @@ MonoBehaviour:
   turnDelay: 0.1
   patrolWaitTime: 0.35
   detectionReactionTime: 0.18
+  alertMemoryTime: 0.75
   wallCheckDistance: 0.05
   edgeLookAhead: 0.15
   groundCheckDistance: 0.25
