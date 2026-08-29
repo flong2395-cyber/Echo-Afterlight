@@ -579,6 +579,20 @@ MonoBehaviour:
   energySlashVisualLocalPosition: {x: 1.35, y: 0.05}
   energySlashVisualLocalScale: {x: 2.6, y: 0.35}
   energySlashColor: {r: 0.15, g: 0.9, b: 1, a: 1}
+  chargedSlashChargeTime: 0.65
+  chargedSlashCost: 35
+  chargedSlashDamage: 3
+  chargedSlashRange: 1.8
+  chargedSlashHeight: 1.3
+  chargedSlashActiveTime: 0.18
+  chargedSlashRecoveryTime: 0.45
+  chargedSlashCooldown: 0.6
+  chargedSlashKnockbackMultiplier: 2
+  chargedSlashStaggerDuration: 0.3
+  chargedSlashVisualLocalPosition: {x: 1.25, y: 0.05}
+  chargedSlashVisualLocalScale: {x: 3.1, y: 0.42}
+  chargedSlashChargeColor: {r: 0.15, g: 0.75, b: 0.9, a: 0.45}
+  chargedSlashFullChargeColor: {r: 0.65, g: 1, b: 1, a: 1}
 --- !u!114 &200008
 MonoBehaviour:
   m_ObjectHideFlags: 0
