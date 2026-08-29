@@ -27,6 +27,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float stopDistance = 1.1f;
         [SerializeField] private float turnDelay = 0.1f;
         [SerializeField] private float patrolWaitTime = 0.35f;
+        [SerializeField] private float detectionReactionTime = 0.18f;
 
         [Header("Checks")]
         [SerializeField] private float wallCheckDistance = 0.05f;
@@ -71,6 +72,7 @@ namespace EchoAfterlight.Gameplay
         private float pendingTurnDirection;
         private float turnDelayEndsAt = float.NegativeInfinity;
         private float patrolWaitEndsAt = float.NegativeInfinity;
+        private float detectionReactionEndsAt = float.NegativeInfinity;
         private float nextAttackTime;
         private float telegraphEndTime;
         private float attackEndTime;
@@ -81,6 +83,7 @@ namespace EchoAfterlight.Gameplay
         private bool isRecovering;
         private bool isWaitingToTurn;
         private bool isWaitingAtPatrolEnd;
+        private bool isReactingToDetection;
         private bool hitPlayerThisAttack;
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
@@ -130,6 +133,7 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsInKnockback)
             {
+                CancelDetectionReaction();
                 CancelPatrolWait();
                 CancelTurnDelay();
                 CancelAttack();
@@ -138,6 +142,7 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsStaggered)
             {
+                CancelDetectionReaction();
                 CancelPatrolWait();
                 CancelTurnDelay();
                 CancelAttack();
@@ -146,6 +151,7 @@ namespace EchoAfterlight.Gameplay
 
             if (isRecovering)
             {
+                CancelDetectionReaction();
                 CancelPatrolWait();
                 CancelTurnDelay();
                 UpdateRecovery();
@@ -156,6 +162,11 @@ namespace EchoAfterlight.Gameplay
             }
 
             UpdateState();
+
+            if (isReactingToDetection)
+            {
+                return;
+            }
 
             if (state != EnemyState.Patrol)
             {
@@ -217,6 +228,7 @@ namespace EchoAfterlight.Gameplay
 
             isDead = true;
             isRecovering = false;
+            CancelDetectionReaction();
             CancelPatrolWait();
             CancelTurnDelay();
             CancelAttack();
@@ -243,6 +255,7 @@ namespace EchoAfterlight.Gameplay
             patrolDirection = 1f;
             facingDirection = 1f;
             lastMoveDirection = 0f;
+            CancelDetectionReaction();
             CancelPatrolWait();
             isDead = false;
             respawnRoutine = null;
@@ -260,11 +273,35 @@ namespace EchoAfterlight.Gameplay
         {
             if (target == null)
             {
+                CancelDetectionReaction();
                 state = EnemyState.Patrol;
                 return;
             }
 
             float horizontalDistance = Mathf.Abs(target.position.x - body.position.x);
+
+            if (isReactingToDetection)
+            {
+                if (horizontalDistance > detectionRange)
+                {
+                    CancelDetectionReaction();
+                    state = EnemyState.Patrol;
+                    return;
+                }
+
+                if (Time.unscaledTime >= detectionReactionEndsAt)
+                {
+                    FinishDetectionReaction();
+                }
+
+                return;
+            }
+
+            if (state == EnemyState.Patrol && horizontalDistance <= detectionRange)
+            {
+                StartDetectionReaction();
+                return;
+            }
 
             if (horizontalDistance <= Mathf.Max(stopDistance, attackRange))
             {
@@ -348,6 +385,7 @@ namespace EchoAfterlight.Gameplay
 
         private void StartTelegraph()
         {
+            CancelDetectionReaction();
             CancelPatrolWait();
             CancelTurnDelay();
             float directionToTarget = target != null
@@ -375,6 +413,7 @@ namespace EchoAfterlight.Gameplay
         private void FinishAttack()
         {
             isAttacking = false;
+            CancelDetectionReaction();
             CancelPatrolWait();
             CancelTurnDelay();
             HideAttackVisual();
@@ -397,6 +436,41 @@ namespace EchoAfterlight.Gameplay
             isAttacking = false;
             hitPlayerThisAttack = false;
             HideAttackVisual();
+        }
+
+        private void StartDetectionReaction()
+        {
+            if (isReactingToDetection)
+            {
+                return;
+            }
+
+            CancelPatrolWait();
+            CancelTurnDelay();
+            detectionReactionEndsAt = Time.unscaledTime + detectionReactionTime;
+            isReactingToDetection = true;
+        }
+
+        private void FinishDetectionReaction()
+        {
+            isReactingToDetection = false;
+            detectionReactionEndsAt = float.NegativeInfinity;
+            state = EnemyState.Chase;
+
+            float directionToTarget = Mathf.Sign(target.position.x - body.position.x);
+            if (!Mathf.Approximately(directionToTarget, 0f))
+            {
+                facingDirection = directionToTarget;
+                lastMoveDirection = directionToTarget;
+            }
+
+            CancelTurnDelay();
+        }
+
+        private void CancelDetectionReaction()
+        {
+            isReactingToDetection = false;
+            detectionReactionEndsAt = float.NegativeInfinity;
         }
 
         private void StartPatrolWait()

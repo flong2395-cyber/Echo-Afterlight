@@ -1691,6 +1691,7 @@ MonoBehaviour:
   stopDistance: 1.1
   turnDelay: 0.1
   patrolWaitTime: 0.35
+  detectionReactionTime: 0.18
   wallCheckDistance: 0.05
   edgeLookAhead: 0.15
   groundCheckDistance: 0.25
