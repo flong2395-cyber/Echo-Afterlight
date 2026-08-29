@@ -26,6 +26,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float chaseSpeed = 2.75f;
         [SerializeField] private float stopDistance = 1.1f;
         [SerializeField] private float turnDelay = 0.1f;
+        [SerializeField] private float patrolWaitTime = 0.35f;
 
         [Header("Checks")]
         [SerializeField] private float wallCheckDistance = 0.05f;
@@ -69,6 +70,7 @@ namespace EchoAfterlight.Gameplay
         private float lastMoveDirection;
         private float pendingTurnDirection;
         private float turnDelayEndsAt = float.NegativeInfinity;
+        private float patrolWaitEndsAt = float.NegativeInfinity;
         private float nextAttackTime;
         private float telegraphEndTime;
         private float attackEndTime;
@@ -78,6 +80,7 @@ namespace EchoAfterlight.Gameplay
         private bool isAttacking;
         private bool isRecovering;
         private bool isWaitingToTurn;
+        private bool isWaitingAtPatrolEnd;
         private bool hitPlayerThisAttack;
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
@@ -127,6 +130,7 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsInKnockback)
             {
+                CancelPatrolWait();
                 CancelTurnDelay();
                 CancelAttack();
                 return;
@@ -134,6 +138,7 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsStaggered)
             {
+                CancelPatrolWait();
                 CancelTurnDelay();
                 CancelAttack();
                 return;
@@ -141,6 +146,7 @@ namespace EchoAfterlight.Gameplay
 
             if (isRecovering)
             {
+                CancelPatrolWait();
                 CancelTurnDelay();
                 UpdateRecovery();
                 if (isRecovering)
@@ -150,6 +156,22 @@ namespace EchoAfterlight.Gameplay
             }
 
             UpdateState();
+
+            if (state != EnemyState.Patrol)
+            {
+                CancelPatrolWait();
+            }
+
+            if (isWaitingAtPatrolEnd)
+            {
+                if (Time.unscaledTime < patrolWaitEndsAt)
+                {
+                    return;
+                }
+
+                FinishPatrolWait();
+            }
+
             UpdateAttack();
 
             if (isTelegraphing || isAttacking || isRecovering || state == EnemyState.Stop)
@@ -171,8 +193,7 @@ namespace EchoAfterlight.Gameplay
             {
                 if (state == EnemyState.Patrol)
                 {
-                    patrolDirection *= -1f;
-                    facingDirection = patrolDirection;
+                    StartPatrolWait();
                 }
 
                 return;
@@ -196,6 +217,7 @@ namespace EchoAfterlight.Gameplay
 
             isDead = true;
             isRecovering = false;
+            CancelPatrolWait();
             CancelTurnDelay();
             CancelAttack();
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
@@ -221,6 +243,7 @@ namespace EchoAfterlight.Gameplay
             patrolDirection = 1f;
             facingDirection = 1f;
             lastMoveDirection = 0f;
+            CancelPatrolWait();
             isDead = false;
             respawnRoutine = null;
         }
@@ -325,6 +348,7 @@ namespace EchoAfterlight.Gameplay
 
         private void StartTelegraph()
         {
+            CancelPatrolWait();
             CancelTurnDelay();
             float directionToTarget = target != null
                 ? Mathf.Sign(target.position.x - body.position.x)
@@ -351,6 +375,7 @@ namespace EchoAfterlight.Gameplay
         private void FinishAttack()
         {
             isAttacking = false;
+            CancelPatrolWait();
             CancelTurnDelay();
             HideAttackVisual();
             isRecovering = recoveryTime > 0f;
@@ -372,6 +397,34 @@ namespace EchoAfterlight.Gameplay
             isAttacking = false;
             hitPlayerThisAttack = false;
             HideAttackVisual();
+        }
+
+        private void StartPatrolWait()
+        {
+            if (isWaitingAtPatrolEnd)
+            {
+                return;
+            }
+
+            CancelTurnDelay();
+            patrolWaitEndsAt = Time.unscaledTime + patrolWaitTime;
+            isWaitingAtPatrolEnd = true;
+        }
+
+        private void FinishPatrolWait()
+        {
+            isWaitingAtPatrolEnd = false;
+            patrolWaitEndsAt = float.NegativeInfinity;
+            patrolDirection *= -1f;
+            facingDirection = patrolDirection;
+            lastMoveDirection = patrolDirection;
+            CancelTurnDelay();
+        }
+
+        private void CancelPatrolWait()
+        {
+            isWaitingAtPatrolEnd = false;
+            patrolWaitEndsAt = float.NegativeInfinity;
         }
 
         private bool CanMoveInDirection(float direction)
