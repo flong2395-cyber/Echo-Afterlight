@@ -6,6 +6,7 @@ namespace EchoAfterlight.Gameplay
     {
         None,
         DetectionReaction,
+        Suspicious,
         AlertedWithLineOfSight,
         AlertedLastKnownPosition,
         SearchPause
@@ -51,6 +52,7 @@ namespace EchoAfterlight.Gameplay
             indicatorRenderer.color = state switch
             {
                 EnemyPerceptionState.DetectionReaction => Color.yellow,
+                EnemyPerceptionState.Suspicious => new Color(0.75f, 0.2f, 1f, 1f),
                 EnemyPerceptionState.AlertedWithLineOfSight => Color.red,
                 EnemyPerceptionState.AlertedLastKnownPosition => new Color(1f, 0.45f, 0.05f, 1f),
                 EnemyPerceptionState.SearchPause => new Color(0.4f, 0.85f, 1f, 1f),

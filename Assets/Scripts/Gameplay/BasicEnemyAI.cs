@@ -37,6 +37,8 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float alertMemoryTime = 0.75f;
         [SerializeField] private float searchPauseTime = 0.4f;
         [SerializeField] private float hearingReactionTime = 0.15f;
+        [SerializeField] private float suspicionBuildTime = 0.35f;
+        [SerializeField] private float suspicionDecayTime = 0.6f;
 
         [Header("Vision")]
         [SerializeField] private float frontDetectionMultiplier = 1f;
@@ -123,6 +125,8 @@ namespace EchoAfterlight.Gameplay
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
         private bool isDead;
+        private bool isVisuallyAlerted;
+        private float suspicion;
         private bool hasDebugNoise;
         private Vector2 debugNoisePosition;
         private float debugNoiseRadius;
@@ -155,6 +159,11 @@ namespace EchoAfterlight.Gameplay
                 if (isReactingToDetection)
                 {
                     return EnemyPerceptionState.DetectionReaction;
+                }
+
+                if (!isVisuallyAlerted && suspicion > 0f)
+                {
+                    return EnemyPerceptionState.Suspicious;
                 }
 
                 if (state == EnemyState.Patrol)
@@ -246,6 +255,7 @@ namespace EchoAfterlight.Gameplay
 
             bool hasLineOfSight = target != null && HasLineOfSightToTarget();
             hasCurrentLineOfSight = hasLineOfSight;
+            UpdateSuspicion(hasLineOfSight);
             UpdateState(hasLineOfSight);
 
             if (isReactingToDetection)
@@ -396,6 +406,17 @@ namespace EchoAfterlight.Gameplay
                 UpdateLastKnownPlayerPosition();
                 CancelSearchPause();
                 CancelHearingInvestigation();
+
+                if (!isVisuallyAlerted && !isReactingToDetection)
+                {
+                    if (suspicion < 1f)
+                    {
+                        return;
+                    }
+
+                    StartDetectionReaction();
+                    return;
+                }
             }
 
             if (isReactingToDetection)
@@ -554,6 +575,7 @@ namespace EchoAfterlight.Gameplay
 
             lastKnownPlayerPosition = noise.Position;
             hasLastKnownPlayerPosition = true;
+            ClearSuspicion();
             hasDebugNoise = true;
             debugNoisePosition = noise.Position;
             debugNoiseRadius = noise.Radius;
@@ -618,6 +640,33 @@ namespace EchoAfterlight.Gameplay
             hearingRetargetAllowedAt = float.NegativeInfinity;
         }
 
+        private void UpdateSuspicion(bool hasLineOfSight)
+        {
+            bool withinDetectionRange = target != null
+                && IsWithinInitialDetectionRange(
+                    target.position.x - body.position.x,
+                    Mathf.Abs(target.position.x - body.position.x));
+            bool canBuildSuspicion = hasLineOfSight
+                && !isVisuallyAlerted
+                && !isReactingToDetection
+                && withinDetectionRange;
+            float duration = canBuildSuspicion ? suspicionBuildTime : suspicionDecayTime;
+            float direction = canBuildSuspicion ? 1f : -1f;
+            if (duration <= 0f)
+            {
+                suspicion = canBuildSuspicion ? 1f : 0f;
+                return;
+            }
+
+            suspicion = Mathf.Clamp01(
+                suspicion + direction * (Time.unscaledDeltaTime / duration));
+        }
+
+        private void ClearSuspicion()
+        {
+            suspicion = 0f;
+        }
+
         private void ClearNoiseDebugData()
         {
             hasDebugNoise = false;
@@ -641,6 +690,7 @@ namespace EchoAfterlight.Gameplay
         {
             hasLastKnownPlayerPosition = false;
             lastKnownPlayerPosition = Vector2.zero;
+            isVisuallyAlerted = false;
             ClearNoiseDebugData();
         }
 
@@ -832,6 +882,8 @@ namespace EchoAfterlight.Gameplay
         {
             isReactingToDetection = false;
             detectionReactionEndsAt = float.NegativeInfinity;
+            isVisuallyAlerted = true;
+            ClearSuspicion();
             state = EnemyState.Chase;
 
             float directionToTarget = Mathf.Sign(GetTargetReferencePosition().x - body.position.x);
@@ -941,6 +993,11 @@ namespace EchoAfterlight.Gameplay
             if (hasDebugNoise)
             {
                 label += $"\nNoise: {debugNoisePriority}";
+            }
+
+            if (suspicion > 0f)
+            {
+                label += $"\nSuspicion: {Mathf.RoundToInt(suspicion * 100f)}%";
             }
 
             Handles.Label(enemyPosition + Vector3.up * 1.5f, label);

@@ -1648,6 +1648,8 @@ MonoBehaviour:
   alertMemoryTime: 0.75
   searchPauseTime: 0.4
   hearingReactionTime: 0.15
+  suspicionBuildTime: 0.35
+  suspicionDecayTime: 0.6
   frontDetectionMultiplier: 1
   rearDetectionMultiplier: 0.55
   wallCheckDistance: 0.05
@@ -2490,6 +2492,8 @@ MonoBehaviour:
   detectionReactionTime: 0.18
   alertMemoryTime: 0.75
   searchPauseTime: 0.4
+  suspicionBuildTime: 0.35
+  suspicionDecayTime: 0.6
   hearingReactionTime: 0.15
   frontDetectionMultiplier: 1
   rearDetectionMultiplier: 0.55
