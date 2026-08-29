@@ -1,0 +1,95 @@
+using UnityEngine;
+
+namespace EchoAfterlight.Gameplay
+{
+    [RequireComponent(typeof(Rigidbody2D))]
+    public sealed class PlayerHealth : MonoBehaviour
+    {
+        [SerializeField] private int maxHealth = 5;
+        [SerializeField] private float invulnerabilityTime = 0.75f;
+        [SerializeField] private float horizontalKnockback = 3f;
+        [SerializeField] private float verticalKnockback = 2f;
+        [SerializeField] private Color damageFlashColor = Color.red;
+
+        private int currentHealth;
+        private Rigidbody2D body;
+        private SpriteRenderer spriteRenderer;
+        private Color defaultColor;
+        private float invulnerableUntil;
+        private bool isDead;
+
+        public bool IsDead => isDead;
+
+        private void Awake()
+        {
+            currentHealth = maxHealth;
+            body = GetComponent<Rigidbody2D>();
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+            if (spriteRenderer != null)
+            {
+                defaultColor = spriteRenderer.color;
+            }
+        }
+
+        private void Update()
+        {
+            if (spriteRenderer != null && Time.time >= invulnerableUntil)
+            {
+                spriteRenderer.color = defaultColor;
+            }
+        }
+
+        public void TakeDamage(int damage, Vector2 hitDirection)
+        {
+            if (damage <= 0 || isDead || Time.time < invulnerableUntil)
+            {
+                return;
+            }
+
+            currentHealth = Mathf.Max(0, currentHealth - damage);
+            invulnerableUntil = Time.time + invulnerabilityTime;
+            FlashDamage();
+            ApplyKnockback(hitDirection);
+
+            if (currentHealth == 0)
+            {
+                Die();
+            }
+        }
+
+        private void FlashDamage()
+        {
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = damageFlashColor;
+            }
+        }
+
+        private void ApplyKnockback(Vector2 hitDirection)
+        {
+            float horizontalDirection = Mathf.Sign(hitDirection.x);
+            if (Mathf.Approximately(horizontalDirection, 0f))
+            {
+                horizontalDirection = -Mathf.Sign(transform.localScale.x);
+            }
+
+            body.linearVelocity = new Vector2(
+                horizontalDirection * horizontalKnockback,
+                verticalKnockback);
+        }
+
+        private void Die()
+        {
+            isDead = true;
+
+            foreach (MonoBehaviour component in GetComponents<MonoBehaviour>())
+            {
+                if (component != this && component.GetType().Name == "PlayerController")
+                {
+                    component.enabled = false;
+                }
+            }
+        }
+    }
+}

@@ -31,14 +31,31 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float groundCheckDistance = 0.25f;
         [SerializeField] private LayerMask worldLayerMask = ~0;
 
+        [Header("Attack")]
+        [SerializeField] private Transform attackVisual;
+        [SerializeField] private int attackDamage = 1;
+        [SerializeField] private float attackRange = 1.25f;
+        [SerializeField] private float attackHeight = 1f;
+        [SerializeField] private float attackCooldown = 1f;
+        [SerializeField] private float attackActiveTime = 0.12f;
+        [SerializeField] private Vector2 attackVisualLocalPosition = new Vector2(0.9f, 0.05f);
+        [SerializeField] private Vector2 attackVisualLocalScale = new Vector2(1.25f, 0.18f);
+        [SerializeField] private LayerMask playerLayerMask = ~0;
+
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private Rigidbody2D body;
         private Collider2D bodyCollider;
         private DamageableDummy damageable;
+        private PlayerHealth targetHealth;
         private EnemyState state;
         private float patrolCenterX;
         private float patrolDirection = 1f;
+        private float facingDirection = 1f;
+        private float nextAttackTime;
+        private float attackEndTime;
+        private bool isAttacking;
+        private bool hitPlayerThisAttack;
 
         private void Awake()
         {
@@ -55,16 +72,26 @@ namespace EchoAfterlight.Gameplay
                     target = player.transform;
                 }
             }
+
+            if (target != null)
+            {
+                targetHealth = target.GetComponent<PlayerHealth>();
+            }
+
+            HideAttackVisual();
         }
 
         private void FixedUpdate()
         {
             if (damageable.IsInKnockback)
             {
+                isAttacking = false;
+                HideAttackVisual();
                 return;
             }
 
             UpdateState();
+            UpdateAttack();
 
             if (state == EnemyState.Stop)
             {
@@ -80,11 +107,13 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            facingDirection = Mathf.Sign(direction);
             if (ShouldTurnAround(direction))
             {
                 if (state == EnemyState.Patrol)
                 {
                     patrolDirection *= -1f;
+                    facingDirection = patrolDirection;
                 }
 
                 return;
@@ -104,8 +133,9 @@ namespace EchoAfterlight.Gameplay
 
             float horizontalDistance = Mathf.Abs(target.position.x - body.position.x);
 
-            if (horizontalDistance <= stopDistance)
+            if (horizontalDistance <= Mathf.Max(stopDistance, attackRange))
             {
+                facingDirection = Mathf.Sign(target.position.x - body.position.x);
                 state = EnemyState.Stop;
                 return;
             }
@@ -140,6 +170,99 @@ namespace EchoAfterlight.Gameplay
         {
             float allowedDistance = GetAllowedHorizontalDistance(direction, distance);
             body.MovePosition(body.position + Vector2.right * (direction * allowedDistance));
+        }
+
+        private void UpdateAttack()
+        {
+            if (isAttacking)
+            {
+                if (Time.time >= attackEndTime)
+                {
+                    isAttacking = false;
+                    HideAttackVisual();
+                    return;
+                }
+
+                HitPlayerInRange();
+                return;
+            }
+
+            if (state == EnemyState.Stop && Time.time >= nextAttackTime)
+            {
+                StartAttack();
+            }
+        }
+
+        private void StartAttack()
+        {
+            isAttacking = true;
+            hitPlayerThisAttack = false;
+            attackEndTime = Time.time + attackActiveTime;
+            nextAttackTime = Time.time + attackCooldown;
+            ShowAttackVisual();
+            HitPlayerInRange();
+        }
+
+        private void HitPlayerInRange()
+        {
+            if (hitPlayerThisAttack)
+            {
+                return;
+            }
+
+            Collider2D[] hits = Physics2D.OverlapBoxAll(GetAttackCenter(), GetAttackSize(), 0f, playerLayerMask);
+            foreach (Collider2D hit in hits)
+            {
+                if (hit == bodyCollider)
+                {
+                    continue;
+                }
+
+                if (targetHealth != null && hit.transform.IsChildOf(targetHealth.transform))
+                {
+                    targetHealth.TakeDamage(attackDamage, Vector2.right * facingDirection);
+                    hitPlayerThisAttack = true;
+                    return;
+                }
+            }
+        }
+
+        private Vector2 GetAttackCenter()
+        {
+            Bounds bounds = bodyCollider.bounds;
+            float xOffset = facingDirection * (bounds.extents.x + attackRange * 0.5f);
+            return new Vector2(bounds.center.x + xOffset, bounds.center.y);
+        }
+
+        private Vector2 GetAttackSize()
+        {
+            return new Vector2(attackRange, attackHeight);
+        }
+
+        private void ShowAttackVisual()
+        {
+            if (attackVisual == null)
+            {
+                return;
+            }
+
+            attackVisual.localPosition = new Vector3(
+                Mathf.Abs(attackVisualLocalPosition.x) * facingDirection,
+                attackVisualLocalPosition.y,
+                0f);
+            attackVisual.localScale = new Vector3(
+                Mathf.Abs(attackVisualLocalScale.x),
+                attackVisualLocalScale.y,
+                1f);
+            attackVisual.gameObject.SetActive(true);
+        }
+
+        private void HideAttackVisual()
+        {
+            if (attackVisual != null)
+            {
+                attackVisual.gameObject.SetActive(false);
+            }
         }
 
         private float GetAllowedHorizontalDistance(float direction, float distance)
