@@ -1026,7 +1026,17 @@ namespace EchoAfterlight.Gameplay
 
         private void HandleDamage(DamageInfo damageInfo)
         {
-            if (isDead || isVisuallyAlerted || damageInfo.Damage <= 0)
+            if (isDead || damageInfo.Damage <= 0)
+            {
+                return;
+            }
+
+            if (damageInfo.Attacker != null)
+            {
+                FaceAttacker(damageInfo.Attacker);
+            }
+
+            if (isVisuallyAlerted)
             {
                 return;
             }
@@ -1045,6 +1055,20 @@ namespace EchoAfterlight.Gameplay
 
             isVisuallyAlerted = true;
             isAlerted = true;
+        }
+
+        private void FaceAttacker(Transform attacker)
+        {
+            float attackerDeltaX = attacker.position.x - transform.position.x;
+            if (Mathf.Approximately(attackerDeltaX, 0f))
+            {
+                return;
+            }
+
+            float attackerDirection = Mathf.Sign(attackerDeltaX);
+            facingDirection = attackerDirection;
+            lastMoveDirection = attackerDirection;
+            CancelTurnDelay();
         }
 
         private void HandleDeath()
