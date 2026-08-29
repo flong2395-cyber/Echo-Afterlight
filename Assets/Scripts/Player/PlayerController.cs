@@ -26,6 +26,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private float dashSpeed = 16f;
         [SerializeField] private float dashDuration = 0.15f;
         [SerializeField] private float dashCooldown = 0.35f;
+        [SerializeField] private float dashNoiseRadius = 5f;
         [SerializeField] private Transform dashFeedbackVisual;
 
         [Header("Wall")]
@@ -248,6 +249,7 @@ namespace EchoAfterlight.Player
             dashEndTime = Time.time + dashDuration;
             nextDashTime = Time.time + dashCooldown;
             isDashing = true;
+            NoiseEmitter.Emit(transform.position, dashNoiseRadius);
             jumpCutRequested = false;
             SetDashFeedbackVisible(true);
             ApplyDashVelocity();

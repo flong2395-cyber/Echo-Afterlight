@@ -461,6 +461,7 @@ MonoBehaviour:
   dashSpeed: 16
   dashDuration: 0.15
   dashCooldown: 0.35
+  dashNoiseRadius: 5
   dashFeedbackVisual: {fileID: 720001}
   wallSlideSpeed: 2.5
   wallJumpHorizontalForce: 8
