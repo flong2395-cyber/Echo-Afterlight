@@ -496,6 +496,7 @@ MonoBehaviour:
     recoveryTime: 0.2
     knockbackMultiplier: 0.8
     hitStopDuration: 0.025
+    staggerDuration: 0
     visualLocalPosition: {x: 0.95, y: 0.05}
     visualLocalScale: {x: 1.55, y: 0.18}
     visualRotationDegrees: -25
@@ -505,6 +506,7 @@ MonoBehaviour:
     recoveryTime: 0.22
     knockbackMultiplier: 1
     hitStopDuration: 0.03
+    staggerDuration: 0.08
     visualLocalPosition: {x: 1, y: 0.05}
     visualLocalScale: {x: 1.55, y: 0.2}
     visualRotationDegrees: 0
@@ -514,6 +516,7 @@ MonoBehaviour:
     recoveryTime: 0.3
     knockbackMultiplier: 1.4
     hitStopDuration: 0.05
+    staggerDuration: 0.22
     visualLocalPosition: {x: 1.05, y: 0.15}
     visualLocalScale: {x: 1.7, y: 0.22}
     visualRotationDegrees: 25
@@ -523,6 +526,7 @@ MonoBehaviour:
     recoveryTime: 0.24
     knockbackMultiplier: 1
     hitStopDuration: 0.03
+    staggerDuration: 0.1
     visualLocalPosition: {x: 0.1, y: 0.9}
     visualLocalScale: {x: 0.22, y: 1.05}
     visualRotationDegrees: -10
@@ -532,6 +536,7 @@ MonoBehaviour:
     recoveryTime: 0.26
     knockbackMultiplier: 1
     hitStopDuration: 0.03
+    staggerDuration: 0.1
     visualLocalPosition: {x: 0.1, y: -0.9}
     visualLocalScale: {x: 0.22, y: 1.05}
     visualRotationDegrees: 10

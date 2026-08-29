@@ -24,6 +24,7 @@ namespace EchoAfterlight.Player
             public float recoveryTime;
             public float knockbackMultiplier;
             public float hitStopDuration;
+            public float staggerDuration;
             public Vector2 visualLocalPosition;
             public Vector2 visualLocalScale;
             public float visualRotationDegrees;
@@ -47,6 +48,7 @@ namespace EchoAfterlight.Player
             recoveryTime = 0.2f,
             knockbackMultiplier = 0.8f,
             hitStopDuration = 0.025f,
+            staggerDuration = 0f,
             visualLocalPosition = new Vector2(0.95f, 0.05f),
             visualLocalScale = new Vector2(1.55f, 0.18f),
             visualRotationDegrees = -25f
@@ -58,6 +60,7 @@ namespace EchoAfterlight.Player
             recoveryTime = 0.22f,
             knockbackMultiplier = 1f,
             hitStopDuration = 0.03f,
+            staggerDuration = 0.08f,
             visualLocalPosition = new Vector2(1f, 0.05f),
             visualLocalScale = new Vector2(1.55f, 0.2f),
             visualRotationDegrees = 0f
@@ -69,6 +72,7 @@ namespace EchoAfterlight.Player
             recoveryTime = 0.3f,
             knockbackMultiplier = 1.4f,
             hitStopDuration = 0.05f,
+            staggerDuration = 0.22f,
             visualLocalPosition = new Vector2(1.05f, 0.15f),
             visualLocalScale = new Vector2(1.7f, 0.22f),
             visualRotationDegrees = 25f
@@ -82,6 +86,7 @@ namespace EchoAfterlight.Player
             recoveryTime = 0.24f,
             knockbackMultiplier = 1f,
             hitStopDuration = 0.03f,
+            staggerDuration = 0.1f,
             visualLocalPosition = new Vector2(0.1f, 0.9f),
             visualLocalScale = new Vector2(0.22f, 1.05f),
             visualRotationDegrees = -10f
@@ -93,6 +98,7 @@ namespace EchoAfterlight.Player
             recoveryTime = 0.26f,
             knockbackMultiplier = 1f,
             hitStopDuration = 0.03f,
+            staggerDuration = 0.1f,
             visualLocalPosition = new Vector2(0.1f, -0.9f),
             visualLocalScale = new Vector2(0.22f, 1.05f),
             visualRotationDegrees = 10f
@@ -333,7 +339,8 @@ namespace EchoAfterlight.Player
                     damageable.TakeDamage(new DamageInfo(
                         currentAttack.damage,
                         GetAttackDirection(),
-                        currentAttack.knockbackMultiplier));
+                        currentAttack.knockbackMultiplier,
+                        currentAttack.staggerDuration));
                     hitAnyNewTarget = true;
                 }
             }

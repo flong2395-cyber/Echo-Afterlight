@@ -91,6 +91,12 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (damageable.IsStaggered)
+            {
+                CancelTelegraph();
+                return;
+            }
+
             if (target == null)
             {
                 CancelTelegraph();

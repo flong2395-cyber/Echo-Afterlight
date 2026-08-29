@@ -25,9 +25,11 @@ namespace EchoAfterlight.Gameplay
         private Vector2 knockbackTargetPosition;
         private float flashEndTime;
         private float knockbackElapsedTime;
+        private float staggerEndTime = float.NegativeInfinity;
         private bool isKnockingBack;
 
         public bool IsInKnockback => isKnockingBack;
+        public bool IsStaggered => Time.time < staggerEndTime;
         public event Action Died;
 
         private void Awake()
@@ -83,6 +85,7 @@ namespace EchoAfterlight.Gameplay
             currentHealth = Mathf.Max(0, currentHealth - damageInfo.Damage);
             FlashHit();
             ApplyKnockback(damageInfo.HitDirection, damageInfo.KnockbackMultiplier);
+            ApplyStagger(damageInfo.StaggerDuration);
 
             if (currentHealth == 0)
             {
@@ -101,6 +104,7 @@ namespace EchoAfterlight.Gameplay
             isKnockingBack = false;
             knockbackElapsedTime = 0f;
             flashEndTime = 0f;
+            staggerEndTime = float.NegativeInfinity;
 
             if (spriteRenderer != null)
             {
@@ -117,6 +121,14 @@ namespace EchoAfterlight.Gameplay
 
             spriteRenderer.color = hitColor;
             flashEndTime = Time.time + hitFlashSeconds;
+        }
+
+        private void ApplyStagger(float duration)
+        {
+            if (duration > 0f)
+            {
+                staggerEndTime = Time.time + duration;
+            }
         }
 
         private void ApplyKnockback(Vector2 hitDirection, float knockbackMultiplier)

@@ -125,6 +125,12 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (damageable.IsStaggered)
+            {
+                CancelAttack();
+                return;
+            }
+
             if (isRecovering)
             {
                 UpdateRecovery();
