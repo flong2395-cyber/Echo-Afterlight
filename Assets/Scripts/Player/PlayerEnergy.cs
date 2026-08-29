@@ -1,0 +1,71 @@
+using System;
+using UnityEngine;
+
+namespace EchoAfterlight.Player
+{
+    public sealed class PlayerEnergy : MonoBehaviour
+    {
+        [SerializeField, Min(0f)] private float maxEnergy = 100f;
+
+        private float currentEnergy;
+
+        public float CurrentEnergy => currentEnergy;
+        public float MaxEnergy => Mathf.Max(0f, maxEnergy);
+        public float NormalizedEnergy => MaxEnergy > 0f
+            ? currentEnergy / MaxEnergy
+            : 0f;
+        public event Action<float, float> EnergyChanged;
+
+        private void Awake()
+        {
+            currentEnergy = MaxEnergy;
+        }
+
+        public bool HasEnergy(float amount)
+        {
+            return amount <= 0f || currentEnergy >= amount;
+        }
+
+        public bool TrySpendEnergy(float amount)
+        {
+            if (amount <= 0f || !HasEnergy(amount))
+            {
+                return false;
+            }
+
+            currentEnergy -= amount;
+            NotifyEnergyChanged();
+            return true;
+        }
+
+        public void RestoreEnergy(float amount)
+        {
+            if (amount <= 0f)
+            {
+                return;
+            }
+
+            float previousEnergy = currentEnergy;
+            currentEnergy = Mathf.Clamp(currentEnergy + amount, 0f, MaxEnergy);
+            if (!Mathf.Approximately(previousEnergy, currentEnergy))
+            {
+                NotifyEnergyChanged();
+            }
+        }
+
+        public void RestoreFullEnergy()
+        {
+            float previousEnergy = currentEnergy;
+            currentEnergy = MaxEnergy;
+            if (!Mathf.Approximately(previousEnergy, currentEnergy))
+            {
+                NotifyEnergyChanged();
+            }
+        }
+
+        private void NotifyEnergyChanged()
+        {
+            EnergyChanged?.Invoke(currentEnergy, MaxEnergy);
+        }
+    }
+}

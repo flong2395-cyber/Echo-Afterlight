@@ -5,6 +5,7 @@ using UnityEngine;
 namespace EchoAfterlight.Player
 {
     [RequireComponent(typeof(PlayerHealth))]
+    [RequireComponent(typeof(PlayerEnergy))]
     [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class PlayerRespawn : MonoBehaviour
@@ -13,6 +14,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private float respawnDelay = 1.25f;
 
         private PlayerHealth playerHealth;
+        private PlayerEnergy playerEnergy;
         private PlayerController playerController;
         private Rigidbody2D body;
         private Vector2 initialPosition;
@@ -21,6 +23,7 @@ namespace EchoAfterlight.Player
         private void Awake()
         {
             playerHealth = GetComponent<PlayerHealth>();
+            playerEnergy = GetComponent<PlayerEnergy>();
             playerController = GetComponent<PlayerController>();
             body = GetComponent<Rigidbody2D>();
             initialPosition = body.position;
@@ -57,6 +60,7 @@ namespace EchoAfterlight.Player
                 : initialPosition;
             StopBody();
             playerHealth.RestoreFullHealth();
+            playerEnergy.RestoreFullEnergy();
             playerController.enabled = true;
             respawnRoutine = null;
         }
