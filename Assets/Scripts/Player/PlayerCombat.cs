@@ -37,6 +37,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private float verticalInputThreshold = 0.5f;
         [SerializeField] private float groundCheckDistance = 0.08f;
         [SerializeField] private float attackBufferTime = 0.12f;
+        [SerializeField] private float hitConfirmFlashDuration = 0.05f;
         [SerializeField] private LayerMask damageLayerMask = ~0;
 
         [Header("Combo")]
@@ -111,6 +112,7 @@ namespace EchoAfterlight.Player
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private Collider2D bodyCollider;
         private PlayerController playerController;
+        private SpriteRenderer swordSwingRenderer;
         private InputAction attackAction;
         private InputAction attackDirectionAction;
         private SwordAttackStep currentAttack;
@@ -121,10 +123,13 @@ namespace EchoAfterlight.Player
         private float swordSwingVisualEndTime;
         private float comboResetAt;
         private float attackBufferExpiresAt;
+        private float hitConfirmFlashEndsAt;
         private float timeScaleBeforeHitStop = 1f;
+        private Color swordSwingNormalColor;
         private Coroutine hitStopRoutine;
         private int nextComboIndex;
         private bool isAttacking;
+        private bool hitConfirmAppliedThisAttack;
         private bool hitStopAppliedThisAttack;
         private bool pogoAppliedThisAttack;
         private bool resetComboWhenAttackEnds;
@@ -134,6 +139,15 @@ namespace EchoAfterlight.Player
         {
             bodyCollider = GetComponent<Collider2D>();
             playerController = GetComponent<PlayerController>();
+
+            if (swordSwingVisual != null)
+            {
+                swordSwingRenderer = swordSwingVisual.GetComponent<SpriteRenderer>();
+                if (swordSwingRenderer != null)
+                {
+                    swordSwingNormalColor = swordSwingRenderer.color;
+                }
+            }
 
             attackAction = new InputAction("Attack", InputActionType.Button);
             attackAction.AddBinding("<Keyboard>/j");
@@ -180,6 +194,7 @@ namespace EchoAfterlight.Player
         {
             ResetComboIfExpired();
             UpdateAttackBuffer();
+            UpdateHitConfirmFlash();
             UpdateSwordSwingVisual();
 
             if (!isAttacking)
@@ -311,6 +326,7 @@ namespace EchoAfterlight.Player
             attackEndTime = Time.time + attack.activeTime;
             nextAttackTime = Time.time + attack.recoveryTime;
             hitTargets.Clear();
+            hitConfirmAppliedThisAttack = false;
             hitStopAppliedThisAttack = false;
             pogoAppliedThisAttack = false;
             ShowSwordSwingVisual(attack);
@@ -345,15 +361,50 @@ namespace EchoAfterlight.Player
                 }
             }
 
-            if (hitAnyNewTarget && !hitStopAppliedThisAttack)
-            {
-                hitStopAppliedThisAttack = true;
-                StartHitStop();
-            }
-
             if (hitAnyNewTarget)
             {
+                ShowHitConfirmFlash();
+
+                if (!hitStopAppliedThisAttack)
+                {
+                    hitStopAppliedThisAttack = true;
+                    StartHitStop();
+                }
+
                 TryApplyPogoBounce();
+            }
+        }
+
+        private void ShowHitConfirmFlash()
+        {
+            if (hitConfirmAppliedThisAttack)
+            {
+                return;
+            }
+
+            hitConfirmAppliedThisAttack = true;
+            if (swordSwingRenderer == null || hitConfirmFlashDuration <= 0f)
+            {
+                return;
+            }
+
+            swordSwingRenderer.color = Color.white;
+            hitConfirmFlashEndsAt = Time.unscaledTime + hitConfirmFlashDuration;
+        }
+
+        private void UpdateHitConfirmFlash()
+        {
+            if (hitConfirmFlashEndsAt <= 0f || Time.unscaledTime < hitConfirmFlashEndsAt)
+            {
+                return;
+            }
+
+            hitConfirmFlashEndsAt = 0f;
+            if (swordSwingRenderer != null
+                && swordSwingVisual != null
+                && swordSwingVisual.gameObject.activeSelf)
+            {
+                swordSwingRenderer.color = swordSwingNormalColor;
             }
         }
 
@@ -496,6 +547,7 @@ namespace EchoAfterlight.Player
                 0f,
                 0f,
                 attack.visualRotationDegrees * facingDirection);
+            RestoreSwordSwingColor();
             swordSwingVisualEndTime = Time.time + attack.activeTime;
             swordSwingVisual.gameObject.SetActive(true);
         }
@@ -512,9 +564,20 @@ namespace EchoAfterlight.Player
 
         private void HideSwordSwingVisual()
         {
+            RestoreSwordSwingColor();
+
             if (swordSwingVisual != null)
             {
                 swordSwingVisual.gameObject.SetActive(false);
+            }
+        }
+
+        private void RestoreSwordSwingColor()
+        {
+            hitConfirmFlashEndsAt = 0f;
+            if (swordSwingRenderer != null)
+            {
+                swordSwingRenderer.color = swordSwingNormalColor;
             }
         }
 
