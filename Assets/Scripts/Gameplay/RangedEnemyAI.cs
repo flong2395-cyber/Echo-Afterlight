@@ -64,6 +64,8 @@ namespace EchoAfterlight.Gameplay
         private bool isReactingToDetection;
         private bool isAlerted;
         private bool isRememberingAlert;
+        private Vector2 lastKnownPlayerPosition;
+        private bool hasLastKnownPlayerPosition;
         private bool isDead;
         private Coroutine respawnRoutine;
 
@@ -126,13 +128,22 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            float targetDeltaX = target.position.x - body.position.x;
+            bool hasLineOfSight = HasLineOfSightToTarget();
+            if (hasLineOfSight)
+            {
+                UpdateLastKnownPlayerPosition();
+            }
+
+            float actualTargetDeltaX = target.position.x - body.position.x;
+            float actualHorizontalDistance = Mathf.Abs(actualTargetDeltaX);
+            Vector2 targetPosition = GetTargetReferencePosition();
+            float targetDeltaX = targetPosition.x - body.position.x;
             float horizontalDistance = Mathf.Abs(targetDeltaX);
 
             if (!isAlerted
                 && !isReactingToDetection
-                && (!IsWithinInitialDetectionRange(targetDeltaX, horizontalDistance)
-                    || !HasLineOfSightToTarget()))
+                && (!IsWithinInitialDetectionRange(actualTargetDeltaX, actualHorizontalDistance)
+                    || !hasLineOfSight))
             {
                 ClearAlertState();
                 CancelTurnDelay();
@@ -140,16 +151,16 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            if (horizontalDistance > detectionRange)
+            if (!isAlerted && actualHorizontalDistance > detectionRange)
             {
-                if (!isAlerted)
-                {
-                    ClearAlertState();
-                    CancelTurnDelay();
-                    CancelTelegraph();
-                    return;
-                }
+                ClearAlertState();
+                CancelTurnDelay();
+                CancelTelegraph();
+                return;
+            }
 
+            if (isAlerted && (!hasLineOfSight || actualHorizontalDistance > detectionRange))
+            {
                 if (!isRememberingAlert)
                 {
                     StartAlertMemory();
@@ -186,6 +197,12 @@ namespace EchoAfterlight.Gameplay
 
             if (isTelegraphing)
             {
+                if (!hasLineOfSight)
+                {
+                    CancelTelegraph();
+                    return;
+                }
+
                 if (Time.time >= telegraphEndTime)
                 {
                     FireProjectile();
@@ -200,7 +217,7 @@ namespace EchoAfterlight.Gameplay
                 facingDirection = directionToTarget;
             }
 
-            if (Time.time >= nextAttackTime)
+            if (hasLineOfSight && Time.time >= nextAttackTime)
             {
                 StartTelegraph();
                 return;
@@ -236,6 +253,23 @@ namespace EchoAfterlight.Gameplay
                 ? frontDetectionMultiplier
                 : rearDetectionMultiplier;
             return horizontalDistance <= detectionRange * multiplier;
+        }
+
+        private void UpdateLastKnownPlayerPosition()
+        {
+            lastKnownPlayerPosition = target.position;
+            hasLastKnownPlayerPosition = true;
+        }
+
+        private Vector2 GetTargetReferencePosition()
+        {
+            return hasLastKnownPlayerPosition ? lastKnownPlayerPosition : target.position;
+        }
+
+        private void ClearLastKnownPlayerPosition()
+        {
+            hasLastKnownPlayerPosition = false;
+            lastKnownPlayerPosition = Vector2.zero;
         }
 
         private bool HasLineOfSightToTarget()
@@ -396,6 +430,7 @@ namespace EchoAfterlight.Gameplay
         {
             CancelDetectionReaction();
             CancelAlertMemory();
+            ClearLastKnownPlayerPosition();
             isAlerted = false;
         }
 

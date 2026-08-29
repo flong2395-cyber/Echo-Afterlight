@@ -93,6 +93,8 @@ namespace EchoAfterlight.Gameplay
         private bool isReactingToDetection;
         private bool isRememberingAlert;
         private bool hitPlayerThisAttack;
+        private Vector2 lastKnownPlayerPosition;
+        private bool hasLastKnownPlayerPosition;
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
         private bool isDead;
@@ -169,7 +171,8 @@ namespace EchoAfterlight.Gameplay
                 }
             }
 
-            UpdateState();
+            bool hasLineOfSight = target != null && HasLineOfSightToTarget();
+            UpdateState(hasLineOfSight);
 
             if (isReactingToDetection)
             {
@@ -199,7 +202,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             float direction = state == EnemyState.Chase
-                ? Mathf.Sign(target.position.x - body.position.x)
+                ? Mathf.Sign(GetTargetReferencePosition().x - body.position.x)
                 : patrolDirection;
 
             if (Mathf.Approximately(direction, 0f))
@@ -238,6 +241,7 @@ namespace EchoAfterlight.Gameplay
             isRecovering = false;
             CancelDetectionReaction();
             CancelAlertMemory();
+            ClearLastKnownPlayerPosition();
             CancelPatrolWait();
             CancelTurnDelay();
             CancelAttack();
@@ -266,6 +270,7 @@ namespace EchoAfterlight.Gameplay
             lastMoveDirection = 0f;
             CancelDetectionReaction();
             CancelAlertMemory();
+            ClearLastKnownPlayerPosition();
             CancelPatrolWait();
             isDead = false;
             respawnRoutine = null;
@@ -279,17 +284,22 @@ namespace EchoAfterlight.Gameplay
             }
         }
 
-        private void UpdateState()
+        private void UpdateState(bool hasLineOfSight)
         {
             if (target == null)
             {
                 CancelDetectionReaction();
                 CancelAlertMemory();
+                ClearLastKnownPlayerPosition();
                 state = EnemyState.Patrol;
                 return;
             }
 
             float horizontalDistance = Mathf.Abs(target.position.x - body.position.x);
+            if (hasLineOfSight)
+            {
+                UpdateLastKnownPlayerPosition();
+            }
 
             if (isReactingToDetection)
             {
@@ -310,43 +320,45 @@ namespace EchoAfterlight.Gameplay
 
             if (state == EnemyState.Patrol
                 && IsWithinInitialDetectionRange(target.position.x - body.position.x, horizontalDistance)
-                && HasLineOfSightToTarget())
+                && hasLineOfSight)
             {
                 StartDetectionReaction();
                 return;
             }
 
-            if ((state == EnemyState.Chase || state == EnemyState.Stop)
-                && horizontalDistance <= Mathf.Max(stopDistance, attackRange))
-            {
-                CancelAlertMemory();
-                facingDirection = Mathf.Sign(target.position.x - body.position.x);
-                state = EnemyState.Stop;
-                return;
-            }
-
             if (state == EnemyState.Chase || state == EnemyState.Stop)
             {
-                if (horizontalDistance <= loseTargetRange)
+                bool shouldRememberTarget = !hasLineOfSight || horizontalDistance > loseTargetRange;
+                if (shouldRememberTarget)
+                {
+                    if (!isRememberingAlert)
+                    {
+                        StartAlertMemory();
+                    }
+
+                    if (Time.unscaledTime >= alertMemoryEndsAt)
+                    {
+                        CancelAlertMemory();
+                        ClearLastKnownPlayerPosition();
+                        state = EnemyState.Patrol;
+                        return;
+                    }
+                }
+                else
                 {
                     CancelAlertMemory();
-                    state = EnemyState.Chase;
+                }
+
+                Vector2 targetPosition = GetTargetReferencePosition();
+                float targetDistance = Mathf.Abs(targetPosition.x - body.position.x);
+                if (targetDistance <= Mathf.Max(stopDistance, attackRange))
+                {
+                    facingDirection = Mathf.Sign(targetPosition.x - body.position.x);
+                    state = EnemyState.Stop;
                     return;
                 }
 
-                if (!isRememberingAlert)
-                {
-                    StartAlertMemory();
-                }
-
-                if (Time.unscaledTime < alertMemoryEndsAt)
-                {
-                    state = EnemyState.Chase;
-                    return;
-                }
-
-                CancelAlertMemory();
-                state = EnemyState.Patrol;
+                state = EnemyState.Chase;
                 return;
             }
 
@@ -358,6 +370,23 @@ namespace EchoAfterlight.Gameplay
                 ? frontDetectionMultiplier
                 : rearDetectionMultiplier;
             return horizontalDistance <= detectionRange * multiplier;
+        }
+
+        private void UpdateLastKnownPlayerPosition()
+        {
+            lastKnownPlayerPosition = target.position;
+            hasLastKnownPlayerPosition = true;
+        }
+
+        private Vector2 GetTargetReferencePosition()
+        {
+            return hasLastKnownPlayerPosition ? lastKnownPlayerPosition : target.position;
+        }
+
+        private void ClearLastKnownPlayerPosition()
+        {
+            hasLastKnownPlayerPosition = false;
+            lastKnownPlayerPosition = Vector2.zero;
         }
 
         private bool HasLineOfSightToTarget()
@@ -482,7 +511,7 @@ namespace EchoAfterlight.Gameplay
             CancelPatrolWait();
             CancelTurnDelay();
             float directionToTarget = target != null
-                ? Mathf.Sign(target.position.x - body.position.x)
+                ? Mathf.Sign(GetTargetReferencePosition().x - body.position.x)
                 : facingDirection;
             attackDirection = Mathf.Approximately(directionToTarget, 0f)
                 ? facingDirection
@@ -550,7 +579,7 @@ namespace EchoAfterlight.Gameplay
             detectionReactionEndsAt = float.NegativeInfinity;
             state = EnemyState.Chase;
 
-            float directionToTarget = Mathf.Sign(target.position.x - body.position.x);
+            float directionToTarget = Mathf.Sign(GetTargetReferencePosition().x - body.position.x);
             if (!Mathf.Approximately(directionToTarget, 0f))
             {
                 facingDirection = directionToTarget;
@@ -662,7 +691,7 @@ namespace EchoAfterlight.Gameplay
 
             const float cancelPadding = 0.25f;
             float cancelRange = Mathf.Max(attackRange, stopDistance) + cancelPadding;
-            return Mathf.Abs(target.position.x - body.position.x) > cancelRange;
+            return Mathf.Abs(GetTargetReferencePosition().x - body.position.x) > cancelRange;
         }
 
         private void HitPlayerInRange()
