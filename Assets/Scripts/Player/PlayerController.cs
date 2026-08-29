@@ -1,3 +1,4 @@
+using System;
 using EchoAfterlight.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,6 +7,7 @@ namespace EchoAfterlight.Player
 {
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Collider2D))]
+    [RequireComponent(typeof(PlayerAbilitySystem))]
     public sealed class PlayerController : MonoBehaviour, IDashState, IDamageControlLock
     {
         [Header("Movement")]
@@ -45,14 +47,37 @@ namespace EchoAfterlight.Player
         [SerializeField] private float hardLandingMinFallDistance = 3f;
         [SerializeField] private float hardLandingNoiseRadius = 6f;
 
+        [Header("Ground Slam")]
+        [SerializeField] private Transform groundSlamFeedbackVisual;
+        [SerializeField] private float groundSlamFallSpeed = 22f;
+        [SerializeField] private int groundSlamDamage = 2;
+        [SerializeField] private float groundSlamImpactWidth = 3.5f;
+        [SerializeField] private float groundSlamImpactHeight = 1f;
+        [SerializeField] private float groundSlamKnockback = 1.8f;
+        [SerializeField] private float groundSlamStagger = 0.2f;
+        [SerializeField] private float groundSlamRecovery = 0.25f;
+        [SerializeField] private Color groundSlamFallColor = new Color(0.15f, 0.8f, 1f, 0.65f);
+        [SerializeField] private Color groundSlamImpactColor = new Color(0.8f, 1f, 1f, 1f);
+
         public float FacingDirection => lastHorizontalDirection;
         public bool IsDashing => isDashing;
+        public bool IsGroundSlamActive => isGroundSlamActive;
+        public bool IsGroundSlamRecovering => Time.unscaledTime < groundSlamRecoveryUntil;
+        public int GroundSlamDamage => groundSlamDamage;
+        public float GroundSlamImpactWidth => groundSlamImpactWidth;
+        public float GroundSlamImpactHeight => groundSlamImpactHeight;
+        public float GroundSlamKnockback => groundSlamKnockback;
+        public float GroundSlamStagger => groundSlamStagger;
+        public event Action GroundSlamStarted;
+        public event Action<Vector2> GroundSlamImpacted;
 
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] wallHits = new RaycastHit2D[4];
 
         private Rigidbody2D body;
         private Collider2D bodyCollider;
+        private PlayerAbilitySystem playerAbilitySystem;
+        private SpriteRenderer groundSlamFeedbackRenderer;
         private InputAction moveAction;
         private InputAction jumpAction;
         private InputAction dashAction;
@@ -68,17 +93,26 @@ namespace EchoAfterlight.Player
         private bool jumpCutRequested;
         private bool dashRequested;
         private bool isDashing;
+        private bool isGroundSlamActive;
         private bool wasGrounded;
         private bool hasRecordedFallStart;
         private float fallStartY;
         private float lastAirborneVerticalVelocity;
+        private float groundSlamRecoveryUntil = float.NegativeInfinity;
+        private float groundSlamVisualHideAt = float.NegativeInfinity;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<Collider2D>();
+            playerAbilitySystem = GetComponent<PlayerAbilitySystem>();
             defaultGravityScale = body.gravityScale;
             SetDashFeedbackVisible(false);
+            if (groundSlamFeedbackVisual != null)
+            {
+                groundSlamFeedbackRenderer = groundSlamFeedbackVisual.GetComponent<SpriteRenderer>();
+            }
+            SetGroundSlamFeedbackVisible(false);
 
             moveAction = new InputAction("Move", InputActionType.Value, expectedControlType: "Vector2");
             moveAction.AddCompositeBinding("2DVector")
@@ -118,7 +152,10 @@ namespace EchoAfterlight.Player
             moveAction.Disable();
             isDashing = false;
             dashRequested = false;
+            isGroundSlamActive = false;
+            groundSlamRecoveryUntil = float.NegativeInfinity;
             SetDashFeedbackVisible(false);
+            SetGroundSlamFeedbackVisible(false);
 
             if (body != null)
             {
@@ -163,11 +200,39 @@ namespace EchoAfterlight.Player
                 lastGroundedTime = Time.time;
             }
 
+            if (isGroundSlamActive)
+            {
+                dashRequested = false;
+                if (grounded)
+                {
+                    CompleteGroundSlam();
+                }
+                else
+                {
+                    ApplyGroundSlamFall();
+                }
+
+                return;
+            }
+
+            if (IsGroundSlamRecovering)
+            {
+                dashRequested = false;
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
             Vector2 moveInput = moveAction.ReadValue<Vector2>();
             UpdateLastHorizontalDirection(moveInput.x);
 
             if (dashRequested)
             {
+                if (TryStartGroundSlam())
+                {
+                    dashRequested = false;
+                    return;
+                }
+
                 TryStartDash(moveInput.x);
             }
 
@@ -212,17 +277,84 @@ namespace EchoAfterlight.Player
 
         private void OnJumpPerformed(InputAction.CallbackContext context)
         {
+            if (isGroundSlamActive || IsGroundSlamRecovering)
+            {
+                return;
+            }
+
             lastJumpPressedTime = Time.time;
         }
 
         private void OnJumpCanceled(InputAction.CallbackContext context)
         {
+            if (isGroundSlamActive || IsGroundSlamRecovering)
+            {
+                return;
+            }
+
             jumpCutRequested = true;
         }
 
         private void OnDashPerformed(InputAction.CallbackContext context)
         {
+            if (isGroundSlamActive || IsGroundSlamRecovering)
+            {
+                dashRequested = false;
+                return;
+            }
+
+            if (TryStartGroundSlam())
+            {
+                return;
+            }
+
             dashRequested = true;
+        }
+
+        private bool TryStartGroundSlam()
+        {
+            Vector2 moveInput = moveAction.ReadValue<Vector2>();
+            if (!playerAbilitySystem.IsUnlocked(PlayerAbilityId.GroundSlam)
+                || isGroundSlamActive
+                || isDashing
+                || IsGroundSlamRecovering
+                || IsGrounded()
+                || !IsGroundSlamDownInputHeld(moveInput))
+            {
+                return false;
+            }
+
+            dashRequested = false;
+            isGroundSlamActive = true;
+            lastJumpPressedTime = float.NegativeInfinity;
+            jumpCutRequested = false;
+            body.gravityScale = 0f;
+            body.linearVelocity = new Vector2(0f, -Mathf.Abs(groundSlamFallSpeed));
+            ShowGroundSlamFallVisual();
+            GroundSlamStarted?.Invoke();
+            return true;
+        }
+
+        private static bool IsGroundSlamDownInputHeld(Vector2 moveInput)
+        {
+            bool keyboardDown = Keyboard.current != null && Keyboard.current.sKey.isPressed;
+            return keyboardDown || moveInput.y <= -0.5f;
+        }
+
+        private void ApplyGroundSlamFall()
+        {
+            body.gravityScale = 0f;
+            body.linearVelocity = new Vector2(0f, -Mathf.Abs(groundSlamFallSpeed));
+        }
+
+        private void CompleteGroundSlam()
+        {
+            isGroundSlamActive = false;
+            body.gravityScale = defaultGravityScale;
+            body.linearVelocity = Vector2.zero;
+            groundSlamRecoveryUntil = Time.unscaledTime + Mathf.Max(0f, groundSlamRecovery);
+            ShowGroundSlamImpactVisual();
+            GroundSlamImpacted?.Invoke(transform.position);
         }
 
         public void ApplyPogoBounce(float verticalVelocity)
@@ -234,6 +366,21 @@ namespace EchoAfterlight.Player
 
             body.linearVelocity = new Vector2(body.linearVelocity.x, verticalVelocity);
             jumpCutRequested = false;
+        }
+
+        public void CancelGroundSlam()
+        {
+            if (!isGroundSlamActive && !IsGroundSlamRecovering)
+            {
+                return;
+            }
+
+            isGroundSlamActive = false;
+            groundSlamRecoveryUntil = float.NegativeInfinity;
+            groundSlamVisualHideAt = float.NegativeInfinity;
+            body.gravityScale = defaultGravityScale;
+            body.linearVelocity = Vector2.zero;
+            SetGroundSlamFeedbackVisible(false);
         }
 
         public void ApplyDamageControlLock(float duration)
@@ -323,6 +470,67 @@ namespace EchoAfterlight.Player
             {
                 dashFeedbackVisual.gameObject.SetActive(visible);
             }
+        }
+
+        private void SetGroundSlamFeedbackVisible(bool visible)
+        {
+            if (groundSlamFeedbackVisual != null)
+            {
+                groundSlamFeedbackVisual.gameObject.SetActive(visible);
+            }
+        }
+
+        private void ShowGroundSlamFallVisual()
+        {
+            if (groundSlamFeedbackVisual == null)
+            {
+                return;
+            }
+
+            groundSlamFeedbackVisual.localPosition = new Vector3(0f, -0.45f, 0f);
+            groundSlamFeedbackVisual.localRotation = Quaternion.identity;
+            groundSlamFeedbackVisual.localScale = new Vector3(0.45f, 0.45f, 1f);
+            if (groundSlamFeedbackRenderer != null)
+            {
+                groundSlamFeedbackRenderer.color = groundSlamFallColor;
+            }
+
+            groundSlamVisualHideAt = float.PositiveInfinity;
+            groundSlamFeedbackVisual.gameObject.SetActive(true);
+        }
+
+        private void ShowGroundSlamImpactVisual()
+        {
+            if (groundSlamFeedbackVisual == null)
+            {
+                return;
+            }
+
+            groundSlamFeedbackVisual.localPosition = new Vector3(0f, -0.35f, 0f);
+            groundSlamFeedbackVisual.localRotation = Quaternion.identity;
+            groundSlamFeedbackVisual.localScale = new Vector3(
+                groundSlamImpactWidth,
+                Mathf.Max(0.1f, groundSlamImpactHeight * 0.35f),
+                1f);
+            if (groundSlamFeedbackRenderer != null)
+            {
+                groundSlamFeedbackRenderer.color = groundSlamImpactColor;
+            }
+
+            groundSlamVisualHideAt = Time.time + Mathf.Max(0f, groundSlamRecovery);
+            groundSlamFeedbackVisual.gameObject.SetActive(true);
+        }
+
+        private void Update()
+        {
+            if (groundSlamFeedbackVisual == null
+                || !groundSlamFeedbackVisual.gameObject.activeSelf
+                || Time.time < groundSlamVisualHideAt)
+            {
+                return;
+            }
+
+            SetGroundSlamFeedbackVisible(false);
         }
 
         private int GetWallDirection()

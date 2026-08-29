@@ -13,6 +13,8 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(PlayerAbilitySystem))]
     public sealed class PlayerCombat : MonoBehaviour
     {
+        private const float GroundSlamImpactGroundOffset = 0.02f;
+
         private enum AttackDirection
         {
             Horizontal,
@@ -323,6 +325,8 @@ namespace EchoAfterlight.Player
             {
                 playerHealth.Damaged += HandlePlayerDamaged;
             }
+            playerController.GroundSlamStarted += HandleGroundSlamStarted;
+            playerController.GroundSlamImpacted += HandleGroundSlamImpacted;
         }
 
         private void OnDisable()
@@ -340,6 +344,9 @@ namespace EchoAfterlight.Player
             {
                 playerHealth.Damaged -= HandlePlayerDamaged;
             }
+            playerController.GroundSlamStarted -= HandleGroundSlamStarted;
+            playerController.GroundSlamImpacted -= HandleGroundSlamImpacted;
+            playerController.CancelGroundSlam();
 
             if (hitStopRoutine != null)
             {
@@ -398,7 +405,8 @@ namespace EchoAfterlight.Player
 
         private void OnAttackPerformed(InputAction.CallbackContext context)
         {
-            if (chargedEnergyBeamState != ChargedEnergyBeamState.None
+            if (IsGroundSlamBlockingCombat()
+                || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None)
             {
                 return;
@@ -423,7 +431,8 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            if (chargedEnergyBeamState != ChargedEnergyBeamState.None
+            if (IsGroundSlamBlockingCombat()
+                || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None)
             {
                 return;
@@ -440,7 +449,8 @@ namespace EchoAfterlight.Player
 
         private void TryStartEnergySlash()
         {
-            if (!playerAbilitySystem.IsUnlocked(PlayerAbilityId.EnergySlash)
+            if (IsGroundSlamBlockingCombat()
+                || !playerAbilitySystem.IsUnlocked(PlayerAbilityId.EnergySlash)
                 || Time.time < nextAttackTime
                 || Time.time < nextEnergySlashTime)
             {
@@ -491,7 +501,8 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            if (chargedEnergyBeamState != ChargedEnergyBeamState.None
+            if (IsGroundSlamBlockingCombat()
+                || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None
                 || isAttacking
                 || playerController.IsDashing
@@ -508,7 +519,8 @@ namespace EchoAfterlight.Player
 
         private void TryStartChargedEnergyBeamCharge()
         {
-            if (chargedEnergyBeamState != ChargedEnergyBeamState.None
+            if (IsGroundSlamBlockingCombat()
+                || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None
                 || isAttacking
                 || playerController.IsDashing
@@ -577,7 +589,8 @@ namespace EchoAfterlight.Player
             }
 
             ClearPendingSpecialInputs();
-            if (chargedEnergySlashState != ChargedEnergySlashState.None
+            if (IsGroundSlamBlockingCombat()
+                || chargedEnergySlashState != ChargedEnergySlashState.None
                 || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || isAttacking
                 || playerController.IsDashing
@@ -722,7 +735,8 @@ namespace EchoAfterlight.Player
 
         private void UpdateAttackBuffer()
         {
-            if (chargedEnergyBeamState != ChargedEnergyBeamState.None
+            if (IsGroundSlamBlockingCombat()
+                || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None)
             {
                 return;
@@ -873,6 +887,86 @@ namespace EchoAfterlight.Player
             {
                 CancelChargedEnergySlashCharge();
             }
+        }
+
+        private bool IsGroundSlamBlockingCombat()
+        {
+            return playerController.IsGroundSlamActive || playerController.IsGroundSlamRecovering;
+        }
+
+        private void HandleGroundSlamStarted()
+        {
+            ClearPendingSpecialInputs();
+            ClearAttackBuffer();
+            CancelChargedEnergyBeamCharge();
+            CancelChargedEnergySlashCharge();
+
+            if (isAttacking)
+            {
+                isAttacking = false;
+                isChargedEnergyBeamActive = false;
+                HideSwordSwingVisual();
+                HideChargedEnergyBeamVisual();
+                HideChargedEnergySlashVisual();
+            }
+        }
+
+        private void HandleGroundSlamImpacted(Vector2 _)
+        {
+            Vector2 impactCenter = GetGroundSlamImpactCenter(
+                bodyCollider,
+                playerController.GroundSlamImpactHeight);
+            Collider2D[] hits = Physics2D.OverlapBoxAll(
+                impactCenter,
+                new Vector2(
+                    playerController.GroundSlamImpactWidth,
+                    playerController.GroundSlamImpactHeight),
+                0f,
+                damageLayerMask);
+            hitTargets.Clear();
+
+            foreach (Collider2D hit in hits)
+            {
+                if (hit.transform == transform || hit.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                IDamageable damageable = hit.GetComponent<IDamageable>();
+                if (damageable == null)
+                {
+                    damageable = hit.GetComponentInParent<IDamageable>();
+                }
+
+                if (damageable == null || !hitTargets.Add(damageable))
+                {
+                    continue;
+                }
+
+                float horizontalDirection = Mathf.Sign(hit.bounds.center.x - impactCenter.x);
+                if (Mathf.Approximately(horizontalDirection, 0f))
+                {
+                    horizontalDirection = Mathf.Sign(playerController.FacingDirection);
+                }
+
+                if (!damageable.TakeDamage(new DamageInfo(
+                    playerController.GroundSlamDamage,
+                    new Vector2(horizontalDirection, 0f),
+                    playerController.GroundSlamKnockback,
+                    playerController.GroundSlamStagger,
+                    transform)))
+                {
+                    continue;
+                }
+            }
+        }
+
+        private static Vector2 GetGroundSlamImpactCenter(Collider2D playerCollider, float impactHeight)
+        {
+            Bounds bounds = playerCollider.bounds;
+            return new Vector2(
+                bounds.center.x,
+                bounds.min.y + impactHeight * 0.5f + GroundSlamImpactGroundOffset);
         }
 
         private void UpdateChargedEnergySlashCharge()
@@ -1442,6 +1536,17 @@ namespace EchoAfterlight.Player
             Gizmos.DrawWireCube(
                 new Vector3(bounds.center.x, bounds.center.y - yOffset, transform.position.z),
                 GetAttackSize(AttackDirection.Down, attackRange, attackHeight));
+
+            Gizmos.color = Color.cyan;
+            Vector2 groundSlamImpactCenter = GetGroundSlamImpactCenter(
+                selectedCollider,
+                selectedController.GroundSlamImpactHeight);
+            Gizmos.DrawWireCube(
+                new Vector3(groundSlamImpactCenter.x, groundSlamImpactCenter.y, transform.position.z),
+                new Vector3(
+                    selectedController.GroundSlamImpactWidth,
+                    selectedController.GroundSlamImpactHeight,
+                    0f));
         }
     }
 }
