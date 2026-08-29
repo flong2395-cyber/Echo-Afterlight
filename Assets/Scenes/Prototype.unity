@@ -480,6 +480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b5d1ca8ace54e38b66b199b13ab6732, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  cameraFollow: {fileID: 100001}
   swordSwingVisual: {fileID: 620001}
   attackRange: 1.25
   attackHeight: 1
@@ -498,6 +499,8 @@ MonoBehaviour:
     knockbackMultiplier: 0.8
     hitStopDuration: 0.025
     staggerDuration: 0
+    cameraShakeIntensity: 0.012
+    cameraShakeDuration: 0.035
     visualLocalPosition: {x: 0.95, y: 0.05}
     visualLocalScale: {x: 1.55, y: 0.18}
     visualRotationDegrees: -25
@@ -508,6 +511,8 @@ MonoBehaviour:
     knockbackMultiplier: 1
     hitStopDuration: 0.03
     staggerDuration: 0.08
+    cameraShakeIntensity: 0.018
+    cameraShakeDuration: 0.04
     visualLocalPosition: {x: 1, y: 0.05}
     visualLocalScale: {x: 1.55, y: 0.2}
     visualRotationDegrees: 0
@@ -518,6 +523,8 @@ MonoBehaviour:
     knockbackMultiplier: 1.4
     hitStopDuration: 0.05
     staggerDuration: 0.22
+    cameraShakeIntensity: 0.03
+    cameraShakeDuration: 0.05
     visualLocalPosition: {x: 1.05, y: 0.15}
     visualLocalScale: {x: 1.7, y: 0.22}
     visualRotationDegrees: 25
@@ -528,6 +535,8 @@ MonoBehaviour:
     knockbackMultiplier: 1
     hitStopDuration: 0.03
     staggerDuration: 0.1
+    cameraShakeIntensity: 0.015
+    cameraShakeDuration: 0.04
     visualLocalPosition: {x: 0.1, y: 0.9}
     visualLocalScale: {x: 0.22, y: 1.05}
     visualRotationDegrees: -10
@@ -538,6 +547,8 @@ MonoBehaviour:
     knockbackMultiplier: 1
     hitStopDuration: 0.03
     staggerDuration: 0.1
+    cameraShakeIntensity: 0.02
+    cameraShakeDuration: 0.04
     visualLocalPosition: {x: 0.1, y: -0.9}
     visualLocalScale: {x: 0.22, y: 1.05}
     visualRotationDegrees: 10

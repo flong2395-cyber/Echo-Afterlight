@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using EchoAfterlight.Camera;
 using EchoAfterlight.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -25,12 +26,15 @@ namespace EchoAfterlight.Player
             public float knockbackMultiplier;
             public float hitStopDuration;
             public float staggerDuration;
+            public float cameraShakeIntensity;
+            public float cameraShakeDuration;
             public Vector2 visualLocalPosition;
             public Vector2 visualLocalScale;
             public float visualRotationDegrees;
         }
 
         [Header("Attack")]
+        [SerializeField] private CameraFollow cameraFollow;
         [SerializeField] private Transform swordSwingVisual;
         [SerializeField] private float attackRange = 1.25f;
         [SerializeField] private float attackHeight = 1f;
@@ -50,6 +54,8 @@ namespace EchoAfterlight.Player
             knockbackMultiplier = 0.8f,
             hitStopDuration = 0.025f,
             staggerDuration = 0f,
+            cameraShakeIntensity = 0.012f,
+            cameraShakeDuration = 0.035f,
             visualLocalPosition = new Vector2(0.95f, 0.05f),
             visualLocalScale = new Vector2(1.55f, 0.18f),
             visualRotationDegrees = -25f
@@ -62,6 +68,8 @@ namespace EchoAfterlight.Player
             knockbackMultiplier = 1f,
             hitStopDuration = 0.03f,
             staggerDuration = 0.08f,
+            cameraShakeIntensity = 0.018f,
+            cameraShakeDuration = 0.04f,
             visualLocalPosition = new Vector2(1f, 0.05f),
             visualLocalScale = new Vector2(1.55f, 0.2f),
             visualRotationDegrees = 0f
@@ -74,6 +82,8 @@ namespace EchoAfterlight.Player
             knockbackMultiplier = 1.4f,
             hitStopDuration = 0.05f,
             staggerDuration = 0.22f,
+            cameraShakeIntensity = 0.03f,
+            cameraShakeDuration = 0.05f,
             visualLocalPosition = new Vector2(1.05f, 0.15f),
             visualLocalScale = new Vector2(1.7f, 0.22f),
             visualRotationDegrees = 25f
@@ -88,6 +98,8 @@ namespace EchoAfterlight.Player
             knockbackMultiplier = 1f,
             hitStopDuration = 0.03f,
             staggerDuration = 0.1f,
+            cameraShakeIntensity = 0.015f,
+            cameraShakeDuration = 0.04f,
             visualLocalPosition = new Vector2(0.1f, 0.9f),
             visualLocalScale = new Vector2(0.22f, 1.05f),
             visualRotationDegrees = -10f
@@ -100,6 +112,8 @@ namespace EchoAfterlight.Player
             knockbackMultiplier = 1f,
             hitStopDuration = 0.03f,
             staggerDuration = 0.1f,
+            cameraShakeIntensity = 0.02f,
+            cameraShakeDuration = 0.04f,
             visualLocalPosition = new Vector2(0.1f, -0.9f),
             visualLocalScale = new Vector2(0.22f, 1.05f),
             visualRotationDegrees = 10f
@@ -383,6 +397,13 @@ namespace EchoAfterlight.Player
             }
 
             hitConfirmAppliedThisAttack = true;
+            if (cameraFollow != null)
+            {
+                cameraFollow.Shake(
+                    currentAttack.cameraShakeIntensity,
+                    currentAttack.cameraShakeDuration);
+            }
+
             if (swordSwingRenderer == null || hitConfirmFlashDuration <= 0f)
             {
                 return;
