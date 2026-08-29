@@ -860,6 +860,7 @@ MonoBehaviour:
   wallCheckDistance: 0.05
   edgeLookAhead: 0.15
   groundCheckDistance: 0.25
+  contactSeparationDistance: 0.05
   worldLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -1690,6 +1691,7 @@ MonoBehaviour:
   wallCheckDistance: 0.05
   edgeLookAhead: 0.15
   groundCheckDistance: 0.25
+  contactSeparationDistance: 0.05
   worldLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295

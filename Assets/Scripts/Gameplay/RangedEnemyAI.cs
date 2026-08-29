@@ -21,6 +21,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float wallCheckDistance = 0.05f;
         [SerializeField] private float edgeLookAhead = 0.15f;
         [SerializeField] private float groundCheckDistance = 0.25f;
+        [SerializeField] private float contactSeparationDistance = 0.05f;
         [SerializeField] private LayerMask worldLayerMask = ~0;
 
         [Header("Attack")]
@@ -219,12 +220,22 @@ namespace EchoAfterlight.Gameplay
         private void MoveHorizontally(float direction, float distance)
         {
             float allowedDistance = GetAllowedHorizontalDistance(direction, distance);
+            if (Mathf.Approximately(allowedDistance, 0f))
+            {
+                return;
+            }
+
             body.MovePosition(body.position + Vector2.right * (direction * allowedDistance));
         }
 
         private float GetAllowedHorizontalDistance(float direction, float distance)
         {
-            int hitCount = bodyCollider.Cast(Vector2.right * direction, CreateWorldFilter(), movementHits, distance);
+            float castDistance = distance + contactSeparationDistance;
+            int hitCount = bodyCollider.Cast(
+                Vector2.right * direction,
+                CreateWorldFilter(),
+                movementHits,
+                castDistance);
             float allowedDistance = distance;
 
             for (int i = 0; i < hitCount; i++)
@@ -238,11 +249,21 @@ namespace EchoAfterlight.Gameplay
                 bool blocksMovement = Vector2.Dot(hit.normal, Vector2.right * direction) < -0.5f;
                 if (blocksMovement)
                 {
-                    allowedDistance = Mathf.Min(allowedDistance, Mathf.Max(0f, hit.distance));
+                    float separation = IsTargetCollider(hit.collider)
+                        ? contactSeparationDistance
+                        : 0f;
+                    allowedDistance = Mathf.Min(
+                        allowedDistance,
+                        Mathf.Max(0f, hit.distance - separation));
                 }
             }
 
             return allowedDistance;
+        }
+
+        private bool IsTargetCollider(Collider2D collider)
+        {
+            return target != null && collider.transform.IsChildOf(target);
         }
 
         private bool IsWallAhead(float direction)
