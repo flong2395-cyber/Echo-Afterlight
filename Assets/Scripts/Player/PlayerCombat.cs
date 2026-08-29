@@ -16,6 +16,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private float attackRange = 1.25f;
         [SerializeField] private float attackHeight = 1f;
         [SerializeField] private LayerMask damageLayerMask = ~0;
+        [SerializeField] private float hitStopDuration = 0.04f;
 
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         private Collider2D bodyCollider;
@@ -23,7 +24,10 @@ namespace EchoAfterlight.Player
         private InputAction attackAction;
         private float nextAttackTime;
         private float attackEndTime;
+        private float timeScaleBeforeHitStop = 1f;
+        private Coroutine hitStopRoutine;
         private bool isAttacking;
+        private bool hitStopAppliedThisAttack;
 
         private void Awake()
         {
@@ -45,6 +49,13 @@ namespace EchoAfterlight.Player
         {
             attackAction.performed -= OnAttackPerformed;
             attackAction.Disable();
+
+            if (hitStopRoutine != null)
+            {
+                StopCoroutine(hitStopRoutine);
+                Time.timeScale = timeScaleBeforeHitStop;
+                hitStopRoutine = null;
+            }
         }
 
         private void Update()
@@ -74,12 +85,14 @@ namespace EchoAfterlight.Player
             attackEndTime = Time.time + attackActiveTime;
             nextAttackTime = Time.time + attackCooldown;
             hitTargets.Clear();
+            hitStopAppliedThisAttack = false;
             HitDamageablesInRange();
         }
 
         private void HitDamageablesInRange()
         {
             Collider2D[] hits = Physics2D.OverlapBoxAll(GetAttackCenter(), GetAttackSize(), 0f, damageLayerMask);
+            bool hitAnyNewTarget = false;
 
             foreach (Collider2D hit in hits)
             {
@@ -91,8 +104,15 @@ namespace EchoAfterlight.Player
                 IDamageable damageable = hit.GetComponentInParent<IDamageable>();
                 if (damageable != null && hitTargets.Add(damageable))
                 {
-                    damageable.TakeDamage(attackDamage);
+                    damageable.TakeDamage(new DamageInfo(attackDamage, GetAttackDirection()));
+                    hitAnyNewTarget = true;
                 }
+            }
+
+            if (hitAnyNewTarget && !hitStopAppliedThisAttack)
+            {
+                hitStopAppliedThisAttack = true;
+                StartHitStop();
             }
         }
 
@@ -107,6 +127,30 @@ namespace EchoAfterlight.Player
         private Vector2 GetAttackSize()
         {
             return new Vector2(attackRange, attackHeight);
+        }
+
+        private Vector2 GetAttackDirection()
+        {
+            return new Vector2(Mathf.Sign(playerController.FacingDirection), 0f);
+        }
+
+        private void StartHitStop()
+        {
+            if (hitStopDuration <= 0f || hitStopRoutine != null)
+            {
+                return;
+            }
+
+            hitStopRoutine = StartCoroutine(HitStop());
+        }
+
+        private System.Collections.IEnumerator HitStop()
+        {
+            timeScaleBeforeHitStop = Time.timeScale;
+            Time.timeScale = 0f;
+            yield return new WaitForSecondsRealtime(hitStopDuration);
+            Time.timeScale = timeScaleBeforeHitStop;
+            hitStopRoutine = null;
         }
 
         private void OnDrawGizmosSelected()
