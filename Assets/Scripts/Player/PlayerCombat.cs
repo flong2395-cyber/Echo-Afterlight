@@ -97,6 +97,9 @@ namespace EchoAfterlight.Player
             visualRotationDegrees = 10f
         };
 
+        [Header("Pogo")]
+        [SerializeField] private float pogoVelocity = 10f;
+
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private Collider2D bodyCollider;
@@ -114,6 +117,7 @@ namespace EchoAfterlight.Player
         private int nextComboIndex;
         private bool isAttacking;
         private bool hitStopAppliedThisAttack;
+        private bool pogoAppliedThisAttack;
         private bool resetComboWhenAttackEnds;
 
         private void Awake()
@@ -234,6 +238,7 @@ namespace EchoAfterlight.Player
             nextAttackTime = Time.time + attack.recoveryTime;
             hitTargets.Clear();
             hitStopAppliedThisAttack = false;
+            pogoAppliedThisAttack = false;
             ShowSwordSwingVisual(attack);
             HitDamageablesInRange();
         }
@@ -270,6 +275,24 @@ namespace EchoAfterlight.Player
                 hitStopAppliedThisAttack = true;
                 StartHitStop();
             }
+
+            if (hitAnyNewTarget)
+            {
+                TryApplyPogoBounce();
+            }
+        }
+
+        private void TryApplyPogoBounce()
+        {
+            if (pogoAppliedThisAttack
+                || currentAttackDirection != AttackDirection.Down
+                || IsGrounded())
+            {
+                return;
+            }
+
+            pogoAppliedThisAttack = true;
+            playerController.ApplyPogoBounce(pogoVelocity);
         }
 
         private Vector2 GetAttackCenter(AttackDirection direction)

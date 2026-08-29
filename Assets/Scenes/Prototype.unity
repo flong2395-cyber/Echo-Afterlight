@@ -534,6 +534,7 @@ MonoBehaviour:
     visualLocalPosition: {x: 0.1, y: -0.9}
     visualLocalScale: {x: 0.22, y: 1.05}
     visualRotationDegrees: 10
+  pogoVelocity: 10
 --- !u!114 &200008
 MonoBehaviour:
   m_ObjectHideFlags: 0

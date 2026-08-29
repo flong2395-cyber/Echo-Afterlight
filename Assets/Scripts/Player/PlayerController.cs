@@ -181,6 +181,17 @@ namespace EchoAfterlight.Player
             dashRequested = true;
         }
 
+        public void ApplyPogoBounce(float verticalVelocity)
+        {
+            if (verticalVelocity <= 0f)
+            {
+                return;
+            }
+
+            body.linearVelocity = new Vector2(body.linearVelocity.x, verticalVelocity);
+            jumpCutRequested = false;
+        }
+
         private void ApplyHorizontalMovement(float inputX, bool grounded)
         {
             float targetVelocityX = inputX * maxMoveSpeed;
