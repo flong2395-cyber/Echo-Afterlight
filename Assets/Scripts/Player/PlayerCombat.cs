@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using EchoAfterlight.Camera;
+using EchoAfterlight.Core;
 using EchoAfterlight.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -42,6 +43,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private float groundCheckDistance = 0.08f;
         [SerializeField] private float attackBufferTime = 0.12f;
         [SerializeField] private float hitConfirmFlashDuration = 0.05f;
+        [SerializeField] private float attackNoiseRadius = 4f;
         [SerializeField] private LayerMask damageLayerMask = ~0;
 
         [Header("Combo")]
@@ -343,6 +345,7 @@ namespace EchoAfterlight.Player
             hitConfirmAppliedThisAttack = false;
             hitStopAppliedThisAttack = false;
             pogoAppliedThisAttack = false;
+            NoiseEmitter.Emit(transform.position, attackNoiseRadius);
             ShowSwordSwingVisual(attack);
             HitDamageablesInRange();
         }

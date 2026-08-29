@@ -1,4 +1,5 @@
 using System.Collections;
+using EchoAfterlight.Core;
 using UnityEngine;
 
 namespace EchoAfterlight.Gameplay
@@ -32,6 +33,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float detectionReactionTime = 0.18f;
         [SerializeField] private float alertMemoryTime = 0.75f;
         [SerializeField] private float searchPauseTime = 0.4f;
+        [SerializeField] private float hearingReactionTime = 0.15f;
 
         [Header("Vision")]
         [SerializeField] private float frontDetectionMultiplier = 1f;
@@ -86,6 +88,7 @@ namespace EchoAfterlight.Gameplay
         private float searchPauseEndsAt = float.NegativeInfinity;
         private float searchPauseStartedAt = float.NegativeInfinity;
         private float searchInitialFacingDirection = 1f;
+        private float hearingReactionEndsAt = float.NegativeInfinity;
         private bool hasCurrentLineOfSight;
         private float nextAttackTime;
         private float telegraphEndTime;
@@ -100,6 +103,8 @@ namespace EchoAfterlight.Gameplay
         private bool isReactingToDetection;
         private bool isRememberingAlert;
         private bool isSearchingLastKnownPosition;
+        private bool isHearingReaction;
+        private bool isInvestigatingNoise;
         private bool hitPlayerThisAttack;
         private Vector2 lastKnownPlayerPosition;
         private bool hasLastKnownPlayerPosition;
@@ -119,6 +124,16 @@ namespace EchoAfterlight.Gameplay
                 if (isSearchingLastKnownPosition)
                 {
                     return EnemyPerceptionState.SearchPause;
+                }
+
+                if (isHearingReaction)
+                {
+                    return EnemyPerceptionState.DetectionReaction;
+                }
+
+                if (isInvestigatingNoise)
+                {
+                    return EnemyPerceptionState.AlertedLastKnownPosition;
                 }
 
                 if (isReactingToDetection)
@@ -165,11 +180,13 @@ namespace EchoAfterlight.Gameplay
         private void OnEnable()
         {
             damageable.Died += HandleDeath;
+            NoiseEmitter.NoiseEmitted += HandleNoise;
         }
 
         private void OnDisable()
         {
             damageable.Died -= HandleDeath;
+            NoiseEmitter.NoiseEmitted -= HandleNoise;
         }
 
         private void FixedUpdate()
@@ -298,6 +315,7 @@ namespace EchoAfterlight.Gameplay
             CancelDetectionReaction();
             CancelAlertMemory();
             CancelSearchPause();
+            CancelHearingInvestigation();
             ClearLastKnownPlayerPosition();
             CancelPatrolWait();
             CancelTurnDelay();
@@ -328,6 +346,7 @@ namespace EchoAfterlight.Gameplay
             CancelDetectionReaction();
             CancelAlertMemory();
             CancelSearchPause();
+            CancelHearingInvestigation();
             ClearLastKnownPlayerPosition();
             CancelPatrolWait();
             isDead = false;
@@ -349,6 +368,7 @@ namespace EchoAfterlight.Gameplay
                 CancelDetectionReaction();
                 CancelAlertMemory();
                 CancelSearchPause();
+                CancelHearingInvestigation();
                 ClearLastKnownPlayerPosition();
                 state = EnemyState.Patrol;
                 return;
@@ -359,6 +379,7 @@ namespace EchoAfterlight.Gameplay
             {
                 UpdateLastKnownPlayerPosition();
                 CancelSearchPause();
+                CancelHearingInvestigation();
             }
 
             if (isReactingToDetection)
@@ -375,6 +396,33 @@ namespace EchoAfterlight.Gameplay
                     FinishDetectionReaction();
                 }
 
+                return;
+            }
+
+            if (isHearingReaction)
+            {
+                if (Time.unscaledTime < hearingReactionEndsAt)
+                {
+                    return;
+                }
+
+                isHearingReaction = false;
+                hearingReactionEndsAt = float.NegativeInfinity;
+                state = EnemyState.Chase;
+                return;
+            }
+
+            if (isInvestigatingNoise && !hasLineOfSight)
+            {
+                float noiseDistance = Mathf.Abs(lastKnownPlayerPosition.x - body.position.x);
+                if (noiseDistance <= LastKnownPositionArrivalDistance)
+                {
+                    StartSearchPause();
+                    state = EnemyState.Stop;
+                    return;
+                }
+
+                state = EnemyState.Chase;
                 return;
             }
 
@@ -451,6 +499,39 @@ namespace EchoAfterlight.Gameplay
                 ? frontDetectionMultiplier
                 : rearDetectionMultiplier;
             return horizontalDistance <= detectionRange * multiplier;
+        }
+
+        private void HandleNoise(NoiseEvent noise)
+        {
+            if (isDead || damageable.IsInKnockback || damageable.IsStaggered
+                || hasCurrentLineOfSight
+                || (target != null && HasLineOfSightToTarget())
+                || (state != EnemyState.Patrol && !isInvestigatingNoise))
+            {
+                return;
+            }
+
+            if ((noise.Position - body.position).sqrMagnitude > noise.Radius * noise.Radius)
+            {
+                return;
+            }
+
+            lastKnownPlayerPosition = noise.Position;
+            hasLastKnownPlayerPosition = true;
+            isInvestigatingNoise = true;
+            isHearingReaction = true;
+            hearingReactionEndsAt = Time.unscaledTime + hearingReactionTime;
+            CancelSearchPause();
+            CancelPatrolWait();
+            CancelTurnDelay();
+            CancelAttack();
+        }
+
+        private void CancelHearingInvestigation()
+        {
+            isHearingReaction = false;
+            isInvestigatingNoise = false;
+            hearingReactionEndsAt = float.NegativeInfinity;
         }
 
         private void UpdateLastKnownPlayerPosition()
@@ -723,6 +804,7 @@ namespace EchoAfterlight.Gameplay
         private void FinishSearchPause()
         {
             CancelSearchPause();
+            CancelHearingInvestigation();
             CancelAlertMemory();
             ClearLastKnownPlayerPosition();
             state = EnemyState.Patrol;

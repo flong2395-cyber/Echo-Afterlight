@@ -491,6 +491,7 @@ MonoBehaviour:
   groundCheckDistance: 0.08
   attackBufferTime: 0.12
   hitConfirmFlashDuration: 0.05
+  attackNoiseRadius: 4
   damageLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -1642,6 +1643,7 @@ MonoBehaviour:
   detectionReactionTime: 0.22
   alertMemoryTime: 0.75
   searchPauseTime: 0.4
+  hearingReactionTime: 0.15
   frontDetectionMultiplier: 1
   rearDetectionMultiplier: 0.55
   wallCheckDistance: 0.05
@@ -2481,6 +2483,7 @@ MonoBehaviour:
   detectionReactionTime: 0.18
   alertMemoryTime: 0.75
   searchPauseTime: 0.4
+  hearingReactionTime: 0.15
   frontDetectionMultiplier: 1
   rearDetectionMultiplier: 0.55
   wallCheckDistance: 0.05

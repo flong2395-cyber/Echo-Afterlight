@@ -1,4 +1,5 @@
 using System.Collections;
+using EchoAfterlight.Core;
 using UnityEngine;
 
 namespace EchoAfterlight.Gameplay
@@ -67,6 +68,8 @@ namespace EchoAfterlight.Gameplay
         private float searchPauseEndsAt = float.NegativeInfinity;
         private float searchPauseStartedAt = float.NegativeInfinity;
         private float searchInitialFacingDirection = 1f;
+        [SerializeField] private float hearingReactionTime = 0.15f;
+        private float hearingReactionEndsAt = float.NegativeInfinity;
         private bool hasCurrentLineOfSight;
         private float shotDirection = 1f;
         private float telegraphEndTime;
@@ -77,6 +80,8 @@ namespace EchoAfterlight.Gameplay
         private bool isAlerted;
         private bool isRememberingAlert;
         private bool isSearchingLastKnownPosition;
+        private bool isHearingReaction;
+        private bool isInvestigatingNoise;
         private bool isWaitingAtPatrolEnd;
         private Vector2 lastKnownPlayerPosition;
         private bool hasLastKnownPlayerPosition;
@@ -95,6 +100,16 @@ namespace EchoAfterlight.Gameplay
                 if (isSearchingLastKnownPosition)
                 {
                     return EnemyPerceptionState.SearchPause;
+                }
+
+                if (isHearingReaction)
+                {
+                    return EnemyPerceptionState.DetectionReaction;
+                }
+
+                if (isInvestigatingNoise)
+                {
+                    return EnemyPerceptionState.AlertedLastKnownPosition;
                 }
 
                 if (isReactingToDetection)
@@ -135,11 +150,13 @@ namespace EchoAfterlight.Gameplay
         private void OnEnable()
         {
             damageable.Died += HandleDeath;
+            NoiseEmitter.NoiseEmitted += HandleNoise;
         }
 
         private void OnDisable()
         {
             damageable.Died -= HandleDeath;
+            NoiseEmitter.NoiseEmitted -= HandleNoise;
         }
 
         private void FixedUpdate()
@@ -179,6 +196,7 @@ namespace EchoAfterlight.Gameplay
             {
                 UpdateLastKnownPlayerPosition();
                 CancelSearchPause();
+                CancelHearingInvestigation();
             }
 
             float actualTargetDeltaX = target.position.x - body.position.x;
@@ -186,6 +204,19 @@ namespace EchoAfterlight.Gameplay
             Vector2 targetPosition = GetTargetReferencePosition();
             float targetDeltaX = targetPosition.x - body.position.x;
             float horizontalDistance = Mathf.Abs(targetDeltaX);
+
+            if (isHearingReaction)
+            {
+                if (Time.unscaledTime < hearingReactionEndsAt)
+                {
+                    return;
+                }
+
+                isHearingReaction = false;
+                hearingReactionEndsAt = float.NegativeInfinity;
+                isAlerted = true;
+                return;
+            }
 
             if (!isAlerted
                 && !isReactingToDetection
@@ -530,6 +561,39 @@ namespace EchoAfterlight.Gameplay
             searchPauseStartedAt = float.NegativeInfinity;
         }
 
+        private void HandleNoise(NoiseEvent noise)
+        {
+            if (isDead || damageable.IsInKnockback || damageable.IsStaggered
+                || hasCurrentLineOfSight
+                || (target != null && HasLineOfSightToTarget())
+                || (isAlerted && !isInvestigatingNoise))
+            {
+                return;
+            }
+
+            if ((noise.Position - body.position).sqrMagnitude > noise.Radius * noise.Radius)
+            {
+                return;
+            }
+
+            lastKnownPlayerPosition = noise.Position;
+            hasLastKnownPlayerPosition = true;
+            isInvestigatingNoise = true;
+            isHearingReaction = true;
+            hearingReactionEndsAt = Time.unscaledTime + hearingReactionTime;
+            CancelSearchPause();
+            CancelPatrolWait();
+            CancelTurnDelay();
+            CancelTelegraph();
+        }
+
+        private void CancelHearingInvestigation()
+        {
+            isHearingReaction = false;
+            isInvestigatingNoise = false;
+            hearingReactionEndsAt = float.NegativeInfinity;
+        }
+
         private void FinishSearchPause()
         {
             ClearAlertState();
@@ -540,6 +604,7 @@ namespace EchoAfterlight.Gameplay
             CancelDetectionReaction();
             CancelAlertMemory();
             CancelSearchPause();
+            CancelHearingInvestigation();
             ClearLastKnownPlayerPosition();
             CancelTurnDelay();
             CancelTelegraph();
