@@ -17,9 +17,13 @@ namespace EchoAfterlight.Player
             public float recoveryTime;
             public float knockbackMultiplier;
             public float hitStopDuration;
+            public Vector2 visualLocalPosition;
+            public Vector2 visualLocalScale;
+            public float visualRotationDegrees;
         }
 
         [Header("Attack")]
+        [SerializeField] private Transform swordSwingVisual;
         [SerializeField] private float attackRange = 1.25f;
         [SerializeField] private float attackHeight = 1f;
         [SerializeField] private LayerMask damageLayerMask = ~0;
@@ -32,7 +36,10 @@ namespace EchoAfterlight.Player
             activeTime = 0.08f,
             recoveryTime = 0.2f,
             knockbackMultiplier = 0.8f,
-            hitStopDuration = 0.025f
+            hitStopDuration = 0.025f,
+            visualLocalPosition = new Vector2(0.95f, 0.05f),
+            visualLocalScale = new Vector2(1.55f, 0.18f),
+            visualRotationDegrees = -25f
         };
         [SerializeField] private SwordAttackStep attack2 = new SwordAttackStep
         {
@@ -40,7 +47,10 @@ namespace EchoAfterlight.Player
             activeTime = 0.09f,
             recoveryTime = 0.22f,
             knockbackMultiplier = 1f,
-            hitStopDuration = 0.03f
+            hitStopDuration = 0.03f,
+            visualLocalPosition = new Vector2(1f, 0.05f),
+            visualLocalScale = new Vector2(1.55f, 0.2f),
+            visualRotationDegrees = 0f
         };
         [SerializeField] private SwordAttackStep attack3 = new SwordAttackStep
         {
@@ -48,7 +58,10 @@ namespace EchoAfterlight.Player
             activeTime = 0.12f,
             recoveryTime = 0.3f,
             knockbackMultiplier = 1.4f,
-            hitStopDuration = 0.05f
+            hitStopDuration = 0.05f,
+            visualLocalPosition = new Vector2(1.05f, 0.15f),
+            visualLocalScale = new Vector2(1.7f, 0.22f),
+            visualRotationDegrees = 25f
         };
 
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
@@ -58,6 +71,7 @@ namespace EchoAfterlight.Player
         private SwordAttackStep currentAttack;
         private float nextAttackTime;
         private float attackEndTime;
+        private float swordSwingVisualEndTime;
         private float comboResetAt;
         private float timeScaleBeforeHitStop = 1f;
         private Coroutine hitStopRoutine;
@@ -95,11 +109,13 @@ namespace EchoAfterlight.Player
             }
 
             ResetCombo();
+            HideSwordSwingVisual();
         }
 
         private void Update()
         {
             ResetComboIfExpired();
+            UpdateSwordSwingVisual();
 
             if (!isAttacking)
             {
@@ -109,6 +125,7 @@ namespace EchoAfterlight.Player
             if (Time.time >= attackEndTime)
             {
                 isAttacking = false;
+                HideSwordSwingVisual();
                 if (resetComboWhenAttackEnds)
                 {
                     ResetCombo();
@@ -138,6 +155,7 @@ namespace EchoAfterlight.Player
             nextComboIndex++;
             hitTargets.Clear();
             hitStopAppliedThisAttack = false;
+            ShowSwordSwingVisual(attack);
             HitDamageablesInRange();
         }
 
@@ -231,6 +249,51 @@ namespace EchoAfterlight.Player
             nextComboIndex = 0;
             comboResetAt = 0f;
             resetComboWhenAttackEnds = false;
+        }
+
+        private void ShowSwordSwingVisual(SwordAttackStep attack)
+        {
+            if (swordSwingVisual == null)
+            {
+                return;
+            }
+
+            float facingDirection = Mathf.Sign(playerController.FacingDirection);
+            Vector2 visualPosition = attack.visualLocalPosition;
+            Vector2 visualScale = attack.visualLocalScale;
+
+            swordSwingVisual.localPosition = new Vector3(
+                Mathf.Abs(visualPosition.x) * facingDirection,
+                visualPosition.y,
+                0f);
+            swordSwingVisual.localScale = new Vector3(
+                Mathf.Abs(visualScale.x),
+                visualScale.y,
+                1f);
+            swordSwingVisual.localRotation = Quaternion.Euler(
+                0f,
+                0f,
+                attack.visualRotationDegrees * facingDirection);
+            swordSwingVisualEndTime = Time.time + attack.activeTime;
+            swordSwingVisual.gameObject.SetActive(true);
+        }
+
+        private void UpdateSwordSwingVisual()
+        {
+            if (swordSwingVisual != null
+                && swordSwingVisual.gameObject.activeSelf
+                && Time.time >= swordSwingVisualEndTime)
+            {
+                HideSwordSwingVisual();
+            }
+        }
+
+        private void HideSwordSwingVisual()
+        {
+            if (swordSwingVisual != null)
+            {
+                swordSwingVisual.gameObject.SetActive(false);
+            }
         }
 
         private void OnDrawGizmosSelected()
