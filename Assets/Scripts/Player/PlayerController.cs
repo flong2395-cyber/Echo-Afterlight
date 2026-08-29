@@ -8,8 +8,12 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(PlayerAbilitySystem))]
+    [RequireComponent(typeof(PlayerEnergy))]
     public sealed class PlayerController : MonoBehaviour, IDashState, IDamageControlLock
     {
+        private const float TeleportCollisionSkin = 0.02f;
+        private const float TeleportFlashDuration = 0.1f;
+
         [Header("Movement")]
         [SerializeField] private float maxMoveSpeed = 7f;
         [SerializeField] private float groundAcceleration = 45f;
@@ -59,6 +63,15 @@ namespace EchoAfterlight.Player
         [SerializeField] private Color groundSlamFallColor = new Color(0.15f, 0.8f, 1f, 0.65f);
         [SerializeField] private Color groundSlamImpactColor = new Color(0.8f, 1f, 1f, 1f);
 
+        [Header("Teleport")]
+        [SerializeField] private float doubleTapWindow = 0.25f;
+        [SerializeField] private float teleportDistance = 4f;
+        [SerializeField] private float teleportSearchStep = 0.25f;
+        [SerializeField] private float minimumTeleportDistance = 2f;
+        [SerializeField] private float teleportCooldown = 20f;
+        [SerializeField] private float teleportEnergyCost = 40f;
+        [SerializeField] private Color teleportFlashColor = new Color(0.55f, 1f, 1f, 0.9f);
+
         public float FacingDirection => lastHorizontalDirection;
         public bool IsDashing => isDashing;
         public bool IsGroundSlamActive => isGroundSlamActive;
@@ -73,14 +86,21 @@ namespace EchoAfterlight.Player
 
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] wallHits = new RaycastHit2D[4];
+        private readonly System.Collections.Generic.List<Collider2D> teleportOverlapResults =
+            new System.Collections.Generic.List<Collider2D>(8);
 
         private Rigidbody2D body;
         private Collider2D bodyCollider;
         private PlayerAbilitySystem playerAbilitySystem;
+        private PlayerEnergy playerEnergy;
         private SpriteRenderer groundSlamFeedbackRenderer;
         private InputAction moveAction;
         private InputAction jumpAction;
         private InputAction dashAction;
+        private InputAction teleportLeftAction;
+        private InputAction teleportRightAction;
+        private Transform teleportOriginFeedbackVisual;
+        private Transform teleportDestinationFeedbackVisual;
         private float defaultGravityScale;
         private float lastGroundedTime = float.NegativeInfinity;
         private float lastJumpPressedTime = float.NegativeInfinity;
@@ -100,12 +120,17 @@ namespace EchoAfterlight.Player
         private float lastAirborneVerticalVelocity;
         private float groundSlamRecoveryUntil = float.NegativeInfinity;
         private float groundSlamVisualHideAt = float.NegativeInfinity;
+        private float lastTeleportLeftTapTime = float.NegativeInfinity;
+        private float lastTeleportRightTapTime = float.NegativeInfinity;
+        private float nextTeleportTime = float.NegativeInfinity;
+        private float teleportFeedbackHideAt = float.NegativeInfinity;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<Collider2D>();
             playerAbilitySystem = GetComponent<PlayerAbilitySystem>();
+            playerEnergy = GetComponent<PlayerEnergy>();
             defaultGravityScale = body.gravityScale;
             SetDashFeedbackVisible(false);
             if (groundSlamFeedbackVisual != null)
@@ -113,6 +138,7 @@ namespace EchoAfterlight.Player
                 groundSlamFeedbackRenderer = groundSlamFeedbackVisual.GetComponent<SpriteRenderer>();
             }
             SetGroundSlamFeedbackVisible(false);
+            CreateTeleportFeedbackVisuals();
 
             moveAction = new InputAction("Move", InputActionType.Value, expectedControlType: "Vector2");
             moveAction.AddCompositeBinding("2DVector")
@@ -130,6 +156,9 @@ namespace EchoAfterlight.Player
             dashAction.AddBinding("<Keyboard>/leftShift");
             dashAction.AddBinding("<Keyboard>/rightShift");
             dashAction.AddBinding("<Gamepad>/buttonEast");
+
+            teleportLeftAction = new InputAction("Teleport Left", InputActionType.Button, "<Keyboard>/a");
+            teleportRightAction = new InputAction("Teleport Right", InputActionType.Button, "<Keyboard>/d");
         }
 
         private void OnEnable()
@@ -137,30 +166,47 @@ namespace EchoAfterlight.Player
             moveAction.Enable();
             jumpAction.Enable();
             dashAction.Enable();
+            teleportLeftAction.Enable();
+            teleportRightAction.Enable();
             jumpAction.performed += OnJumpPerformed;
             jumpAction.canceled += OnJumpCanceled;
             dashAction.performed += OnDashPerformed;
+            teleportLeftAction.performed += OnTeleportLeftPerformed;
+            teleportRightAction.performed += OnTeleportRightPerformed;
         }
 
         private void OnDisable()
         {
+            teleportRightAction.performed -= OnTeleportRightPerformed;
+            teleportLeftAction.performed -= OnTeleportLeftPerformed;
             dashAction.performed -= OnDashPerformed;
             jumpAction.canceled -= OnJumpCanceled;
             jumpAction.performed -= OnJumpPerformed;
             dashAction.Disable();
             jumpAction.Disable();
             moveAction.Disable();
+            teleportRightAction.Disable();
+            teleportLeftAction.Disable();
             isDashing = false;
             dashRequested = false;
             isGroundSlamActive = false;
             groundSlamRecoveryUntil = float.NegativeInfinity;
             SetDashFeedbackVisible(false);
             SetGroundSlamFeedbackVisible(false);
+            SetTeleportFeedbackVisible(false);
+            ResetTeleportInput();
+            nextTeleportTime = float.NegativeInfinity;
 
             if (body != null)
             {
                 body.gravityScale = defaultGravityScale;
             }
+        }
+
+        private void OnDestroy()
+        {
+            DestroyTeleportFeedbackVisual(teleportOriginFeedbackVisual);
+            DestroyTeleportFeedbackVisual(teleportDestinationFeedbackVisual);
         }
 
         private void FixedUpdate()
@@ -309,6 +355,148 @@ namespace EchoAfterlight.Player
             }
 
             dashRequested = true;
+        }
+
+        private void OnTeleportLeftPerformed(InputAction.CallbackContext context)
+        {
+            RegisterTeleportTap(-1f, ref lastTeleportLeftTapTime);
+        }
+
+        private void OnTeleportRightPerformed(InputAction.CallbackContext context)
+        {
+            RegisterTeleportTap(1f, ref lastTeleportRightTapTime);
+        }
+
+        private void RegisterTeleportTap(float direction, ref float lastTapTime)
+        {
+            if (!CanAttemptTeleport())
+            {
+                lastTapTime = float.NegativeInfinity;
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            if (now - lastTapTime > Mathf.Max(0f, doubleTapWindow))
+            {
+                lastTapTime = now;
+                return;
+            }
+
+            lastTapTime = float.NegativeInfinity;
+            TryTeleport(direction, now);
+        }
+
+        private bool CanAttemptTeleport()
+        {
+            return playerAbilitySystem.IsUnlocked(PlayerAbilityId.Teleport)
+                && playerEnergy.HasEnergy(teleportEnergyCost)
+                && Time.unscaledTime >= nextTeleportTime
+                && Time.unscaledTime >= damageControlLockedUntil
+                && Time.time >= horizontalControlLockedUntil
+                && !dashRequested
+                && !isDashing
+                && !isGroundSlamActive
+                && !IsGroundSlamRecovering;
+        }
+
+        private void TryTeleport(float direction, float now)
+        {
+            Vector2 origin = body.position;
+            if (!TryFindTeleportDestination(origin, direction, out Vector2 destination))
+            {
+                return;
+            }
+
+            if (!playerEnergy.TrySpendEnergy(teleportEnergyCost))
+            {
+                return;
+            }
+
+            ShowTeleportFeedback(origin, destination, now);
+            body.position = destination;
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+            nextTeleportTime = now + Mathf.Max(0f, teleportCooldown);
+            ResetTeleportInput();
+        }
+
+        private bool TryFindTeleportDestination(
+            Vector2 origin,
+            float direction,
+            out Vector2 destination)
+        {
+            float maximumDistance = Mathf.Max(0f, teleportDistance);
+            float minimumDistance = Mathf.Clamp(minimumTeleportDistance, 0f, maximumDistance);
+            float searchStep = Mathf.Max(0.01f, teleportSearchStep);
+            if (maximumDistance <= 0f)
+            {
+                destination = origin;
+                return false;
+            }
+
+            float distance = maximumDistance;
+            while (true)
+            {
+                Vector2 candidate = origin + Vector2.right * (Mathf.Sign(direction) * distance);
+                if (IsTeleportDestinationValid(candidate))
+                {
+                    destination = candidate;
+                    return true;
+                }
+
+                if (distance <= minimumDistance)
+                {
+                    break;
+                }
+
+                distance = Mathf.Max(minimumDistance, distance - searchStep);
+            }
+
+            destination = origin;
+            return false;
+        }
+
+        private bool IsTeleportDestinationValid(Vector2 candidatePosition)
+        {
+            Bounds bounds = bodyCollider.bounds;
+            Vector2 displacement = candidatePosition - body.position;
+            Vector2 candidateCenter = (Vector2)bounds.center + displacement;
+            Vector2 candidateSize = new Vector2(
+                Mathf.Max(0.01f, bounds.size.x - TeleportCollisionSkin),
+                Mathf.Max(0.01f, bounds.size.y - TeleportCollisionSkin));
+
+            return IsTeleportVolumeClear(candidateCenter, candidateSize);
+        }
+
+        private bool IsTeleportVolumeClear(Vector2 candidateCenter, Vector2 candidateSize)
+        {
+            teleportOverlapResults.Clear();
+            Physics2D.OverlapBox(
+                candidateCenter,
+                candidateSize,
+                0f,
+                CreateWorldFilter(),
+                teleportOverlapResults);
+
+            for (int i = 0; i < teleportOverlapResults.Count; i++)
+            {
+                Collider2D overlap = teleportOverlapResults[i];
+                if (overlap == null
+                    || overlap.transform == transform
+                    || overlap.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+
+        private void ResetTeleportInput()
+        {
+            lastTeleportLeftTapTime = float.NegativeInfinity;
+            lastTeleportRightTapTime = float.NegativeInfinity;
         }
 
         private bool TryStartGroundSlam()
@@ -480,6 +668,78 @@ namespace EchoAfterlight.Player
             }
         }
 
+        private void CreateTeleportFeedbackVisuals()
+        {
+            teleportOriginFeedbackVisual = CreateTeleportFeedbackVisual("Teleport Origin Flash");
+            teleportDestinationFeedbackVisual = CreateTeleportFeedbackVisual("Teleport Destination Flash");
+        }
+
+        private Transform CreateTeleportFeedbackVisual(string visualName)
+        {
+            if (dashFeedbackVisual == null)
+            {
+                return null;
+            }
+
+            Transform visual = Instantiate(dashFeedbackVisual, transform.parent);
+            visual.name = visualName;
+            visual.localRotation = Quaternion.identity;
+            visual.localScale = new Vector3(0.8f, 0.8f, 1f);
+
+            SpriteRenderer visualRenderer = visual.GetComponent<SpriteRenderer>();
+            if (visualRenderer != null)
+            {
+                visualRenderer.color = teleportFlashColor;
+            }
+
+            visual.gameObject.SetActive(false);
+            return visual;
+        }
+
+        private static void DestroyTeleportFeedbackVisual(Transform visual)
+        {
+            if (visual != null)
+            {
+                Destroy(visual.gameObject);
+            }
+        }
+
+        private void ShowTeleportFeedback(Vector2 origin, Vector2 destination, float now)
+        {
+            ShowTeleportFlash(teleportOriginFeedbackVisual, origin);
+            ShowTeleportFlash(teleportDestinationFeedbackVisual, destination);
+            teleportFeedbackHideAt = now + TeleportFlashDuration;
+        }
+
+        private void ShowTeleportFlash(Transform visual, Vector2 position)
+        {
+            if (visual == null)
+            {
+                return;
+            }
+
+            visual.position = new Vector3(position.x, position.y, transform.position.z);
+            visual.gameObject.SetActive(true);
+        }
+
+        private void SetTeleportFeedbackVisible(bool visible)
+        {
+            if (teleportOriginFeedbackVisual != null)
+            {
+                teleportOriginFeedbackVisual.gameObject.SetActive(visible);
+            }
+
+            if (teleportDestinationFeedbackVisual != null)
+            {
+                teleportDestinationFeedbackVisual.gameObject.SetActive(visible);
+            }
+
+            if (!visible)
+            {
+                teleportFeedbackHideAt = float.NegativeInfinity;
+            }
+        }
+
         private void ShowGroundSlamFallVisual()
         {
             if (groundSlamFeedbackVisual == null)
@@ -523,14 +783,17 @@ namespace EchoAfterlight.Player
 
         private void Update()
         {
-            if (groundSlamFeedbackVisual == null
-                || !groundSlamFeedbackVisual.gameObject.activeSelf
-                || Time.time < groundSlamVisualHideAt)
+            if (groundSlamFeedbackVisual != null
+                && groundSlamFeedbackVisual.gameObject.activeSelf
+                && Time.time >= groundSlamVisualHideAt)
             {
-                return;
+                SetGroundSlamFeedbackVisible(false);
             }
 
-            SetGroundSlamFeedbackVisible(false);
+            if (Time.unscaledTime >= teleportFeedbackHideAt)
+            {
+                SetTeleportFeedbackVisible(false);
+            }
         }
 
         private int GetWallDirection()
@@ -634,6 +897,30 @@ namespace EchoAfterlight.Player
                 layerMask = groundLayerMask,
                 useTriggers = false
             };
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Collider2D selectedCollider = bodyCollider != null ? bodyCollider : GetComponent<Collider2D>();
+            if (selectedCollider == null)
+            {
+                return;
+            }
+
+            float direction = Mathf.Approximately(lastHorizontalDirection, 0f)
+                ? 1f
+                : Mathf.Sign(lastHorizontalDirection);
+            Vector2 displacement = Vector2.right * (direction * Mathf.Max(0f, teleportDistance));
+            Vector2 targetPosition = (Vector2)transform.position + displacement;
+            Vector2 targetCenter = (Vector2)selectedCollider.bounds.center + displacement;
+            Vector2 targetSize = new Vector2(
+                Mathf.Max(0.01f, selectedCollider.bounds.size.x - TeleportCollisionSkin),
+                Mathf.Max(0.01f, selectedCollider.bounds.size.y - TeleportCollisionSkin));
+            bool destinationValid = IsTeleportVolumeClear(targetCenter, targetSize);
+
+            Gizmos.color = destinationValid ? Color.green : Color.red;
+            Gizmos.DrawLine(transform.position, targetPosition);
+            Gizmos.DrawWireCube(targetCenter, targetSize);
         }
     }
 }
