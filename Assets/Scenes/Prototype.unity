@@ -1188,13 +1188,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   attackVisual: {fileID: 650001}
+  attackVisualRenderer: {fileID: 650002}
   attackDamage: 1
   attackRange: 1.25
   attackHeight: 1
   attackCooldown: 1
+  telegraphTime: 0.3
   attackActiveTime: 0.12
   attackVisualLocalPosition: {x: 0.9, y: 0.05}
   attackVisualLocalScale: {x: 1.25, y: 0.18}
+  telegraphVisualScaleMultiplier: 0.75
+  telegraphColor: {r: 1, g: 0.85, b: 0.15, a: 0.7}
+  activeAttackColor: {r: 1, g: 0.25, b: 0.15, a: 0.85}
   playerLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295

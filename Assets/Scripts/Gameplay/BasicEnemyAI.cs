@@ -34,13 +34,18 @@ namespace EchoAfterlight.Gameplay
 
         [Header("Attack")]
         [SerializeField] private Transform attackVisual;
+        [SerializeField] private SpriteRenderer attackVisualRenderer;
         [SerializeField] private int attackDamage = 1;
         [SerializeField] private float attackRange = 1.25f;
         [SerializeField] private float attackHeight = 1f;
         [SerializeField] private float attackCooldown = 1f;
+        [SerializeField] private float telegraphTime = 0.3f;
         [SerializeField] private float attackActiveTime = 0.12f;
         [SerializeField] private Vector2 attackVisualLocalPosition = new Vector2(0.9f, 0.05f);
         [SerializeField] private Vector2 attackVisualLocalScale = new Vector2(1.25f, 0.18f);
+        [SerializeField] private float telegraphVisualScaleMultiplier = 0.75f;
+        [SerializeField] private Color telegraphColor = new Color(1f, 0.85f, 0.15f, 0.7f);
+        [SerializeField] private Color activeAttackColor = new Color(1f, 0.25f, 0.15f, 0.85f);
         [SerializeField] private LayerMask playerLayerMask = ~0;
 
         [Header("Death")]
@@ -59,7 +64,10 @@ namespace EchoAfterlight.Gameplay
         private float patrolDirection = 1f;
         private float facingDirection = 1f;
         private float nextAttackTime;
+        private float telegraphEndTime;
         private float attackEndTime;
+        private float attackDirection = 1f;
+        private bool isTelegraphing;
         private bool isAttacking;
         private bool hitPlayerThisAttack;
         private Vector2 initialPosition;
@@ -110,15 +118,14 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsInKnockback)
             {
-                isAttacking = false;
-                HideAttackVisual();
+                CancelAttack();
                 return;
             }
 
             UpdateState();
             UpdateAttack();
 
-            if (state == EnemyState.Stop)
+            if (isTelegraphing || isAttacking || state == EnemyState.Stop)
             {
                 return;
             }
@@ -156,9 +163,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             isDead = true;
-            isAttacking = false;
-            hitPlayerThisAttack = false;
-            HideAttackVisual();
+            CancelAttack();
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
         }
 
@@ -244,12 +249,27 @@ namespace EchoAfterlight.Gameplay
 
         private void UpdateAttack()
         {
+            if (isTelegraphing)
+            {
+                if (IsTargetClearlyOutOfRange())
+                {
+                    CancelAttack();
+                    return;
+                }
+
+                if (Time.time >= telegraphEndTime)
+                {
+                    BeginActiveAttack();
+                }
+
+                return;
+            }
+
             if (isAttacking)
             {
                 if (Time.time >= attackEndTime)
                 {
-                    isAttacking = false;
-                    HideAttackVisual();
+                    FinishAttack();
                     return;
                 }
 
@@ -259,18 +279,59 @@ namespace EchoAfterlight.Gameplay
 
             if (state == EnemyState.Stop && Time.time >= nextAttackTime)
             {
-                StartAttack();
+                StartTelegraph();
             }
         }
 
-        private void StartAttack()
+        private void StartTelegraph()
         {
-            isAttacking = true;
+            float directionToTarget = target != null
+                ? Mathf.Sign(target.position.x - body.position.x)
+                : facingDirection;
+            attackDirection = Mathf.Approximately(directionToTarget, 0f)
+                ? facingDirection
+                : directionToTarget;
+            facingDirection = attackDirection;
+            isTelegraphing = true;
             hitPlayerThisAttack = false;
+            telegraphEndTime = Time.time + telegraphTime;
+            ShowAttackVisual(telegraphColor, telegraphVisualScaleMultiplier);
+        }
+
+        private void BeginActiveAttack()
+        {
+            isTelegraphing = false;
+            isAttacking = true;
             attackEndTime = Time.time + attackActiveTime;
-            nextAttackTime = Time.time + attackCooldown;
-            ShowAttackVisual();
+            ShowAttackVisual(activeAttackColor, 1f);
             HitPlayerInRange();
+        }
+
+        private void FinishAttack()
+        {
+            isAttacking = false;
+            HideAttackVisual();
+            nextAttackTime = Time.time + attackCooldown;
+        }
+
+        private void CancelAttack()
+        {
+            isTelegraphing = false;
+            isAttacking = false;
+            hitPlayerThisAttack = false;
+            HideAttackVisual();
+        }
+
+        private bool IsTargetClearlyOutOfRange()
+        {
+            if (target == null)
+            {
+                return true;
+            }
+
+            const float cancelPadding = 0.25f;
+            float cancelRange = Mathf.Max(attackRange, stopDistance) + cancelPadding;
+            return Mathf.Abs(target.position.x - body.position.x) > cancelRange;
         }
 
         private void HitPlayerInRange()
@@ -290,7 +351,7 @@ namespace EchoAfterlight.Gameplay
 
                 if (targetHealth != null && hit.transform.IsChildOf(targetHealth.transform))
                 {
-                    targetHealth.TakeDamage(attackDamage, Vector2.right * facingDirection);
+                    targetHealth.TakeDamage(attackDamage, Vector2.right * attackDirection);
                     hitPlayerThisAttack = true;
                     return;
                 }
@@ -300,7 +361,7 @@ namespace EchoAfterlight.Gameplay
         private Vector2 GetAttackCenter()
         {
             Bounds bounds = bodyCollider.bounds;
-            float xOffset = facingDirection * (bounds.extents.x + attackRange * 0.5f);
+            float xOffset = attackDirection * (bounds.extents.x + attackRange * 0.5f);
             return new Vector2(bounds.center.x + xOffset, bounds.center.y);
         }
 
@@ -309,7 +370,7 @@ namespace EchoAfterlight.Gameplay
             return new Vector2(attackRange, attackHeight);
         }
 
-        private void ShowAttackVisual()
+        private void ShowAttackVisual(Color color, float scaleMultiplier)
         {
             if (attackVisual == null)
             {
@@ -317,13 +378,19 @@ namespace EchoAfterlight.Gameplay
             }
 
             attackVisual.localPosition = new Vector3(
-                Mathf.Abs(attackVisualLocalPosition.x) * facingDirection,
+                Mathf.Abs(attackVisualLocalPosition.x) * attackDirection,
                 attackVisualLocalPosition.y,
                 0f);
             attackVisual.localScale = new Vector3(
-                Mathf.Abs(attackVisualLocalScale.x),
-                attackVisualLocalScale.y,
+                Mathf.Abs(attackVisualLocalScale.x) * scaleMultiplier,
+                attackVisualLocalScale.y * scaleMultiplier,
                 1f);
+
+            if (attackVisualRenderer != null)
+            {
+                attackVisualRenderer.color = color;
+            }
+
             attackVisual.gameObject.SetActive(true);
         }
 
