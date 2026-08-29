@@ -25,6 +25,7 @@ namespace EchoAfterlight.Gameplay
         public int MaxHealth => maxHealth;
         public bool IsDead => isDead;
         public event Action<int, int> HealthChanged;
+        public event Action Damaged;
         public event Action Died;
 
         private void Awake()
@@ -68,6 +69,7 @@ namespace EchoAfterlight.Gameplay
             invulnerableUntil = Time.time + invulnerabilityTime;
             FlashDamage();
             ApplyKnockback(hitDirection);
+            Damaged?.Invoke();
 
             if (currentHealth == 0)
             {

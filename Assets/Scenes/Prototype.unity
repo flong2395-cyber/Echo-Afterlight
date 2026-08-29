@@ -155,6 +155,9 @@ MonoBehaviour:
   target: {fileID: 200001}
   offset: {x: 0, y: 1.5, z: -10}
   followSharpness: 12
+  damageSource: {fileID: 200008}
+  damageShakeIntensity: 0.025
+  damageShakeDuration: 0.05
 --- !u!81 &100002
 AudioListener:
   m_ObjectHideFlags: 0

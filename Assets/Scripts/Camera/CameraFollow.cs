@@ -1,3 +1,4 @@
+using EchoAfterlight.Gameplay;
 using UnityEngine;
 
 namespace EchoAfterlight.Camera
@@ -7,6 +8,9 @@ namespace EchoAfterlight.Camera
         [SerializeField] private Transform target;
         [SerializeField] private Vector3 offset = new Vector3(0f, 1.5f, -10f);
         [SerializeField] private float followSharpness = 12f;
+        [SerializeField] private PlayerHealth damageSource;
+        [SerializeField] private float damageShakeIntensity = 0.025f;
+        [SerializeField] private float damageShakeDuration = 0.05f;
 
         private Vector3 followPosition;
         private float shakeIntensity;
@@ -15,6 +19,22 @@ namespace EchoAfterlight.Camera
         private void Awake()
         {
             followPosition = transform.position;
+        }
+
+        private void OnEnable()
+        {
+            if (damageSource != null)
+            {
+                damageSource.Damaged += OnPlayerDamaged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (damageSource != null)
+            {
+                damageSource.Damaged -= OnPlayerDamaged;
+            }
         }
 
         public void Shake(float intensity, float duration)
@@ -26,6 +46,11 @@ namespace EchoAfterlight.Camera
 
             shakeIntensity = intensity;
             shakeEndsAt = Time.unscaledTime + duration;
+        }
+
+        private void OnPlayerDamaged()
+        {
+            Shake(damageShakeIntensity, damageShakeDuration);
         }
 
         private void LateUpdate()
