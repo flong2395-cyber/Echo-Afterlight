@@ -1,6 +1,9 @@
 using System.Collections;
 using EchoAfterlight.Core;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace EchoAfterlight.Gameplay
 {
@@ -39,6 +42,9 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private LayerMask worldLayerMask = ~0;
         [SerializeField] private float noisePriorityMemory = 0.5f;
         [SerializeField] private float hearingRetargetCooldown = 0.2f;
+
+        [Header("Debug")]
+        [SerializeField] private bool showPerceptionDebug = true;
 
         [Header("Attack")]
         [SerializeField] private Transform telegraphVisual;
@@ -93,6 +99,10 @@ namespace EchoAfterlight.Gameplay
         private bool hasLastKnownPlayerPosition;
         private bool isDead;
         private Coroutine respawnRoutine;
+        private bool hasDebugNoise;
+        private Vector2 debugNoisePosition;
+        private float debugNoiseRadius;
+        private NoisePriority debugNoisePriority;
 
         public EnemyPerceptionState PerceptionState
         {
@@ -379,6 +389,7 @@ namespace EchoAfterlight.Gameplay
         {
             hasLastKnownPlayerPosition = false;
             lastKnownPlayerPosition = Vector2.zero;
+            ClearNoiseDebugData();
         }
 
         private bool HasLineOfSightToTarget()
@@ -604,6 +615,10 @@ namespace EchoAfterlight.Gameplay
 
             lastKnownPlayerPosition = noise.Position;
             hasLastKnownPlayerPosition = true;
+            hasDebugNoise = true;
+            debugNoisePosition = noise.Position;
+            debugNoiseRadius = noise.Radius;
+            debugNoisePriority = noise.Priority;
             isInvestigatingNoise = true;
             currentNoisePriority = noise.Priority;
             noisePriorityMemoryEndsAt = now + noisePriorityMemory;
@@ -664,9 +679,59 @@ namespace EchoAfterlight.Gameplay
             hearingRetargetAllowedAt = float.NegativeInfinity;
         }
 
+        private void ClearNoiseDebugData()
+        {
+            hasDebugNoise = false;
+            debugNoisePosition = Vector2.zero;
+            debugNoiseRadius = 0f;
+            debugNoisePriority = default;
+        }
+
         private void FinishSearchPause()
         {
             ClearAlertState();
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (!showPerceptionDebug)
+            {
+                return;
+            }
+
+            Vector3 enemyPosition = transform.position;
+            Gizmos.color = new Color(1f, 0.85f, 0.15f, 1f);
+            Gizmos.DrawWireSphere(enemyPosition, detectionRange);
+
+            if (hasDebugNoise)
+            {
+                Gizmos.color = new Color(0.95f, 0.45f, 0.15f, 1f);
+                Gizmos.DrawWireSphere(debugNoisePosition, debugNoiseRadius);
+                Gizmos.DrawWireSphere(debugNoisePosition, 0.12f);
+            }
+
+            if (hasLastKnownPlayerPosition)
+            {
+                Gizmos.color = new Color(0.25f, 0.75f, 1f, 1f);
+                Gizmos.DrawWireSphere(lastKnownPlayerPosition, 0.12f);
+                Gizmos.DrawLine(enemyPosition, lastKnownPlayerPosition);
+            }
+
+            if (target != null)
+            {
+                Gizmos.color = hasCurrentLineOfSight ? Color.green : Color.red;
+                Gizmos.DrawLine(enemyPosition, target.position);
+            }
+
+#if UNITY_EDITOR
+            string label = $"State: {PerceptionState}";
+            if (hasDebugNoise)
+            {
+                label += $"\nNoise: {debugNoisePriority}";
+            }
+
+            Handles.Label(enemyPosition + Vector3.up * 1.5f, label);
+#endif
         }
 
         private void ClearAlertState()
