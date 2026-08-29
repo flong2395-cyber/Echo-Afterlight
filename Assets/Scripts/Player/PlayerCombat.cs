@@ -9,6 +9,7 @@ namespace EchoAfterlight.Player
 {
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(PlayerController))]
+    [RequireComponent(typeof(PlayerEnergy))]
     public sealed class PlayerCombat : MonoBehaviour
     {
         private enum AttackDirection
@@ -124,10 +125,18 @@ namespace EchoAfterlight.Player
         [Header("Pogo")]
         [SerializeField] private float pogoVelocity = 10f;
 
+        [Header("Energy Gain")]
+        [SerializeField] private float energyGainA1 = 6f;
+        [SerializeField] private float energyGainA2 = 8f;
+        [SerializeField] private float energyGainA3 = 12f;
+        [SerializeField] private float energyGainUp = 8f;
+        [SerializeField] private float energyGainDown = 8f;
+
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private Collider2D bodyCollider;
         private PlayerController playerController;
+        private PlayerEnergy playerEnergy;
         private SpriteRenderer swordSwingRenderer;
         private InputAction attackAction;
         private InputAction attackDirectionAction;
@@ -140,6 +149,7 @@ namespace EchoAfterlight.Player
         private float comboResetAt;
         private float attackBufferExpiresAt;
         private float hitConfirmFlashEndsAt;
+        private float currentEnergyGain;
         private float timeScaleBeforeHitStop = 1f;
         private Color swordSwingNormalColor;
         private Coroutine hitStopRoutine;
@@ -155,6 +165,7 @@ namespace EchoAfterlight.Player
         {
             bodyCollider = GetComponent<Collider2D>();
             playerController = GetComponent<PlayerController>();
+            playerEnergy = GetComponent<PlayerEnergy>();
 
             if (swordSwingVisual != null)
             {
@@ -322,7 +333,10 @@ namespace EchoAfterlight.Player
         {
             ResetComboIfExpired();
             SwordAttackStep attack = GetNextAttack();
-            BeginAttack(attack, AttackDirection.Horizontal);
+            BeginAttack(
+                attack,
+                AttackDirection.Horizontal,
+                GetHorizontalAttackEnergyGain());
             comboResetAt = Time.time + comboResetTime;
             resetComboWhenAttackEnds = nextComboIndex == 2;
             nextComboIndex++;
@@ -331,14 +345,21 @@ namespace EchoAfterlight.Player
         private void StartDirectionalAttack(SwordAttackStep attack, AttackDirection direction)
         {
             ResetCombo();
-            BeginAttack(attack, direction);
+            float energyGain = direction == AttackDirection.Up
+                ? energyGainUp
+                : energyGainDown;
+            BeginAttack(attack, direction, energyGain);
         }
 
-        private void BeginAttack(SwordAttackStep attack, AttackDirection direction)
+        private void BeginAttack(
+            SwordAttackStep attack,
+            AttackDirection direction,
+            float energyGain)
         {
             isAttacking = true;
             currentAttack = attack;
             currentAttackDirection = direction;
+            currentEnergyGain = energyGain;
             attackEndTime = Time.time + attack.activeTime;
             nextAttackTime = Time.time + attack.recoveryTime;
             hitTargets.Clear();
@@ -369,13 +390,17 @@ namespace EchoAfterlight.Player
                 IDamageable damageable = hit.GetComponentInParent<IDamageable>();
                 if (damageable != null && hitTargets.Add(damageable))
                 {
-                    damageable.TakeDamage(new DamageInfo(
+                    bool damageApplied = damageable.TakeDamage(new DamageInfo(
                         currentAttack.damage,
                         GetAttackDirection(),
                         currentAttack.knockbackMultiplier,
                         currentAttack.staggerDuration,
                         transform));
                     hitAnyNewTarget = true;
+                    if (damageApplied)
+                    {
+                        playerEnergy.RestoreEnergy(currentEnergyGain);
+                    }
                 }
             }
 
@@ -391,6 +416,16 @@ namespace EchoAfterlight.Player
 
                 TryApplyPogoBounce();
             }
+        }
+
+        private float GetHorizontalAttackEnergyGain()
+        {
+            return nextComboIndex switch
+            {
+                0 => energyGainA1,
+                1 => energyGainA2,
+                _ => energyGainA3
+            };
         }
 
         private void ShowHitConfirmFlash()

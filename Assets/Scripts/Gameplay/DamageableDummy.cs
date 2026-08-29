@@ -81,11 +81,11 @@ namespace EchoAfterlight.Gameplay
             }
         }
 
-        public void TakeDamage(DamageInfo damageInfo)
+        public bool TakeDamage(DamageInfo damageInfo)
         {
             if (damageInfo.Damage <= 0 || currentHealth <= 0)
             {
-                return;
+                return false;
             }
 
             currentHealth = Mathf.Max(0, currentHealth - damageInfo.Damage);
@@ -103,6 +103,8 @@ namespace EchoAfterlight.Gameplay
                     gameObject.SetActive(false);
                 }
             }
+
+            return true;
         }
 
         public void RestoreFullHealth()

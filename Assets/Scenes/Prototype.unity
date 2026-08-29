@@ -562,6 +562,11 @@ MonoBehaviour:
     visualLocalScale: {x: 0.22, y: 1.05}
     visualRotationDegrees: 10
   pogoVelocity: 10
+  energyGainA1: 6
+  energyGainA2: 8
+  energyGainA3: 12
+  energyGainUp: 8
+  energyGainDown: 8
 --- !u!114 &200008
 MonoBehaviour:
   m_ObjectHideFlags: 0
