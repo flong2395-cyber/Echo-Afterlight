@@ -6,7 +6,7 @@ namespace EchoAfterlight.Player
 {
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Collider2D))]
-    public sealed class PlayerController : MonoBehaviour, IDashState
+    public sealed class PlayerController : MonoBehaviour, IDashState, IDamageControlLock
     {
         [Header("Movement")]
         [SerializeField] private float maxMoveSpeed = 7f;
@@ -58,6 +58,7 @@ namespace EchoAfterlight.Player
         private float dashEndTime;
         private float nextDashTime;
         private float horizontalControlLockedUntil = float.NegativeInfinity;
+        private float damageControlLockedUntil = float.NegativeInfinity;
         private bool jumpCutRequested;
         private bool dashRequested;
         private bool isDashing;
@@ -142,7 +143,8 @@ namespace EchoAfterlight.Player
             int wallDirection = GetWallDirection();
             bool wallSliding = ShouldWallSlide(grounded, moveInput.x, wallDirection);
 
-            if (Time.time >= horizontalControlLockedUntil)
+            if (Time.time >= horizontalControlLockedUntil
+                && Time.unscaledTime >= damageControlLockedUntil)
             {
                 ApplyHorizontalMovement(moveInput.x, grounded);
             }
@@ -190,6 +192,13 @@ namespace EchoAfterlight.Player
 
             body.linearVelocity = new Vector2(body.linearVelocity.x, verticalVelocity);
             jumpCutRequested = false;
+        }
+
+        public void ApplyDamageControlLock(float duration)
+        {
+            damageControlLockedUntil = duration > 0f
+                ? Time.unscaledTime + duration
+                : float.NegativeInfinity;
         }
 
         private void ApplyHorizontalMovement(float inputX, bool grounded)

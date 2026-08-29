@@ -572,6 +572,7 @@ MonoBehaviour:
   invulnerabilityTime: 0.75
   horizontalKnockback: 3
   verticalKnockback: 2
+  damageControlLockTime: 0.12
   damageFlashColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &200009
 MonoBehaviour:

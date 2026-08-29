@@ -11,12 +11,14 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float invulnerabilityTime = 0.75f;
         [SerializeField] private float horizontalKnockback = 3f;
         [SerializeField] private float verticalKnockback = 2f;
+        [SerializeField] private float damageControlLockTime = 0.12f;
         [SerializeField] private Color damageFlashColor = Color.red;
 
         private int currentHealth;
         private Rigidbody2D body;
         private SpriteRenderer spriteRenderer;
         private IDashState dashState;
+        private IDamageControlLock damageControlLock;
         private Color defaultColor;
         private float invulnerableUntil;
         private bool isDead;
@@ -36,9 +38,18 @@ namespace EchoAfterlight.Gameplay
 
             foreach (MonoBehaviour component in GetComponents<MonoBehaviour>())
             {
-                if (component is IDashState state)
+                if (dashState == null && component is IDashState state)
                 {
                     dashState = state;
+                }
+
+                if (damageControlLock == null && component is IDamageControlLock controlLock)
+                {
+                    damageControlLock = controlLock;
+                }
+
+                if (dashState != null && damageControlLock != null)
+                {
                     break;
                 }
             }
@@ -69,6 +80,7 @@ namespace EchoAfterlight.Gameplay
             invulnerableUntil = Time.time + invulnerabilityTime;
             FlashDamage();
             ApplyKnockback(hitDirection);
+            damageControlLock?.ApplyDamageControlLock(damageControlLockTime);
             Damaged?.Invoke();
 
             if (currentHealth == 0)
