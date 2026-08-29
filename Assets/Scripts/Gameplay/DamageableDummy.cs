@@ -8,8 +8,8 @@ namespace EchoAfterlight.Gameplay
     public sealed class DamageableDummy : MonoBehaviour, IDamageable
     {
         [SerializeField] private int maxHealth = 5;
-        [SerializeField] private float hitFlashSeconds = 0.08f;
-        [SerializeField] private Color hitColor = Color.red;
+        [SerializeField] private float hitFlashSeconds = 0.06f;
+        [SerializeField] private Color hitColor = Color.white;
         [SerializeField] private float knockbackDistance = 0.5f;
         [SerializeField] private float knockbackVerticalDistance = 0.25f;
         [SerializeField] private float knockbackDuration = 0.1f;
@@ -47,11 +47,15 @@ namespace EchoAfterlight.Gameplay
 
         private void Update()
         {
-            if (spriteRenderer != null && flashEndTime > 0f && Time.time >= flashEndTime)
+            if (flashEndTime > 0f && Time.unscaledTime >= flashEndTime)
             {
-                spriteRenderer.color = defaultColor;
-                flashEndTime = 0f;
+                RestoreDefaultColor();
             }
+        }
+
+        private void OnDisable()
+        {
+            RestoreDefaultColor();
         }
 
         private void FixedUpdate()
@@ -103,13 +107,8 @@ namespace EchoAfterlight.Gameplay
             currentHealth = maxHealth;
             isKnockingBack = false;
             knockbackElapsedTime = 0f;
-            flashEndTime = 0f;
             staggerEndTime = float.NegativeInfinity;
-
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.color = defaultColor;
-            }
+            RestoreDefaultColor();
         }
 
         private void FlashHit()
@@ -120,7 +119,16 @@ namespace EchoAfterlight.Gameplay
             }
 
             spriteRenderer.color = hitColor;
-            flashEndTime = Time.time + hitFlashSeconds;
+            flashEndTime = Time.unscaledTime + hitFlashSeconds;
+        }
+
+        private void RestoreDefaultColor()
+        {
+            flashEndTime = 0f;
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = defaultColor;
+            }
         }
 
         private void ApplyStagger(float duration)
