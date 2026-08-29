@@ -32,6 +32,7 @@ namespace EchoAfterlight.Gameplay
         public bool IsStaggered => Time.time < staggerEndTime;
         public bool IsDead => currentHealth <= 0;
         public event Action Died;
+        public event Action<DamageInfo> Damaged;
 
         private void Awake()
         {
@@ -91,6 +92,7 @@ namespace EchoAfterlight.Gameplay
             FlashHit();
             ApplyKnockback(damageInfo.HitDirection, damageInfo.KnockbackMultiplier);
             ApplyStagger(damageInfo.StaggerDuration);
+            Damaged?.Invoke(damageInfo);
 
             if (currentHealth == 0)
             {

@@ -175,12 +175,14 @@ namespace EchoAfterlight.Gameplay
         private void OnEnable()
         {
             damageable.Died += HandleDeath;
+            damageable.Damaged += HandleDamage;
             NoiseEmitter.NoiseEmitted += HandleNoise;
         }
 
         private void OnDisable()
         {
             damageable.Died -= HandleDeath;
+            damageable.Damaged -= HandleDamage;
             NoiseEmitter.NoiseEmitted -= HandleNoise;
         }
 
@@ -296,7 +298,8 @@ namespace EchoAfterlight.Gameplay
                 }
 
                 if (Time.unscaledTime >= alertMemoryEndsAt
-                    && (hasLineOfSight || !hasLastKnownPlayerPosition))
+                    && (hasLineOfSight || !hasLastKnownPlayerPosition)
+                    && !isVisuallyAlerted)
                 {
                     ClearAlertState();
                     CancelTurnDelay();
@@ -1019,6 +1022,29 @@ namespace EchoAfterlight.Gameplay
                 layerMask = worldLayerMask,
                 useTriggers = false
             };
+        }
+
+        private void HandleDamage(DamageInfo damageInfo)
+        {
+            if (isDead || isVisuallyAlerted || damageInfo.Damage <= 0)
+            {
+                return;
+            }
+
+            ClearSuspicion();
+            CancelHearingInvestigation();
+            CancelSearchPause();
+            CancelPatrolWait();
+            CancelDetectionReaction();
+
+            if (damageInfo.Attacker != null)
+            {
+                lastKnownPlayerPosition = damageInfo.Attacker.position;
+                hasLastKnownPlayerPosition = true;
+            }
+
+            isVisuallyAlerted = true;
+            isAlerted = true;
         }
 
         private void HandleDeath()

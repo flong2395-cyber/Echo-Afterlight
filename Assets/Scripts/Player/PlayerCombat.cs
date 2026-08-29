@@ -373,7 +373,8 @@ namespace EchoAfterlight.Player
                         currentAttack.damage,
                         GetAttackDirection(),
                         currentAttack.knockbackMultiplier,
-                        currentAttack.staggerDuration));
+                        currentAttack.staggerDuration,
+                        transform));
                     hitAnyNewTarget = true;
                 }
             }

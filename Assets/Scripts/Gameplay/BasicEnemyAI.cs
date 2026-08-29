@@ -205,12 +205,14 @@ namespace EchoAfterlight.Gameplay
         private void OnEnable()
         {
             damageable.Died += HandleDeath;
+            damageable.Damaged += HandleDamage;
             NoiseEmitter.NoiseEmitted += HandleNoise;
         }
 
         private void OnDisable()
         {
             damageable.Died -= HandleDeath;
+            damageable.Damaged -= HandleDamage;
             NoiseEmitter.NoiseEmitted -= HandleNoise;
         }
 
@@ -327,6 +329,29 @@ namespace EchoAfterlight.Gameplay
 
             float speed = state == EnemyState.Chase ? chaseSpeed : patrolSpeed;
             MoveHorizontally(direction, speed * Time.fixedDeltaTime);
+        }
+
+        private void HandleDamage(DamageInfo damageInfo)
+        {
+            if (isDead || isVisuallyAlerted || damageInfo.Damage <= 0)
+            {
+                return;
+            }
+
+            ClearSuspicion();
+            CancelHearingInvestigation();
+            CancelSearchPause();
+            CancelPatrolWait();
+            CancelDetectionReaction();
+
+            if (damageInfo.Attacker != null)
+            {
+                lastKnownPlayerPosition = damageInfo.Attacker.position;
+                hasLastKnownPlayerPosition = true;
+            }
+
+            isVisuallyAlerted = true;
+            state = hasLastKnownPlayerPosition ? EnemyState.Chase : EnemyState.Stop;
         }
 
         private void HandleDeath()
@@ -501,7 +526,8 @@ namespace EchoAfterlight.Gameplay
                     }
 
                     if (Time.unscaledTime >= alertMemoryEndsAt
-                        && (hasLineOfSight || !hasLastKnownPlayerPosition))
+                        && (hasLineOfSight || !hasLastKnownPlayerPosition)
+                        && !isVisuallyAlerted)
                     {
                         CancelAlertMemory();
                         CancelSearchPause();
