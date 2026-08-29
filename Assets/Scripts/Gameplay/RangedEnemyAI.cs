@@ -60,6 +60,7 @@ namespace EchoAfterlight.Gameplay
         private float detectionReactionEndsAt = float.NegativeInfinity;
         private float alertMemoryEndsAt = float.NegativeInfinity;
         private float searchPauseEndsAt = float.NegativeInfinity;
+        private bool hasCurrentLineOfSight;
         private float shotDirection = 1f;
         private float telegraphEndTime;
         private float nextAttackTime;
@@ -73,6 +74,36 @@ namespace EchoAfterlight.Gameplay
         private bool hasLastKnownPlayerPosition;
         private bool isDead;
         private Coroutine respawnRoutine;
+
+        public EnemyPerceptionState PerceptionState
+        {
+            get
+            {
+                if (isDead)
+                {
+                    return EnemyPerceptionState.None;
+                }
+
+                if (isSearchingLastKnownPosition)
+                {
+                    return EnemyPerceptionState.SearchPause;
+                }
+
+                if (isReactingToDetection)
+                {
+                    return EnemyPerceptionState.DetectionReaction;
+                }
+
+                if (!isAlerted)
+                {
+                    return EnemyPerceptionState.None;
+                }
+
+                return hasCurrentLineOfSight
+                    ? EnemyPerceptionState.AlertedWithLineOfSight
+                    : EnemyPerceptionState.AlertedLastKnownPosition;
+            }
+        }
 
         private void Awake()
         {
@@ -134,6 +165,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             bool hasLineOfSight = HasLineOfSightToTarget();
+            hasCurrentLineOfSight = hasLineOfSight;
             if (hasLineOfSight)
             {
                 UpdateLastKnownPlayerPosition();
