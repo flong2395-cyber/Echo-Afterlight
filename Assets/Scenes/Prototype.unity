@@ -1631,6 +1631,9 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   target: {fileID: 200001}
+  patrolSpeed: 1
+  patrolDistance: 2
+  patrolWaitTime: 0.45
   detectionRange: 7
   preferredDistance: 4
   tooCloseDistance: 2.5

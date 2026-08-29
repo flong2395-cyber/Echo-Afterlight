@@ -14,6 +14,9 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private Transform target;
 
         [Header("Movement")]
+        [SerializeField] private float patrolSpeed = 1f;
+        [SerializeField] private float patrolDistance = 2f;
+        [SerializeField] private float patrolWaitTime = 0.45f;
         [SerializeField] private float detectionRange = 7f;
         [SerializeField] private float preferredDistance = 4f;
         [SerializeField] private float tooCloseDistance = 2.5f;
@@ -53,6 +56,8 @@ namespace EchoAfterlight.Gameplay
         private Collider2D bodyCollider;
         private DamageableDummy damageable;
         private Vector2 initialPosition;
+        private float patrolDirection = 1f;
+        private float patrolWaitEndsAt = float.NegativeInfinity;
         private float facingDirection = 1f;
         private float lastMoveDirection;
         private float pendingTurnDirection;
@@ -70,6 +75,7 @@ namespace EchoAfterlight.Gameplay
         private bool isAlerted;
         private bool isRememberingAlert;
         private bool isSearchingLastKnownPosition;
+        private bool isWaitingAtPatrolEnd;
         private Vector2 lastKnownPlayerPosition;
         private bool hasLastKnownPlayerPosition;
         private bool isDead;
@@ -161,6 +167,7 @@ namespace EchoAfterlight.Gameplay
             {
                 ClearAlertState();
                 CancelTelegraph();
+                UpdatePatrol();
                 return;
             }
 
@@ -186,6 +193,7 @@ namespace EchoAfterlight.Gameplay
                 ClearAlertState();
                 CancelTurnDelay();
                 CancelTelegraph();
+                UpdatePatrol();
                 return;
             }
 
@@ -194,6 +202,7 @@ namespace EchoAfterlight.Gameplay
                 ClearAlertState();
                 CancelTurnDelay();
                 CancelTelegraph();
+                UpdatePatrol();
                 return;
             }
 
@@ -241,6 +250,7 @@ namespace EchoAfterlight.Gameplay
 
             if (!isAlerted)
             {
+                CancelPatrolWait();
                 StartDetectionReaction();
                 return;
             }
@@ -522,6 +532,67 @@ namespace EchoAfterlight.Gameplay
             isAlerted = false;
         }
 
+        private void UpdatePatrol()
+        {
+            if (isWaitingAtPatrolEnd)
+            {
+                if (Time.unscaledTime < patrolWaitEndsAt)
+                {
+                    return;
+                }
+
+                FinishPatrolWait();
+            }
+
+            float minimumX = initialPosition.x - patrolDistance;
+            float maximumX = initialPosition.x + patrolDistance;
+            bool reachedLimit = patrolDirection > 0f
+                ? body.position.x >= maximumX
+                : body.position.x <= minimumX;
+
+            if (reachedLimit || !CanMove(patrolDirection))
+            {
+                StartPatrolWait();
+                return;
+            }
+
+            facingDirection = patrolDirection;
+            if (!CanMoveInDirection(patrolDirection))
+            {
+                return;
+            }
+
+            MoveHorizontally(patrolDirection, patrolSpeed * Time.fixedDeltaTime);
+        }
+
+        private void StartPatrolWait()
+        {
+            if (isWaitingAtPatrolEnd)
+            {
+                return;
+            }
+
+            CancelTurnDelay();
+            patrolWaitEndsAt = Time.unscaledTime + patrolWaitTime;
+            isWaitingAtPatrolEnd = true;
+        }
+
+        private void FinishPatrolWait()
+        {
+            isWaitingAtPatrolEnd = false;
+            patrolWaitEndsAt = float.NegativeInfinity;
+            patrolDirection *= -1f;
+            facingDirection = patrolDirection;
+            lastMoveDirection = patrolDirection;
+            CancelTurnDelay();
+        }
+
+        private void CancelPatrolWait()
+        {
+            isWaitingAtPatrolEnd = false;
+            patrolWaitEndsAt = float.NegativeInfinity;
+        }
+
         private void HideTelegraph()
         {
             if (telegraphVisual != null)
@@ -674,6 +745,7 @@ namespace EchoAfterlight.Gameplay
 
             isDead = true;
             ClearAlertState();
+            CancelPatrolWait();
             CancelTurnDelay();
             CancelTelegraph();
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
@@ -694,6 +766,8 @@ namespace EchoAfterlight.Gameplay
             damageable.RestoreFullHealth();
             bodyCollider.enabled = true;
             SetEnemyVisible(true);
+            patrolDirection = 1f;
+            CancelPatrolWait();
             facingDirection = 1f;
             lastMoveDirection = 0f;
             ClearAlertState();
