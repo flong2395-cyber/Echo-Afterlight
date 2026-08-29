@@ -1,0 +1,318 @@
+using System.Collections;
+using UnityEngine;
+
+namespace EchoAfterlight.Gameplay
+{
+    [RequireComponent(typeof(Collider2D))]
+    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(DamageableDummy))]
+    public sealed class RangedEnemyAI : MonoBehaviour
+    {
+        [Header("Target")]
+        [SerializeField] private Transform target;
+
+        [Header("Movement")]
+        [SerializeField] private float detectionRange = 7f;
+        [SerializeField] private float preferredDistance = 4f;
+        [SerializeField] private float tooCloseDistance = 2.5f;
+        [SerializeField] private float moveSpeed = 1.75f;
+
+        [Header("Checks")]
+        [SerializeField] private float wallCheckDistance = 0.05f;
+        [SerializeField] private float edgeLookAhead = 0.15f;
+        [SerializeField] private float groundCheckDistance = 0.25f;
+        [SerializeField] private LayerMask worldLayerMask = ~0;
+
+        [Header("Attack")]
+        [SerializeField] private Transform telegraphVisual;
+        [SerializeField] private EnemyProjectile projectileTemplate;
+        [SerializeField] private float attackCooldown = 1.5f;
+        [SerializeField] private float telegraphTime = 0.4f;
+        [SerializeField] private float projectileSpawnOffset = 0.35f;
+
+        [Header("Death")]
+        [SerializeField] private Transform enemyVisual;
+        [SerializeField] private float deathDelay = 0.35f;
+        [SerializeField] private float respawnDelay = 2f;
+
+        private readonly RaycastHit2D[] movementHits = new RaycastHit2D[4];
+        private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
+        private Rigidbody2D body;
+        private Collider2D bodyCollider;
+        private DamageableDummy damageable;
+        private Vector2 initialPosition;
+        private float facingDirection = 1f;
+        private float shotDirection = 1f;
+        private float telegraphEndTime;
+        private float nextAttackTime;
+        private bool isTelegraphing;
+        private bool isDead;
+        private Coroutine respawnRoutine;
+
+        private void Awake()
+        {
+            body = GetComponent<Rigidbody2D>();
+            bodyCollider = GetComponent<Collider2D>();
+            damageable = GetComponent<DamageableDummy>();
+            initialPosition = body.position;
+
+            if (target == null)
+            {
+                GameObject player = GameObject.FindGameObjectWithTag("Player");
+                if (player != null)
+                {
+                    target = player.transform;
+                }
+            }
+
+            HideTelegraph();
+        }
+
+        private void OnEnable()
+        {
+            damageable.Died += HandleDeath;
+        }
+
+        private void OnDisable()
+        {
+            damageable.Died -= HandleDeath;
+        }
+
+        private void FixedUpdate()
+        {
+            if (isDead)
+            {
+                return;
+            }
+
+            if (damageable.IsInKnockback)
+            {
+                CancelTelegraph();
+                return;
+            }
+
+            if (target == null)
+            {
+                CancelTelegraph();
+                return;
+            }
+
+            float targetDeltaX = target.position.x - body.position.x;
+            float horizontalDistance = Mathf.Abs(targetDeltaX);
+
+            if (isTelegraphing)
+            {
+                if (horizontalDistance > detectionRange)
+                {
+                    CancelTelegraph();
+                }
+                else if (Time.time >= telegraphEndTime)
+                {
+                    FireProjectile();
+                }
+
+                return;
+            }
+
+            if (horizontalDistance > detectionRange)
+            {
+                return;
+            }
+
+            float directionToTarget = Mathf.Sign(targetDeltaX);
+            if (!Mathf.Approximately(directionToTarget, 0f))
+            {
+                facingDirection = directionToTarget;
+            }
+
+            if (Time.time >= nextAttackTime)
+            {
+                StartTelegraph();
+                return;
+            }
+
+            float moveDirection = GetMoveDirection(horizontalDistance, directionToTarget);
+            if (!Mathf.Approximately(moveDirection, 0f) && CanMove(moveDirection))
+            {
+                MoveHorizontally(moveDirection, moveSpeed * Time.fixedDeltaTime);
+            }
+        }
+
+        private float GetMoveDirection(float horizontalDistance, float directionToTarget)
+        {
+            if (horizontalDistance > preferredDistance)
+            {
+                return directionToTarget;
+            }
+
+            if (horizontalDistance < tooCloseDistance)
+            {
+                return -directionToTarget;
+            }
+
+            return 0f;
+        }
+
+        private void StartTelegraph()
+        {
+            shotDirection = facingDirection;
+            isTelegraphing = true;
+            telegraphEndTime = Time.time + telegraphTime;
+
+            if (telegraphVisual == null)
+            {
+                return;
+            }
+
+            telegraphVisual.localPosition = new Vector3(
+                Mathf.Abs(telegraphVisual.localPosition.x) * shotDirection,
+                telegraphVisual.localPosition.y,
+                0f);
+            telegraphVisual.gameObject.SetActive(true);
+        }
+
+        private void FireProjectile()
+        {
+            isTelegraphing = false;
+            HideTelegraph();
+            nextAttackTime = Time.time + attackCooldown;
+
+            if (projectileTemplate == null)
+            {
+                return;
+            }
+
+            Bounds bounds = bodyCollider.bounds;
+            Vector2 spawnPosition = new Vector2(
+                bounds.center.x + shotDirection * (bounds.extents.x + projectileSpawnOffset),
+                bounds.center.y);
+            EnemyProjectile projectile = Instantiate(projectileTemplate, spawnPosition, Quaternion.identity);
+            projectile.Initialize(shotDirection);
+            projectile.gameObject.SetActive(true);
+        }
+
+        private void CancelTelegraph()
+        {
+            isTelegraphing = false;
+            HideTelegraph();
+        }
+
+        private void HideTelegraph()
+        {
+            if (telegraphVisual != null)
+            {
+                telegraphVisual.gameObject.SetActive(false);
+            }
+        }
+
+        private bool CanMove(float direction)
+        {
+            return !IsWallAhead(direction) && HasGroundAhead(direction);
+        }
+
+        private void MoveHorizontally(float direction, float distance)
+        {
+            float allowedDistance = GetAllowedHorizontalDistance(direction, distance);
+            body.MovePosition(body.position + Vector2.right * (direction * allowedDistance));
+        }
+
+        private float GetAllowedHorizontalDistance(float direction, float distance)
+        {
+            int hitCount = bodyCollider.Cast(Vector2.right * direction, CreateWorldFilter(), movementHits, distance);
+            float allowedDistance = distance;
+
+            for (int i = 0; i < hitCount; i++)
+            {
+                RaycastHit2D hit = movementHits[i];
+                if (hit.collider == bodyCollider)
+                {
+                    continue;
+                }
+
+                bool blocksMovement = Vector2.Dot(hit.normal, Vector2.right * direction) < -0.5f;
+                if (blocksMovement)
+                {
+                    allowedDistance = Mathf.Min(allowedDistance, Mathf.Max(0f, hit.distance));
+                }
+            }
+
+            return allowedDistance;
+        }
+
+        private bool IsWallAhead(float direction)
+        {
+            return GetAllowedHorizontalDistance(direction, wallCheckDistance) < wallCheckDistance;
+        }
+
+        private bool HasGroundAhead(float direction)
+        {
+            Bounds bounds = bodyCollider.bounds;
+            Vector2 origin = new Vector2(
+                bounds.center.x + direction * (bounds.extents.x + edgeLookAhead),
+                bounds.min.y + 0.05f);
+
+            int hitCount = Physics2D.Raycast(origin, Vector2.down, CreateWorldFilter(), groundHits, groundCheckDistance);
+            for (int i = 0; i < hitCount; i++)
+            {
+                if (groundHits[i].collider != bodyCollider)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private ContactFilter2D CreateWorldFilter()
+        {
+            return new ContactFilter2D
+            {
+                useLayerMask = true,
+                layerMask = worldLayerMask,
+                useTriggers = false
+            };
+        }
+
+        private void HandleDeath()
+        {
+            if (respawnRoutine != null)
+            {
+                return;
+            }
+
+            isDead = true;
+            CancelTelegraph();
+            respawnRoutine = StartCoroutine(RespawnAfterDeath());
+        }
+
+        private IEnumerator RespawnAfterDeath()
+        {
+            yield return new WaitForSecondsRealtime(deathDelay);
+
+            SetEnemyVisible(false);
+            bodyCollider.enabled = false;
+
+            yield return new WaitForSecondsRealtime(respawnDelay);
+
+            body.position = initialPosition;
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            damageable.RestoreFullHealth();
+            bodyCollider.enabled = true;
+            SetEnemyVisible(true);
+            facingDirection = 1f;
+            shotDirection = 1f;
+            nextAttackTime = Time.time + attackCooldown;
+            isDead = false;
+            respawnRoutine = null;
+        }
+
+        private void SetEnemyVisible(bool visible)
+        {
+            if (enemyVisual != null)
+            {
+                enemyVisual.gameObject.SetActive(visible);
+            }
+        }
+    }
+}
