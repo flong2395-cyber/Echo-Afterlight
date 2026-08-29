@@ -65,6 +65,7 @@ namespace EchoAfterlight.Gameplay
 
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
+        private readonly RaycastHit2D[] lineOfSightHits = new RaycastHit2D[8];
         private Rigidbody2D body;
         private Collider2D bodyCollider;
         private DamageableDummy damageable;
@@ -308,13 +309,15 @@ namespace EchoAfterlight.Gameplay
             }
 
             if (state == EnemyState.Patrol
-                && IsWithinInitialDetectionRange(target.position.x - body.position.x, horizontalDistance))
+                && IsWithinInitialDetectionRange(target.position.x - body.position.x, horizontalDistance)
+                && HasLineOfSightToTarget())
             {
                 StartDetectionReaction();
                 return;
             }
 
-            if (horizontalDistance <= Mathf.Max(stopDistance, attackRange))
+            if ((state == EnemyState.Chase || state == EnemyState.Stop)
+                && horizontalDistance <= Mathf.Max(stopDistance, attackRange))
             {
                 CancelAlertMemory();
                 facingDirection = Mathf.Sign(target.position.x - body.position.x);
@@ -347,10 +350,6 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            if (IsWithinInitialDetectionRange(target.position.x - body.position.x, horizontalDistance))
-            {
-                state = EnemyState.Chase;
-            }
         }
 
         private bool IsWithinInitialDetectionRange(float targetDeltaX, float horizontalDistance)
@@ -359,6 +358,61 @@ namespace EchoAfterlight.Gameplay
                 ? frontDetectionMultiplier
                 : rearDetectionMultiplier;
             return horizontalDistance <= detectionRange * multiplier;
+        }
+
+        private bool HasLineOfSightToTarget()
+        {
+            Bounds bounds = bodyCollider.bounds;
+            float targetDeltaX = target.position.x - bounds.center.x;
+            float direction = Mathf.Sign(targetDeltaX);
+            if (Mathf.Approximately(direction, 0f))
+            {
+                return true;
+            }
+
+            Vector2 origin = new Vector2(
+                bounds.center.x + direction * (bounds.extents.x + 0.01f),
+                bounds.center.y);
+            float distance = Mathf.Abs(target.position.x - origin.x) + 0.5f;
+            int hitCount = Physics2D.Raycast(
+                origin,
+                Vector2.right * direction,
+                CreateWorldFilter(),
+                lineOfSightHits,
+                distance);
+
+            Collider2D nearestCollider = null;
+            float nearestDistance = float.PositiveInfinity;
+            for (int i = 0; i < hitCount; i++)
+            {
+                RaycastHit2D hit = lineOfSightHits[i];
+                if (ShouldIgnoreLineOfSightHit(hit.collider))
+                {
+                    continue;
+                }
+
+                if (hit.distance < nearestDistance)
+                {
+                    nearestDistance = hit.distance;
+                    nearestCollider = hit.collider;
+                }
+            }
+
+            return nearestCollider != null && IsTargetCollider(nearestCollider);
+        }
+
+        private bool ShouldIgnoreLineOfSightHit(Collider2D collider)
+        {
+            if (collider == null
+                || collider == bodyCollider
+                || collider.transform == transform
+                || collider.transform.IsChildOf(transform))
+            {
+                return true;
+            }
+
+            return collider.GetComponentInParent<DamageableDummy>() != null
+                && !IsTargetCollider(collider);
         }
 
         private bool ShouldTurnAround(float direction)
