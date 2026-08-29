@@ -567,6 +567,18 @@ MonoBehaviour:
   energyGainA3: 12
   energyGainUp: 8
   energyGainDown: 8
+  energySlashCost: 25
+  energySlashDamage: 2
+  energySlashRange: 2
+  energySlashHeight: 1.2
+  energySlashActiveTime: 0.15
+  energySlashRecoveryTime: 0.35
+  energySlashCooldown: 0.5
+  energySlashKnockbackMultiplier: 1.5
+  energySlashStaggerDuration: 0.2
+  energySlashVisualLocalPosition: {x: 1.35, y: 0.05}
+  energySlashVisualLocalScale: {x: 2.6, y: 0.35}
+  energySlashColor: {r: 0.15, g: 0.9, b: 1, a: 1}
 --- !u!114 &200008
 MonoBehaviour:
   m_ObjectHideFlags: 0

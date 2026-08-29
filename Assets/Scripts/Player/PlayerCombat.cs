@@ -132,6 +132,20 @@ namespace EchoAfterlight.Player
         [SerializeField] private float energyGainUp = 8f;
         [SerializeField] private float energyGainDown = 8f;
 
+        [Header("Energy Slash")]
+        [SerializeField] private float energySlashCost = 25f;
+        [SerializeField] private int energySlashDamage = 2;
+        [SerializeField] private float energySlashRange = 2f;
+        [SerializeField] private float energySlashHeight = 1.2f;
+        [SerializeField] private float energySlashActiveTime = 0.15f;
+        [SerializeField] private float energySlashRecoveryTime = 0.35f;
+        [SerializeField] private float energySlashCooldown = 0.5f;
+        [SerializeField] private float energySlashKnockbackMultiplier = 1.5f;
+        [SerializeField] private float energySlashStaggerDuration = 0.2f;
+        [SerializeField] private Vector2 energySlashVisualLocalPosition = new Vector2(1.35f, 0.05f);
+        [SerializeField] private Vector2 energySlashVisualLocalScale = new Vector2(2.6f, 0.35f);
+        [SerializeField] private Color energySlashColor = new Color(0.15f, 0.9f, 1f, 1f);
+
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private Collider2D bodyCollider;
@@ -140,24 +154,30 @@ namespace EchoAfterlight.Player
         private SpriteRenderer swordSwingRenderer;
         private InputAction attackAction;
         private InputAction attackDirectionAction;
+        private InputAction energySlashAction;
         private SwordAttackStep currentAttack;
         private AttackDirection currentAttackDirection;
         private AttackDirection bufferedAttackDirection;
         private float nextAttackTime;
+        private float nextEnergySlashTime;
         private float attackEndTime;
         private float swordSwingVisualEndTime;
         private float comboResetAt;
         private float attackBufferExpiresAt;
         private float hitConfirmFlashEndsAt;
         private float currentEnergyGain;
+        private float currentAttackRange;
+        private float currentAttackHeight;
         private float timeScaleBeforeHitStop = 1f;
         private Color swordSwingNormalColor;
+        private Color currentAttackVisualColor;
         private Coroutine hitStopRoutine;
         private int nextComboIndex;
         private bool isAttacking;
         private bool hitConfirmAppliedThisAttack;
         private bool hitStopAppliedThisAttack;
         private bool pogoAppliedThisAttack;
+        private bool currentAttackGeneratesEnergy;
         private bool resetComboWhenAttackEnds;
         private bool hasBufferedAttack;
 
@@ -180,6 +200,10 @@ namespace EchoAfterlight.Player
             attackAction.AddBinding("<Keyboard>/j");
             attackAction.AddBinding("<Gamepad>/buttonWest");
 
+            energySlashAction = new InputAction("Energy Slash", InputActionType.Button);
+            energySlashAction.AddBinding("<Keyboard>/k");
+            energySlashAction.AddBinding("<Gamepad>/buttonNorth");
+
             attackDirectionAction = new InputAction(
                 "Attack Direction",
                 InputActionType.Value,
@@ -196,14 +220,18 @@ namespace EchoAfterlight.Player
         {
             attackDirectionAction.Enable();
             attackAction.Enable();
+            energySlashAction.Enable();
             attackAction.performed += OnAttackPerformed;
+            energySlashAction.performed += OnEnergySlashPerformed;
         }
 
         private void OnDisable()
         {
             attackAction.performed -= OnAttackPerformed;
+            energySlashAction.performed -= OnEnergySlashPerformed;
             attackAction.Disable();
             attackDirectionAction.Disable();
+            energySlashAction.Disable();
 
             if (hitStopRoutine != null)
             {
@@ -256,6 +284,45 @@ namespace EchoAfterlight.Player
 
             ClearAttackBuffer();
             ExecuteRequestedAttack(requestedDirection);
+        }
+
+        private void OnEnergySlashPerformed(InputAction.CallbackContext context)
+        {
+            if (Time.time < nextAttackTime || Time.time < nextEnergySlashTime)
+            {
+                return;
+            }
+
+            if (!playerEnergy.TrySpendEnergy(energySlashCost))
+            {
+                return;
+            }
+
+            ClearAttackBuffer();
+            nextEnergySlashTime = Time.time + energySlashCooldown;
+            SwordAttackStep energySlash = new SwordAttackStep
+            {
+                damage = energySlashDamage,
+                activeTime = energySlashActiveTime,
+                recoveryTime = energySlashRecoveryTime,
+                knockbackMultiplier = energySlashKnockbackMultiplier,
+                hitStopDuration = 0f,
+                staggerDuration = energySlashStaggerDuration,
+                cameraShakeIntensity = 0f,
+                cameraShakeDuration = 0f,
+                visualLocalPosition = energySlashVisualLocalPosition,
+                visualLocalScale = energySlashVisualLocalScale,
+                visualRotationDegrees = 0f
+            };
+            BeginAttack(
+                energySlash,
+                AttackDirection.Horizontal,
+                0f,
+                energySlashRange,
+                energySlashHeight,
+                false,
+                false,
+                energySlashColor);
         }
 
         private AttackDirection ReadRequestedAttackDirection()
@@ -336,7 +403,12 @@ namespace EchoAfterlight.Player
             BeginAttack(
                 attack,
                 AttackDirection.Horizontal,
-                GetHorizontalAttackEnergyGain());
+                GetHorizontalAttackEnergyGain(),
+                attackRange,
+                attackHeight,
+                true,
+                true,
+                swordSwingNormalColor);
             comboResetAt = Time.time + comboResetTime;
             resetComboWhenAttackEnds = nextComboIndex == 2;
             nextComboIndex++;
@@ -348,25 +420,45 @@ namespace EchoAfterlight.Player
             float energyGain = direction == AttackDirection.Up
                 ? energyGainUp
                 : energyGainDown;
-            BeginAttack(attack, direction, energyGain);
+            BeginAttack(
+                attack,
+                direction,
+                energyGain,
+                attackRange,
+                attackHeight,
+                true,
+                true,
+                swordSwingNormalColor);
         }
 
         private void BeginAttack(
             SwordAttackStep attack,
             AttackDirection direction,
-            float energyGain)
+            float energyGain,
+            float range,
+            float height,
+            bool generatesEnergy,
+            bool emitsNoise,
+            Color visualColor)
         {
             isAttacking = true;
             currentAttack = attack;
             currentAttackDirection = direction;
             currentEnergyGain = energyGain;
+            currentAttackRange = range;
+            currentAttackHeight = height;
+            currentAttackGeneratesEnergy = generatesEnergy;
+            currentAttackVisualColor = visualColor;
             attackEndTime = Time.time + attack.activeTime;
             nextAttackTime = Time.time + attack.recoveryTime;
             hitTargets.Clear();
             hitConfirmAppliedThisAttack = false;
             hitStopAppliedThisAttack = false;
             pogoAppliedThisAttack = false;
-            NoiseEmitter.Emit(transform.position, attackNoiseRadius, NoisePriority.Attack);
+            if (emitsNoise)
+            {
+                NoiseEmitter.Emit(transform.position, attackNoiseRadius, NoisePriority.Attack);
+            }
             ShowSwordSwingVisual(attack);
             HitDamageablesInRange();
         }
@@ -374,8 +466,8 @@ namespace EchoAfterlight.Player
         private void HitDamageablesInRange()
         {
             Collider2D[] hits = Physics2D.OverlapBoxAll(
-                GetAttackCenter(currentAttackDirection),
-                GetAttackSize(currentAttackDirection),
+                GetAttackCenter(currentAttackDirection, currentAttackRange),
+                GetAttackSize(currentAttackDirection, currentAttackRange, currentAttackHeight),
                 0f,
                 damageLayerMask);
             bool hitAnyNewTarget = false;
@@ -397,7 +489,7 @@ namespace EchoAfterlight.Player
                         currentAttack.staggerDuration,
                         transform));
                     hitAnyNewTarget = true;
-                    if (damageApplied)
+                    if (damageApplied && currentAttackGeneratesEnergy)
                     {
                         playerEnergy.RestoreEnergy(currentEnergyGain);
                     }
@@ -464,7 +556,7 @@ namespace EchoAfterlight.Player
                 && swordSwingVisual != null
                 && swordSwingVisual.gameObject.activeSelf)
             {
-                swordSwingRenderer.color = swordSwingNormalColor;
+                swordSwingRenderer.color = currentAttackVisualColor;
             }
         }
 
@@ -481,27 +573,30 @@ namespace EchoAfterlight.Player
             playerController.ApplyPogoBounce(pogoVelocity);
         }
 
-        private Vector2 GetAttackCenter(AttackDirection direction)
+        private Vector2 GetAttackCenter(AttackDirection direction, float range)
         {
             Bounds bounds = bodyCollider.bounds;
 
             if (direction == AttackDirection.Up || direction == AttackDirection.Down)
             {
                 float verticalDirection = direction == AttackDirection.Up ? 1f : -1f;
-                float yOffset = verticalDirection * (bounds.extents.y + attackRange * 0.5f);
+                float yOffset = verticalDirection * (bounds.extents.y + range * 0.5f);
                 return new Vector2(bounds.center.x, bounds.center.y + yOffset);
             }
 
             float facingDirection = Mathf.Sign(playerController.FacingDirection);
-            float xOffset = facingDirection * (bounds.extents.x + attackRange * 0.5f);
+            float xOffset = facingDirection * (bounds.extents.x + range * 0.5f);
             return new Vector2(bounds.center.x + xOffset, bounds.center.y);
         }
 
-        private Vector2 GetAttackSize(AttackDirection direction)
+        private static Vector2 GetAttackSize(
+            AttackDirection direction,
+            float range,
+            float height)
         {
             return direction == AttackDirection.Horizontal
-                ? new Vector2(attackRange, attackHeight)
-                : new Vector2(attackHeight, attackRange);
+                ? new Vector2(range, height)
+                : new Vector2(height, range);
         }
 
         private Vector2 GetAttackDirection()
@@ -608,6 +703,11 @@ namespace EchoAfterlight.Player
                 0f,
                 attack.visualRotationDegrees * facingDirection);
             RestoreSwordSwingColor();
+            if (swordSwingRenderer != null)
+            {
+                swordSwingRenderer.color = currentAttackVisualColor;
+            }
+
             swordSwingVisualEndTime = Time.time + attack.activeTime;
             swordSwingVisual.gameObject.SetActive(true);
         }
@@ -659,13 +759,13 @@ namespace EchoAfterlight.Player
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireCube(
                 new Vector3(bounds.center.x + xOffset, bounds.center.y, transform.position.z),
-                GetAttackSize(AttackDirection.Horizontal));
+                GetAttackSize(AttackDirection.Horizontal, attackRange, attackHeight));
             Gizmos.DrawWireCube(
                 new Vector3(bounds.center.x, bounds.center.y + yOffset, transform.position.z),
-                GetAttackSize(AttackDirection.Up));
+                GetAttackSize(AttackDirection.Up, attackRange, attackHeight));
             Gizmos.DrawWireCube(
                 new Vector3(bounds.center.x, bounds.center.y - yOffset, transform.position.z),
-                GetAttackSize(AttackDirection.Down));
+                GetAttackSize(AttackDirection.Down, attackRange, attackHeight));
         }
     }
 }

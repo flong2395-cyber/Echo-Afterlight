@@ -14,12 +14,15 @@ namespace EchoAfterlight.UI
         [SerializeField] private Color energyColor = new Color(0.2f, 0.85f, 1f, 1f);
 
         private Image energyFill;
+        private bool isSubscribed;
 
         private void OnEnable()
         {
-            if (playerEnergy != null)
+            SubscribeToEnergy();
+
+            if (energyFill != null && playerEnergy != null)
             {
-                playerEnergy.EnergyChanged += Refresh;
+                Refresh(playerEnergy.CurrentEnergy, playerEnergy.MaxEnergy);
             }
         }
 
@@ -37,10 +40,13 @@ namespace EchoAfterlight.UI
 
         private void OnDisable()
         {
-            if (playerEnergy != null)
+            if (!isSubscribed || playerEnergy == null)
             {
-                playerEnergy.EnergyChanged -= Refresh;
+                return;
             }
+
+            playerEnergy.EnergyChanged -= Refresh;
+            isSubscribed = false;
         }
 
         private void CreateBar()
@@ -81,6 +87,8 @@ namespace EchoAfterlight.UI
             energyFill.fillOrigin = 0;
             energyFill.color = energyColor;
             energyFill.raycastTarget = false;
+            fillTransform.pivot = new Vector2(0f, 0.5f);
+            fillTransform.localScale = Vector3.one;
         }
 
         private void Refresh(float currentEnergy, float maxEnergy)
@@ -90,9 +98,25 @@ namespace EchoAfterlight.UI
                 return;
             }
 
-            energyFill.fillAmount = maxEnergy > 0f
+            float normalizedEnergy = maxEnergy > 0f
                 ? Mathf.Clamp01(currentEnergy / maxEnergy)
                 : 0f;
+            energyFill.fillAmount = normalizedEnergy;
+            energyFill.rectTransform.localScale = new Vector3(
+                normalizedEnergy,
+                1f,
+                1f);
+        }
+
+        private void SubscribeToEnergy()
+        {
+            if (isSubscribed || playerEnergy == null)
+            {
+                return;
+            }
+
+            playerEnergy.EnergyChanged += Refresh;
+            isSubscribed = true;
         }
     }
 }
