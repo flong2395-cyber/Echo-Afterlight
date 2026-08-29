@@ -1,4 +1,5 @@
 using System;
+using EchoAfterlight.Core;
 using UnityEngine;
 
 namespace EchoAfterlight.Gameplay
@@ -15,6 +16,7 @@ namespace EchoAfterlight.Gameplay
         private int currentHealth;
         private Rigidbody2D body;
         private SpriteRenderer spriteRenderer;
+        private IDashState dashState;
         private Color defaultColor;
         private float invulnerableUntil;
         private bool isDead;
@@ -30,6 +32,15 @@ namespace EchoAfterlight.Gameplay
             currentHealth = maxHealth;
             body = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+            foreach (MonoBehaviour component in GetComponents<MonoBehaviour>())
+            {
+                if (component is IDashState state)
+                {
+                    dashState = state;
+                    break;
+                }
+            }
 
             if (spriteRenderer != null)
             {
@@ -47,7 +58,7 @@ namespace EchoAfterlight.Gameplay
 
         public void TakeDamage(int damage, Vector2 hitDirection)
         {
-            if (damage <= 0 || isDead || Time.time < invulnerableUntil)
+            if (damage <= 0 || isDead || dashState?.IsDashing == true || Time.time < invulnerableUntil)
             {
                 return;
             }

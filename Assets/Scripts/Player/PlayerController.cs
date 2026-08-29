@@ -1,3 +1,4 @@
+using EchoAfterlight.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,7 +6,7 @@ namespace EchoAfterlight.Player
 {
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Collider2D))]
-    public sealed class PlayerController : MonoBehaviour
+    public sealed class PlayerController : MonoBehaviour, IDashState
     {
         [Header("Movement")]
         [SerializeField] private float maxMoveSpeed = 7f;
@@ -25,6 +26,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private float dashSpeed = 16f;
         [SerializeField] private float dashDuration = 0.15f;
         [SerializeField] private float dashCooldown = 0.35f;
+        [SerializeField] private Transform dashFeedbackVisual;
 
         [Header("Wall")]
         [SerializeField] private float wallSlideSpeed = 2.5f;
@@ -38,6 +40,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private LayerMask groundLayerMask = ~0;
 
         public float FacingDirection => lastHorizontalDirection;
+        public bool IsDashing => isDashing;
 
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] wallHits = new RaycastHit2D[4];
@@ -64,6 +67,7 @@ namespace EchoAfterlight.Player
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<Collider2D>();
             defaultGravityScale = body.gravityScale;
+            SetDashFeedbackVisible(false);
 
             moveAction = new InputAction("Move", InputActionType.Value, expectedControlType: "Vector2");
             moveAction.AddCompositeBinding("2DVector")
@@ -101,6 +105,9 @@ namespace EchoAfterlight.Player
             dashAction.Disable();
             jumpAction.Disable();
             moveAction.Disable();
+            isDashing = false;
+            dashRequested = false;
+            SetDashFeedbackVisible(false);
 
             if (body != null)
             {
@@ -219,6 +226,7 @@ namespace EchoAfterlight.Player
             nextDashTime = Time.time + dashCooldown;
             isDashing = true;
             jumpCutRequested = false;
+            SetDashFeedbackVisible(true);
             ApplyDashVelocity();
         }
 
@@ -243,6 +251,15 @@ namespace EchoAfterlight.Player
         {
             isDashing = false;
             body.gravityScale = defaultGravityScale;
+            SetDashFeedbackVisible(false);
+        }
+
+        private void SetDashFeedbackVisible(bool visible)
+        {
+            if (dashFeedbackVisual != null)
+            {
+                dashFeedbackVisual.gameObject.SetActive(visible);
+            }
         }
 
         private int GetWallDirection()
