@@ -6,7 +6,7 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class DamageableDummy : MonoBehaviour, IDamageable
     {
-        [SerializeField] private int maxHealth = 3;
+        [SerializeField] private int maxHealth = 5;
         [SerializeField] private float hitFlashSeconds = 0.08f;
         [SerializeField] private Color hitColor = Color.red;
         [SerializeField] private float knockbackDistance = 0.5f;
