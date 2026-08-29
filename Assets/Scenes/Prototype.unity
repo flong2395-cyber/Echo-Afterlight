@@ -469,6 +469,8 @@ MonoBehaviour:
   wallJumpControlLockTime: 0.15
   wallCheckDistance: 0.08
   groundCheckDistance: 0.08
+  hardLandingMinFallSpeed: 8
+  hardLandingNoiseRadius: 6
   groundLayerMask:
     serializedVersion: 2
   m_Bits: 4294967295

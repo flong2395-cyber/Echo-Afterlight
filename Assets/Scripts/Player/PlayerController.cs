@@ -40,6 +40,10 @@ namespace EchoAfterlight.Player
         [SerializeField] private float groundCheckDistance = 0.08f;
         [SerializeField] private LayerMask groundLayerMask = ~0;
 
+        [Header("Hard Landing")]
+        [SerializeField] private float hardLandingMinFallSpeed = 8f;
+        [SerializeField] private float hardLandingNoiseRadius = 6f;
+
         public float FacingDirection => lastHorizontalDirection;
         public bool IsDashing => isDashing;
 
@@ -63,6 +67,9 @@ namespace EchoAfterlight.Player
         private bool jumpCutRequested;
         private bool dashRequested;
         private bool isDashing;
+        private bool wasGrounded;
+        private bool hasPendingHardLandingVelocity;
+        private float lastAirborneVerticalVelocity;
 
         private void Awake()
         {
@@ -120,6 +127,31 @@ namespace EchoAfterlight.Player
         private void FixedUpdate()
         {
             bool grounded = IsGrounded();
+            if (!grounded)
+            {
+                if (body.linearVelocity.y < 0f)
+                {
+                    lastAirborneVerticalVelocity = body.linearVelocity.y;
+                    hasPendingHardLandingVelocity = true;
+                }
+                else
+                {
+                    hasPendingHardLandingVelocity = false;
+                }
+            }
+            else
+            {
+                if (!wasGrounded
+                    && hasPendingHardLandingVelocity
+                    && lastAirborneVerticalVelocity <= -hardLandingMinFallSpeed)
+                {
+                    NoiseEmitter.Emit(transform.position, hardLandingNoiseRadius);
+                }
+
+                hasPendingHardLandingVelocity = false;
+            }
+
+            wasGrounded = grounded;
             if (grounded)
             {
                 lastGroundedTime = Time.time;
