@@ -23,6 +23,7 @@ namespace EchoAfterlight.Gameplay
         public int MaxHealth => maxHealth;
         public bool IsDead => isDead;
         public event Action<int, int> HealthChanged;
+        public event Action Died;
 
         private void Awake()
         {
@@ -63,6 +64,20 @@ namespace EchoAfterlight.Gameplay
             }
         }
 
+        public void RestoreFullHealth()
+        {
+            currentHealth = maxHealth;
+            isDead = false;
+            invulnerableUntil = float.NegativeInfinity;
+
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = defaultColor;
+            }
+
+            HealthChanged?.Invoke(currentHealth, maxHealth);
+        }
+
         private void FlashDamage()
         {
             if (spriteRenderer != null)
@@ -95,6 +110,8 @@ namespace EchoAfterlight.Gameplay
                     component.enabled = false;
                 }
             }
+
+            Died?.Invoke();
         }
     }
 }
