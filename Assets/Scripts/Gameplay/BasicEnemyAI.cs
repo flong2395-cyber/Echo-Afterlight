@@ -30,6 +30,10 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float detectionReactionTime = 0.18f;
         [SerializeField] private float alertMemoryTime = 0.75f;
 
+        [Header("Vision")]
+        [SerializeField] private float frontDetectionMultiplier = 1f;
+        [SerializeField] private float rearDetectionMultiplier = 0.55f;
+
         [Header("Checks")]
         [SerializeField] private float wallCheckDistance = 0.05f;
         [SerializeField] private float edgeLookAhead = 0.15f;
@@ -303,7 +307,8 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            if (state == EnemyState.Patrol && horizontalDistance <= detectionRange)
+            if (state == EnemyState.Patrol
+                && IsWithinInitialDetectionRange(target.position.x - body.position.x, horizontalDistance))
             {
                 StartDetectionReaction();
                 return;
@@ -342,10 +347,18 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            if (horizontalDistance <= detectionRange)
+            if (IsWithinInitialDetectionRange(target.position.x - body.position.x, horizontalDistance))
             {
                 state = EnemyState.Chase;
             }
+        }
+
+        private bool IsWithinInitialDetectionRange(float targetDeltaX, float horizontalDistance)
+        {
+            float multiplier = targetDeltaX * facingDirection >= 0f
+                ? frontDetectionMultiplier
+                : rearDetectionMultiplier;
+            return horizontalDistance <= detectionRange * multiplier;
         }
 
         private bool ShouldTurnAround(float direction)

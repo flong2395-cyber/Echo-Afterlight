@@ -20,6 +20,10 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float detectionReactionTime = 0.22f;
         [SerializeField] private float alertMemoryTime = 0.75f;
 
+        [Header("Vision")]
+        [SerializeField] private float frontDetectionMultiplier = 1f;
+        [SerializeField] private float rearDetectionMultiplier = 0.55f;
+
         [Header("Checks")]
         [SerializeField] private float wallCheckDistance = 0.05f;
         [SerializeField] private float edgeLookAhead = 0.15f;
@@ -124,6 +128,16 @@ namespace EchoAfterlight.Gameplay
             float targetDeltaX = target.position.x - body.position.x;
             float horizontalDistance = Mathf.Abs(targetDeltaX);
 
+            if (!isAlerted
+                && !isReactingToDetection
+                && !IsWithinInitialDetectionRange(targetDeltaX, horizontalDistance))
+            {
+                ClearAlertState();
+                CancelTurnDelay();
+                CancelTelegraph();
+                return;
+            }
+
             if (horizontalDistance > detectionRange)
             {
                 if (!isAlerted)
@@ -212,6 +226,14 @@ namespace EchoAfterlight.Gameplay
             }
 
             return 0f;
+        }
+
+        private bool IsWithinInitialDetectionRange(float targetDeltaX, float horizontalDistance)
+        {
+            float multiplier = targetDeltaX * facingDirection >= 0f
+                ? frontDetectionMultiplier
+                : rearDetectionMultiplier;
+            return horizontalDistance <= detectionRange * multiplier;
         }
 
         private void StartTelegraph()
