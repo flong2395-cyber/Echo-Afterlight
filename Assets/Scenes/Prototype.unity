@@ -475,15 +475,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b5d1ca8ace54e38b66b199b13ab6732, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  attackDamage: 1
-  attackCooldown: 0.3
-  attackActiveTime: 0.1
   attackRange: 1.25
   attackHeight: 1
   damageLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  hitStopDuration: 0.04
+  comboResetTime: 0.55
+  attack1:
+    damage: 1
+    activeTime: 0.08
+    recoveryTime: 0.2
+    knockbackMultiplier: 0.8
+    hitStopDuration: 0.025
+  attack2:
+    damage: 1
+    activeTime: 0.09
+    recoveryTime: 0.22
+    knockbackMultiplier: 1
+    hitStopDuration: 0.03
+  attack3:
+    damage: 1
+    activeTime: 0.12
+    recoveryTime: 0.3
+    knockbackMultiplier: 1.4
+    hitStopDuration: 0.05
 --- !u!33 &200005
 MeshFilter:
   m_ObjectHideFlags: 0

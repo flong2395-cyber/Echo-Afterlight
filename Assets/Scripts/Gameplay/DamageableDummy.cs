@@ -77,7 +77,7 @@ namespace EchoAfterlight.Gameplay
 
             currentHealth = Mathf.Max(0, currentHealth - damageInfo.Damage);
             FlashHit();
-            ApplyKnockback(damageInfo.HitDirection);
+            ApplyKnockback(damageInfo.HitDirection, damageInfo.KnockbackMultiplier);
 
             if (currentHealth == 0)
             {
@@ -96,7 +96,7 @@ namespace EchoAfterlight.Gameplay
             flashEndTime = Time.time + hitFlashSeconds;
         }
 
-        private void ApplyKnockback(Vector2 hitDirection)
+        private void ApplyKnockback(Vector2 hitDirection, float knockbackMultiplier)
         {
             if (body == null)
             {
@@ -109,9 +109,11 @@ namespace EchoAfterlight.Gameplay
                 horizontalDirection = 1f;
             }
 
+            knockbackMultiplier = Mathf.Max(0f, knockbackMultiplier);
             float baseY = isKnockingBack ? knockbackStartPosition.y : body.position.y;
             knockbackStartPosition = new Vector2(body.position.x, baseY);
-            knockbackTargetPosition = knockbackStartPosition + Vector2.right * (horizontalDirection * knockbackDistance);
+            knockbackTargetPosition = knockbackStartPosition
+                + Vector2.right * (horizontalDirection * knockbackDistance * knockbackMultiplier);
             knockbackElapsedTime = 0f;
             isKnockingBack = knockbackDuration > 0f && knockbackDistance > 0f;
         }

@@ -9,25 +9,62 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(PlayerController))]
     public sealed class PlayerCombat : MonoBehaviour
     {
+        [System.Serializable]
+        private struct SwordAttackStep
+        {
+            public int damage;
+            public float activeTime;
+            public float recoveryTime;
+            public float knockbackMultiplier;
+            public float hitStopDuration;
+        }
+
         [Header("Attack")]
-        [SerializeField] private int attackDamage = 1;
-        [SerializeField] private float attackCooldown = 0.3f;
-        [SerializeField] private float attackActiveTime = 0.1f;
         [SerializeField] private float attackRange = 1.25f;
         [SerializeField] private float attackHeight = 1f;
         [SerializeField] private LayerMask damageLayerMask = ~0;
-        [SerializeField] private float hitStopDuration = 0.04f;
+
+        [Header("Combo")]
+        [SerializeField] private float comboResetTime = 0.55f;
+        [SerializeField] private SwordAttackStep attack1 = new SwordAttackStep
+        {
+            damage = 1,
+            activeTime = 0.08f,
+            recoveryTime = 0.2f,
+            knockbackMultiplier = 0.8f,
+            hitStopDuration = 0.025f
+        };
+        [SerializeField] private SwordAttackStep attack2 = new SwordAttackStep
+        {
+            damage = 1,
+            activeTime = 0.09f,
+            recoveryTime = 0.22f,
+            knockbackMultiplier = 1f,
+            hitStopDuration = 0.03f
+        };
+        [SerializeField] private SwordAttackStep attack3 = new SwordAttackStep
+        {
+            damage = 1,
+            activeTime = 0.12f,
+            recoveryTime = 0.3f,
+            knockbackMultiplier = 1.4f,
+            hitStopDuration = 0.05f
+        };
 
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         private Collider2D bodyCollider;
         private PlayerController playerController;
         private InputAction attackAction;
+        private SwordAttackStep currentAttack;
         private float nextAttackTime;
         private float attackEndTime;
+        private float comboResetAt;
         private float timeScaleBeforeHitStop = 1f;
         private Coroutine hitStopRoutine;
+        private int nextComboIndex;
         private bool isAttacking;
         private bool hitStopAppliedThisAttack;
+        private bool resetComboWhenAttackEnds;
 
         private void Awake()
         {
@@ -56,10 +93,14 @@ namespace EchoAfterlight.Player
                 Time.timeScale = timeScaleBeforeHitStop;
                 hitStopRoutine = null;
             }
+
+            ResetCombo();
         }
 
         private void Update()
         {
+            ResetComboIfExpired();
+
             if (!isAttacking)
             {
                 return;
@@ -68,6 +109,11 @@ namespace EchoAfterlight.Player
             if (Time.time >= attackEndTime)
             {
                 isAttacking = false;
+                if (resetComboWhenAttackEnds)
+                {
+                    ResetCombo();
+                }
+
                 return;
             }
 
@@ -81,9 +127,15 @@ namespace EchoAfterlight.Player
                 return;
             }
 
+            ResetComboIfExpired();
+            SwordAttackStep attack = GetNextAttack();
             isAttacking = true;
-            attackEndTime = Time.time + attackActiveTime;
-            nextAttackTime = Time.time + attackCooldown;
+            currentAttack = attack;
+            attackEndTime = Time.time + attack.activeTime;
+            nextAttackTime = Time.time + attack.recoveryTime;
+            comboResetAt = Time.time + comboResetTime;
+            resetComboWhenAttackEnds = nextComboIndex == 2;
+            nextComboIndex++;
             hitTargets.Clear();
             hitStopAppliedThisAttack = false;
             HitDamageablesInRange();
@@ -104,7 +156,10 @@ namespace EchoAfterlight.Player
                 IDamageable damageable = hit.GetComponentInParent<IDamageable>();
                 if (damageable != null && hitTargets.Add(damageable))
                 {
-                    damageable.TakeDamage(new DamageInfo(attackDamage, GetAttackDirection()));
+                    damageable.TakeDamage(new DamageInfo(
+                        currentAttack.damage,
+                        GetAttackDirection(),
+                        currentAttack.knockbackMultiplier));
                     hitAnyNewTarget = true;
                 }
             }
@@ -136,7 +191,7 @@ namespace EchoAfterlight.Player
 
         private void StartHitStop()
         {
-            if (hitStopDuration <= 0f || hitStopRoutine != null)
+            if (currentAttack.hitStopDuration <= 0f || hitStopRoutine != null)
             {
                 return;
             }
@@ -148,9 +203,34 @@ namespace EchoAfterlight.Player
         {
             timeScaleBeforeHitStop = Time.timeScale;
             Time.timeScale = 0f;
-            yield return new WaitForSecondsRealtime(hitStopDuration);
+            yield return new WaitForSecondsRealtime(currentAttack.hitStopDuration);
             Time.timeScale = timeScaleBeforeHitStop;
             hitStopRoutine = null;
+        }
+
+        private SwordAttackStep GetNextAttack()
+        {
+            if (nextComboIndex == 1)
+            {
+                return attack2;
+            }
+
+            return nextComboIndex == 2 ? attack3 : attack1;
+        }
+
+        private void ResetComboIfExpired()
+        {
+            if (nextComboIndex > 0 && Time.time >= comboResetAt)
+            {
+                ResetCombo();
+            }
+        }
+
+        private void ResetCombo()
+        {
+            nextComboIndex = 0;
+            comboResetAt = 0f;
+            resetComboWhenAttackEnds = false;
         }
 
         private void OnDrawGizmosSelected()
