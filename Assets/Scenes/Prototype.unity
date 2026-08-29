@@ -338,6 +338,7 @@ GameObject:
   - component: {fileID: 200008}
   - component: {fileID: 200009}
   - component: {fileID: 200010}
+  - component: {fileID: 200011}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -666,6 +667,37 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   maxEnergy: 100
+--- !u!114 &200011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b23a9b92333468e938f7ae9454233f8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  abilities:
+  - id: 0
+    level: 1
+  - id: 1
+    level: 1
+  - id: 2
+    level: 1
+  - id: 3
+    level: 0
+  - id: 4
+    level: 0
+  - id: 5
+    level: 0
+  - id: 6
+    level: 0
+  - id: 7
+    level: 0
+  - id: 8
+    level: 0
 --- !u!33 &200005
 MeshFilter:
   m_ObjectHideFlags: 0

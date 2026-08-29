@@ -10,6 +10,7 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(PlayerEnergy))]
+    [RequireComponent(typeof(PlayerAbilitySystem))]
     public sealed class PlayerCombat : MonoBehaviour
     {
         private enum AttackDirection
@@ -209,6 +210,7 @@ namespace EchoAfterlight.Player
         private PlayerController playerController;
         private PlayerHealth playerHealth;
         private PlayerEnergy playerEnergy;
+        private PlayerAbilitySystem playerAbilitySystem;
         private SpriteRenderer swordSwingRenderer;
         private SpriteRenderer chargedEnergyBeamRenderer;
         private SpriteRenderer chargedEnergySlashRenderer;
@@ -261,6 +263,7 @@ namespace EchoAfterlight.Player
             playerController = GetComponent<PlayerController>();
             playerHealth = GetComponent<PlayerHealth>();
             playerEnergy = GetComponent<PlayerEnergy>();
+            playerAbilitySystem = GetComponent<PlayerAbilitySystem>();
 
             if (swordSwingVisual != null)
             {
@@ -426,13 +429,20 @@ namespace EchoAfterlight.Player
                 return;
             }
 
+            if (!playerAbilitySystem.IsUnlocked(PlayerAbilityId.EnergySlash))
+            {
+                return;
+            }
+
             hasPendingEnergySlash = true;
             pendingEnergySlashExpiresAt = Time.unscaledTime + chargedEnergySlashInputWindow;
         }
 
         private void TryStartEnergySlash()
         {
-            if (Time.time < nextAttackTime || Time.time < nextEnergySlashTime)
+            if (!playerAbilitySystem.IsUnlocked(PlayerAbilityId.EnergySlash)
+                || Time.time < nextAttackTime
+                || Time.time < nextEnergySlashTime)
             {
                 return;
             }
@@ -485,6 +495,7 @@ namespace EchoAfterlight.Player
                 || chargedEnergySlashState != ChargedEnergySlashState.None
                 || isAttacking
                 || playerController.IsDashing
+                || !playerAbilitySystem.IsUnlocked(PlayerAbilityId.ChargedEnergyBeam)
                 || Time.time < nextAttackTime
                 || Time.time < nextChargedEnergyBeamTime)
             {
@@ -501,6 +512,7 @@ namespace EchoAfterlight.Player
                 || chargedEnergySlashState != ChargedEnergySlashState.None
                 || isAttacking
                 || playerController.IsDashing
+                || !playerAbilitySystem.IsUnlocked(PlayerAbilityId.ChargedEnergyBeam)
                 || Time.time < nextAttackTime
                 || Time.time < nextChargedEnergyBeamTime
                 || !playerEnergy.HasEnergy(chargedEnergyBeamCost))
@@ -569,6 +581,7 @@ namespace EchoAfterlight.Player
                 || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || isAttacking
                 || playerController.IsDashing
+                || !playerAbilitySystem.IsUnlocked(PlayerAbilityId.ChargedEnergySlash)
                 || Time.time < nextAttackTime
                 || Time.time < nextChargedEnergySlashTime
                 || !playerEnergy.HasEnergy(chargedEnergySlashCost))
