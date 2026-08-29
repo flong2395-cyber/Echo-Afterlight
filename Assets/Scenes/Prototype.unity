@@ -750,6 +750,7 @@ GameObject:
   - component: {fileID: 730002}
   - component: {fileID: 730003}
   - component: {fileID: 730005}
+  - component: {fileID: 730006}
   m_Layer: 0
   m_Name: Ranged Enemy
   m_TagString: Untagged
@@ -869,6 +870,19 @@ MonoBehaviour:
   enemyVisual: {fileID: 731001}
   deathDelay: 0.35
   respawnDelay: 2
+--- !u!114 &730006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa24cc57c29483bbcad21fdf6fbf9a8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  contactDamage: 1
 --- !u!1 &731000
 GameObject:
   m_ObjectHideFlags: 0
@@ -1565,6 +1579,7 @@ GameObject:
   - component: {fileID: 630002}
   - component: {fileID: 630003}
   - component: {fileID: 630005}
+  - component: {fileID: 630006}
   m_Layer: 0
   m_Name: Basic Enemy
   m_TagString: Untagged
@@ -1697,6 +1712,19 @@ MonoBehaviour:
   enemyVisual: {fileID: 640001}
   deathDelay: 0.35
   respawnDelay: 2
+--- !u!114 &630006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa24cc57c29483bbcad21fdf6fbf9a8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  contactDamage: 1
 --- !u!1 &640000
 GameObject:
   m_ObjectHideFlags: 0

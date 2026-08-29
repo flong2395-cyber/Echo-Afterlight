@@ -30,6 +30,7 @@ namespace EchoAfterlight.Gameplay
 
         public bool IsInKnockback => isKnockingBack;
         public bool IsStaggered => Time.time < staggerEndTime;
+        public bool IsDead => currentHealth <= 0;
         public event Action Died;
 
         private void Awake()
