@@ -84,6 +84,8 @@ namespace EchoAfterlight.Gameplay
         private float detectionReactionEndsAt = float.NegativeInfinity;
         private float alertMemoryEndsAt = float.NegativeInfinity;
         private float searchPauseEndsAt = float.NegativeInfinity;
+        private float searchPauseStartedAt = float.NegativeInfinity;
+        private float searchInitialFacingDirection = 1f;
         private bool hasCurrentLineOfSight;
         private float nextAttackTime;
         private float telegraphEndTime;
@@ -220,6 +222,7 @@ namespace EchoAfterlight.Gameplay
 
             if (isSearchingLastKnownPosition)
             {
+                UpdateSearchLookAround();
                 if (Time.unscaledTime < searchPauseEndsAt)
                 {
                     return;
@@ -694,14 +697,27 @@ namespace EchoAfterlight.Gameplay
 
             CancelTurnDelay();
             CancelAttack();
+            searchPauseStartedAt = Time.unscaledTime;
+            searchInitialFacingDirection = Mathf.Abs(lastMoveDirection) > 0.5f
+                ? Mathf.Sign(lastMoveDirection)
+                : Mathf.Sign(facingDirection);
             searchPauseEndsAt = Time.unscaledTime + searchPauseTime;
             isSearchingLastKnownPosition = true;
+        }
+
+        private void UpdateSearchLookAround()
+        {
+            float elapsed = Time.unscaledTime - searchPauseStartedAt;
+            facingDirection = elapsed < searchPauseTime * 0.5f
+                ? searchInitialFacingDirection
+                : -searchInitialFacingDirection;
         }
 
         private void CancelSearchPause()
         {
             isSearchingLastKnownPosition = false;
             searchPauseEndsAt = float.NegativeInfinity;
+            searchPauseStartedAt = float.NegativeInfinity;
         }
 
         private void FinishSearchPause()
