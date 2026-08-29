@@ -8,7 +8,7 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(DamageableDummy))]
     public sealed class BasicEnemyAI : MonoBehaviour
     {
-        private const float LastKnownPositionArrivalDistance = 0.1f;
+        private const float LastKnownPositionArrivalDistance = 0.2f;
 
         private enum EnemyState
         {
@@ -251,8 +251,11 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            float movementTargetX = !hasCurrentLineOfSight && hasLastKnownPlayerPosition
+                ? lastKnownPlayerPosition.x
+                : GetTargetReferencePosition().x;
             float direction = state == EnemyState.Chase
-                ? Mathf.Sign(GetTargetReferencePosition().x - body.position.x)
+                ? Mathf.Sign(movementTargetX - body.position.x)
                 : patrolDirection;
 
             if (Mathf.Approximately(direction, 0f))
@@ -380,6 +383,25 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (!hasLineOfSight && hasLastKnownPlayerPosition)
+            {
+                if (!isRememberingAlert)
+                {
+                    StartAlertMemory();
+                }
+
+                float searchDistance = Mathf.Abs(lastKnownPlayerPosition.x - body.position.x);
+                if (searchDistance <= LastKnownPositionArrivalDistance)
+                {
+                    StartSearchPause();
+                    state = EnemyState.Stop;
+                    return;
+                }
+
+                state = EnemyState.Chase;
+                return;
+            }
+
             if (state == EnemyState.Chase || state == EnemyState.Stop)
             {
                 bool shouldRememberTarget = !hasLineOfSight || horizontalDistance > loseTargetRange;
@@ -390,7 +412,8 @@ namespace EchoAfterlight.Gameplay
                         StartAlertMemory();
                     }
 
-                    if (Time.unscaledTime >= alertMemoryEndsAt)
+                    if (Time.unscaledTime >= alertMemoryEndsAt
+                        && (hasLineOfSight || !hasLastKnownPlayerPosition))
                     {
                         CancelAlertMemory();
                         CancelSearchPause();
@@ -406,14 +429,6 @@ namespace EchoAfterlight.Gameplay
 
                 Vector2 targetPosition = GetTargetReferencePosition();
                 float targetDistance = Mathf.Abs(targetPosition.x - body.position.x);
-                if (!hasLineOfSight && hasLastKnownPlayerPosition
-                    && targetDistance <= LastKnownPositionArrivalDistance)
-                {
-                    StartSearchPause();
-                    state = EnemyState.Stop;
-                    return;
-                }
-
                 if (targetDistance <= Mathf.Max(stopDistance, attackRange))
                 {
                     facingDirection = Mathf.Sign(targetPosition.x - body.position.x);

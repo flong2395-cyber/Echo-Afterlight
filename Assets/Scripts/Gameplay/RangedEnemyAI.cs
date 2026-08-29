@@ -8,7 +8,7 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(DamageableDummy))]
     public sealed class RangedEnemyAI : MonoBehaviour
     {
-        private const float LastKnownPositionArrivalDistance = 0.1f;
+        private const float LastKnownPositionArrivalDistance = 0.2f;
 
         [Header("Target")]
         [SerializeField] private Transform target;
@@ -204,7 +204,8 @@ namespace EchoAfterlight.Gameplay
                     StartAlertMemory();
                 }
 
-                if (Time.unscaledTime >= alertMemoryEndsAt)
+                if (Time.unscaledTime >= alertMemoryEndsAt
+                    && (hasLineOfSight || !hasLastKnownPlayerPosition))
                 {
                     ClearAlertState();
                     CancelTurnDelay();
@@ -506,8 +507,6 @@ namespace EchoAfterlight.Gameplay
         private void FinishSearchPause()
         {
             ClearAlertState();
-            CancelTurnDelay();
-            CancelTelegraph();
         }
 
         private void ClearAlertState()
@@ -516,6 +515,10 @@ namespace EchoAfterlight.Gameplay
             CancelAlertMemory();
             CancelSearchPause();
             ClearLastKnownPlayerPosition();
+            CancelTurnDelay();
+            CancelTelegraph();
+            lastMoveDirection = 0f;
+            hasCurrentLineOfSight = false;
             isAlerted = false;
         }
 
