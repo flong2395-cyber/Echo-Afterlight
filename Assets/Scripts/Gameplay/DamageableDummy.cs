@@ -9,7 +9,8 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private int maxHealth = 3;
         [SerializeField] private float hitFlashSeconds = 0.08f;
         [SerializeField] private Color hitColor = Color.red;
-        [SerializeField] private float knockbackDistance = 0.3f;
+        [SerializeField] private float knockbackDistance = 0.5f;
+        [SerializeField] private float knockbackVerticalDistance = 0.25f;
         [SerializeField] private float knockbackDuration = 0.1f;
 
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[4];
@@ -55,10 +56,13 @@ namespace EchoAfterlight.Gameplay
 
             knockbackElapsedTime += Time.fixedDeltaTime;
             float progress = Mathf.Clamp01(knockbackElapsedTime / knockbackDuration);
-            Vector2 desiredPosition = Vector2.Lerp(knockbackStartPosition, knockbackTargetPosition, progress);
-            MoveHorizontally(desiredPosition.x - body.position.x);
+            float verticalOffset = 4f * progress * (1f - progress) * knockbackVerticalDistance;
+            Vector2 desiredPosition = Vector2.Lerp(knockbackStartPosition, knockbackTargetPosition, progress)
+                + Vector2.up * verticalOffset;
 
-            if (progress >= 1f || Mathf.Approximately(body.position.x, knockbackTargetPosition.x))
+            MoveToward(desiredPosition);
+
+            if (progress >= 1f)
             {
                 isKnockingBack = false;
             }
@@ -105,40 +109,55 @@ namespace EchoAfterlight.Gameplay
                 horizontalDirection = 1f;
             }
 
-            knockbackStartPosition = body.position;
+            float baseY = isKnockingBack ? knockbackStartPosition.y : body.position.y;
+            knockbackStartPosition = new Vector2(body.position.x, baseY);
             knockbackTargetPosition = knockbackStartPosition + Vector2.right * (horizontalDirection * knockbackDistance);
             knockbackElapsedTime = 0f;
             isKnockingBack = knockbackDuration > 0f && knockbackDistance > 0f;
         }
 
-        private void MoveHorizontally(float deltaX)
+        private void MoveToward(Vector2 desiredPosition)
         {
-            if (Mathf.Approximately(deltaX, 0f))
+            Vector2 delta = desiredPosition - body.position;
+            if (delta.sqrMagnitude <= Mathf.Epsilon)
             {
                 return;
             }
 
-            float direction = Mathf.Sign(deltaX);
-            float allowedDistance = GetAllowedHorizontalDistance(direction, Mathf.Abs(deltaX));
-            body.MovePosition(body.position + Vector2.right * (direction * allowedDistance));
+            Vector2 allowedDelta = GetAllowedMovement(Vector2.right, delta.x)
+                + GetAllowedMovement(Vector2.up, delta.y);
+            body.MovePosition(body.position + allowedDelta);
         }
 
-        private float GetAllowedHorizontalDistance(float direction, float distance)
+        private Vector2 GetAllowedMovement(Vector2 axis, float signedDistance)
+        {
+            if (Mathf.Approximately(signedDistance, 0f))
+            {
+                return Vector2.zero;
+            }
+
+            float directionSign = Mathf.Sign(signedDistance);
+            Vector2 direction = axis * directionSign;
+            float allowedDistance = GetAllowedDistance(direction, Mathf.Abs(signedDistance));
+            return direction * allowedDistance;
+        }
+
+        private float GetAllowedDistance(Vector2 direction, float distance)
         {
             ContactFilter2D filter = new ContactFilter2D
             {
                 useTriggers = false
             };
 
-            int hitCount = bodyCollider.Cast(Vector2.right * direction, filter, movementHits, distance);
+            int hitCount = bodyCollider.Cast(direction, filter, movementHits, distance);
             float allowedDistance = distance;
 
             for (int i = 0; i < hitCount; i++)
             {
                 RaycastHit2D hit = movementHits[i];
-                bool blocksHorizontalMovement = Vector2.Dot(hit.normal, Vector2.right * direction) < -0.5f;
+                bool blocksMovement = Vector2.Dot(hit.normal, direction) < -0.5f;
 
-                if (blocksHorizontalMovement)
+                if (blocksMovement)
                 {
                     allowedDistance = Mathf.Min(allowedDistance, Mathf.Max(0f, hit.distance));
                 }

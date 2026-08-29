@@ -728,7 +728,8 @@ MonoBehaviour:
   maxHealth: 3
   hitFlashSeconds: 0.08
   hitColor: {r: 1, g: 0.2, b: 0.2, a: 1}
-  knockbackDistance: 0.3
+  knockbackDistance: 0.5
+  knockbackVerticalDistance: 0.25
   knockbackDuration: 0.1
 --- !u!1 &610000
 GameObject:
