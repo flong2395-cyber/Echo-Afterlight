@@ -42,6 +42,7 @@ namespace EchoAfterlight.Player
 
         [Header("Hard Landing")]
         [SerializeField] private float hardLandingMinFallSpeed = 8f;
+        [SerializeField] private float hardLandingMinFallDistance = 3f;
         [SerializeField] private float hardLandingNoiseRadius = 6f;
 
         public float FacingDirection => lastHorizontalDirection;
@@ -68,7 +69,8 @@ namespace EchoAfterlight.Player
         private bool dashRequested;
         private bool isDashing;
         private bool wasGrounded;
-        private bool hasPendingHardLandingVelocity;
+        private bool hasRecordedFallStart;
+        private float fallStartY;
         private float lastAirborneVerticalVelocity;
 
         private void Awake()
@@ -131,24 +133,28 @@ namespace EchoAfterlight.Player
             {
                 if (body.linearVelocity.y < 0f)
                 {
+                    if (!hasRecordedFallStart)
+                    {
+                        fallStartY = transform.position.y;
+                        hasRecordedFallStart = true;
+                    }
+
                     lastAirborneVerticalVelocity = body.linearVelocity.y;
-                    hasPendingHardLandingVelocity = true;
-                }
-                else
-                {
-                    hasPendingHardLandingVelocity = false;
                 }
             }
             else
             {
+                float landingY = transform.position.y;
+                float fallDistance = hasRecordedFallStart ? fallStartY - landingY : 0f;
                 if (!wasGrounded
-                    && hasPendingHardLandingVelocity
-                    && lastAirborneVerticalVelocity <= -hardLandingMinFallSpeed)
+                    && hasRecordedFallStart
+                    && lastAirborneVerticalVelocity <= -hardLandingMinFallSpeed
+                    && fallDistance >= hardLandingMinFallDistance)
                 {
                     NoiseEmitter.Emit(transform.position, hardLandingNoiseRadius);
                 }
 
-                hasPendingHardLandingVelocity = false;
+                hasRecordedFallStart = false;
             }
 
             wasGrounded = grounded;

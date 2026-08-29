@@ -53,6 +53,7 @@ namespace EchoAfterlight.Gameplay
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] lineOfSightHits = new RaycastHit2D[8];
+        private readonly RaycastHit2D[] noiseOcclusionHits = new RaycastHit2D[16];
         private Rigidbody2D body;
         private Collider2D bodyCollider;
         private DamageableDummy damageable;
@@ -576,6 +577,11 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (IsNoiseOccluded(noise.Position))
+            {
+                return;
+            }
+
             lastKnownPlayerPosition = noise.Position;
             hasLastKnownPlayerPosition = true;
             isInvestigatingNoise = true;
@@ -585,6 +591,40 @@ namespace EchoAfterlight.Gameplay
             CancelPatrolWait();
             CancelTurnDelay();
             CancelTelegraph();
+        }
+
+        private bool IsNoiseOccluded(Vector2 noisePosition)
+        {
+            Vector2 origin = bodyCollider.bounds.center;
+            Vector2 offset = noisePosition - origin;
+            float distance = offset.magnitude;
+            if (Mathf.Approximately(distance, 0f))
+            {
+                return false;
+            }
+
+            int hitCount = Physics2D.Raycast(
+                origin,
+                offset / distance,
+                CreateWorldFilter(),
+                noiseOcclusionHits,
+                distance);
+
+            for (int i = 0; i < hitCount; i++)
+            {
+                Collider2D collider = noiseOcclusionHits[i].collider;
+                if (collider == bodyCollider
+                    || collider.transform == transform
+                    || collider.transform.IsChildOf(transform)
+                    || IsTargetCollider(collider))
+                {
+                    continue;
+                }
+
+                return true;
+            }
+
+            return false;
         }
 
         private void CancelHearingInvestigation()

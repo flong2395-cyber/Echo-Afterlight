@@ -470,6 +470,7 @@ MonoBehaviour:
   wallCheckDistance: 0.08
   groundCheckDistance: 0.08
   hardLandingMinFallSpeed: 8
+  hardLandingMinFallDistance: 3
   hardLandingNoiseRadius: 6
   groundLayerMask:
     serializedVersion: 2
