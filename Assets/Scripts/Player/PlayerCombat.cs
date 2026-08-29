@@ -9,6 +9,13 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(PlayerController))]
     public sealed class PlayerCombat : MonoBehaviour
     {
+        private enum AttackDirection
+        {
+            Horizontal,
+            Up,
+            Down
+        }
+
         [System.Serializable]
         private struct SwordAttackStep
         {
@@ -26,6 +33,8 @@ namespace EchoAfterlight.Player
         [SerializeField] private Transform swordSwingVisual;
         [SerializeField] private float attackRange = 1.25f;
         [SerializeField] private float attackHeight = 1f;
+        [SerializeField] private float verticalInputThreshold = 0.5f;
+        [SerializeField] private float groundCheckDistance = 0.08f;
         [SerializeField] private LayerMask damageLayerMask = ~0;
 
         [Header("Combo")]
@@ -64,11 +73,38 @@ namespace EchoAfterlight.Player
             visualRotationDegrees = 25f
         };
 
+        [Header("Directional Attacks")]
+        [SerializeField] private SwordAttackStep upAttack = new SwordAttackStep
+        {
+            damage = 1,
+            activeTime = 0.1f,
+            recoveryTime = 0.24f,
+            knockbackMultiplier = 1f,
+            hitStopDuration = 0.03f,
+            visualLocalPosition = new Vector2(0.1f, 0.9f),
+            visualLocalScale = new Vector2(0.22f, 1.05f),
+            visualRotationDegrees = -10f
+        };
+        [SerializeField] private SwordAttackStep downAttack = new SwordAttackStep
+        {
+            damage = 1,
+            activeTime = 0.12f,
+            recoveryTime = 0.26f,
+            knockbackMultiplier = 1f,
+            hitStopDuration = 0.03f,
+            visualLocalPosition = new Vector2(0.1f, -0.9f),
+            visualLocalScale = new Vector2(0.22f, 1.05f),
+            visualRotationDegrees = 10f
+        };
+
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
+        private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private Collider2D bodyCollider;
         private PlayerController playerController;
         private InputAction attackAction;
+        private InputAction attackDirectionAction;
         private SwordAttackStep currentAttack;
+        private AttackDirection currentAttackDirection;
         private float nextAttackTime;
         private float attackEndTime;
         private float swordSwingVisualEndTime;
@@ -88,10 +124,22 @@ namespace EchoAfterlight.Player
             attackAction = new InputAction("Attack", InputActionType.Button);
             attackAction.AddBinding("<Keyboard>/j");
             attackAction.AddBinding("<Gamepad>/buttonWest");
+
+            attackDirectionAction = new InputAction(
+                "Attack Direction",
+                InputActionType.Value,
+                expectedControlType: "Axis");
+            attackDirectionAction.AddCompositeBinding("1DAxis")
+                .With("Negative", "<Keyboard>/s")
+                .With("Negative", "<Keyboard>/downArrow")
+                .With("Positive", "<Keyboard>/w")
+                .With("Positive", "<Keyboard>/upArrow");
+            attackDirectionAction.AddBinding("<Gamepad>/leftStick/y");
         }
 
         private void OnEnable()
         {
+            attackDirectionAction.Enable();
             attackAction.Enable();
             attackAction.performed += OnAttackPerformed;
         }
@@ -100,6 +148,7 @@ namespace EchoAfterlight.Player
         {
             attackAction.performed -= OnAttackPerformed;
             attackAction.Disable();
+            attackDirectionAction.Disable();
 
             if (hitStopRoutine != null)
             {
@@ -144,15 +193,45 @@ namespace EchoAfterlight.Player
                 return;
             }
 
+            float verticalInput = attackDirectionAction.ReadValue<float>();
+            if (verticalInput >= verticalInputThreshold)
+            {
+                StartDirectionalAttack(upAttack, AttackDirection.Up);
+                return;
+            }
+
+            if (verticalInput <= -verticalInputThreshold && !IsGrounded())
+            {
+                StartDirectionalAttack(downAttack, AttackDirection.Down);
+                return;
+            }
+
+            StartHorizontalAttack();
+        }
+
+        private void StartHorizontalAttack()
+        {
             ResetComboIfExpired();
             SwordAttackStep attack = GetNextAttack();
-            isAttacking = true;
-            currentAttack = attack;
-            attackEndTime = Time.time + attack.activeTime;
-            nextAttackTime = Time.time + attack.recoveryTime;
+            BeginAttack(attack, AttackDirection.Horizontal);
             comboResetAt = Time.time + comboResetTime;
             resetComboWhenAttackEnds = nextComboIndex == 2;
             nextComboIndex++;
+        }
+
+        private void StartDirectionalAttack(SwordAttackStep attack, AttackDirection direction)
+        {
+            ResetCombo();
+            BeginAttack(attack, direction);
+        }
+
+        private void BeginAttack(SwordAttackStep attack, AttackDirection direction)
+        {
+            isAttacking = true;
+            currentAttack = attack;
+            currentAttackDirection = direction;
+            attackEndTime = Time.time + attack.activeTime;
+            nextAttackTime = Time.time + attack.recoveryTime;
             hitTargets.Clear();
             hitStopAppliedThisAttack = false;
             ShowSwordSwingVisual(attack);
@@ -161,7 +240,11 @@ namespace EchoAfterlight.Player
 
         private void HitDamageablesInRange()
         {
-            Collider2D[] hits = Physics2D.OverlapBoxAll(GetAttackCenter(), GetAttackSize(), 0f, damageLayerMask);
+            Collider2D[] hits = Physics2D.OverlapBoxAll(
+                GetAttackCenter(currentAttackDirection),
+                GetAttackSize(currentAttackDirection),
+                0f,
+                damageLayerMask);
             bool hitAnyNewTarget = false;
 
             foreach (Collider2D hit in hits)
@@ -189,22 +272,63 @@ namespace EchoAfterlight.Player
             }
         }
 
-        private Vector2 GetAttackCenter()
+        private Vector2 GetAttackCenter(AttackDirection direction)
         {
             Bounds bounds = bodyCollider.bounds;
+
+            if (direction == AttackDirection.Up || direction == AttackDirection.Down)
+            {
+                float verticalDirection = direction == AttackDirection.Up ? 1f : -1f;
+                float yOffset = verticalDirection * (bounds.extents.y + attackRange * 0.5f);
+                return new Vector2(bounds.center.x, bounds.center.y + yOffset);
+            }
+
             float facingDirection = Mathf.Sign(playerController.FacingDirection);
             float xOffset = facingDirection * (bounds.extents.x + attackRange * 0.5f);
             return new Vector2(bounds.center.x + xOffset, bounds.center.y);
         }
 
-        private Vector2 GetAttackSize()
+        private Vector2 GetAttackSize(AttackDirection direction)
         {
-            return new Vector2(attackRange, attackHeight);
+            return direction == AttackDirection.Horizontal
+                ? new Vector2(attackRange, attackHeight)
+                : new Vector2(attackHeight, attackRange);
         }
 
         private Vector2 GetAttackDirection()
         {
-            return new Vector2(Mathf.Sign(playerController.FacingDirection), 0f);
+            float facingDirection = Mathf.Sign(playerController.FacingDirection);
+
+            if (currentAttackDirection == AttackDirection.Up)
+            {
+                return new Vector2(facingDirection, 1f).normalized;
+            }
+
+            if (currentAttackDirection == AttackDirection.Down)
+            {
+                return new Vector2(facingDirection, -1f).normalized;
+            }
+
+            return new Vector2(facingDirection, 0f);
+        }
+
+        private bool IsGrounded()
+        {
+            ContactFilter2D filter = new ContactFilter2D
+            {
+                useTriggers = false
+            };
+
+            int hitCount = bodyCollider.Cast(Vector2.down, filter, groundHits, groundCheckDistance);
+            for (int i = 0; i < hitCount; i++)
+            {
+                if (groundHits[i].collider != bodyCollider)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void StartHitStop()
@@ -309,11 +433,18 @@ namespace EchoAfterlight.Player
             Bounds bounds = selectedCollider.bounds;
             float facingDirection = Mathf.Sign(selectedController.FacingDirection);
             float xOffset = facingDirection * (bounds.extents.x + attackRange * 0.5f);
+            float yOffset = bounds.extents.y + attackRange * 0.5f;
 
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireCube(
                 new Vector3(bounds.center.x + xOffset, bounds.center.y, transform.position.z),
-                GetAttackSize());
+                GetAttackSize(AttackDirection.Horizontal));
+            Gizmos.DrawWireCube(
+                new Vector3(bounds.center.x, bounds.center.y + yOffset, transform.position.z),
+                GetAttackSize(AttackDirection.Up));
+            Gizmos.DrawWireCube(
+                new Vector3(bounds.center.x, bounds.center.y - yOffset, transform.position.z),
+                GetAttackSize(AttackDirection.Down));
         }
     }
 }

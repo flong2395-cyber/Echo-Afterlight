@@ -483,6 +483,8 @@ MonoBehaviour:
   swordSwingVisual: {fileID: 620001}
   attackRange: 1.25
   attackHeight: 1
+  verticalInputThreshold: 0.5
+  groundCheckDistance: 0.08
   damageLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -514,6 +516,24 @@ MonoBehaviour:
     visualLocalPosition: {x: 1.05, y: 0.15}
     visualLocalScale: {x: 1.7, y: 0.22}
     visualRotationDegrees: 25
+  upAttack:
+    damage: 1
+    activeTime: 0.1
+    recoveryTime: 0.24
+    knockbackMultiplier: 1
+    hitStopDuration: 0.03
+    visualLocalPosition: {x: 0.1, y: 0.9}
+    visualLocalScale: {x: 0.22, y: 1.05}
+    visualRotationDegrees: -10
+  downAttack:
+    damage: 1
+    activeTime: 0.12
+    recoveryTime: 0.26
+    knockbackMultiplier: 1
+    hitStopDuration: 0.03
+    visualLocalPosition: {x: 0.1, y: -0.9}
+    visualLocalScale: {x: 0.22, y: 1.05}
+    visualRotationDegrees: 10
 --- !u!114 &200008
 MonoBehaviour:
   m_ObjectHideFlags: 0
