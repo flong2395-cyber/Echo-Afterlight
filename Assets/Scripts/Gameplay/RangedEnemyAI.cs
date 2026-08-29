@@ -16,6 +16,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float preferredDistance = 4f;
         [SerializeField] private float tooCloseDistance = 2.5f;
         [SerializeField] private float moveSpeed = 1.75f;
+        [SerializeField] private float turnDelay = 0.1f;
 
         [Header("Checks")]
         [SerializeField] private float wallCheckDistance = 0.05f;
@@ -43,10 +44,14 @@ namespace EchoAfterlight.Gameplay
         private DamageableDummy damageable;
         private Vector2 initialPosition;
         private float facingDirection = 1f;
+        private float lastMoveDirection;
+        private float pendingTurnDirection;
+        private float turnDelayEndsAt = float.NegativeInfinity;
         private float shotDirection = 1f;
         private float telegraphEndTime;
         private float nextAttackTime;
         private bool isTelegraphing;
+        private bool isWaitingToTurn;
         private bool isDead;
         private Coroutine respawnRoutine;
 
@@ -88,12 +93,14 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsInKnockback)
             {
+                CancelTurnDelay();
                 CancelTelegraph();
                 return;
             }
 
             if (damageable.IsStaggered)
             {
+                CancelTurnDelay();
                 CancelTelegraph();
                 return;
             }
@@ -139,7 +146,9 @@ namespace EchoAfterlight.Gameplay
             }
 
             float moveDirection = GetMoveDirection(horizontalDistance, directionToTarget);
-            if (!Mathf.Approximately(moveDirection, 0f) && CanMove(moveDirection))
+            if (!Mathf.Approximately(moveDirection, 0f)
+                && CanMoveInDirection(moveDirection)
+                && CanMove(moveDirection))
             {
                 MoveHorizontally(moveDirection, moveSpeed * Time.fixedDeltaTime);
             }
@@ -162,6 +171,7 @@ namespace EchoAfterlight.Gameplay
 
         private void StartTelegraph()
         {
+            CancelTurnDelay();
             shotDirection = facingDirection;
             isTelegraphing = true;
             telegraphEndTime = Time.time + telegraphTime;
@@ -215,6 +225,53 @@ namespace EchoAfterlight.Gameplay
         private bool CanMove(float direction)
         {
             return !IsWallAhead(direction) && HasGroundAhead(direction);
+        }
+
+        private bool CanMoveInDirection(float direction)
+        {
+            direction = Mathf.Sign(direction);
+
+            if (isWaitingToTurn)
+            {
+                if (!Mathf.Approximately(direction, pendingTurnDirection))
+                {
+                    StartTurnDelay(direction);
+                }
+
+                if (Time.unscaledTime < turnDelayEndsAt)
+                {
+                    return false;
+                }
+
+                isWaitingToTurn = false;
+                lastMoveDirection = pendingTurnDirection;
+                return true;
+            }
+
+            if (Mathf.Approximately(lastMoveDirection, 0f)
+                || Mathf.Approximately(direction, lastMoveDirection)
+                || turnDelay <= 0f)
+            {
+                lastMoveDirection = direction;
+                return true;
+            }
+
+            StartTurnDelay(direction);
+            return false;
+        }
+
+        private void StartTurnDelay(float direction)
+        {
+            pendingTurnDirection = direction;
+            turnDelayEndsAt = Time.unscaledTime + turnDelay;
+            isWaitingToTurn = true;
+        }
+
+        private void CancelTurnDelay()
+        {
+            isWaitingToTurn = false;
+            pendingTurnDirection = 0f;
+            turnDelayEndsAt = float.NegativeInfinity;
         }
 
         private void MoveHorizontally(float direction, float distance)
@@ -308,6 +365,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             isDead = true;
+            CancelTurnDelay();
             CancelTelegraph();
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
         }
@@ -328,6 +386,7 @@ namespace EchoAfterlight.Gameplay
             bodyCollider.enabled = true;
             SetEnemyVisible(true);
             facingDirection = 1f;
+            lastMoveDirection = 0f;
             shotDirection = 1f;
             nextAttackTime = Time.time + attackCooldown;
             isDead = false;

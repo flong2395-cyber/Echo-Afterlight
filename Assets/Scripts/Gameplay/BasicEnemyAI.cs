@@ -25,6 +25,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float loseTargetRange = 7f;
         [SerializeField] private float chaseSpeed = 2.75f;
         [SerializeField] private float stopDistance = 1.1f;
+        [SerializeField] private float turnDelay = 0.1f;
 
         [Header("Checks")]
         [SerializeField] private float wallCheckDistance = 0.05f;
@@ -65,6 +66,9 @@ namespace EchoAfterlight.Gameplay
         private float patrolCenterX;
         private float patrolDirection = 1f;
         private float facingDirection = 1f;
+        private float lastMoveDirection;
+        private float pendingTurnDirection;
+        private float turnDelayEndsAt = float.NegativeInfinity;
         private float nextAttackTime;
         private float telegraphEndTime;
         private float attackEndTime;
@@ -73,6 +77,7 @@ namespace EchoAfterlight.Gameplay
         private bool isTelegraphing;
         private bool isAttacking;
         private bool isRecovering;
+        private bool isWaitingToTurn;
         private bool hitPlayerThisAttack;
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
@@ -122,18 +127,21 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsInKnockback)
             {
+                CancelTurnDelay();
                 CancelAttack();
                 return;
             }
 
             if (damageable.IsStaggered)
             {
+                CancelTurnDelay();
                 CancelAttack();
                 return;
             }
 
             if (isRecovering)
             {
+                CancelTurnDelay();
                 UpdateRecovery();
                 if (isRecovering)
                 {
@@ -170,6 +178,11 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (!CanMoveInDirection(direction))
+            {
+                return;
+            }
+
             float speed = state == EnemyState.Chase ? chaseSpeed : patrolSpeed;
             MoveHorizontally(direction, speed * Time.fixedDeltaTime);
         }
@@ -183,6 +196,7 @@ namespace EchoAfterlight.Gameplay
 
             isDead = true;
             isRecovering = false;
+            CancelTurnDelay();
             CancelAttack();
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
         }
@@ -206,6 +220,7 @@ namespace EchoAfterlight.Gameplay
             patrolCenterX = initialPosition.x;
             patrolDirection = 1f;
             facingDirection = 1f;
+            lastMoveDirection = 0f;
             isDead = false;
             respawnRoutine = null;
         }
@@ -310,6 +325,7 @@ namespace EchoAfterlight.Gameplay
 
         private void StartTelegraph()
         {
+            CancelTurnDelay();
             float directionToTarget = target != null
                 ? Mathf.Sign(target.position.x - body.position.x)
                 : facingDirection;
@@ -335,6 +351,7 @@ namespace EchoAfterlight.Gameplay
         private void FinishAttack()
         {
             isAttacking = false;
+            CancelTurnDelay();
             HideAttackVisual();
             isRecovering = recoveryTime > 0f;
             recoveryEndTime = Time.time + recoveryTime;
@@ -355,6 +372,53 @@ namespace EchoAfterlight.Gameplay
             isAttacking = false;
             hitPlayerThisAttack = false;
             HideAttackVisual();
+        }
+
+        private bool CanMoveInDirection(float direction)
+        {
+            direction = Mathf.Sign(direction);
+
+            if (isWaitingToTurn)
+            {
+                if (!Mathf.Approximately(direction, pendingTurnDirection))
+                {
+                    StartTurnDelay(direction);
+                }
+
+                if (Time.unscaledTime < turnDelayEndsAt)
+                {
+                    return false;
+                }
+
+                isWaitingToTurn = false;
+                lastMoveDirection = pendingTurnDirection;
+                return true;
+            }
+
+            if (Mathf.Approximately(lastMoveDirection, 0f)
+                || Mathf.Approximately(direction, lastMoveDirection)
+                || turnDelay <= 0f)
+            {
+                lastMoveDirection = direction;
+                return true;
+            }
+
+            StartTurnDelay(direction);
+            return false;
+        }
+
+        private void StartTurnDelay(float direction)
+        {
+            pendingTurnDirection = direction;
+            turnDelayEndsAt = Time.unscaledTime + turnDelay;
+            isWaitingToTurn = true;
+        }
+
+        private void CancelTurnDelay()
+        {
+            isWaitingToTurn = false;
+            pendingTurnDirection = 0f;
+            turnDelayEndsAt = float.NegativeInfinity;
         }
 
         private bool IsTargetClearlyOutOfRange()
