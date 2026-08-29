@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace EchoAfterlight.Gameplay
@@ -18,7 +19,10 @@ namespace EchoAfterlight.Gameplay
         private float invulnerableUntil;
         private bool isDead;
 
+        public int CurrentHealth => currentHealth;
+        public int MaxHealth => maxHealth;
         public bool IsDead => isDead;
+        public event Action<int, int> HealthChanged;
 
         private void Awake()
         {
@@ -48,6 +52,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             currentHealth = Mathf.Max(0, currentHealth - damage);
+            HealthChanged?.Invoke(currentHealth, maxHealth);
             invulnerableUntil = Time.time + invulnerabilityTime;
             FlashDamage();
             ApplyKnockback(hitDirection);
