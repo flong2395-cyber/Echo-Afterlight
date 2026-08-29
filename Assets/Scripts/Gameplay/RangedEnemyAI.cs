@@ -17,6 +17,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float tooCloseDistance = 2.5f;
         [SerializeField] private float moveSpeed = 1.75f;
         [SerializeField] private float turnDelay = 0.1f;
+        [SerializeField] private float detectionReactionTime = 0.22f;
 
         [Header("Checks")]
         [SerializeField] private float wallCheckDistance = 0.05f;
@@ -47,11 +48,14 @@ namespace EchoAfterlight.Gameplay
         private float lastMoveDirection;
         private float pendingTurnDirection;
         private float turnDelayEndsAt = float.NegativeInfinity;
+        private float detectionReactionEndsAt = float.NegativeInfinity;
         private float shotDirection = 1f;
         private float telegraphEndTime;
         private float nextAttackTime;
         private bool isTelegraphing;
         private bool isWaitingToTurn;
+        private bool isReactingToDetection;
+        private bool isAlerted;
         private bool isDead;
         private Coroutine respawnRoutine;
 
@@ -93,6 +97,7 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsInKnockback)
             {
+                CancelDetectionReaction();
                 CancelTurnDelay();
                 CancelTelegraph();
                 return;
@@ -100,6 +105,7 @@ namespace EchoAfterlight.Gameplay
 
             if (damageable.IsStaggered)
             {
+                CancelDetectionReaction();
                 CancelTurnDelay();
                 CancelTelegraph();
                 return;
@@ -107,6 +113,7 @@ namespace EchoAfterlight.Gameplay
 
             if (target == null)
             {
+                CancelDetectionReaction();
                 CancelTelegraph();
                 return;
             }
@@ -114,22 +121,37 @@ namespace EchoAfterlight.Gameplay
             float targetDeltaX = target.position.x - body.position.x;
             float horizontalDistance = Mathf.Abs(targetDeltaX);
 
+            if (horizontalDistance > detectionRange)
+            {
+                CancelDetectionReaction();
+                CancelTurnDelay();
+                CancelTelegraph();
+                return;
+            }
+
+            if (isReactingToDetection)
+            {
+                if (Time.unscaledTime < detectionReactionEndsAt)
+                {
+                    return;
+                }
+
+                FinishDetectionReaction(targetDeltaX);
+            }
+
+            if (!isAlerted)
+            {
+                StartDetectionReaction();
+                return;
+            }
+
             if (isTelegraphing)
             {
-                if (horizontalDistance > detectionRange)
-                {
-                    CancelTelegraph();
-                }
-                else if (Time.time >= telegraphEndTime)
+                if (Time.time >= telegraphEndTime)
                 {
                     FireProjectile();
                 }
 
-                return;
-            }
-
-            if (horizontalDistance > detectionRange)
-            {
                 return;
             }
 
@@ -212,6 +234,47 @@ namespace EchoAfterlight.Gameplay
         {
             isTelegraphing = false;
             HideTelegraph();
+        }
+
+        private void StartDetectionReaction()
+        {
+            if (isReactingToDetection)
+            {
+                return;
+            }
+
+            CancelTurnDelay();
+            detectionReactionEndsAt = Time.unscaledTime + detectionReactionTime;
+            isReactingToDetection = true;
+        }
+
+        private void FinishDetectionReaction(float targetDeltaX)
+        {
+            isReactingToDetection = false;
+            detectionReactionEndsAt = float.NegativeInfinity;
+            isAlerted = true;
+
+            float directionToTarget = Mathf.Sign(targetDeltaX);
+            if (!Mathf.Approximately(directionToTarget, 0f))
+            {
+                facingDirection = directionToTarget;
+                float moveDirection = GetMoveDirection(
+                    Mathf.Abs(targetDeltaX),
+                    directionToTarget);
+                if (!Mathf.Approximately(moveDirection, 0f))
+                {
+                    lastMoveDirection = moveDirection;
+                }
+            }
+
+            CancelTurnDelay();
+        }
+
+        private void CancelDetectionReaction()
+        {
+            isReactingToDetection = false;
+            detectionReactionEndsAt = float.NegativeInfinity;
+            isAlerted = false;
         }
 
         private void HideTelegraph()
@@ -365,6 +428,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             isDead = true;
+            CancelDetectionReaction();
             CancelTurnDelay();
             CancelTelegraph();
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
@@ -387,6 +451,7 @@ namespace EchoAfterlight.Gameplay
             SetEnemyVisible(true);
             facingDirection = 1f;
             lastMoveDirection = 0f;
+            CancelDetectionReaction();
             shotDirection = 1f;
             nextAttackTime = Time.time + attackCooldown;
             isDead = false;
