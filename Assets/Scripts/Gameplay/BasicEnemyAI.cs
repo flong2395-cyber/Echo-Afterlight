@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace EchoAfterlight.Gameplay
@@ -42,6 +43,11 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private Vector2 attackVisualLocalScale = new Vector2(1.25f, 0.18f);
         [SerializeField] private LayerMask playerLayerMask = ~0;
 
+        [Header("Death")]
+        [SerializeField] private Transform enemyVisual;
+        [SerializeField] private float deathDelay = 0.35f;
+        [SerializeField] private float respawnDelay = 2f;
+
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private Rigidbody2D body;
@@ -56,6 +62,9 @@ namespace EchoAfterlight.Gameplay
         private float attackEndTime;
         private bool isAttacking;
         private bool hitPlayerThisAttack;
+        private Vector2 initialPosition;
+        private Coroutine respawnRoutine;
+        private bool isDead;
 
         private void Awake()
         {
@@ -63,6 +72,7 @@ namespace EchoAfterlight.Gameplay
             bodyCollider = GetComponent<Collider2D>();
             damageable = GetComponent<DamageableDummy>();
             patrolCenterX = transform.position.x;
+            initialPosition = body.position;
 
             if (target == null)
             {
@@ -81,8 +91,23 @@ namespace EchoAfterlight.Gameplay
             HideAttackVisual();
         }
 
+        private void OnEnable()
+        {
+            damageable.Died += HandleDeath;
+        }
+
+        private void OnDisable()
+        {
+            damageable.Died -= HandleDeath;
+        }
+
         private void FixedUpdate()
         {
+            if (isDead)
+            {
+                return;
+            }
+
             if (damageable.IsInKnockback)
             {
                 isAttacking = false;
@@ -121,6 +146,51 @@ namespace EchoAfterlight.Gameplay
 
             float speed = state == EnemyState.Chase ? chaseSpeed : patrolSpeed;
             MoveHorizontally(direction, speed * Time.fixedDeltaTime);
+        }
+
+        private void HandleDeath()
+        {
+            if (respawnRoutine != null)
+            {
+                return;
+            }
+
+            isDead = true;
+            isAttacking = false;
+            hitPlayerThisAttack = false;
+            HideAttackVisual();
+            respawnRoutine = StartCoroutine(RespawnAfterDeath());
+        }
+
+        private IEnumerator RespawnAfterDeath()
+        {
+            yield return new WaitForSecondsRealtime(deathDelay);
+
+            SetEnemyVisible(false);
+            bodyCollider.enabled = false;
+
+            yield return new WaitForSecondsRealtime(respawnDelay);
+
+            body.position = initialPosition;
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            damageable.RestoreFullHealth();
+            bodyCollider.enabled = true;
+            SetEnemyVisible(true);
+            state = EnemyState.Patrol;
+            patrolCenterX = initialPosition.x;
+            patrolDirection = 1f;
+            facingDirection = 1f;
+            isDead = false;
+            respawnRoutine = null;
+        }
+
+        private void SetEnemyVisible(bool visible)
+        {
+            if (enemyVisual != null)
+            {
+                enemyVisual.gameObject.SetActive(visible);
+            }
         }
 
         private void UpdateState()

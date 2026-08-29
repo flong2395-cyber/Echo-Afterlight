@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace EchoAfterlight.Gameplay
@@ -12,6 +13,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float knockbackDistance = 0.5f;
         [SerializeField] private float knockbackVerticalDistance = 0.25f;
         [SerializeField] private float knockbackDuration = 0.1f;
+        [SerializeField] private bool deactivateOnDeath = true;
 
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[4];
         private int currentHealth;
@@ -26,6 +28,7 @@ namespace EchoAfterlight.Gameplay
         private bool isKnockingBack;
 
         public bool IsInKnockback => isKnockingBack;
+        public event Action Died;
 
         private void Awake()
         {
@@ -83,7 +86,25 @@ namespace EchoAfterlight.Gameplay
 
             if (currentHealth == 0)
             {
-                gameObject.SetActive(false);
+                Died?.Invoke();
+
+                if (deactivateOnDeath)
+                {
+                    gameObject.SetActive(false);
+                }
+            }
+        }
+
+        public void RestoreFullHealth()
+        {
+            currentHealth = maxHealth;
+            isKnockingBack = false;
+            knockbackElapsedTime = 0f;
+            flashEndTime = 0f;
+
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = defaultColor;
             }
         }
 
