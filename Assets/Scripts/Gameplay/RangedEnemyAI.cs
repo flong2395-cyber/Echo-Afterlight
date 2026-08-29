@@ -8,6 +8,8 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(DamageableDummy))]
     public sealed class RangedEnemyAI : MonoBehaviour
     {
+        private const float LastKnownPositionArrivalDistance = 0.1f;
+
         [Header("Target")]
         [SerializeField] private Transform target;
 
@@ -19,6 +21,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float turnDelay = 0.1f;
         [SerializeField] private float detectionReactionTime = 0.22f;
         [SerializeField] private float alertMemoryTime = 0.75f;
+        [SerializeField] private float searchPauseTime = 0.4f;
 
         [Header("Vision")]
         [SerializeField] private float frontDetectionMultiplier = 1f;
@@ -56,6 +59,7 @@ namespace EchoAfterlight.Gameplay
         private float turnDelayEndsAt = float.NegativeInfinity;
         private float detectionReactionEndsAt = float.NegativeInfinity;
         private float alertMemoryEndsAt = float.NegativeInfinity;
+        private float searchPauseEndsAt = float.NegativeInfinity;
         private float shotDirection = 1f;
         private float telegraphEndTime;
         private float nextAttackTime;
@@ -64,6 +68,7 @@ namespace EchoAfterlight.Gameplay
         private bool isReactingToDetection;
         private bool isAlerted;
         private bool isRememberingAlert;
+        private bool isSearchingLastKnownPosition;
         private Vector2 lastKnownPlayerPosition;
         private bool hasLastKnownPlayerPosition;
         private bool isDead;
@@ -132,6 +137,7 @@ namespace EchoAfterlight.Gameplay
             if (hasLineOfSight)
             {
                 UpdateLastKnownPlayerPosition();
+                CancelSearchPause();
             }
 
             float actualTargetDeltaX = target.position.x - body.position.x;
@@ -189,9 +195,27 @@ namespace EchoAfterlight.Gameplay
                 FinishDetectionReaction(targetDeltaX);
             }
 
+            if (isSearchingLastKnownPosition)
+            {
+                if (Time.unscaledTime < searchPauseEndsAt)
+                {
+                    return;
+                }
+
+                FinishSearchPause();
+                return;
+            }
+
             if (!isAlerted)
             {
                 StartDetectionReaction();
+                return;
+            }
+
+            if (!hasLineOfSight && hasLastKnownPlayerPosition
+                && horizontalDistance <= LastKnownPositionArrivalDistance)
+            {
+                StartSearchPause();
                 return;
             }
 
@@ -223,7 +247,9 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            float moveDirection = GetMoveDirection(horizontalDistance, directionToTarget);
+            float moveDirection = !hasLineOfSight && hasLastKnownPlayerPosition
+                ? directionToTarget
+                : GetMoveDirection(horizontalDistance, directionToTarget);
             if (!Mathf.Approximately(moveDirection, 0f)
                 && CanMoveInDirection(moveDirection)
                 && CanMove(moveDirection))
@@ -426,10 +452,37 @@ namespace EchoAfterlight.Gameplay
             alertMemoryEndsAt = float.NegativeInfinity;
         }
 
+        private void StartSearchPause()
+        {
+            if (isSearchingLastKnownPosition)
+            {
+                return;
+            }
+
+            CancelTurnDelay();
+            CancelTelegraph();
+            searchPauseEndsAt = Time.unscaledTime + searchPauseTime;
+            isSearchingLastKnownPosition = true;
+        }
+
+        private void CancelSearchPause()
+        {
+            isSearchingLastKnownPosition = false;
+            searchPauseEndsAt = float.NegativeInfinity;
+        }
+
+        private void FinishSearchPause()
+        {
+            ClearAlertState();
+            CancelTurnDelay();
+            CancelTelegraph();
+        }
+
         private void ClearAlertState()
         {
             CancelDetectionReaction();
             CancelAlertMemory();
+            CancelSearchPause();
             ClearLastKnownPlayerPosition();
             isAlerted = false;
         }

@@ -8,6 +8,8 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(DamageableDummy))]
     public sealed class BasicEnemyAI : MonoBehaviour
     {
+        private const float LastKnownPositionArrivalDistance = 0.1f;
+
         private enum EnemyState
         {
             Patrol,
@@ -29,6 +31,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float patrolWaitTime = 0.35f;
         [SerializeField] private float detectionReactionTime = 0.18f;
         [SerializeField] private float alertMemoryTime = 0.75f;
+        [SerializeField] private float searchPauseTime = 0.4f;
 
         [Header("Vision")]
         [SerializeField] private float frontDetectionMultiplier = 1f;
@@ -80,6 +83,7 @@ namespace EchoAfterlight.Gameplay
         private float patrolWaitEndsAt = float.NegativeInfinity;
         private float detectionReactionEndsAt = float.NegativeInfinity;
         private float alertMemoryEndsAt = float.NegativeInfinity;
+        private float searchPauseEndsAt = float.NegativeInfinity;
         private float nextAttackTime;
         private float telegraphEndTime;
         private float attackEndTime;
@@ -92,6 +96,7 @@ namespace EchoAfterlight.Gameplay
         private bool isWaitingAtPatrolEnd;
         private bool isReactingToDetection;
         private bool isRememberingAlert;
+        private bool isSearchingLastKnownPosition;
         private bool hitPlayerThisAttack;
         private Vector2 lastKnownPlayerPosition;
         private bool hasLastKnownPlayerPosition;
@@ -145,6 +150,7 @@ namespace EchoAfterlight.Gameplay
             {
                 CancelDetectionReaction();
                 CancelPatrolWait();
+                CancelSearchPause();
                 CancelTurnDelay();
                 CancelAttack();
                 return;
@@ -154,6 +160,7 @@ namespace EchoAfterlight.Gameplay
             {
                 CancelDetectionReaction();
                 CancelPatrolWait();
+                CancelSearchPause();
                 CancelTurnDelay();
                 CancelAttack();
                 return;
@@ -176,6 +183,17 @@ namespace EchoAfterlight.Gameplay
 
             if (isReactingToDetection)
             {
+                return;
+            }
+
+            if (isSearchingLastKnownPosition)
+            {
+                if (Time.unscaledTime < searchPauseEndsAt)
+                {
+                    return;
+                }
+
+                FinishSearchPause();
                 return;
             }
 
@@ -241,6 +259,7 @@ namespace EchoAfterlight.Gameplay
             isRecovering = false;
             CancelDetectionReaction();
             CancelAlertMemory();
+            CancelSearchPause();
             ClearLastKnownPlayerPosition();
             CancelPatrolWait();
             CancelTurnDelay();
@@ -270,6 +289,7 @@ namespace EchoAfterlight.Gameplay
             lastMoveDirection = 0f;
             CancelDetectionReaction();
             CancelAlertMemory();
+            CancelSearchPause();
             ClearLastKnownPlayerPosition();
             CancelPatrolWait();
             isDead = false;
@@ -290,6 +310,7 @@ namespace EchoAfterlight.Gameplay
             {
                 CancelDetectionReaction();
                 CancelAlertMemory();
+                CancelSearchPause();
                 ClearLastKnownPlayerPosition();
                 state = EnemyState.Patrol;
                 return;
@@ -299,6 +320,7 @@ namespace EchoAfterlight.Gameplay
             if (hasLineOfSight)
             {
                 UpdateLastKnownPlayerPosition();
+                CancelSearchPause();
             }
 
             if (isReactingToDetection)
@@ -339,6 +361,7 @@ namespace EchoAfterlight.Gameplay
                     if (Time.unscaledTime >= alertMemoryEndsAt)
                     {
                         CancelAlertMemory();
+                        CancelSearchPause();
                         ClearLastKnownPlayerPosition();
                         state = EnemyState.Patrol;
                         return;
@@ -351,6 +374,14 @@ namespace EchoAfterlight.Gameplay
 
                 Vector2 targetPosition = GetTargetReferencePosition();
                 float targetDistance = Mathf.Abs(targetPosition.x - body.position.x);
+                if (!hasLineOfSight && hasLastKnownPlayerPosition
+                    && targetDistance <= LastKnownPositionArrivalDistance)
+                {
+                    StartSearchPause();
+                    state = EnemyState.Stop;
+                    return;
+                }
+
                 if (targetDistance <= Mathf.Max(stopDistance, attackRange))
                 {
                     facingDirection = Mathf.Sign(targetPosition.x - body.position.x);
@@ -605,6 +636,33 @@ namespace EchoAfterlight.Gameplay
         {
             isRememberingAlert = false;
             alertMemoryEndsAt = float.NegativeInfinity;
+        }
+
+        private void StartSearchPause()
+        {
+            if (isSearchingLastKnownPosition)
+            {
+                return;
+            }
+
+            CancelTurnDelay();
+            CancelAttack();
+            searchPauseEndsAt = Time.unscaledTime + searchPauseTime;
+            isSearchingLastKnownPosition = true;
+        }
+
+        private void CancelSearchPause()
+        {
+            isSearchingLastKnownPosition = false;
+            searchPauseEndsAt = float.NegativeInfinity;
+        }
+
+        private void FinishSearchPause()
+        {
+            CancelSearchPause();
+            CancelAlertMemory();
+            ClearLastKnownPlayerPosition();
+            state = EnemyState.Patrol;
         }
 
         private void StartPatrolWait()

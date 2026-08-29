@@ -1436,6 +1436,7 @@ MonoBehaviour:
   turnDelay: 0.1
   detectionReactionTime: 0.22
   alertMemoryTime: 0.75
+  searchPauseTime: 0.4
   frontDetectionMultiplier: 1
   rearDetectionMultiplier: 0.55
   wallCheckDistance: 0.05
@@ -2273,6 +2274,7 @@ MonoBehaviour:
   patrolWaitTime: 0.35
   detectionReactionTime: 0.18
   alertMemoryTime: 0.75
+  searchPauseTime: 0.4
   frontDetectionMultiplier: 1
   rearDetectionMultiplier: 0.55
   wallCheckDistance: 0.05
