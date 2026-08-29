@@ -38,6 +38,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float contactSeparationDistance = 0.05f;
         [SerializeField] private LayerMask worldLayerMask = ~0;
         [SerializeField] private float noisePriorityMemory = 0.5f;
+        [SerializeField] private float hearingRetargetCooldown = 0.2f;
 
         [Header("Attack")]
         [SerializeField] private Transform telegraphVisual;
@@ -86,6 +87,7 @@ namespace EchoAfterlight.Gameplay
         private bool isInvestigatingNoise;
         private NoisePriority currentNoisePriority;
         private float noisePriorityMemoryEndsAt = float.NegativeInfinity;
+        private float hearingRetargetAllowedAt = float.NegativeInfinity;
         private bool isWaitingAtPatrolEnd;
         private Vector2 lastKnownPlayerPosition;
         private bool hasLastKnownPlayerPosition;
@@ -591,13 +593,27 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            bool wasInvestigatingNoise = isInvestigatingNoise;
+            bool samePriority = wasInvestigatingNoise && noise.Priority == currentNoisePriority;
+            float now = Time.unscaledTime;
+            bool higherPriority = wasInvestigatingNoise
+                && (int)noise.Priority > (int)currentNoisePriority;
+            bool restartHearingReaction = !wasInvestigatingNoise
+                || higherPriority
+                || (!samePriority && now >= hearingRetargetAllowedAt);
+
             lastKnownPlayerPosition = noise.Position;
             hasLastKnownPlayerPosition = true;
             isInvestigatingNoise = true;
             currentNoisePriority = noise.Priority;
-            noisePriorityMemoryEndsAt = Time.unscaledTime + noisePriorityMemory;
-            isHearingReaction = true;
-            hearingReactionEndsAt = Time.unscaledTime + hearingReactionTime;
+            noisePriorityMemoryEndsAt = now + noisePriorityMemory;
+            if (restartHearingReaction)
+            {
+                isHearingReaction = true;
+                hearingReactionEndsAt = now + hearingReactionTime;
+                hearingRetargetAllowedAt = now + hearingRetargetCooldown;
+            }
+
             CancelSearchPause();
             CancelPatrolWait();
             CancelTurnDelay();
@@ -645,6 +661,7 @@ namespace EchoAfterlight.Gameplay
             hearingReactionEndsAt = float.NegativeInfinity;
             currentNoisePriority = default;
             noisePriorityMemoryEndsAt = float.NegativeInfinity;
+            hearingRetargetAllowedAt = float.NegativeInfinity;
         }
 
         private void FinishSearchPause()

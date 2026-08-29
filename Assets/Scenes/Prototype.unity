@@ -1658,6 +1658,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   noisePriorityMemory: 0.5
+  hearingRetargetCooldown: 0.2
   telegraphVisual: {fileID: 732001}
   projectileTemplate: {fileID: 733004}
   attackCooldown: 1.5
@@ -2499,6 +2500,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   noisePriorityMemory: 0.5
+  hearingRetargetCooldown: 0.2
   attackVisual: {fileID: 650001}
   attackVisualRenderer: {fileID: 650002}
   attackDamage: 1
