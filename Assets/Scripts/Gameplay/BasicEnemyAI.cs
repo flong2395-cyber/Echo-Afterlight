@@ -66,6 +66,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float telegraphTime = 0.3f;
         [SerializeField] private float attackActiveTime = 0.12f;
         [SerializeField] private float recoveryTime = 0.45f;
+        [SerializeField] private float hitRecoveryTime = 0.12f;
         [SerializeField] private Vector2 attackVisualLocalPosition = new Vector2(0.9f, 0.05f);
         [SerializeField] private Vector2 attackVisualLocalScale = new Vector2(1.25f, 0.18f);
         [SerializeField] private float telegraphVisualScaleMultiplier = 0.75f;
@@ -105,10 +106,12 @@ namespace EchoAfterlight.Gameplay
         private float telegraphEndTime;
         private float attackEndTime;
         private float recoveryEndTime;
+        private float hitRecoveryEndsAt = float.NegativeInfinity;
         private float attackDirection = 1f;
         private bool isTelegraphing;
         private bool isAttacking;
         private bool isRecovering;
+        private bool hitRecoveryPending;
         private bool isWaitingToTurn;
         private bool isWaitingAtPatrolEnd;
         private bool isReactingToDetection;
@@ -214,6 +217,7 @@ namespace EchoAfterlight.Gameplay
             damageable.Died -= HandleDeath;
             damageable.Damaged -= HandleDamage;
             NoiseEmitter.NoiseEmitted -= HandleNoise;
+            CancelHitRecovery();
         }
 
         private void FixedUpdate()
@@ -242,6 +246,8 @@ namespace EchoAfterlight.Gameplay
                 CancelAttack();
                 return;
             }
+
+            bool isHitRecovering = UpdateHitRecovery();
 
             if (isRecovering)
             {
@@ -290,6 +296,11 @@ namespace EchoAfterlight.Gameplay
                 }
 
                 FinishPatrolWait();
+            }
+
+            if (isHitRecovering)
+            {
+                return;
             }
 
             UpdateAttack();
@@ -343,6 +354,12 @@ namespace EchoAfterlight.Gameplay
                 FaceAttacker(damageInfo.Attacker);
             }
 
+            if (damageInfo.StaggerDuration > 0f)
+            {
+                CancelHitRecovery();
+                hitRecoveryPending = true;
+            }
+
             if (isVisuallyAlerted)
             {
                 return;
@@ -362,6 +379,30 @@ namespace EchoAfterlight.Gameplay
 
             isVisuallyAlerted = true;
             state = hasLastKnownPlayerPosition ? EnemyState.Chase : EnemyState.Stop;
+        }
+
+        private bool UpdateHitRecovery()
+        {
+            if (hitRecoveryPending)
+            {
+                hitRecoveryPending = false;
+                hitRecoveryEndsAt = Time.unscaledTime + hitRecoveryTime;
+                return true;
+            }
+
+            if (Time.unscaledTime < hitRecoveryEndsAt)
+            {
+                return true;
+            }
+
+            hitRecoveryEndsAt = float.NegativeInfinity;
+            return false;
+        }
+
+        private void CancelHitRecovery()
+        {
+            hitRecoveryPending = false;
+            hitRecoveryEndsAt = float.NegativeInfinity;
         }
 
         private void FaceAttacker(Transform attacker)
@@ -387,6 +428,7 @@ namespace EchoAfterlight.Gameplay
 
             isDead = true;
             isRecovering = false;
+            CancelHitRecovery();
             CancelDetectionReaction();
             CancelAlertMemory();
             CancelSearchPause();
@@ -445,6 +487,7 @@ namespace EchoAfterlight.Gameplay
                 CancelSearchPause();
                 CancelHearingInvestigation();
                 ClearLastKnownPlayerPosition();
+                CancelHitRecovery();
                 state = EnemyState.Patrol;
                 return;
             }
@@ -1002,6 +1045,7 @@ namespace EchoAfterlight.Gameplay
             CancelHearingInvestigation();
             CancelAlertMemory();
             ClearLastKnownPlayerPosition();
+            CancelHitRecovery();
             state = EnemyState.Patrol;
         }
 
