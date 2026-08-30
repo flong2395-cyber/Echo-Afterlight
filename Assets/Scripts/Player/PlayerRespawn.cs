@@ -103,6 +103,8 @@ namespace EchoAfterlight.Player
             if (resolvedCheckpoint != null)
             {
                 checkpoint = resolvedCheckpoint;
+                body.position = resolvedCheckpoint.position;
+                StopBody();
             }
 
             return true;

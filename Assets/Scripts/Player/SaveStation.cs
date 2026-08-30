@@ -8,6 +8,9 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(Collider2D))]
     public sealed class SaveStation : MonoBehaviour
     {
+        private static readonly Dictionary<string, SaveStation> Stations =
+            new Dictionary<string, SaveStation>(StringComparer.Ordinal);
+
         [SerializeField] private string stationId = "prototype_refuge_01";
         [SerializeField] private Transform respawnPoint;
         [SerializeField] private PlayerRespawn playerRespawn;
@@ -22,7 +25,7 @@ namespace EchoAfterlight.Player
         private bool isDiscovered;
         private bool isActivated;
 
-        public string StationId => stationId;
+        public string StationId => NormalizeStationId(stationId);
         public bool IsDiscovered => isDiscovered;
         public bool IsActivated => isActivated;
         public bool IsPlayerNearby => playerColliders.Count > 0;
@@ -37,11 +40,13 @@ namespace EchoAfterlight.Player
 
         private void OnEnable()
         {
+            Register();
             UpdateVisualState();
         }
 
         private void OnDisable()
         {
+            Unregister();
             playerColliders.Clear();
             if (interactionIndicator != null)
             {
@@ -87,7 +92,7 @@ namespace EchoAfterlight.Player
         {
             if (playerRespawn == null
                 || respawnPoint == null
-                || !playerRespawn.ActivateSaveStation(stationId, respawnPoint))
+                || !playerRespawn.ActivateSaveStation(StationId, respawnPoint))
             {
                 return;
             }
@@ -106,9 +111,9 @@ namespace EchoAfterlight.Player
 
             isActivated = string.Equals(
                 playerRespawn.CurrentCheckpointId,
-                stationId,
+                StationId,
                 StringComparison.Ordinal);
-            isDiscovered = ContainsStationId(playerRespawn.DiscoveredStationIds, stationId);
+            isDiscovered = ContainsStationId(playerRespawn.DiscoveredStationIds, StationId);
         }
 
         private void UpdateVisualState()
@@ -152,6 +157,64 @@ namespace EchoAfterlight.Player
             }
 
             return false;
+        }
+
+        public static bool TryResolveRespawnPoint(string id, out Transform resolvedRespawnPoint)
+        {
+            string normalizedId = NormalizeStationId(id);
+            if (Stations.TryGetValue(normalizedId, out SaveStation station)
+                && station != null
+                && station.respawnPoint != null)
+            {
+                resolvedRespawnPoint = station.respawnPoint;
+                return true;
+            }
+
+            resolvedRespawnPoint = null;
+            return false;
+        }
+
+        public static void RefreshRegisteredStates()
+        {
+            foreach (SaveStation station in Stations.Values)
+            {
+                if (station == null)
+                {
+                    continue;
+                }
+
+                station.RefreshStateFromSaveData();
+                station.UpdateVisualState();
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRegistry()
+        {
+            Stations.Clear();
+        }
+
+        private void Register()
+        {
+            string normalizedId = StationId;
+            if (!string.IsNullOrEmpty(normalizedId))
+            {
+                Stations[normalizedId] = this;
+            }
+        }
+
+        private void Unregister()
+        {
+            string normalizedId = StationId;
+            if (Stations.TryGetValue(normalizedId, out SaveStation station) && station == this)
+            {
+                Stations.Remove(normalizedId);
+            }
+        }
+
+        private static string NormalizeStationId(string id)
+        {
+            return string.IsNullOrWhiteSpace(id) ? string.Empty : id.Trim();
         }
     }
 }

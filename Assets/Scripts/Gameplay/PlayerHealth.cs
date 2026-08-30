@@ -103,7 +103,12 @@ namespace EchoAfterlight.Gameplay
 
         public void RestoreFullHealth()
         {
-            currentHealth = maxHealth;
+            RestoreHealthTo(maxHealth);
+        }
+
+        public void RestoreHealthTo(int health)
+        {
+            currentHealth = Mathf.Clamp(health, 0, maxHealth);
             isDead = false;
             invulnerableUntil = float.NegativeInfinity;
 

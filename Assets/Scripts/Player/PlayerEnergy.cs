@@ -55,8 +55,13 @@ namespace EchoAfterlight.Player
 
         public void RestoreFullEnergy()
         {
+            RestoreEnergyTo(MaxEnergy);
+        }
+
+        public void RestoreEnergyTo(float energy)
+        {
             float previousEnergy = currentEnergy;
-            currentEnergy = MaxEnergy;
+            currentEnergy = Mathf.Clamp(energy, 0f, MaxEnergy);
             if (!Mathf.Approximately(previousEnergy, currentEnergy))
             {
                 NotifyEnergyChanged();
