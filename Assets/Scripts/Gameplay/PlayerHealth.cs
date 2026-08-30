@@ -19,6 +19,7 @@ namespace EchoAfterlight.Gameplay
         private SpriteRenderer spriteRenderer;
         private IDashState dashState;
         private IDamageControlLock damageControlLock;
+        private IEnergyShieldState energyShieldState;
         private Color defaultColor;
         private float invulnerableUntil;
         private bool isDead;
@@ -48,7 +49,12 @@ namespace EchoAfterlight.Gameplay
                     damageControlLock = controlLock;
                 }
 
-                if (dashState != null && damageControlLock != null)
+                if (energyShieldState == null && component is IEnergyShieldState shieldState)
+                {
+                    energyShieldState = shieldState;
+                }
+
+                if (dashState != null && damageControlLock != null && energyShieldState != null)
                 {
                     break;
                 }
@@ -70,6 +76,12 @@ namespace EchoAfterlight.Gameplay
 
         public void TakeDamage(int damage, Vector2 hitDirection)
         {
+            if (energyShieldState?.IsEnergyShieldActive == true)
+            {
+                energyShieldState.NotifyEnergyShieldBlockedHit();
+                return;
+            }
+
             if (damage <= 0 || isDead || dashState?.IsDashing == true || Time.time < invulnerableUntil)
             {
                 return;

@@ -589,6 +589,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   timePulseColor: {r: 0.3, g: 0.95, b: 1, a: 0.25}
+  energyShieldVisual: {fileID: 0}
+  energyShieldDuration: 5
+  energyShieldCooldown: 10
+  energyShieldRechargeInterval: 1
+  energyShieldRechargePerTick: 5
+  energyShieldColor: {r: 0.2, g: 0.9, b: 1, a: 0.35}
   upAttack:
     damage: 1
     activeTime: 0.1

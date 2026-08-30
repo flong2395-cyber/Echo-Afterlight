@@ -11,7 +11,7 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(PlayerEnergy))]
     [RequireComponent(typeof(PlayerAbilitySystem))]
-    public sealed class PlayerCombat : MonoBehaviour
+    public sealed class PlayerCombat : MonoBehaviour, IEnergyShieldState
     {
         private const float GroundSlamImpactGroundOffset = 0.02f;
         private const float MagneticPullPulseDuration = 0.18f;
@@ -146,6 +146,14 @@ namespace EchoAfterlight.Player
         [SerializeField] private LayerMask timePulseLayerMask = ~0;
         [SerializeField] private Color timePulseColor = new Color(0.3f, 0.95f, 1f, 0.25f);
 
+        [Header("Energy Shield")]
+        [SerializeField] private Transform energyShieldVisual;
+        [SerializeField] private float energyShieldDuration = 5f;
+        [SerializeField] private float energyShieldCooldown = 10f;
+        [SerializeField] private float energyShieldRechargeInterval = 1f;
+        [SerializeField] private float energyShieldRechargePerTick = 5f;
+        [SerializeField] private Color energyShieldColor = new Color(0.2f, 0.9f, 1f, 0.35f);
+
         [Header("Directional Attacks")]
         [SerializeField] private SwordAttackStep upAttack = new SwordAttackStep
         {
@@ -266,6 +274,7 @@ namespace EchoAfterlight.Player
         private SpriteRenderer chargedEnergySlashRenderer;
         private SpriteRenderer magneticPullRenderer;
         private SpriteRenderer timePulseRenderer;
+        private SpriteRenderer energyShieldRenderer;
         private InputAction attackAction;
         private InputAction attackDirectionAction;
         private InputAction energySlashAction;
@@ -298,6 +307,11 @@ namespace EchoAfterlight.Player
         private float magneticPullVisualEndTime = float.NegativeInfinity;
         private float timePulseStartedAt = float.NegativeInfinity;
         private float timePulseEndsAt = float.NegativeInfinity;
+        private float energyShieldHitFlashEndsAt = float.NegativeInfinity;
+        private float energyShieldPulseEndsAt = float.NegativeInfinity;
+        private float energyShieldEndsAt = float.NegativeInfinity;
+        private float nextEnergyShieldRechargeAt = float.PositiveInfinity;
+        private float nextEnergyShieldTime = float.NegativeInfinity;
         private float pendingEnergySlashExpiresAt;
         private float pendingChargedEnergyBeamExpiresAt;
         private float timeScaleBeforeHitStop = 1f;
@@ -313,12 +327,17 @@ namespace EchoAfterlight.Player
         private bool isChargedEnergyBeamActive;
         private bool isBladeSpinActive;
         private bool isTimePulseActive;
+        private bool isEnergyShieldActive;
+        private bool energyShieldRequiresRelease;
+        private int energyShieldRechargeTicks;
         private bool hasPendingEnergySlash;
         private bool hasPendingChargedEnergyBeam;
         private bool resetComboWhenAttackEnds;
         private bool hasBufferedAttack;
         private ChargedEnergyBeamState chargedEnergyBeamState;
         private ChargedEnergySlashState chargedEnergySlashState;
+
+        public bool IsEnergyShieldActive => isEnergyShieldActive;
 
         private void Awake()
         {
@@ -349,6 +368,7 @@ namespace EchoAfterlight.Player
 
             CreateMagneticPullVisual();
             CreateTimePulseVisual();
+            CreateEnergyShieldVisual();
 
             attackAction = new InputAction("Attack", InputActionType.Button);
             attackAction.AddBinding("<Keyboard>/j");
@@ -379,6 +399,9 @@ namespace EchoAfterlight.Player
                 .With("Negative", "<Keyboard>/downArrow")
                 .With("Positive", "<Keyboard>/w")
                 .With("Positive", "<Keyboard>/upArrow");
+            attackDirectionAction.AddCompositeBinding("1DAxis")
+                .With("Negative", "<Gamepad>/dpad/down")
+                .With("Positive", "<Gamepad>/dpad/up");
             attackDirectionAction.AddBinding("<Gamepad>/leftStick/y");
         }
 
@@ -449,10 +472,12 @@ namespace EchoAfterlight.Player
             HideChargedEnergySlashVisual();
             HideMagneticPullVisual();
             DeactivateTimePulse();
+            DeactivateEnergyShield();
         }
 
         private void Update()
         {
+            UpdateEnergyShield();
             ResetComboIfExpired();
             UpdatePendingSpecialInputs();
             UpdateAttackBuffer();
@@ -505,6 +530,12 @@ namespace EchoAfterlight.Player
 
         private void OnAttackPerformed(InputAction.CallbackContext context)
         {
+            if (isEnergyShieldActive)
+            {
+                ClearAttackBuffer();
+                return;
+            }
+
             if (IsComboEndLocked())
             {
                 ClearAttackBuffer();
@@ -532,6 +563,11 @@ namespace EchoAfterlight.Player
 
         private void OnEnergySlashPerformed(InputAction.CallbackContext context)
         {
+            if (isEnergyShieldActive)
+            {
+                return;
+            }
+
             if (TryStartChargedEnergySlashFromChord())
             {
                 return;
@@ -557,6 +593,7 @@ namespace EchoAfterlight.Player
         {
             if (playerHealth == null
                 || playerHealth.IsDead
+                || isEnergyShieldActive
                 || playerController.IsControlLocked
                 || IsGroundSlamBlockingCombat()
                 || isAttacking
@@ -650,6 +687,7 @@ namespace EchoAfterlight.Player
         {
             if (playerHealth == null
                 || playerHealth.IsDead
+                || isEnergyShieldActive
                 || playerController.IsControlLocked
                 || IsGroundSlamBlockingCombat()
                 || isAttacking
@@ -827,6 +865,11 @@ namespace EchoAfterlight.Player
 
         private void OnChargedEnergyBeamStarted(InputAction.CallbackContext context)
         {
+            if (isEnergyShieldActive)
+            {
+                return;
+            }
+
             if (TryStartChargedEnergySlashFromChord())
             {
                 return;
@@ -851,6 +894,7 @@ namespace EchoAfterlight.Player
         private void TryStartChargedEnergyBeamCharge()
         {
             if (IsGroundSlamBlockingCombat()
+                || isEnergyShieldActive
                 || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None
                 || isAttacking
@@ -921,6 +965,7 @@ namespace EchoAfterlight.Player
 
             ClearPendingSpecialInputs();
             if (IsGroundSlamBlockingCombat()
+                || isEnergyShieldActive
                 || chargedEnergySlashState != ChargedEnergySlashState.None
                 || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || isAttacking
@@ -2183,6 +2228,182 @@ namespace EchoAfterlight.Player
                 color.a = Mathf.Lerp(Mathf.Max(timePulseColor.a, 0.75f), timePulseColor.a, initialProgress);
                 timePulseRenderer.color = color;
             }
+        }
+
+        private void UpdateEnergyShield()
+        {
+            if (isEnergyShieldActive)
+            {
+                if (!CanMaintainEnergyShield())
+                {
+                    DeactivateEnergyShield();
+                    return;
+                }
+
+                float now = Time.unscaledTime;
+                float interval = Mathf.Max(0.01f, energyShieldRechargeInterval);
+                while (energyShieldRechargeTicks < 5
+                    && now >= nextEnergyShieldRechargeAt)
+                {
+                    playerEnergy.RestoreEnergy(Mathf.Max(0f, energyShieldRechargePerTick));
+                    energyShieldRechargeTicks++;
+                    energyShieldPulseEndsAt = now + 0.14f;
+                    energyShieldHitFlashEndsAt = energyShieldPulseEndsAt;
+                    nextEnergyShieldRechargeAt += interval;
+                }
+
+                if (now >= energyShieldEndsAt)
+                {
+                    DeactivateEnergyShield();
+                    return;
+                }
+
+                UpdateEnergyShieldVisual();
+                return;
+            }
+
+            if (!IsEnergyShieldDownInputHeld())
+            {
+                energyShieldRequiresRelease = false;
+            }
+
+            if (CanStartEnergyShield())
+            {
+                float now = Time.unscaledTime;
+                isEnergyShieldActive = true;
+                energyShieldRequiresRelease = true;
+                energyShieldEndsAt = now + Mathf.Max(0f, energyShieldDuration);
+                nextEnergyShieldRechargeAt = now + Mathf.Max(0.01f, energyShieldRechargeInterval);
+                nextEnergyShieldTime = now + Mathf.Max(0f, energyShieldCooldown);
+                energyShieldRechargeTicks = 0;
+                ClearPendingSpecialInputs();
+                ClearAttackBuffer();
+                UpdateEnergyShieldVisual(true);
+            }
+        }
+
+        private bool CanStartEnergyShield()
+        {
+            return playerAbilitySystem.IsUnlocked(PlayerAbilityId.EnergyShield)
+                && !playerHealth.IsDead
+                && playerController.IsGroundedForAbilities
+                && IsEnergyShieldDownInputHeld()
+                && !energyShieldRequiresRelease
+                && Time.unscaledTime >= nextEnergyShieldTime
+                && !playerController.IsGroundSlamActive
+                && !playerController.IsGroundSlamRecovering
+                && !playerController.IsDashing
+                && !playerController.IsControlLocked
+                && !isAttacking
+                && Time.time >= nextAttackTime
+                && chargedEnergyBeamState == ChargedEnergyBeamState.None
+                && chargedEnergySlashState == ChargedEnergySlashState.None;
+        }
+
+        private bool CanMaintainEnergyShield()
+        {
+            return !playerHealth.IsDead
+                && playerController.IsGroundedForAbilities
+                && IsEnergyShieldDownInputHeld()
+                && !playerController.IsGroundSlamActive
+                && !playerController.IsGroundSlamRecovering
+                && !playerController.IsDashing
+                && !playerController.IsControlLocked;
+        }
+
+        private bool IsEnergyShieldDownInputHeld()
+        {
+            bool keyboardDown = Keyboard.current != null && Keyboard.current.sKey.isPressed;
+            return keyboardDown || attackDirectionAction.ReadValue<float>() <= -0.5f;
+        }
+
+        private void CreateEnergyShieldVisual()
+        {
+            if (energyShieldVisual == null && swordSwingVisual != null)
+            {
+                energyShieldVisual = Instantiate(swordSwingVisual, transform);
+                energyShieldVisual.name = "Energy Shield Visual";
+            }
+
+            if (energyShieldVisual == null)
+            {
+                return;
+            }
+
+            energyShieldRenderer = energyShieldVisual.GetComponent<SpriteRenderer>();
+            energyShieldVisual.localPosition = Vector3.zero;
+            energyShieldVisual.localRotation = Quaternion.identity;
+            energyShieldVisual.gameObject.SetActive(false);
+        }
+
+        private void UpdateEnergyShieldVisual(bool show = false)
+        {
+            if (energyShieldVisual == null)
+            {
+                return;
+            }
+
+            if (show)
+            {
+                energyShieldVisual.gameObject.SetActive(true);
+            }
+
+            if (!energyShieldVisual.gameObject.activeSelf)
+            {
+                return;
+            }
+
+            energyShieldVisual.localPosition = bodyCollider != null
+                ? transform.InverseTransformPoint(bodyCollider.bounds.center)
+                : Vector3.zero;
+            float pulse = 1f + Mathf.Sin(Time.unscaledTime * 5f) * 0.035f;
+            if (Time.unscaledTime < energyShieldPulseEndsAt)
+            {
+                pulse += 0.12f;
+            }
+            energyShieldVisual.localScale = new Vector3(1.8f * pulse, 2.2f * pulse, 1f);
+
+            if (energyShieldRenderer != null)
+            {
+                Color color = Time.unscaledTime < energyShieldHitFlashEndsAt
+                    ? Color.white
+                    : energyShieldColor;
+                energyShieldRenderer.color = color;
+            }
+        }
+
+        private void DeactivateEnergyShield()
+        {
+            isEnergyShieldActive = false;
+            energyShieldHitFlashEndsAt = float.NegativeInfinity;
+            energyShieldPulseEndsAt = float.NegativeInfinity;
+            energyShieldEndsAt = float.NegativeInfinity;
+            nextEnergyShieldRechargeAt = float.PositiveInfinity;
+            energyShieldRechargeTicks = 0;
+            energyShieldRequiresRelease = true;
+            if (energyShieldVisual != null)
+            {
+                energyShieldVisual.gameObject.SetActive(false);
+            }
+        }
+
+        public void CancelEnergyShield()
+        {
+            if (isEnergyShieldActive)
+            {
+                DeactivateEnergyShield();
+            }
+        }
+
+        public void NotifyEnergyShieldBlockedHit()
+        {
+            if (!isEnergyShieldActive)
+            {
+                return;
+            }
+
+            energyShieldHitFlashEndsAt = Time.unscaledTime + 0.08f;
+            UpdateEnergyShieldVisual(true);
         }
 
         private void HideTimePulseVisual()

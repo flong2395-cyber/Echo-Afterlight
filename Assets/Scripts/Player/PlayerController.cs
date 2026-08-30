@@ -74,6 +74,7 @@ namespace EchoAfterlight.Player
 
         public float FacingDirection => lastHorizontalDirection;
         public bool IsDashing => isDashing;
+        public bool IsGroundedForAbilities => IsGrounded();
         public bool IsControlLocked => Time.unscaledTime < damageControlLockedUntil
             || Time.time < horizontalControlLockedUntil;
         public bool IsGroundSlamActive => isGroundSlamActive;
@@ -95,6 +96,7 @@ namespace EchoAfterlight.Player
         private Collider2D bodyCollider;
         private PlayerAbilitySystem playerAbilitySystem;
         private PlayerEnergy playerEnergy;
+        private PlayerCombat playerCombat;
         private SpriteRenderer groundSlamFeedbackRenderer;
         private InputAction moveAction;
         private InputAction jumpAction;
@@ -133,6 +135,7 @@ namespace EchoAfterlight.Player
             bodyCollider = GetComponent<Collider2D>();
             playerAbilitySystem = GetComponent<PlayerAbilitySystem>();
             playerEnergy = GetComponent<PlayerEnergy>();
+            playerCombat = GetComponent<PlayerCombat>();
             defaultGravityScale = body.gravityScale;
             SetDashFeedbackVisible(false);
             if (groundSlamFeedbackVisual != null)
@@ -263,15 +266,29 @@ namespace EchoAfterlight.Player
                 return;
             }
 
+            Vector2 moveInput = moveAction.ReadValue<Vector2>();
+            UpdateLastHorizontalDirection(moveInput.x);
+
+            if (playerCombat != null && playerCombat.IsEnergyShieldActive)
+            {
+                if (!grounded)
+                {
+                    playerCombat.CancelEnergyShield();
+                }
+                else
+                {
+                    dashRequested = false;
+                    body.linearVelocity = Vector2.zero;
+                    return;
+                }
+            }
+
             if (IsGroundSlamRecovering)
             {
                 dashRequested = false;
                 body.linearVelocity = Vector2.zero;
                 return;
             }
-
-            Vector2 moveInput = moveAction.ReadValue<Vector2>();
-            UpdateLastHorizontalDirection(moveInput.x);
 
             if (dashRequested)
             {
@@ -325,7 +342,7 @@ namespace EchoAfterlight.Player
 
         private void OnJumpPerformed(InputAction.CallbackContext context)
         {
-            if (isGroundSlamActive || IsGroundSlamRecovering)
+            if (isGroundSlamActive || IsGroundSlamRecovering || IsEnergyShieldActive)
             {
                 return;
             }
@@ -335,7 +352,7 @@ namespace EchoAfterlight.Player
 
         private void OnJumpCanceled(InputAction.CallbackContext context)
         {
-            if (isGroundSlamActive || IsGroundSlamRecovering)
+            if (isGroundSlamActive || IsGroundSlamRecovering || IsEnergyShieldActive)
             {
                 return;
             }
@@ -345,7 +362,7 @@ namespace EchoAfterlight.Player
 
         private void OnDashPerformed(InputAction.CallbackContext context)
         {
-            if (isGroundSlamActive || IsGroundSlamRecovering)
+            if (isGroundSlamActive || IsGroundSlamRecovering || IsEnergyShieldActive)
             {
                 dashRequested = false;
                 return;
@@ -398,8 +415,11 @@ namespace EchoAfterlight.Player
                 && !dashRequested
                 && !isDashing
                 && !isGroundSlamActive
-                && !IsGroundSlamRecovering;
+                && !IsGroundSlamRecovering
+                && !IsEnergyShieldActive;
         }
+
+        private bool IsEnergyShieldActive => playerCombat != null && playerCombat.IsEnergyShieldActive;
 
         private void TryTeleport(float direction, float now)
         {
@@ -507,6 +527,7 @@ namespace EchoAfterlight.Player
             if (!playerAbilitySystem.IsUnlocked(PlayerAbilityId.GroundSlam)
                 || isGroundSlamActive
                 || isDashing
+                || IsEnergyShieldActive
                 || IsGroundSlamRecovering
                 || IsGrounded()
                 || !IsGroundSlamDownInputHeld(moveInput))
@@ -613,7 +634,7 @@ namespace EchoAfterlight.Player
 
         private void TryStartDash(float inputX)
         {
-            if (isDashing || Time.time < nextDashTime)
+            if (isDashing || IsEnergyShieldActive || Time.time < nextDashTime)
             {
                 return;
             }
@@ -848,6 +869,11 @@ namespace EchoAfterlight.Player
 
         private bool CanUseBufferedJump()
         {
+            if (IsEnergyShieldActive)
+            {
+                return false;
+            }
+
             bool hasBufferedJump = HasBufferedJumpInput();
             bool hasCoyoteTime = Time.time - lastGroundedTime <= coyoteTime;
             return hasBufferedJump && hasCoyoteTime;
