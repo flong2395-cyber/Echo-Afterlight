@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using EchoAfterlight.Core;
 using EchoAfterlight.Gameplay;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace EchoAfterlight.Player
 {
@@ -64,6 +65,7 @@ namespace EchoAfterlight.Player
         {
             yield return new WaitForSecondsRealtime(respawnDelay);
 
+            SetCheckpointSceneActive();
             body.position = checkpoint != null
                 ? (Vector2)checkpoint.position
                 : initialPosition;
@@ -103,6 +105,7 @@ namespace EchoAfterlight.Player
 
             checkpoint = stationCheckpoint;
             saveData.MarkStationDiscovered(stationId);
+            SetCheckpointSceneActive();
             if (moveToCheckpoint)
             {
                 body.position = stationCheckpoint.position;
@@ -141,6 +144,20 @@ namespace EchoAfterlight.Player
         {
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
+        }
+
+        private void SetCheckpointSceneActive()
+        {
+            if (checkpoint == null)
+            {
+                return;
+            }
+
+            Scene checkpointScene = checkpoint.gameObject.scene;
+            if (checkpointScene.IsValid() && checkpointScene.isLoaded)
+            {
+                SceneManager.SetActiveScene(checkpointScene);
+            }
         }
     }
 }
