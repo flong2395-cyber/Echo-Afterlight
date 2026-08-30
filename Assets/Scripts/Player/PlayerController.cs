@@ -130,6 +130,7 @@ namespace EchoAfterlight.Player
         private float lastTeleportRightTapTime = float.NegativeInfinity;
         private float nextTeleportTime = float.NegativeInfinity;
         private float teleportFeedbackHideAt = float.NegativeInfinity;
+        private Vector2 pendingExternalMovement;
 
         private void Awake()
         {
@@ -203,6 +204,7 @@ namespace EchoAfterlight.Player
             SetTeleportFeedbackVisible(false);
             ResetTeleportInput();
             nextTeleportTime = float.NegativeInfinity;
+            pendingExternalMovement = Vector2.zero;
 
             if (body != null)
             {
@@ -218,6 +220,7 @@ namespace EchoAfterlight.Player
 
         private void FixedUpdate()
         {
+            ApplyExternalMovement();
             bool grounded = IsGrounded();
             if (!grounded)
             {
@@ -594,6 +597,28 @@ namespace EchoAfterlight.Player
 
             body.linearVelocity = new Vector2(body.linearVelocity.x, verticalVelocity);
             jumpCutRequested = false;
+        }
+
+        public void AddExternalMovement(Vector2 displacement)
+        {
+            if (displacement.sqrMagnitude <= Mathf.Epsilon)
+            {
+                return;
+            }
+
+            pendingExternalMovement += displacement;
+        }
+
+        private void ApplyExternalMovement()
+        {
+            Vector2 movement = pendingExternalMovement;
+            pendingExternalMovement = Vector2.zero;
+            if (body == null || movement.sqrMagnitude <= Mathf.Epsilon)
+            {
+                return;
+            }
+
+            body.position += movement;
         }
 
         public void CancelGroundSlam()
