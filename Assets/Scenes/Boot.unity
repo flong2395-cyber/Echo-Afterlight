@@ -393,4 +393,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a08bffd86cee48c7bc1416e6cb275a1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialSceneLabel: Prototype
+  initialSceneLabel: GameplayPersistent
+  worldStartSceneLabel: Zone01_ImpactSite
+  worldStartSpawnId: Zone01_Initial

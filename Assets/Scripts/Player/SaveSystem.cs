@@ -78,7 +78,7 @@ namespace EchoAfterlight.Player
     {
         [SerializeField] private string fileName = "echo_afterlight_save.json";
         [SerializeField] private bool loadOnStart = true;
-        [SerializeField] private string initialCheckpointId = "prototype_checkpoint";
+        [SerializeField] private string initialCheckpointId = "zone01_initial";
         [SerializeField] private Transform initialCheckpoint;
         [SerializeField] private PlayerRespawn playerRespawn;
         [SerializeField] private PlayerHealth playerHealth;

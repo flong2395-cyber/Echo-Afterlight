@@ -18,24 +18,24 @@ MonoBehaviour:
     displayName: Zona de Impacto
     outgoingConnections:
     - targetZoneId: 2
-      targetSpawnId: Zone02_EntryFromZone01
+      targetSpawnId: Zone02_FromZone01
       connectionType: 0
   - zoneId: 2
     sceneName: Zone02_MechanicalCanyon
     displayName: Desfiladero Mecánico
     outgoingConnections:
     - targetZoneId: 1
-      targetSpawnId: Zone01_EntryFromZone02
+      targetSpawnId: Zone01_FromZone02
       connectionType: 0
     - targetZoneId: 3
-      targetSpawnId: Zone03_EntryFromZone02
+      targetSpawnId: Zone03_FromZone02
       connectionType: 0
   - zoneId: 3
     sceneName: Zone03_CircuitCity
     displayName: Ciudad de los Circuitos
     outgoingConnections:
     - targetZoneId: 2
-      targetSpawnId: Zone02_EntryFromZone03
+      targetSpawnId: Zone02_FromZone03
       connectionType: 0
     - targetZoneId: 4
       targetSpawnId: Zone04_EntryFromZone03

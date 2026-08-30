@@ -52,6 +52,26 @@ namespace EchoAfterlight.Player
             GUI.color = previousColor;
         }
 
+        public bool PlaceAtSpawnId(string spawnId)
+        {
+            if (!WorldSpawnPoint.TryResolve(spawnId, out Transform spawnPoint))
+            {
+                return false;
+            }
+
+            Scene spawnScene = spawnPoint.gameObject.scene;
+            if (spawnScene.IsValid() && spawnScene.isLoaded)
+            {
+                SceneManager.SetActiveScene(spawnScene);
+            }
+
+            body.position = spawnPoint.position;
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            Physics2D.SyncTransforms();
+            return true;
+        }
+
         public bool TryBeginTransition(string targetScene, string targetSpawnId)
         {
             return TryBeginTransition(WorldZoneId.None, targetScene, targetSpawnId);
@@ -68,6 +88,8 @@ namespace EchoAfterlight.Player
                 if (worldStructure == null
                     || !worldStructure.TryResolveScene(targetZoneId, out sceneName))
                 {
+                    Debug.LogWarning(
+                        $"[WorldTransition] Could not resolve target zone '{targetZoneId}'.", this);
                     return false;
                 }
             }
@@ -89,6 +111,7 @@ namespace EchoAfterlight.Player
         {
             isTransitioning = true;
             playerController.SetExternalControlLocked(true);
+            Debug.Log($"[WorldTransition] Loading {targetScene}", this);
             yield return FadeTo(1f);
 
             Scene destinationScene = SceneManager.GetSceneByName(targetScene);
@@ -130,6 +153,7 @@ namespace EchoAfterlight.Player
             }
 
             SceneManager.SetActiveScene(destinationScene);
+            Debug.Log($"[WorldTransition] Spawn resolved: {targetSpawnId}", this);
             body.position = spawnPoint.position;
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;

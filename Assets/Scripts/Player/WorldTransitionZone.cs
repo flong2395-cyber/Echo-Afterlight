@@ -11,7 +11,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private WorldZoneId targetZoneId = WorldZoneId.None;
         [SerializeField] private string targetSpawnId = string.Empty;
 
-        private bool hasTriggered;
+        private bool hasAttempted;
 
         private void Reset()
         {
@@ -21,7 +21,17 @@ namespace EchoAfterlight.Player
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (hasTriggered)
+            TryTrigger(other, true);
+        }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            TryTrigger(other, false);
+        }
+
+        private void TryTrigger(Collider2D other, bool logEntry)
+        {
+            if (hasAttempted)
             {
                 return;
             }
@@ -33,7 +43,14 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            hasTriggered = transitionManager.TryBeginTransition(
+            if (logEntry)
+            {
+                Debug.Log(
+                    $"[WorldTransition] Player entered transition to '{targetZoneId}'.", this);
+            }
+
+            hasAttempted = true;
+            transitionManager.TryBeginTransition(
                 targetZoneId,
                 targetScene,
                 targetSpawnId);
@@ -43,7 +60,7 @@ namespace EchoAfterlight.Player
         {
             if (other.GetComponentInParent<WorldTransitionManager>() != null)
             {
-                hasTriggered = false;
+                hasAttempted = false;
             }
         }
     }
