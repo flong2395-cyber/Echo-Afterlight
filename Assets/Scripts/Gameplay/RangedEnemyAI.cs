@@ -22,6 +22,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float patrolDistance = 2f;
         [SerializeField] private float patrolWaitTime = 0.45f;
         [SerializeField] private float detectionRange = 7f;
+        [SerializeField] private float loseTargetRange = 9f;
         [SerializeField] private float preferredDistance = 4f;
         [SerializeField] private float tooCloseDistance = 2.5f;
         [SerializeField] private float moveSpeed = 1.75f;
@@ -244,7 +245,14 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            bool hasLineOfSight = HasLineOfSightToTarget();
+            float actualTargetDeltaX = target.position.x - body.position.x;
+            float actualHorizontalDistance = Mathf.Abs(actualTargetDeltaX);
+            bool hasPhysicalLineOfSight = HasLineOfSightToTarget();
+            float visionRange = isVisuallyAlerted
+                ? Mathf.Max(detectionRange, loseTargetRange)
+                : detectionRange;
+            bool hasLineOfSight = hasPhysicalLineOfSight
+                && actualHorizontalDistance <= visionRange;
             hasCurrentLineOfSight = hasLineOfSight;
             UpdateSuspicion(hasLineOfSight);
             if (hasLineOfSight)
@@ -265,8 +273,6 @@ namespace EchoAfterlight.Gameplay
                 }
             }
 
-            float actualTargetDeltaX = target.position.x - body.position.x;
-            float actualHorizontalDistance = Mathf.Abs(actualTargetDeltaX);
             Vector2 targetPosition = GetTargetReferencePosition();
             float targetDeltaX = targetPosition.x - body.position.x;
             float horizontalDistance = Mathf.Abs(targetDeltaX);
@@ -313,7 +319,7 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            if (isAlerted && (!hasLineOfSight || actualHorizontalDistance > detectionRange))
+            if (isAlerted && !hasLineOfSight)
             {
                 if (!isRememberingAlert)
                 {
@@ -366,6 +372,17 @@ namespace EchoAfterlight.Gameplay
             {
                 CancelPatrolWait();
                 StartDetectionReaction();
+                return;
+            }
+
+            if (!hasLineOfSight
+                && hasLastKnownPlayerPosition
+                && isRememberingAlert
+                && Time.unscaledTime >= alertMemoryEndsAt
+                && horizontalDistance > LastKnownPositionArrivalDistance
+                && !CanMove(Mathf.Sign(targetDeltaX)))
+            {
+                StartSearchPause();
                 return;
             }
 
@@ -823,6 +840,8 @@ namespace EchoAfterlight.Gameplay
             Vector3 enemyPosition = transform.position;
             Gizmos.color = new Color(1f, 0.85f, 0.15f, 1f);
             Gizmos.DrawWireSphere(enemyPosition, detectionRange);
+            Gizmos.color = new Color(1f, 0.45f, 0.1f, 1f);
+            Gizmos.DrawWireSphere(enemyPosition, loseTargetRange);
 
             if (hasDebugNoise)
             {

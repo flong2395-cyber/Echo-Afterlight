@@ -130,6 +130,7 @@ namespace EchoAfterlight.Gameplay
         private Coroutine respawnRoutine;
         private bool isDead;
         private bool isVisuallyAlerted;
+        private bool hasLoggedTargetLoss;
         private float suspicion;
         private bool hasDebugNoise;
         private Vector2 debugNoisePosition;
@@ -278,7 +279,25 @@ namespace EchoAfterlight.Gameplay
                 }
             }
 
-            bool hasLineOfSight = target != null && HasLineOfSightToTarget();
+            float actualHorizontalDistance = target != null
+                ? Mathf.Abs(target.position.x - body.position.x)
+                : float.PositiveInfinity;
+            bool hasPhysicalLineOfSight = target != null && HasLineOfSightToTarget();
+            float visionRange = isVisuallyAlerted
+                ? Mathf.Max(detectionRange, loseTargetRange)
+                : detectionRange;
+            bool hasLineOfSight = hasPhysicalLineOfSight && actualHorizontalDistance <= visionRange;
+
+            if (hasLineOfSight)
+            {
+                hasLoggedTargetLoss = false;
+            }
+            else if ((isVisuallyAlerted || isReactingToDetection) && !hasLoggedTargetLoss)
+            {
+                Debug.Log($"[BasicEnemy] Lost target | distance={actualHorizontalDistance:F2} | LOS={hasLineOfSight}");
+                hasLoggedTargetLoss = true;
+            }
+
             hasCurrentLineOfSight = hasLineOfSight;
             UpdateSuspicion(hasLineOfSight);
             UpdateState(hasLineOfSight);
@@ -541,6 +560,11 @@ namespace EchoAfterlight.Gameplay
             if (hasLineOfSight)
             {
                 UpdateLastKnownPlayerPosition();
+                if (isSearchingLastKnownPosition && isVisuallyAlerted)
+                {
+                    Debug.Log("[BasicEnemy] Search -> Combat");
+                }
+
                 CancelSearchPause();
                 CancelHearingInvestigation();
 
@@ -558,7 +582,7 @@ namespace EchoAfterlight.Gameplay
 
             if (isReactingToDetection)
             {
-                if (horizontalDistance > detectionRange)
+                if (!hasLineOfSight)
                 {
                     CancelDetectionReaction();
                     state = EnemyState.Patrol;
@@ -617,6 +641,16 @@ namespace EchoAfterlight.Gameplay
 
                 float searchDistance = Mathf.Abs(lastKnownPlayerPosition.x - body.position.x);
                 if (searchDistance <= LastKnownPositionArrivalDistance)
+                {
+                    StartSearchPause();
+                    state = EnemyState.Stop;
+                    return;
+                }
+
+                float searchDirection = Mathf.Sign(lastKnownPlayerPosition.x - body.position.x);
+                if (Time.unscaledTime >= alertMemoryEndsAt
+                    && !Mathf.Approximately(searchDirection, 0f)
+                    && !CanMoveInDirection(searchDirection))
                 {
                     StartSearchPause();
                     state = EnemyState.Stop;
@@ -1014,6 +1048,7 @@ namespace EchoAfterlight.Gameplay
             CancelTurnDelay();
             detectionReactionEndsAt = Time.unscaledTime + detectionReactionTime;
             isReactingToDetection = true;
+            Debug.Log("[BasicEnemy] Patrol -> Alert");
         }
 
         private void FinishDetectionReaction()
@@ -1023,6 +1058,7 @@ namespace EchoAfterlight.Gameplay
             isVisuallyAlerted = true;
             ClearSuspicion();
             state = EnemyState.Chase;
+            Debug.Log("[BasicEnemy] Alert -> Combat");
 
             float directionToTarget = Mathf.Sign(GetTargetReferencePosition().x - body.position.x);
             if (!Mathf.Approximately(directionToTarget, 0f))
@@ -1067,6 +1103,10 @@ namespace EchoAfterlight.Gameplay
                 : Mathf.Sign(facingDirection);
             searchPauseEndsAt = Time.unscaledTime + searchPauseTime;
             isSearchingLastKnownPosition = true;
+            if (isVisuallyAlerted)
+            {
+                Debug.Log("[BasicEnemy] Combat -> Search");
+            }
         }
 
         private void UpdateSearchLookAround()
@@ -1092,6 +1132,7 @@ namespace EchoAfterlight.Gameplay
             ClearLastKnownPlayerPosition();
             CancelHitRecovery();
             state = EnemyState.Patrol;
+            Debug.Log("[BasicEnemy] Search -> Patrol");
         }
 
         private void OnDrawGizmosSelected()
