@@ -16,6 +16,16 @@ namespace EchoAfterlight.Player
         private const float GroundSlamImpactGroundOffset = 0.02f;
         private const float MagneticPullPulseDuration = 0.18f;
         private const float TimePulseInitialPulseDuration = 0.25f;
+        private const float ChargedEnergyBeamCastWidth = 0.05f;
+        private const float ChargedEnergyBeamGroundClearance = 0.02f;
+
+        private static readonly EnergyAbilityStats[] DefaultChargedEnergyBeamStats =
+        {
+            new EnergyAbilityStats { damage = 3, range = 5f, height = 1.3f },
+            new EnergyAbilityStats { damage = 4, range = 6.5f, height = 1.5f },
+            new EnergyAbilityStats { damage = 5, range = 8f, height = 1.8f },
+            new EnergyAbilityStats { damage = 7, range = 10f, height = 2.2f }
+        };
 
         private enum AttackDirection
         {
@@ -52,6 +62,14 @@ namespace EchoAfterlight.Player
             public Vector2 visualLocalPosition;
             public Vector2 visualLocalScale;
             public float visualRotationDegrees;
+        }
+
+        [System.Serializable]
+        private struct EnergyAbilityStats
+        {
+            public int damage;
+            public float range;
+            public float height;
         }
 
         [Header("Attack")]
@@ -199,6 +217,13 @@ namespace EchoAfterlight.Player
         [SerializeField] private int energySlashDamage = 2;
         [SerializeField] private float energySlashRange = 2f;
         [SerializeField] private float energySlashHeight = 1.2f;
+        [SerializeField] private EnergyAbilityStats[] energySlashEvolution =
+        {
+            new EnergyAbilityStats { damage = 2, range = 2f, height = 1.2f },
+            new EnergyAbilityStats { damage = 3, range = 2.5f, height = 1.2f },
+            new EnergyAbilityStats { damage = 4, range = 3f, height = 1.2f },
+            new EnergyAbilityStats { damage = 5, range = 4f, height = 1.2f }
+        };
         [SerializeField] private float energySlashActiveTime = 0.15f;
         [SerializeField] private float energySlashRecoveryTime = 0.35f;
         [SerializeField] private float energySlashCooldown = 0.5f;
@@ -211,10 +236,15 @@ namespace EchoAfterlight.Player
         [Header("Charged Energy Beam")]
         [SerializeField] private Transform chargedEnergyBeamVisual;
         [SerializeField] private float chargedEnergyBeamChargeTime = 0.65f;
-        [SerializeField] private float chargedEnergyBeamCost = 35f;
-        [SerializeField] private int chargedEnergyBeamDamage = 3;
-        [SerializeField] private float chargedEnergyBeamRange = 5f;
+        [SerializeField] private float chargedEnergyBeamCost = 30f;
         [SerializeField] private float chargedEnergyBeamHeight = 1.3f;
+        [SerializeField] private EnergyAbilityStats[] chargedEnergyBeamEvolution =
+        {
+            new EnergyAbilityStats { damage = 3, range = 5f, height = 1.3f },
+            new EnergyAbilityStats { damage = 4, range = 6.5f, height = 1.5f },
+            new EnergyAbilityStats { damage = 5, range = 8f, height = 1.8f },
+            new EnergyAbilityStats { damage = 7, range = 10f, height = 2.2f }
+        };
         [SerializeField] private float chargedEnergyBeamActiveTime = 0.12f;
         [SerializeField] private float chargedEnergyBeamRecoveryTime = 0.45f;
         [SerializeField] private float chargedEnergyBeamCooldown = 0.65f;
@@ -237,6 +267,13 @@ namespace EchoAfterlight.Player
         [SerializeField] private int chargedEnergySlashDamage = 5;
         [SerializeField] private float chargedEnergySlashRange = 3.5f;
         [SerializeField] private float chargedEnergySlashHeight = 1.8f;
+        [SerializeField] private EnergyAbilityStats[] chargedEnergySlashEvolution =
+        {
+            new EnergyAbilityStats { damage = 5, range = 3.5f, height = 1.8f },
+            new EnergyAbilityStats { damage = 7, range = 4.25f, height = 2.1f },
+            new EnergyAbilityStats { damage = 9, range = 5f, height = 2.5f },
+            new EnergyAbilityStats { damage = 12, range = 6f, height = 3f }
+        };
         [SerializeField] private float chargedEnergySlashActiveTime = 0.22f;
         [SerializeField] private float chargedEnergySlashRecoveryTime = 0.65f;
         [SerializeField] private float chargedEnergySlashCooldown = 1f;
@@ -301,6 +338,9 @@ namespace EchoAfterlight.Player
         private float currentAttackHeight;
         private float chargedEnergyBeamChargeElapsed;
         private float chargedEnergyBeamVisualEndTime;
+        private int activeChargedEnergyBeamDamage;
+        private float effectiveBeamRange;
+        private float activeChargedEnergyBeamHeight;
         private float chargedEnergySlashChargeElapsed;
         private float chargedEnergySlashVisualEndTime;
         private float magneticPullVisualStartedAt = float.NegativeInfinity;
@@ -317,6 +357,7 @@ namespace EchoAfterlight.Player
         private float timeScaleBeforeHitStop = 1f;
         private Color swordSwingNormalColor;
         private Color currentAttackVisualColor;
+        private float currentAttackVisualScaleMultiplier = 1f;
         private Coroutine hitStopRoutine;
         private int nextComboIndex;
         private bool isAttacking;
@@ -833,9 +874,10 @@ namespace EchoAfterlight.Player
 
             ClearAttackBuffer();
             nextEnergySlashTime = Time.time + energySlashCooldown;
+            EnergyAbilityStats stats = GetEnergySlashStats();
             SwordAttackStep energySlash = new SwordAttackStep
             {
-                damage = energySlashDamage,
+                damage = stats.damage,
                 activeTime = energySlashActiveTime,
                 recoveryTime = energySlashRecoveryTime,
                 knockbackMultiplier = energySlashKnockbackMultiplier,
@@ -851,11 +893,86 @@ namespace EchoAfterlight.Player
                 energySlash,
                 AttackDirection.Horizontal,
                 0f,
-                energySlashRange,
-                energySlashHeight,
+                stats.range,
+                stats.height,
                 false,
                 false,
-                energySlashColor);
+                energySlashColor,
+                visualScaleMultiplier: GetEvolutionVisualScale(
+                    playerAbilitySystem.GetLevel(PlayerAbilityId.EnergySlash)));
+        }
+
+        private EnergyAbilityStats GetEnergySlashStats()
+        {
+            return GetEffectiveEnergyStats(
+                energySlashEvolution,
+                playerAbilitySystem.GetLevel(PlayerAbilityId.EnergySlash),
+                new EnergyAbilityStats
+                {
+                    damage = energySlashDamage,
+                    range = energySlashRange,
+                    height = energySlashHeight
+                });
+        }
+
+        private EnergyAbilityStats GetChargedEnergyBeamStats()
+        {
+            return GetChargedEnergyBeamStats(
+                playerAbilitySystem.GetLevel(PlayerAbilityId.ChargedEnergyBeam));
+        }
+
+        private EnergyAbilityStats GetChargedEnergyBeamStats(PlayerAbilitySystem abilitySystem)
+        {
+            return GetChargedEnergyBeamStats(
+                abilitySystem.GetLevel(PlayerAbilityId.ChargedEnergyBeam));
+        }
+
+        private EnergyAbilityStats GetChargedEnergyBeamStats(int level)
+        {
+            level = Mathf.Clamp(
+                level,
+                1,
+                DefaultChargedEnergyBeamStats.Length);
+            int index = level - 1;
+            if (chargedEnergyBeamEvolution != null
+                && index < chargedEnergyBeamEvolution.Length)
+            {
+                return chargedEnergyBeamEvolution[index];
+            }
+
+            return DefaultChargedEnergyBeamStats[index];
+        }
+
+        private EnergyAbilityStats GetChargedEnergySlashStats()
+        {
+            return GetEffectiveEnergyStats(
+                chargedEnergySlashEvolution,
+                playerAbilitySystem.GetLevel(PlayerAbilityId.ChargedEnergySlash),
+                new EnergyAbilityStats
+                {
+                    damage = chargedEnergySlashDamage,
+                    range = chargedEnergySlashRange,
+                    height = chargedEnergySlashHeight
+                });
+        }
+
+        private static EnergyAbilityStats GetEffectiveEnergyStats(
+            EnergyAbilityStats[] evolution,
+            int level,
+            EnergyAbilityStats fallback)
+        {
+            if (evolution == null || evolution.Length == 0)
+            {
+                return fallback;
+            }
+
+            int index = Mathf.Clamp(level - 1, 0, evolution.Length - 1);
+            return evolution[index];
+        }
+
+        private static float GetEvolutionVisualScale(int level)
+        {
+            return Mathf.Lerp(1f, 1.75f, Mathf.Clamp01((level - 1) / 3f));
         }
 
         private void OnEnergySlashCanceled(InputAction.CallbackContext context)
@@ -942,6 +1059,14 @@ namespace EchoAfterlight.Player
                 return;
             }
 
+            int beamLevel = Mathf.Clamp(
+                playerAbilitySystem.GetLevel(PlayerAbilityId.ChargedEnergyBeam),
+                1,
+                DefaultChargedEnergyBeamStats.Length);
+            EnergyAbilityStats stats = GetChargedEnergyBeamStats(beamLevel);
+            activeChargedEnergyBeamDamage = stats.damage;
+            effectiveBeamRange = stats.range;
+            activeChargedEnergyBeamHeight = stats.height;
             ClearAttackBuffer();
             nextChargedEnergyBeamTime = Time.time + chargedEnergyBeamCooldown;
             chargedEnergyBeamState = ChargedEnergyBeamState.None;
@@ -1037,12 +1162,13 @@ namespace EchoAfterlight.Player
             }
 
             ClearAttackBuffer();
+            EnergyAbilityStats stats = GetChargedEnergySlashStats();
             nextChargedEnergySlashTime = Time.time + chargedEnergySlashCooldown;
             chargedEnergySlashState = ChargedEnergySlashState.None;
             chargedEnergySlashChargeElapsed = 0f;
             SwordAttackStep chargedEnergySlash = new SwordAttackStep
             {
-                damage = chargedEnergySlashDamage,
+                damage = stats.damage,
                 activeTime = chargedEnergySlashActiveTime,
                 recoveryTime = chargedEnergySlashRecoveryTime,
                 knockbackMultiplier = chargedEnergySlashKnockbackMultiplier,
@@ -1058,12 +1184,14 @@ namespace EchoAfterlight.Player
                 chargedEnergySlash,
                 AttackDirection.Horizontal,
                 0f,
-                chargedEnergySlashRange,
-                chargedEnergySlashHeight,
+                stats.range,
+                stats.height,
                 false,
                 false,
                 chargedEnergySlashFullChargeColor,
-                false);
+                false,
+                visualScaleMultiplier: GetEvolutionVisualScale(
+                    playerAbilitySystem.GetLevel(PlayerAbilityId.ChargedEnergySlash)));
             ShowChargedEnergySlashAttackVisual();
         }
 
@@ -1270,7 +1398,8 @@ namespace EchoAfterlight.Player
             bool emitsNoise,
             Color visualColor,
             bool showSwordVisual = true,
-            bool bladeSpin = false)
+            bool bladeSpin = false,
+            float visualScaleMultiplier = 1f)
         {
             isAttacking = true;
             isChargedEnergyBeamActive = false;
@@ -1282,6 +1411,7 @@ namespace EchoAfterlight.Player
             currentAttackHeight = height;
             currentAttackGeneratesEnergy = generatesEnergy;
             currentAttackVisualColor = visualColor;
+            currentAttackVisualScaleMultiplier = visualScaleMultiplier;
             attackEndTime = Time.time + attack.activeTime;
             nextAttackTime = Time.time + attack.recoveryTime;
             hitTargets.Clear();
@@ -1494,10 +1624,12 @@ namespace EchoAfterlight.Player
                 Mathf.Abs(chargedEnergySlashChargeLocalPosition.x) * facingDirection,
                 chargedEnergySlashChargeLocalPosition.y,
                 0f);
+            float evolutionScale = GetEvolutionVisualScale(
+                playerAbilitySystem.GetLevel(PlayerAbilityId.ChargedEnergySlash));
             Vector2 visualScale = Vector2.Lerp(
                 chargedEnergySlashChargeMinScale,
                 chargedEnergySlashChargeMaxScale,
-                normalizedCharge);
+                normalizedCharge) * evolutionScale;
             chargedEnergySlashVisual.localScale = new Vector3(
                 Mathf.Abs(visualScale.x),
                 visualScale.y,
@@ -1527,9 +1659,11 @@ namespace EchoAfterlight.Player
                 Mathf.Abs(chargedEnergySlashAttackLocalPosition.x) * facingDirection,
                 chargedEnergySlashAttackLocalPosition.y,
                 0f);
+            float evolutionScale = GetEvolutionVisualScale(
+                playerAbilitySystem.GetLevel(PlayerAbilityId.ChargedEnergySlash));
             chargedEnergySlashVisual.localScale = new Vector3(
-                Mathf.Abs(chargedEnergySlashAttackLocalScale.x),
-                chargedEnergySlashAttackLocalScale.y,
+                Mathf.Abs(chargedEnergySlashAttackLocalScale.x) * evolutionScale,
+                chargedEnergySlashAttackLocalScale.y * evolutionScale,
                 1f);
             chargedEnergySlashVisual.localRotation = Quaternion.Euler(0f, 0f, -10f * facingDirection);
             chargedEnergySlashVisualEndTime = Time.time + chargedEnergySlashActiveTime;
@@ -1569,13 +1703,15 @@ namespace EchoAfterlight.Player
 
             float facingDirection = Mathf.Sign(playerController.FacingDirection);
             Bounds bounds = bodyCollider.bounds;
+            float evolutionScale = GetEvolutionVisualScale(
+                playerAbilitySystem.GetLevel(PlayerAbilityId.ChargedEnergyBeam));
             chargedEnergyBeamVisual.position = new Vector3(
                 bounds.center.x + facingDirection * (bounds.extents.x + chargedEnergyBeamMuzzleOffset),
                 bounds.center.y + chargedEnergyBeamMuzzleHeight,
                 transform.position.z);
             SetChargedEnergyBeamWorldSize(Vector2.Lerp(
-                chargedEnergyBeamChargeMinSize,
-                chargedEnergyBeamChargeMaxSize,
+                chargedEnergyBeamChargeMinSize * evolutionScale,
+                chargedEnergyBeamChargeMaxSize * evolutionScale,
                 normalizedCharge));
             chargedEnergyBeamVisual.rotation = Quaternion.identity;
             chargedEnergyBeamVisualEndTime = float.PositiveInfinity;
@@ -1595,26 +1731,29 @@ namespace EchoAfterlight.Player
             float facingDirection = Mathf.Sign(playerController.FacingDirection);
             Vector2 direction = Vector2.right * facingDirection;
             Bounds bounds = bodyCollider.bounds;
-            Vector2 origin = new Vector2(
-                bounds.center.x + facingDirection * (bounds.extents.x + chargedEnergyBeamMuzzleOffset),
-                bounds.center.y + chargedEnergyBeamMuzzleHeight);
+            Vector2 origin = GetChargedEnergyBeamOrigin(
+                bounds,
+                facingDirection,
+                activeChargedEnergyBeamHeight,
+                playerController.IsGroundedForAbilities);
             ContactFilter2D contactFilter = new ContactFilter2D
             {
                 useLayerMask = true,
                 layerMask = chargedEnergyBeamLayerMask,
                 useTriggers = false
             };
+            float boxCastDistance = effectiveBeamRange;
             int hitCount = Physics2D.BoxCast(
                 origin,
-                new Vector2(0.05f, chargedEnergyBeamHeight),
+                new Vector2(ChargedEnergyBeamCastWidth, activeChargedEnergyBeamHeight),
                 0f,
                 direction,
                 contactFilter,
                 chargedEnergyBeamHits,
-                chargedEnergyBeamRange);
+                boxCastDistance);
 
             RaycastHit2D nearestHit = default;
-            float beamLength = chargedEnergyBeamRange;
+            float beamLength = effectiveBeamRange;
             for (int i = 0; i < hitCount; i++)
             {
                 RaycastHit2D hit = chargedEnergyBeamHits[i];
@@ -1643,7 +1782,7 @@ namespace EchoAfterlight.Player
                 if (damageable != null && hitTargets.Add(damageable))
                 {
                     damageable.TakeDamage(new DamageInfo(
-                        chargedEnergyBeamDamage,
+                        activeChargedEnergyBeamDamage,
                         direction,
                         chargedEnergyBeamKnockbackMultiplier,
                         chargedEnergyBeamStaggerDuration,
@@ -1652,6 +1791,21 @@ namespace EchoAfterlight.Player
             }
 
             ShowChargedEnergyBeamFireVisual(origin, direction, beamLength);
+        }
+
+        private Vector2 GetChargedEnergyBeamOrigin(
+            Bounds bounds,
+            float facingDirection,
+            float beamHeight,
+            bool preventGroundOverlap)
+        {
+            float requestedY = bounds.center.y + chargedEnergyBeamMuzzleHeight;
+            float minimumY = bounds.min.y
+                + Mathf.Max(0f, beamHeight) * 0.5f
+                + ChargedEnergyBeamGroundClearance;
+            return new Vector2(
+                bounds.center.x + facingDirection * (bounds.extents.x + chargedEnergyBeamMuzzleOffset),
+                preventGroundOverlap ? Mathf.Max(requestedY, minimumY) : requestedY);
         }
 
         private void ShowChargedEnergyBeamFireVisual(
@@ -1668,7 +1822,9 @@ namespace EchoAfterlight.Player
             chargedEnergyBeamVisual.rotation = Quaternion.identity;
             SetChargedEnergyBeamWorldSize(new Vector2(
                 Mathf.Max(0.01f, beamLength),
-                chargedEnergyBeamVisualThickness));
+                chargedEnergyBeamVisualThickness * Mathf.Max(
+                    1f,
+                    activeChargedEnergyBeamHeight / Mathf.Max(0.01f, chargedEnergyBeamHeight))));
             chargedEnergyBeamVisualEndTime = Time.time + chargedEnergyBeamActiveTime;
             if (chargedEnergyBeamRenderer != null)
             {
@@ -2009,7 +2165,7 @@ namespace EchoAfterlight.Player
 
             float facingDirection = Mathf.Sign(playerController.FacingDirection);
             Vector2 visualPosition = attack.visualLocalPosition;
-            Vector2 visualScale = attack.visualLocalScale;
+            Vector2 visualScale = attack.visualLocalScale * currentAttackVisualScaleMultiplier;
 
             swordSwingVisual.localPosition = new Vector3(
                 Mathf.Abs(visualPosition.x) * facingDirection,
@@ -2418,6 +2574,9 @@ namespace EchoAfterlight.Player
         {
             Collider2D selectedCollider = bodyCollider != null ? bodyCollider : GetComponent<Collider2D>();
             PlayerController selectedController = playerController != null ? playerController : GetComponent<PlayerController>();
+            PlayerAbilitySystem selectedAbilitySystem = playerAbilitySystem != null
+                ? playerAbilitySystem
+                : GetComponent<PlayerAbilitySystem>();
 
             if (selectedCollider == null || selectedController == null)
             {
@@ -2439,6 +2598,57 @@ namespace EchoAfterlight.Player
             Gizmos.DrawWireCube(
                 new Vector3(bounds.center.x, bounds.center.y - yOffset, transform.position.z),
                 GetAttackSize(AttackDirection.Down, attackRange, attackHeight));
+
+            if (selectedAbilitySystem != null)
+            {
+                EnergyAbilityStats energySlashStats = GetEffectiveEnergyStats(
+                    energySlashEvolution,
+                    selectedAbilitySystem.GetLevel(PlayerAbilityId.EnergySlash),
+                    new EnergyAbilityStats
+                    {
+                        damage = energySlashDamage,
+                        range = energySlashRange,
+                        height = energySlashHeight
+                    });
+                Gizmos.color = energySlashColor;
+                Gizmos.DrawWireCube(
+                    new Vector3(
+                        bounds.center.x + facingDirection * (bounds.extents.x + energySlashStats.range * 0.5f),
+                        bounds.center.y,
+                        transform.position.z),
+                    new Vector3(energySlashStats.range, energySlashStats.height, 0f));
+
+                EnergyAbilityStats beamStats = GetChargedEnergyBeamStats(selectedAbilitySystem);
+                Vector2 beamOrigin = GetChargedEnergyBeamOrigin(
+                    bounds,
+                    facingDirection,
+                    beamStats.height,
+                    selectedController.IsGroundedForAbilities);
+                Gizmos.color = chargedEnergyBeamFullChargeColor;
+                Gizmos.DrawWireCube(
+                    new Vector3(
+                        beamOrigin.x + facingDirection * beamStats.range * 0.5f,
+                        beamOrigin.y,
+                        transform.position.z),
+                    new Vector3(beamStats.range, beamStats.height, 0f));
+
+                EnergyAbilityStats chargedSlashStats = GetEffectiveEnergyStats(
+                    chargedEnergySlashEvolution,
+                    selectedAbilitySystem.GetLevel(PlayerAbilityId.ChargedEnergySlash),
+                    new EnergyAbilityStats
+                    {
+                        damage = chargedEnergySlashDamage,
+                        range = chargedEnergySlashRange,
+                        height = chargedEnergySlashHeight
+                    });
+                Gizmos.color = chargedEnergySlashFullChargeColor;
+                Gizmos.DrawWireCube(
+                    new Vector3(
+                        bounds.center.x + facingDirection * (bounds.extents.x + chargedSlashStats.range * 0.5f),
+                        bounds.center.y,
+                        transform.position.z),
+                    new Vector3(chargedSlashStats.range, chargedSlashStats.height, 0f));
+            }
 
             Gizmos.color = Color.cyan;
             Vector2 groundSlamImpactCenter = GetGroundSlamImpactCenter(
