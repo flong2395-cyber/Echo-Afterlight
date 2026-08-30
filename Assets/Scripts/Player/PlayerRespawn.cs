@@ -37,6 +37,7 @@ namespace EchoAfterlight.Player
             body = GetComponent<Rigidbody2D>();
             initialPosition = body.position;
             saveData ??= new SaveData();
+            SaveStation.BindAll(this, GetComponent<FastTravelMenu>());
         }
 
         private void OnEnable()
@@ -128,6 +129,7 @@ namespace EchoAfterlight.Player
             if (resolvedCheckpoint != null)
             {
                 checkpoint = resolvedCheckpoint;
+                SetCheckpointSceneActive();
                 body.position = resolvedCheckpoint.position;
                 StopBody();
             }

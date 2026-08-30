@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using EchoAfterlight.Core;
@@ -74,18 +75,21 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(PlayerEnergy))]
     [RequireComponent(typeof(PlayerAbilitySystem))]
     [RequireComponent(typeof(PlayerHealth))]
-    public sealed class SaveSystem : MonoBehaviour
+    public sealed class SaveSystem : MonoBehaviour, ICheckpointRestoreStatus
     {
         [SerializeField] private string fileName = "echo_afterlight_save.json";
         [SerializeField] private bool loadOnStart = true;
         [SerializeField] private string initialCheckpointId = "zone01_initial";
         [SerializeField] private Transform initialCheckpoint;
+        [SerializeField] private SaveStationCatalog stationCatalog;
         [SerializeField] private PlayerRespawn playerRespawn;
         [SerializeField] private PlayerHealth playerHealth;
         [SerializeField] private PlayerEnergy playerEnergy;
         [SerializeField] private PlayerAbilitySystem abilitySystem;
 
         public string SavePath => Path.Combine(Application.persistentDataPath, fileName);
+        public bool IsInitialLoadComplete { get; private set; }
+        public bool HasRestoredCheckpoint { get; private set; }
 
         private void Awake()
         {
@@ -100,11 +104,15 @@ namespace EchoAfterlight.Player
             playerRespawn.SaveRequested += HandleSaveRequested;
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
             if (loadOnStart)
             {
-                Load();
+                yield return LoadRoutine();
+            }
+            else
+            {
+                IsInitialLoadComplete = true;
             }
         }
 
@@ -164,34 +172,75 @@ namespace EchoAfterlight.Player
                 return false;
             }
 
+            StartCoroutine(LoadRoutine());
+            return true;
+        }
+
+        private IEnumerator LoadRoutine()
+        {
+            IsInitialLoadComplete = false;
+            HasRestoredCheckpoint = false;
+            if (!HasSave())
+            {
+                IsInitialLoadComplete = true;
+                yield break;
+            }
+
+            if (!TryReadSaveGameData(out SaveGameData data))
+            {
+                IsInitialLoadComplete = true;
+                yield break;
+            }
+
+            SaveData normalizedCheckpointData = new SaveData();
+            normalizedCheckpointData.CopyFrom(data.CheckpointData);
+            Debug.Log(
+                $"[SaveSystem] Loaded checkpoint: {normalizedCheckpointData.CurrentCheckpointId}");
+            yield return LoadCheckpointScene(normalizedCheckpointData);
+            Transform resolvedCheckpoint = ResolveCheckpoint(normalizedCheckpointData);
+
+            if (resolvedCheckpoint == null)
+            {
+                Debug.LogWarning("[SaveSystem] Fallback: no checkpoint transform was available.");
+                IsInitialLoadComplete = true;
+                yield break;
+            }
+
+            playerRespawn.ApplySaveData(normalizedCheckpointData, resolvedCheckpoint);
+            playerHealth.RestoreHealthTo(data.CurrentHealth);
+            playerEnergy.RestoreEnergyTo(data.CurrentEnergy);
+            RestoreAbilityLevels(data.AbilityLevels);
+            SaveStation.RefreshRegisteredStates();
+            HasRestoredCheckpoint = !string.Equals(
+                normalizedCheckpointData.CurrentCheckpointId,
+                initialCheckpointId,
+                StringComparison.Ordinal);
+            Debug.Log(
+                $"[SaveSystem] Checkpoint resolved: {normalizedCheckpointData.CurrentCheckpointId}");
+            Debug.Log($"[SaveSystem] Restore completed: {resolvedCheckpoint.position}");
+            IsInitialLoadComplete = true;
+        }
+
+        private bool TryReadSaveGameData(out SaveGameData data)
+        {
             try
             {
                 string json = File.ReadAllText(SavePath);
-                SaveGameData data = JsonUtility.FromJson<SaveGameData>(json);
-                if (data == null || !data.IsSupported)
+                data = JsonUtility.FromJson<SaveGameData>(json);
+                if (data != null && data.IsSupported)
                 {
-                    throw new InvalidDataException("Unsupported or incomplete save data.");
+                    return true;
                 }
-
-                SaveData normalizedCheckpointData = new SaveData();
-                normalizedCheckpointData.CopyFrom(data.CheckpointData);
-                Transform resolvedCheckpoint = ResolveCheckpoint(normalizedCheckpointData);
-
-                playerRespawn.ApplySaveData(normalizedCheckpointData, resolvedCheckpoint);
-                playerHealth.RestoreHealthTo(data.CurrentHealth);
-                playerEnergy.RestoreEnergyTo(data.CurrentEnergy);
-                RestoreAbilityLevels(data.AbilityLevels);
-                SaveStation.RefreshRegisteredStates();
-
-                Debug.Log($"[SaveSystem] Load completed: {SavePath}");
-                return true;
             }
             catch (Exception exception)
             {
                 Debug.LogWarning(
-                    $"[SaveSystem] Save is corrupt or unreadable; using scene defaults. {exception.Message}");
-                return false;
+                    $"[SaveSystem] Fallback: save is corrupt or unreadable. {exception.Message}");
             }
+
+            data = null;
+            Debug.LogWarning("[SaveSystem] Fallback: save data is unsupported or incomplete.");
+            return false;
         }
 
         public bool DeleteSave()
@@ -232,8 +281,85 @@ namespace EchoAfterlight.Player
 
             checkpointData.SetCurrentCheckpointId(initialCheckpointId);
             Debug.LogWarning(
-                $"[SaveSystem] Checkpoint '{checkpointId}' was not found; using '{initialCheckpointId}'.");
+                $"[SaveSystem] Fallback: checkpoint '{checkpointId}' was not found; using {initialCheckpointId}.");
             return initialCheckpoint;
+        }
+
+        private IEnumerator LoadCheckpointScene(SaveData checkpointData)
+        {
+            string checkpointId = checkpointData.CurrentCheckpointId;
+            if (string.Equals(checkpointId, initialCheckpointId, StringComparison.Ordinal))
+            {
+                yield break;
+            }
+
+            if (stationCatalog == null
+                || !stationCatalog.TryResolve(checkpointId, out SaveStationCatalog.Entry station)
+                || station.Context != GetCurrentContext()
+                || !CanLoadStationScene(station.SceneName))
+            {
+                checkpointData.SetCurrentCheckpointId(initialCheckpointId);
+                Debug.LogWarning(
+                    $"[SaveSystem] Fallback: station '{checkpointId}' has no valid gameplay scene.");
+                yield break;
+            }
+
+            string sceneName = station.SceneName;
+            Debug.Log($"[SaveSystem] Destination scene: {sceneName}");
+            Scene checkpointScene = SceneManager.GetSceneByName(sceneName);
+            if (!checkpointScene.isLoaded)
+            {
+                if (!Application.CanStreamedLevelBeLoaded(sceneName))
+                {
+                    checkpointData.SetCurrentCheckpointId(initialCheckpointId);
+                    Debug.LogWarning(
+                        $"[SaveSystem] Fallback: scene '{sceneName}' is unavailable.");
+                    yield break;
+                }
+
+                Debug.Log($"[SaveSystem] Waiting for station: {checkpointId}");
+                AsyncOperation loadOperation = SceneManager.LoadSceneAsync(
+                    sceneName,
+                    LoadSceneMode.Additive);
+                while (loadOperation != null && !loadOperation.isDone)
+                {
+                    yield return null;
+                }
+            }
+
+            float deadline = Time.unscaledTime + 2f;
+            while (!SaveStation.TryResolveRespawnPoint(checkpointId, out _)
+                   && Time.unscaledTime < deadline)
+            {
+                yield return null;
+            }
+        }
+
+        private bool CanLoadStationScene(string sceneName)
+        {
+            bool isPrototypeSession = string.Equals(
+                initialCheckpointId,
+                "prototype_checkpoint",
+                StringComparison.Ordinal);
+            if (isPrototypeSession)
+            {
+                return string.Equals(sceneName, "Prototype", StringComparison.Ordinal);
+            }
+
+            return !string.Equals(sceneName, "Prototype", StringComparison.Ordinal)
+                && !string.Equals(sceneName, "Boot", StringComparison.Ordinal)
+                && !string.Equals(sceneName, "GameplayPersistent", StringComparison.Ordinal)
+                && !string.Equals(sceneName, "TransitionTest", StringComparison.Ordinal);
+        }
+
+        private SaveStationContext GetCurrentContext()
+        {
+            return string.Equals(
+                initialCheckpointId,
+                "prototype_checkpoint",
+                StringComparison.Ordinal)
+                ? SaveStationContext.Prototype
+                : SaveStationContext.Gameplay;
         }
 
         private void RestoreAbilityLevels(IReadOnlyList<AbilityLevelSaveData> savedLevels)

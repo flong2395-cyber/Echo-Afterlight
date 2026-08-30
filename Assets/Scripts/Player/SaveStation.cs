@@ -10,6 +10,8 @@ namespace EchoAfterlight.Player
     {
         private static readonly Dictionary<string, SaveStation> Stations =
             new Dictionary<string, SaveStation>(StringComparer.Ordinal);
+        private static PlayerRespawn runtimeRespawn;
+        private static FastTravelMenu runtimeFastTravelMenu;
 
         [SerializeField] private string stationId = "prototype_refuge_01";
         [SerializeField] private Transform respawnPoint;
@@ -42,6 +44,7 @@ namespace EchoAfterlight.Player
         private void OnEnable()
         {
             Register();
+            Bind(runtimeRespawn, runtimeFastTravelMenu);
             UpdateVisualState();
         }
 
@@ -78,9 +81,8 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            playerRespawn = candidate;
+            Bind(candidate, candidate.GetComponent<FastTravelMenu>());
             playerColliders.Add(other);
-            RefreshStateFromSaveData();
             UpdateVisualState();
         }
 
@@ -208,10 +210,35 @@ namespace EchoAfterlight.Player
             }
         }
 
+        public static void BindAll(PlayerRespawn respawn, FastTravelMenu fastTravel)
+        {
+            runtimeRespawn = respawn;
+            runtimeFastTravelMenu = fastTravel;
+            foreach (SaveStation station in Stations.Values)
+            {
+                station?.Bind(respawn, fastTravel);
+            }
+        }
+
+        public void Bind(PlayerRespawn respawn, FastTravelMenu fastTravel)
+        {
+            if (respawn == null)
+            {
+                return;
+            }
+
+            playerRespawn = respawn;
+            fastTravelMenu = fastTravel;
+            RefreshStateFromSaveData();
+            UpdateVisualState();
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRegistry()
         {
             Stations.Clear();
+            runtimeRespawn = null;
+            runtimeFastTravelMenu = null;
         }
 
         private void Register()
@@ -220,6 +247,7 @@ namespace EchoAfterlight.Player
             if (!string.IsNullOrEmpty(normalizedId))
             {
                 Stations[normalizedId] = this;
+                Debug.Log($"[SaveStation] Registered: {normalizedId}", this);
             }
         }
 

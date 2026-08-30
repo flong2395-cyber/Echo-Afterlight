@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using EchoAfterlight.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace EchoAfterlight.Player
 {
@@ -12,11 +14,19 @@ namespace EchoAfterlight.Player
         private sealed class Destination
         {
             public readonly string StationId;
-            public readonly Transform RespawnPoint;
+            public readonly string SceneName;
+            public readonly SaveStationContext Context;
+            public Transform RespawnPoint;
 
-            public Destination(string stationId, Transform respawnPoint)
+            public Destination(
+                string stationId,
+                string sceneName,
+                SaveStationContext context,
+                Transform respawnPoint)
             {
                 StationId = stationId;
+                SceneName = sceneName;
+                Context = context;
                 RespawnPoint = respawnPoint;
             }
         }
@@ -24,6 +34,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private PlayerController playerController;
         [SerializeField] private float panelWidth = 420f;
         [SerializeField] private float rowHeight = 42f;
+        [SerializeField] private SaveStationCatalog stationCatalog;
 
         private readonly List<Destination> destinations = new List<Destination>();
         private readonly HashSet<string> uniqueDestinationIds =
@@ -33,6 +44,9 @@ namespace EchoAfterlight.Player
         private int selectedIndex;
         private int openedFrame = -1;
         private int stationInteractionBlockedThroughFrame = -1;
+        private SaveStationContext currentContext;
+        private bool hasCurrentContext;
+        private bool crossContextWarningIssued;
 
         public bool IsOpen { get; private set; }
         public bool BlocksStationInteraction => IsOpen
@@ -148,12 +162,18 @@ namespace EchoAfterlight.Player
 
         public bool Open(PlayerRespawn sourceRespawn, string sourceStationId)
         {
-            if (IsOpen || sourceRespawn == null || playerController == null)
+            if (IsOpen
+                || sourceRespawn == null
+                || playerController == null
+                || stationCatalog == null
+                || !stationCatalog.TryResolveContext(sourceStationId, out currentContext))
             {
                 return false;
             }
 
             playerRespawn = sourceRespawn;
+            hasCurrentContext = true;
+            crossContextWarningIssued = false;
             BuildDestinationList(sourceStationId);
             selectedIndex = 0;
             openedFrame = Time.frameCount;
@@ -174,6 +194,7 @@ namespace EchoAfterlight.Player
             destinations.Clear();
             uniqueDestinationIds.Clear();
             playerRespawn = null;
+            hasCurrentContext = false;
             if (playerController != null)
             {
                 playerController.SetExternalControlLocked(false);
@@ -191,13 +212,37 @@ namespace EchoAfterlight.Player
                 string stationId = NormalizeStationId(discoveredIds[i]);
                 if (string.IsNullOrEmpty(stationId)
                     || string.Equals(stationId, sourceStationId, StringComparison.Ordinal)
-                    || !uniqueDestinationIds.Add(stationId)
-                    || !SaveStation.TryResolveRespawnPoint(stationId, out Transform respawnPoint))
+                    || !uniqueDestinationIds.Add(stationId))
                 {
                     continue;
                 }
 
-                destinations.Add(new Destination(stationId, respawnPoint));
+                if (stationCatalog == null
+                    || !stationCatalog.TryResolve(stationId, out SaveStationCatalog.Entry station))
+                {
+                    uniqueDestinationIds.Remove(stationId);
+                    continue;
+                }
+
+                if (!hasCurrentContext || station.Context != currentContext)
+                {
+                    uniqueDestinationIds.Remove(stationId);
+                    continue;
+                }
+
+                Transform respawnPoint = null;
+                if (SaveStation.TryResolveRespawnPoint(
+                        stationId,
+                        out Transform registeredRespawnPoint))
+                {
+                    respawnPoint = registeredRespawnPoint;
+                }
+
+                destinations.Add(new Destination(
+                    stationId,
+                    station.SceneName,
+                    station.Context,
+                    respawnPoint));
             }
         }
 
@@ -212,17 +257,97 @@ namespace EchoAfterlight.Player
             }
 
             Destination destination = destinations[destinationIndex];
+            if (!hasCurrentContext || destination.Context != currentContext)
+            {
+                if (!crossContextWarningIssued)
+                {
+                    Debug.LogWarning(
+                        "[FastTravel] Rejected cross-context destination.",
+                        this);
+                    crossContextWarningIssued = true;
+                }
+
+                Close();
+                return;
+            }
+
             IsOpen = false;
             stationInteractionBlockedThroughFrame = Time.frameCount;
+            StartCoroutine(TravelRoutine(destination));
+        }
+
+        private IEnumerator TravelRoutine(Destination destination)
+        {
+            Scene destinationScene = SceneManager.GetSceneByName(destination.SceneName);
+            if (!destinationScene.isLoaded)
+            {
+                Debug.Log(
+                    $"[FastTravel] Loading destination zone {destination.SceneName}", this);
+                if (!Application.CanStreamedLevelBeLoaded(destination.SceneName))
+                {
+                    Debug.LogWarning(
+                        $"[FastTravel] Destination zone '{destination.SceneName}' is unavailable.",
+                        this);
+                    FinishTravel();
+                    yield break;
+                }
+
+                AsyncOperation loadOperation = SceneManager.LoadSceneAsync(
+                    destination.SceneName,
+                    LoadSceneMode.Additive);
+                while (loadOperation != null && !loadOperation.isDone)
+                {
+                    yield return null;
+                }
+            }
+
+            float resolveDeadline = Time.unscaledTime + 2f;
+            while (!SaveStation.TryResolveRespawnPoint(
+                       destination.StationId,
+                       out destination.RespawnPoint))
+            {
+                if (Time.unscaledTime >= resolveDeadline)
+                {
+                    Debug.LogWarning(
+                        $"[FastTravel] Destination station '{destination.StationId}' was not registered.",
+                        this);
+                    FinishTravel();
+                    yield break;
+                }
+
+                yield return null;
+            }
+
+            Debug.Log(
+                $"[FastTravel] Destination station resolved: {destination.StationId}", this);
+            Scene resolvedScene = destination.RespawnPoint.gameObject.scene;
+            if (resolvedScene.IsValid() && resolvedScene.isLoaded)
+            {
+                SceneManager.SetActiveScene(resolvedScene);
+            }
+
             bool traveled = playerRespawn.FastTravelToSaveStation(
                 destination.StationId,
                 destination.RespawnPoint);
             if (traveled)
             {
                 SaveStation.RefreshRegisteredStates();
+                Debug.Log("[FastTravel] Travel completed.", this);
             }
 
-            Close();
+            FinishTravel();
+        }
+
+        private void FinishTravel()
+        {
+            destinations.Clear();
+            uniqueDestinationIds.Clear();
+            playerRespawn = null;
+            hasCurrentContext = false;
+            if (playerController != null)
+            {
+                playerController.SetExternalControlLocked(false);
+            }
         }
 
         private static bool WasCancelPressedThisFrame()

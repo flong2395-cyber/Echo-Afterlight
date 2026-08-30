@@ -36,6 +36,24 @@ namespace EchoAfterlight.Core
                 {
                     yield return null;
                 }
+
+                // SaveSystem owns checkpoint restoration and reports its completion explicitly.
+                GameObject persistentPlayer = GameObject.FindGameObjectWithTag("Player");
+                ICheckpointRestoreStatus restoreStatus = FindRestoreStatus(persistentPlayer);
+                while (restoreStatus != null && !restoreStatus.IsInitialLoadComplete)
+                {
+                    yield return null;
+                }
+
+                if (restoreStatus != null && restoreStatus.HasRestoredCheckpoint)
+                {
+                    yield break;
+                }
+            }
+
+            if (SceneManager.GetActiveScene().name != initialSceneLabel)
+            {
+                yield break;
             }
 
             if (string.IsNullOrWhiteSpace(worldStartSceneLabel)
@@ -73,6 +91,25 @@ namespace EchoAfterlight.Core
                     worldStartSpawnId,
                     SendMessageOptions.DontRequireReceiver);
             }
+        }
+
+        private static ICheckpointRestoreStatus FindRestoreStatus(GameObject player)
+        {
+            if (player == null)
+            {
+                return null;
+            }
+
+            MonoBehaviour[] components = player.GetComponents<MonoBehaviour>();
+            for (int i = 0; i < components.Length; i++)
+            {
+                if (components[i] is ICheckpointRestoreStatus restoreStatus)
+                {
+                    return restoreStatus;
+                }
+            }
+
+            return null;
         }
     }
 }

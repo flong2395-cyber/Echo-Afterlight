@@ -812,6 +812,7 @@ MonoBehaviour:
   loadOnStart: 1
   initialCheckpointId: prototype_checkpoint
   initialCheckpoint: {fileID: 710001}
+  stationCatalog: {fileID: 11400000, guid: 3f5fce4e5cf945aaa1261baee21dc839, type: 2}
   playerRespawn: {fileID: 200009}
   playerHealth: {fileID: 200008}
   playerEnergy: {fileID: 200010}
@@ -831,6 +832,7 @@ MonoBehaviour:
   playerController: {fileID: 200004}
   panelWidth: 420
   rowHeight: 42
+  stationCatalog: {fileID: 11400000, guid: 3f5fce4e5cf945aaa1261baee21dc839, type: 2}
 --- !u!114 &200014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2552,6 +2554,36 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1001 &990000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 100000001, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 58
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000001, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000004, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+      propertyPath: stationId
+      value: prototype_refuge_01
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+--- !u!4 &990001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 100000001, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+  m_PrefabInstance: {fileID: 990000}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &957000
 GameObject:
   m_ObjectHideFlags: 0
@@ -2570,7 +2602,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &957001
 Transform:
   m_ObjectHideFlags: 0
@@ -2640,7 +2672,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c2d9a71e4b84f13a6c8d027f934be51, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  stationId: prototype_refuge_01
+  stationId: legacy_prototype_refuge_01
   respawnPoint: {fileID: 960001}
   playerRespawn: {fileID: 200009}
   stationRenderer: {fileID: 957002}
@@ -2785,6 +2817,40 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1001 &991000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 100000001, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -35.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000001, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000011, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000004, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+      propertyPath: stationId
+      value: prototype_refuge_02
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+--- !u!4 &991001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 100000001, guid: a8f0c1d2e3f44567890123456789abcd, type: 3}
+  m_PrefabInstance: {fileID: 991000}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &970000
 GameObject:
   m_ObjectHideFlags: 0
@@ -2803,7 +2869,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &970001
 Transform:
   m_ObjectHideFlags: 0
@@ -2873,7 +2939,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c2d9a71e4b84f13a6c8d027f934be51, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  stationId: prototype_refuge_02
+  stationId: legacy_prototype_refuge_02
   respawnPoint: {fileID: 971001}
   playerRespawn: {fileID: 200009}
   stationRenderer: {fileID: 970002}

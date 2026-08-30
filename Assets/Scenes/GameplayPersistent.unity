@@ -812,6 +812,7 @@ MonoBehaviour:
   loadOnStart: 1
   initialCheckpointId: zone01_initial
   initialCheckpoint: {fileID: 900001}
+  stationCatalog: {fileID: 11400000, guid: 3f5fce4e5cf945aaa1261baee21dc839, type: 2}
   playerRespawn: {fileID: 200009}
   playerHealth: {fileID: 200008}
   playerEnergy: {fileID: 200010}
@@ -831,6 +832,7 @@ MonoBehaviour:
   playerController: {fileID: 200004}
   panelWidth: 420
   rowHeight: 42
+  stationCatalog: {fileID: 11400000, guid: 3f5fce4e5cf945aaa1261baee21dc839, type: 2}
 --- !u!114 &200014
 MonoBehaviour:
   m_ObjectHideFlags: 0
