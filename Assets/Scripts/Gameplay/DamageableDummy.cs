@@ -7,6 +7,8 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class DamageableDummy : MonoBehaviour, IDamageable
     {
+        private const float MagneticPullCollisionSkin = 0.02f;
+
         [SerializeField] private int maxHealth = 5;
         [SerializeField] private float hitFlashSeconds = 0.06f;
         [SerializeField] private Color hitColor = Color.white;
@@ -15,7 +17,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float knockbackDuration = 0.1f;
         [SerializeField] private bool deactivateOnDeath = true;
 
-        private readonly RaycastHit2D[] movementHits = new RaycastHit2D[4];
+        private readonly RaycastHit2D[] movementHits = new RaycastHit2D[16];
         private int currentHealth;
         private Rigidbody2D body;
         private Collider2D bodyCollider;
@@ -27,8 +29,21 @@ namespace EchoAfterlight.Gameplay
         private float knockbackElapsedTime;
         private float staggerEndTime = float.NegativeInfinity;
         private bool isKnockingBack;
+        private Transform magneticPullSource;
+        private Collider2D magneticPullSourceCollider;
+        private float magneticPullDistanceRemaining;
+        private float magneticPullDuration;
+        private float magneticPullElapsedTime;
+        private float magneticPullMinimumSeparation;
+        private bool isBeingMagneticallyPulled;
 
         public bool IsInKnockback => isKnockingBack;
+        public bool IsBeingMagneticallyPulled => isBeingMagneticallyPulled;
+        public bool CanStartMagneticPull => currentHealth > 0
+            && body != null
+            && bodyCollider != null
+            && !isKnockingBack
+            && !isBeingMagneticallyPulled;
         public bool IsStaggered => Time.time < staggerEndTime;
         public bool IsDead => currentHealth <= 0;
         public event Action Died;
@@ -57,11 +72,18 @@ namespace EchoAfterlight.Gameplay
 
         private void OnDisable()
         {
+            CancelMagneticPull();
             RestoreDefaultColor();
         }
 
         private void FixedUpdate()
         {
+            if (isBeingMagneticallyPulled)
+            {
+                UpdateMagneticPull();
+                return;
+            }
+
             if (!isKnockingBack)
             {
                 return;
@@ -110,6 +132,7 @@ namespace EchoAfterlight.Gameplay
         public void RestoreFullHealth()
         {
             currentHealth = maxHealth;
+            CancelMagneticPull();
             isKnockingBack = false;
             knockbackElapsedTime = 0f;
             staggerEndTime = float.NegativeInfinity;
@@ -151,6 +174,8 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            CancelMagneticPull();
+
             float horizontalDirection = Mathf.Sign(hitDirection.x);
             if (Mathf.Approximately(horizontalDirection, 0f))
             {
@@ -164,6 +189,134 @@ namespace EchoAfterlight.Gameplay
                 + Vector2.right * (horizontalDirection * knockbackDistance * knockbackMultiplier);
             knockbackElapsedTime = 0f;
             isKnockingBack = knockbackDuration > 0f && knockbackDistance > 0f;
+        }
+
+        public bool TryBeginMagneticPull(
+            Transform source,
+            Collider2D sourceCollider,
+            float distance,
+            float duration,
+            float minimumSeparation)
+        {
+            if (!CanStartMagneticPull
+                || source == null
+                || sourceCollider == null
+                || distance <= 0f
+                || duration <= 0f)
+            {
+                return false;
+            }
+
+            magneticPullSource = source;
+            magneticPullSourceCollider = sourceCollider;
+            magneticPullDistanceRemaining = distance;
+            magneticPullDuration = duration;
+            magneticPullElapsedTime = 0f;
+            magneticPullMinimumSeparation = Mathf.Max(0f, minimumSeparation);
+            isBeingMagneticallyPulled = true;
+            body.linearVelocity = Vector2.zero;
+            return true;
+        }
+
+        private void UpdateMagneticPull()
+        {
+            if (magneticPullSource == null
+                || magneticPullSourceCollider == null
+                || !magneticPullSourceCollider.enabled)
+            {
+                CancelMagneticPull();
+                return;
+            }
+
+            magneticPullElapsedTime += Time.fixedDeltaTime;
+            Bounds sourceBounds = magneticPullSourceCollider.bounds;
+            Bounds targetBounds = bodyCollider.bounds;
+            float horizontalDelta = sourceBounds.center.x - targetBounds.center.x;
+            if (Mathf.Approximately(horizontalDelta, 0f))
+            {
+                CancelMagneticPull();
+                return;
+            }
+
+            Vector2 direction = Vector2.right * Mathf.Sign(horizontalDelta);
+            float availableSeparation = Mathf.Max(
+                0f,
+                Mathf.Abs(horizontalDelta)
+                    - sourceBounds.extents.x
+                    - targetBounds.extents.x
+                    - magneticPullMinimumSeparation);
+            float pullSpeed = magneticPullDistanceRemaining / Mathf.Max(
+                Time.fixedDeltaTime,
+                magneticPullDuration - magneticPullElapsedTime + Time.fixedDeltaTime);
+            float requestedDistance = Mathf.Min(
+                pullSpeed * Time.fixedDeltaTime,
+                magneticPullDistanceRemaining,
+                availableSeparation);
+
+            if (requestedDistance > Mathf.Epsilon)
+            {
+                float allowedDistance = GetAllowedMagneticPullDistance(direction, requestedDistance);
+                if (allowedDistance > Mathf.Epsilon)
+                {
+                    body.MovePosition(new Vector2(
+                        body.position.x + direction.x * allowedDistance,
+                        body.position.y));
+                    magneticPullDistanceRemaining -= allowedDistance;
+                }
+            }
+
+            if (magneticPullElapsedTime >= magneticPullDuration
+                || magneticPullDistanceRemaining <= Mathf.Epsilon
+                || availableSeparation <= Mathf.Epsilon)
+            {
+                CancelMagneticPull();
+            }
+        }
+
+        private float GetAllowedMagneticPullDistance(Vector2 direction, float distance)
+        {
+            ContactFilter2D filter = new ContactFilter2D
+            {
+                useTriggers = false
+            };
+
+            int hitCount = bodyCollider.Cast(direction, filter, movementHits, distance);
+            float allowedDistance = distance;
+            for (int i = 0; i < hitCount; i++)
+            {
+                RaycastHit2D hit = movementHits[i];
+                if (hit.collider == null
+                    || hit.transform == transform
+                    || hit.transform.IsChildOf(transform)
+                    || hit.transform == magneticPullSource
+                    || hit.transform.IsChildOf(magneticPullSource))
+                {
+                    continue;
+                }
+
+                bool blocksHorizontalMovement = Vector2.Dot(hit.normal, direction) < -0.5f;
+                if (!blocksHorizontalMovement)
+                {
+                    continue;
+                }
+
+                allowedDistance = Mathf.Min(
+                    allowedDistance,
+                    Mathf.Max(0f, hit.distance - MagneticPullCollisionSkin));
+            }
+
+            return allowedDistance;
+        }
+
+        private void CancelMagneticPull()
+        {
+            isBeingMagneticallyPulled = false;
+            magneticPullSource = null;
+            magneticPullSourceCollider = null;
+            magneticPullDistanceRemaining = 0f;
+            magneticPullDuration = 0f;
+            magneticPullElapsedTime = 0f;
+            magneticPullMinimumSeparation = 0f;
         }
 
         private void MoveToward(Vector2 desiredPosition)

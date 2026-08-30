@@ -569,6 +569,15 @@ MonoBehaviour:
   bladeSpinCameraShakeIntensity: 0.035
   bladeSpinCameraShakeDuration: 0.055
   bladeSpinColor: {r: 1, g: 0.95, b: 0.65, a: 1}
+  magneticPullVisual: {fileID: 0}
+  magneticPullEnergyCost: 30
+  magneticPullCooldown: 8
+  magneticPullRange: 5
+  magneticPullHeight: 2
+  magneticPullDuration: 0.35
+  magneticPullDistance: 3
+  magneticPullMinimumSeparation: 0.15
+  magneticPullColor: {r: 0.15, g: 0.85, b: 1, a: 0.75}
   upAttack:
     damage: 1
     activeTime: 0.1

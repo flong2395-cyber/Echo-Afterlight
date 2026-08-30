@@ -74,6 +74,8 @@ namespace EchoAfterlight.Player
 
         public float FacingDirection => lastHorizontalDirection;
         public bool IsDashing => isDashing;
+        public bool IsControlLocked => Time.unscaledTime < damageControlLockedUntil
+            || Time.time < horizontalControlLockedUntil;
         public bool IsGroundSlamActive => isGroundSlamActive;
         public bool IsGroundSlamRecovering => Time.unscaledTime < groundSlamRecoveryUntil;
         public int GroundSlamDamage => groundSlamDamage;

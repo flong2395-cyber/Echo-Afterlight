@@ -10,7 +10,7 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(DamageableDummy))]
-    public sealed class BasicEnemyAI : MonoBehaviour
+    public sealed class BasicEnemyAI : MonoBehaviour, IMagneticPullTarget
     {
         private const float LastKnownPositionArrivalDistance = 0.2f;
 
@@ -227,6 +227,11 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (damageable.IsBeingMagneticallyPulled)
+            {
+                return;
+            }
+
             if (damageable.IsInKnockback)
             {
                 CancelDetectionReaction();
@@ -340,6 +345,25 @@ namespace EchoAfterlight.Gameplay
 
             float speed = state == EnemyState.Chase ? chaseSpeed : patrolSpeed;
             MoveHorizontally(direction, speed * Time.fixedDeltaTime);
+        }
+
+        public bool CanBeMagneticallyPulled => isActiveAndEnabled
+            && !isDead
+            && damageable.CanStartMagneticPull;
+
+        public bool TryBeginMagneticPull(
+            Transform source,
+            Collider2D sourceCollider,
+            float distance,
+            float duration,
+            float minimumSeparation)
+        {
+            return isActiveAndEnabled && !isDead && damageable.TryBeginMagneticPull(
+                source,
+                sourceCollider,
+                distance,
+                duration,
+                minimumSeparation);
         }
 
         private void HandleDamage(DamageInfo damageInfo)

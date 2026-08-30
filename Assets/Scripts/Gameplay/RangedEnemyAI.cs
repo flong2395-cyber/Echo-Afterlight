@@ -10,7 +10,7 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(DamageableDummy))]
-    public sealed class RangedEnemyAI : MonoBehaviour
+    public sealed class RangedEnemyAI : MonoBehaviour, IMagneticPullTarget
     {
         private const float LastKnownPositionArrivalDistance = 0.2f;
 
@@ -193,6 +193,11 @@ namespace EchoAfterlight.Gameplay
         private void FixedUpdate()
         {
             if (isDead)
+            {
+                return;
+            }
+
+            if (damageable.IsBeingMagneticallyPulled)
             {
                 return;
             }
@@ -396,6 +401,25 @@ namespace EchoAfterlight.Gameplay
             {
                 MoveHorizontally(moveDirection, moveSpeed * Time.fixedDeltaTime);
             }
+        }
+
+        public bool CanBeMagneticallyPulled => isActiveAndEnabled
+            && !isDead
+            && damageable.CanStartMagneticPull;
+
+        public bool TryBeginMagneticPull(
+            Transform source,
+            Collider2D sourceCollider,
+            float distance,
+            float duration,
+            float minimumSeparation)
+        {
+            return isActiveAndEnabled && !isDead && damageable.TryBeginMagneticPull(
+                source,
+                sourceCollider,
+                distance,
+                duration,
+                minimumSeparation);
         }
 
         private float GetMoveDirection(float horizontalDistance, float directionToTarget)

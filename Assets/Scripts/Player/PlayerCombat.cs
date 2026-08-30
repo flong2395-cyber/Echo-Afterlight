@@ -14,6 +14,7 @@ namespace EchoAfterlight.Player
     public sealed class PlayerCombat : MonoBehaviour
     {
         private const float GroundSlamImpactGroundOffset = 0.02f;
+        private const float MagneticPullPulseDuration = 0.18f;
 
         private enum AttackDirection
         {
@@ -122,6 +123,17 @@ namespace EchoAfterlight.Player
         [SerializeField] private float bladeSpinCameraShakeDuration = 0.055f;
         [SerializeField] private Color bladeSpinColor = new Color(1f, 0.95f, 0.65f, 1f);
 
+        [Header("Magnetic Pull")]
+        [SerializeField] private Transform magneticPullVisual;
+        [SerializeField] private float magneticPullEnergyCost = 30f;
+        [SerializeField] private float magneticPullCooldown = 8f;
+        [SerializeField] private float magneticPullRange = 5f;
+        [SerializeField] private float magneticPullHeight = 2f;
+        [SerializeField] private float magneticPullDuration = 0.35f;
+        [SerializeField] private float magneticPullDistance = 3f;
+        [SerializeField] private float magneticPullMinimumSeparation = 0.15f;
+        [SerializeField] private Color magneticPullColor = new Color(0.15f, 0.85f, 1f, 0.75f);
+
         [Header("Directional Attacks")]
         [SerializeField] private SwordAttackStep upAttack = new SwordAttackStep
         {
@@ -222,6 +234,11 @@ namespace EchoAfterlight.Player
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] chargedEnergyBeamHits = new RaycastHit2D[16];
         private readonly List<Collider2D> bladeSpinHits = new List<Collider2D>(16);
+        private readonly List<Collider2D> magneticPullHits = new List<Collider2D>(16);
+        private readonly List<IMagneticPullTarget> magneticPullTargets =
+            new List<IMagneticPullTarget>(8);
+        private readonly HashSet<IMagneticPullTarget> uniqueMagneticPullTargets =
+            new HashSet<IMagneticPullTarget>();
         private Collider2D bodyCollider;
         private PlayerController playerController;
         private PlayerHealth playerHealth;
@@ -230,10 +247,12 @@ namespace EchoAfterlight.Player
         private SpriteRenderer swordSwingRenderer;
         private SpriteRenderer chargedEnergyBeamRenderer;
         private SpriteRenderer chargedEnergySlashRenderer;
+        private SpriteRenderer magneticPullRenderer;
         private InputAction attackAction;
         private InputAction attackDirectionAction;
         private InputAction energySlashAction;
         private InputAction chargedEnergyBeamAction;
+        private InputAction magneticPullAction;
         private SwordAttackStep currentAttack;
         private AttackDirection currentAttackDirection;
         private AttackDirection bufferedAttackDirection;
@@ -241,6 +260,7 @@ namespace EchoAfterlight.Player
         private float nextEnergySlashTime;
         private float nextChargedEnergyBeamTime;
         private float nextChargedEnergySlashTime;
+        private float nextMagneticPullTime = float.NegativeInfinity;
         private float attackEndTime;
         private float swordSwingVisualEndTime;
         private float comboResetAt;
@@ -254,6 +274,8 @@ namespace EchoAfterlight.Player
         private float chargedEnergyBeamVisualEndTime;
         private float chargedEnergySlashChargeElapsed;
         private float chargedEnergySlashVisualEndTime;
+        private float magneticPullVisualStartedAt = float.NegativeInfinity;
+        private float magneticPullVisualEndTime = float.NegativeInfinity;
         private float pendingEnergySlashExpiresAt;
         private float pendingChargedEnergyBeamExpiresAt;
         private float timeScaleBeforeHitStop = 1f;
@@ -302,6 +324,8 @@ namespace EchoAfterlight.Player
                 chargedEnergySlashRenderer = chargedEnergySlashVisual.GetComponent<SpriteRenderer>();
             }
 
+            CreateMagneticPullVisual();
+
             attackAction = new InputAction("Attack", InputActionType.Button);
             attackAction.AddBinding("<Keyboard>/j");
             attackAction.AddBinding("<Gamepad>/buttonWest");
@@ -313,6 +337,10 @@ namespace EchoAfterlight.Player
             chargedEnergyBeamAction = new InputAction("Charged Energy Beam", InputActionType.Button);
             chargedEnergyBeamAction.AddBinding("<Keyboard>/l");
             chargedEnergyBeamAction.AddBinding("<Gamepad>/rightShoulder");
+
+            magneticPullAction = new InputAction("Magnetic Pull", InputActionType.Button);
+            magneticPullAction.AddBinding("<Keyboard>/q");
+            magneticPullAction.AddBinding("<Gamepad>/leftShoulder");
 
             attackDirectionAction = new InputAction(
                 "Attack Direction",
@@ -332,11 +360,13 @@ namespace EchoAfterlight.Player
             attackAction.Enable();
             energySlashAction.Enable();
             chargedEnergyBeamAction.Enable();
+            magneticPullAction.Enable();
             attackAction.performed += OnAttackPerformed;
             energySlashAction.performed += OnEnergySlashPerformed;
             energySlashAction.canceled += OnEnergySlashCanceled;
             chargedEnergyBeamAction.started += OnChargedEnergyBeamStarted;
             chargedEnergyBeamAction.canceled += OnChargedEnergyBeamCanceled;
+            magneticPullAction.performed += OnMagneticPullPerformed;
             if (playerHealth != null)
             {
                 playerHealth.Damaged += HandlePlayerDamaged;
@@ -352,10 +382,12 @@ namespace EchoAfterlight.Player
             energySlashAction.canceled -= OnEnergySlashCanceled;
             chargedEnergyBeamAction.started -= OnChargedEnergyBeamStarted;
             chargedEnergyBeamAction.canceled -= OnChargedEnergyBeamCanceled;
+            magneticPullAction.performed -= OnMagneticPullPerformed;
             attackAction.Disable();
             attackDirectionAction.Disable();
             energySlashAction.Disable();
             chargedEnergyBeamAction.Disable();
+            magneticPullAction.Disable();
             if (playerHealth != null)
             {
                 playerHealth.Damaged -= HandlePlayerDamaged;
@@ -381,6 +413,7 @@ namespace EchoAfterlight.Player
             HideSwordSwingVisual();
             HideChargedEnergyBeamVisual();
             HideChargedEnergySlashVisual();
+            HideMagneticPullVisual();
         }
 
         private void Update()
@@ -393,6 +426,7 @@ namespace EchoAfterlight.Player
             UpdateSwordSwingVisual();
             UpdateChargedEnergyBeamVisual();
             UpdateChargedEnergySlashVisual();
+            UpdateMagneticPullVisual();
             UpdateChargedEnergyBeamCharge();
             UpdateChargedEnergySlashCharge();
 
@@ -481,6 +515,99 @@ namespace EchoAfterlight.Player
 
             hasPendingEnergySlash = true;
             pendingEnergySlashExpiresAt = Time.unscaledTime + chargedEnergySlashInputWindow;
+        }
+
+        private void OnMagneticPullPerformed(InputAction.CallbackContext context)
+        {
+            if (playerHealth == null
+                || playerHealth.IsDead
+                || playerController.IsControlLocked
+                || IsGroundSlamBlockingCombat()
+                || isAttacking
+                || chargedEnergyBeamState != ChargedEnergyBeamState.None
+                || chargedEnergySlashState != ChargedEnergySlashState.None
+                || !playerAbilitySystem.IsUnlocked(PlayerAbilityId.MagneticPull)
+                || Time.unscaledTime < nextMagneticPullTime
+                || !playerEnergy.HasEnergy(magneticPullEnergyCost))
+            {
+                return;
+            }
+
+            CollectMagneticPullTargets();
+            if (magneticPullTargets.Count == 0
+                || !playerEnergy.TrySpendEnergy(magneticPullEnergyCost))
+            {
+                return;
+            }
+
+            for (int i = 0; i < magneticPullTargets.Count; i++)
+            {
+                magneticPullTargets[i].TryBeginMagneticPull(
+                    transform,
+                    bodyCollider,
+                    magneticPullDistance,
+                    magneticPullDuration,
+                    magneticPullMinimumSeparation);
+            }
+
+            nextMagneticPullTime = Time.unscaledTime + Mathf.Max(0f, magneticPullCooldown);
+            ShowMagneticPullVisual();
+        }
+
+        private void CollectMagneticPullTargets()
+        {
+            magneticPullHits.Clear();
+            magneticPullTargets.Clear();
+            uniqueMagneticPullTargets.Clear();
+            Bounds bounds = bodyCollider.bounds;
+            float facingDirection = GetMagneticPullFacingDirection();
+            Vector2 areaCenter = GetMagneticPullAreaCenter(bounds, facingDirection);
+            Physics2D.OverlapBox(
+                areaCenter,
+                new Vector2(magneticPullRange, magneticPullHeight),
+                0f,
+                CreateDamageFilter(),
+                magneticPullHits);
+
+            for (int i = 0; i < magneticPullHits.Count; i++)
+            {
+                Collider2D hit = magneticPullHits[i];
+                if (hit == null
+                    || hit.transform == transform
+                    || hit.transform.IsChildOf(transform)
+                    || hit.GetComponentInParent<IDamageable>() == null)
+                {
+                    continue;
+                }
+
+                float signedHorizontalDistance =
+                    (hit.bounds.center.x - bounds.center.x) * facingDirection;
+                if (signedHorizontalDistance <= 0f)
+                {
+                    continue;
+                }
+
+                IMagneticPullTarget pullTarget = hit.GetComponentInParent<IMagneticPullTarget>();
+                if (pullTarget != null
+                    && pullTarget.CanBeMagneticallyPulled
+                    && uniqueMagneticPullTargets.Add(pullTarget))
+                {
+                    magneticPullTargets.Add(pullTarget);
+                }
+            }
+        }
+
+        private float GetMagneticPullFacingDirection()
+        {
+            float facingDirection = Mathf.Sign(playerController.FacingDirection);
+            return Mathf.Approximately(facingDirection, 0f) ? 1f : facingDirection;
+        }
+
+        private Vector2 GetMagneticPullAreaCenter(Bounds bounds, float facingDirection)
+        {
+            return new Vector2(
+                bounds.center.x + facingDirection * magneticPullRange * 0.5f,
+                bounds.center.y);
         }
 
         private void TryStartEnergySlash()
@@ -1740,6 +1867,89 @@ namespace EchoAfterlight.Player
             }
         }
 
+        private void CreateMagneticPullVisual()
+        {
+            if (magneticPullVisual == null && swordSwingVisual != null)
+            {
+                magneticPullVisual = Instantiate(swordSwingVisual, transform);
+                magneticPullVisual.name = "Magnetic Pull Visual";
+            }
+
+            if (magneticPullVisual == null)
+            {
+                return;
+            }
+
+            magneticPullRenderer = magneticPullVisual.GetComponent<SpriteRenderer>();
+            magneticPullVisual.localPosition = Vector3.zero;
+            magneticPullVisual.localRotation = Quaternion.identity;
+            magneticPullVisual.gameObject.SetActive(false);
+        }
+
+        private void ShowMagneticPullVisual()
+        {
+            if (magneticPullVisual == null)
+            {
+                return;
+            }
+
+            magneticPullVisualStartedAt = Time.unscaledTime;
+            magneticPullVisualEndTime = magneticPullVisualStartedAt + MagneticPullPulseDuration;
+            float facingDirection = GetMagneticPullFacingDirection();
+            Vector2 areaCenter = GetMagneticPullAreaCenter(bodyCollider.bounds, facingDirection);
+            magneticPullVisual.localPosition = transform.InverseTransformPoint(areaCenter);
+            magneticPullVisual.localRotation = Quaternion.identity;
+            magneticPullVisual.localScale = new Vector3(
+                Mathf.Max(0.01f, magneticPullRange),
+                Mathf.Max(0.01f, magneticPullHeight),
+                1f);
+            if (magneticPullRenderer != null)
+            {
+                magneticPullRenderer.color = magneticPullColor;
+            }
+
+            magneticPullVisual.gameObject.SetActive(true);
+        }
+
+        private void UpdateMagneticPullVisual()
+        {
+            if (magneticPullVisual == null || !magneticPullVisual.gameObject.activeSelf)
+            {
+                return;
+            }
+
+            if (Time.unscaledTime >= magneticPullVisualEndTime)
+            {
+                HideMagneticPullVisual();
+                return;
+            }
+
+            float progress = Mathf.InverseLerp(
+                magneticPullVisualStartedAt,
+                magneticPullVisualEndTime,
+                Time.unscaledTime);
+            magneticPullVisual.localScale = new Vector3(
+                Mathf.Lerp(magneticPullRange * 0.7f, magneticPullRange, progress),
+                magneticPullHeight,
+                1f);
+            if (magneticPullRenderer != null)
+            {
+                Color color = magneticPullColor;
+                color.a *= 1f - progress;
+                magneticPullRenderer.color = color;
+            }
+        }
+
+        private void HideMagneticPullVisual()
+        {
+            magneticPullVisualStartedAt = float.NegativeInfinity;
+            magneticPullVisualEndTime = float.NegativeInfinity;
+            if (magneticPullVisual != null)
+            {
+                magneticPullVisual.gameObject.SetActive(false);
+            }
+        }
+
         private void OnDrawGizmosSelected()
         {
             Collider2D selectedCollider = bodyCollider != null ? bodyCollider : GetComponent<Collider2D>();
@@ -1779,6 +1989,11 @@ namespace EchoAfterlight.Player
 
             Gizmos.color = bladeSpinColor;
             Gizmos.DrawWireSphere(bounds.center, bladeSpinRadius);
+
+            Gizmos.color = magneticPullColor;
+            Gizmos.DrawWireCube(
+                GetMagneticPullAreaCenter(bounds, facingDirection),
+                new Vector3(magneticPullRange, magneticPullHeight, 0f));
         }
     }
 }
