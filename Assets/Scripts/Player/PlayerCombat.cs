@@ -66,6 +66,7 @@ namespace EchoAfterlight.Player
 
         [Header("Combo")]
         [SerializeField] private float comboResetTime = 0.55f;
+        [SerializeField] private float comboEndLockout = 0.2f;
         [SerializeField] private SwordAttackStep attack1 = new SwordAttackStep
         {
             damage = 1,
@@ -108,6 +109,18 @@ namespace EchoAfterlight.Player
             visualLocalScale = new Vector2(1.7f, 0.22f),
             visualRotationDegrees = 25f
         };
+
+        [Header("Blade Spin")]
+        [SerializeField] private int bladeSpinDamage = 2;
+        [SerializeField] private float bladeSpinRadius = 1.75f;
+        [SerializeField] private float bladeSpinActiveTime = 0.18f;
+        [SerializeField] private float bladeSpinRecoveryTime = 0.4f;
+        [SerializeField] private float bladeSpinKnockbackMultiplier = 1.8f;
+        [SerializeField] private float bladeSpinStaggerDuration = 0.25f;
+        [SerializeField] private float bladeSpinHitStopDuration = 0.05f;
+        [SerializeField] private float bladeSpinCameraShakeIntensity = 0.035f;
+        [SerializeField] private float bladeSpinCameraShakeDuration = 0.055f;
+        [SerializeField] private Color bladeSpinColor = new Color(1f, 0.95f, 0.65f, 1f);
 
         [Header("Directional Attacks")]
         [SerializeField] private SwordAttackStep upAttack = new SwordAttackStep
@@ -208,6 +221,7 @@ namespace EchoAfterlight.Player
         private readonly HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] chargedEnergyBeamHits = new RaycastHit2D[16];
+        private readonly List<Collider2D> bladeSpinHits = new List<Collider2D>(16);
         private Collider2D bodyCollider;
         private PlayerController playerController;
         private PlayerHealth playerHealth;
@@ -230,6 +244,7 @@ namespace EchoAfterlight.Player
         private float attackEndTime;
         private float swordSwingVisualEndTime;
         private float comboResetAt;
+        private float comboEndLockoutUntil = float.NegativeInfinity;
         private float attackBufferExpiresAt;
         private float hitConfirmFlashEndsAt;
         private float currentEnergyGain;
@@ -252,6 +267,7 @@ namespace EchoAfterlight.Player
         private bool pogoAppliedThisAttack;
         private bool currentAttackGeneratesEnergy;
         private bool isChargedEnergyBeamActive;
+        private bool isBladeSpinActive;
         private bool hasPendingEnergySlash;
         private bool hasPendingChargedEnergyBeam;
         private bool resetComboWhenAttackEnds;
@@ -357,6 +373,8 @@ namespace EchoAfterlight.Player
 
             ResetCombo();
             ClearAttackBuffer();
+            comboEndLockoutUntil = float.NegativeInfinity;
+            isBladeSpinActive = false;
             ClearPendingSpecialInputs();
             CancelChargedEnergyBeamCharge();
             CancelChargedEnergySlashCharge();
@@ -370,6 +388,7 @@ namespace EchoAfterlight.Player
             ResetComboIfExpired();
             UpdatePendingSpecialInputs();
             UpdateAttackBuffer();
+            FinalizePendingComboEnd();
             UpdateHitConfirmFlash();
             UpdateSwordSwingVisual();
             UpdateChargedEnergyBeamVisual();
@@ -384,20 +403,31 @@ namespace EchoAfterlight.Player
 
             if (Time.time >= attackEndTime)
             {
+                bool wasBladeSpinActive = isBladeSpinActive;
                 isAttacking = false;
                 isChargedEnergyBeamActive = false;
+                isBladeSpinActive = false;
                 HideSwordSwingVisual();
                 HideChargedEnergyBeamVisual();
                 HideChargedEnergySlashVisual();
-                if (resetComboWhenAttackEnds)
+                if (wasBladeSpinActive)
                 {
-                    ResetCombo();
+                    EndComboWithLockout();
+                }
+                else if (resetComboWhenAttackEnds
+                    && !playerAbilitySystem.IsUnlocked(PlayerAbilityId.BladeSpin))
+                {
+                    EndComboWithLockout();
                 }
 
                 return;
             }
 
-            if (!isChargedEnergyBeamActive)
+            if (isBladeSpinActive)
+            {
+                HitBladeSpinDamageablesInRange();
+            }
+            else if (!isChargedEnergyBeamActive)
             {
                 HitDamageablesInRange();
             }
@@ -405,6 +435,12 @@ namespace EchoAfterlight.Player
 
         private void OnAttackPerformed(InputAction.CallbackContext context)
         {
+            if (IsComboEndLocked())
+            {
+                ClearAttackBuffer();
+                return;
+            }
+
             if (IsGroundSlamBlockingCombat()
                 || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None)
@@ -730,11 +766,22 @@ namespace EchoAfterlight.Player
 
             bufferedAttackDirection = requestedDirection;
             attackBufferExpiresAt = Time.time + attackBufferTime;
+            if (nextComboIndex >= 3
+                && playerAbilitySystem.IsUnlocked(PlayerAbilityId.BladeSpin))
+            {
+                attackBufferExpiresAt = Mathf.Max(attackBufferExpiresAt, nextAttackTime);
+            }
             hasBufferedAttack = true;
         }
 
         private void UpdateAttackBuffer()
         {
+            if (IsComboEndLocked())
+            {
+                ClearAttackBuffer();
+                return;
+            }
+
             if (IsGroundSlamBlockingCombat()
                 || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None)
@@ -747,9 +794,17 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            if (Time.time > attackBufferExpiresAt)
+            bool canContinueToBladeSpin = resetComboWhenAttackEnds
+                && nextComboIndex >= 3
+                && playerAbilitySystem.IsUnlocked(PlayerAbilityId.BladeSpin);
+            if (!canContinueToBladeSpin && Time.time > attackBufferExpiresAt)
             {
+                bool wasFinalComboStep = resetComboWhenAttackEnds && nextComboIndex >= 3;
                 ClearAttackBuffer();
+                if (wasFinalComboStep)
+                {
+                    EndComboWithLockout();
+                }
                 return;
             }
 
@@ -763,6 +818,21 @@ namespace EchoAfterlight.Player
             ExecuteRequestedAttack(requestedDirection);
         }
 
+        private void FinalizePendingComboEnd()
+        {
+            if (isAttacking
+                || hasBufferedAttack
+                || !resetComboWhenAttackEnds
+                || nextComboIndex < 3
+                || !playerAbilitySystem.IsUnlocked(PlayerAbilityId.BladeSpin)
+                || Time.time < nextAttackTime)
+            {
+                return;
+            }
+
+            EndComboWithLockout();
+        }
+
         private void ClearAttackBuffer()
         {
             hasBufferedAttack = false;
@@ -771,7 +841,25 @@ namespace EchoAfterlight.Player
 
         private void StartHorizontalAttack()
         {
+            if (IsComboEndLocked())
+            {
+                ClearAttackBuffer();
+                return;
+            }
+
             ResetComboIfExpired();
+            if (nextComboIndex >= 3)
+            {
+                if (!playerAbilitySystem.IsUnlocked(PlayerAbilityId.BladeSpin))
+                {
+                    EndComboWithLockout();
+                    return;
+                }
+
+                StartBladeSpinAttack();
+                return;
+            }
+
             SwordAttackStep attack = GetNextAttack();
             BeginAttack(
                 attack,
@@ -785,6 +873,34 @@ namespace EchoAfterlight.Player
             comboResetAt = Time.time + comboResetTime;
             resetComboWhenAttackEnds = nextComboIndex == 2;
             nextComboIndex++;
+        }
+
+        private void StartBladeSpinAttack()
+        {
+            SwordAttackStep attack = new SwordAttackStep
+            {
+                damage = bladeSpinDamage,
+                activeTime = bladeSpinActiveTime,
+                recoveryTime = bladeSpinRecoveryTime,
+                knockbackMultiplier = bladeSpinKnockbackMultiplier,
+                hitStopDuration = bladeSpinHitStopDuration,
+                staggerDuration = bladeSpinStaggerDuration,
+                cameraShakeIntensity = bladeSpinCameraShakeIntensity,
+                cameraShakeDuration = bladeSpinCameraShakeDuration
+            };
+
+            BeginAttack(
+                attack,
+                AttackDirection.Horizontal,
+                0f,
+                bladeSpinRadius * 2f,
+                bladeSpinRadius * 2f,
+                false,
+                true,
+                bladeSpinColor,
+                showSwordVisual: false,
+                bladeSpin: true);
+            resetComboWhenAttackEnds = true;
         }
 
         private void StartDirectionalAttack(SwordAttackStep attack, AttackDirection direction)
@@ -813,10 +929,12 @@ namespace EchoAfterlight.Player
             bool generatesEnergy,
             bool emitsNoise,
             Color visualColor,
-            bool showSwordVisual = true)
+            bool showSwordVisual = true,
+            bool bladeSpin = false)
         {
             isAttacking = true;
             isChargedEnergyBeamActive = false;
+            isBladeSpinActive = bladeSpin;
             currentAttack = attack;
             currentAttackDirection = direction;
             currentEnergyGain = energyGain;
@@ -834,11 +952,23 @@ namespace EchoAfterlight.Player
             {
                 NoiseEmitter.Emit(transform.position, attackNoiseRadius, NoisePriority.Attack);
             }
-            if (showSwordVisual)
+            if (bladeSpin)
+            {
+                ShowBladeSpinVisual(attack.activeTime);
+            }
+            else if (showSwordVisual)
             {
                 ShowSwordSwingVisual(attack);
             }
-            HitDamageablesInRange();
+
+            if (bladeSpin)
+            {
+                HitBladeSpinDamageablesInRange();
+            }
+            else
+            {
+                HitDamageablesInRange();
+            }
         }
 
         private void UpdateChargedEnergyBeamCharge()
@@ -905,6 +1035,7 @@ namespace EchoAfterlight.Player
             {
                 isAttacking = false;
                 isChargedEnergyBeamActive = false;
+                isBladeSpinActive = false;
                 HideSwordSwingVisual();
                 HideChargedEnergyBeamVisual();
                 HideChargedEnergySlashVisual();
@@ -1280,6 +1411,69 @@ namespace EchoAfterlight.Player
             }
         }
 
+        private void HitBladeSpinDamageablesInRange()
+        {
+            Vector2 center = bodyCollider.bounds.center;
+            bladeSpinHits.Clear();
+            Physics2D.OverlapCircle(
+                center,
+                bladeSpinRadius,
+                CreateDamageFilter(),
+                bladeSpinHits);
+            bool hitAnyNewTarget = false;
+
+            foreach (Collider2D hit in bladeSpinHits)
+            {
+                if (hit == null
+                    || hit.transform == transform
+                    || hit.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                IDamageable damageable = hit.GetComponent<IDamageable>();
+                if (damageable == null)
+                {
+                    damageable = hit.GetComponentInParent<IDamageable>();
+                }
+
+                if (damageable == null || !hitTargets.Add(damageable))
+                {
+                    continue;
+                }
+
+                float horizontalDirection = Mathf.Sign(hit.bounds.center.x - center.x);
+                bool damageApplied = damageable.TakeDamage(new DamageInfo(
+                    bladeSpinDamage,
+                    new Vector2(horizontalDirection, 0f),
+                    bladeSpinKnockbackMultiplier,
+                    bladeSpinStaggerDuration,
+                    transform));
+                hitAnyNewTarget |= damageApplied;
+            }
+
+            if (hitAnyNewTarget)
+            {
+                ShowHitConfirmFlash();
+
+                if (!hitStopAppliedThisAttack)
+                {
+                    hitStopAppliedThisAttack = true;
+                    StartHitStop();
+                }
+            }
+        }
+
+        private ContactFilter2D CreateDamageFilter()
+        {
+            return new ContactFilter2D
+            {
+                useLayerMask = true,
+                layerMask = damageLayerMask,
+                useTriggers = false
+            };
+        }
+
         private float GetHorizontalAttackEnergyGain()
         {
             return nextComboIndex switch
@@ -1449,6 +1643,18 @@ namespace EchoAfterlight.Player
             resetComboWhenAttackEnds = false;
         }
 
+        private bool IsComboEndLocked()
+        {
+            return Time.time < comboEndLockoutUntil;
+        }
+
+        private void EndComboWithLockout()
+        {
+            ResetCombo();
+            ClearAttackBuffer();
+            comboEndLockoutUntil = Time.time + Mathf.Max(0f, comboEndLockout);
+        }
+
         private void ShowSwordSwingVisual(SwordAttackStep attack)
         {
             if (swordSwingVisual == null)
@@ -1479,6 +1685,29 @@ namespace EchoAfterlight.Player
             }
 
             swordSwingVisualEndTime = Time.time + attack.activeTime;
+            swordSwingVisual.gameObject.SetActive(true);
+        }
+
+        private void ShowBladeSpinVisual(float activeTime)
+        {
+            if (swordSwingVisual == null)
+            {
+                return;
+            }
+
+            swordSwingVisual.localPosition = Vector3.zero;
+            swordSwingVisual.localRotation = Quaternion.identity;
+            swordSwingVisual.localScale = new Vector3(
+                Mathf.Max(0.01f, bladeSpinRadius * 2f),
+                Mathf.Max(0.01f, bladeSpinRadius * 2f),
+                1f);
+            RestoreSwordSwingColor();
+            if (swordSwingRenderer != null)
+            {
+                swordSwingRenderer.color = bladeSpinColor;
+            }
+
+            swordSwingVisualEndTime = Time.time + activeTime;
             swordSwingVisual.gameObject.SetActive(true);
         }
 
@@ -1547,6 +1776,9 @@ namespace EchoAfterlight.Player
                     selectedController.GroundSlamImpactWidth,
                     selectedController.GroundSlamImpactHeight,
                     0f));
+
+            Gizmos.color = bladeSpinColor;
+            Gizmos.DrawWireSphere(bounds.center, bladeSpinRadius);
         }
     }
 }

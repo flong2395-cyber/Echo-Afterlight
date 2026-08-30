@@ -522,6 +522,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   comboResetTime: 0.55
+  comboEndLockout: 0.2
   attack1:
     damage: 1
     activeTime: 0.08
@@ -558,6 +559,16 @@ MonoBehaviour:
     visualLocalPosition: {x: 1.05, y: 0.15}
     visualLocalScale: {x: 1.7, y: 0.22}
     visualRotationDegrees: 25
+  bladeSpinDamage: 2
+  bladeSpinRadius: 1.75
+  bladeSpinActiveTime: 0.18
+  bladeSpinRecoveryTime: 0.4
+  bladeSpinKnockbackMultiplier: 1.8
+  bladeSpinStaggerDuration: 0.25
+  bladeSpinHitStopDuration: 0.05
+  bladeSpinCameraShakeIntensity: 0.035
+  bladeSpinCameraShakeDuration: 0.055
+  bladeSpinColor: {r: 1, g: 0.95, b: 0.65, a: 1}
   upAttack:
     damage: 1
     activeTime: 0.1
