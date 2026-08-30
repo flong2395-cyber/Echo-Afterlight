@@ -28,6 +28,7 @@ namespace EchoAfterlight.Gameplay
         private float flashEndTime;
         private float knockbackElapsedTime;
         private float staggerEndTime = float.NegativeInfinity;
+        private float localTimeScale = 1f;
         private bool isKnockingBack;
         private Transform magneticPullSource;
         private Collider2D magneticPullSourceCollider;
@@ -73,14 +74,16 @@ namespace EchoAfterlight.Gameplay
         private void OnDisable()
         {
             CancelMagneticPull();
+            SetTimePulseScale(1f);
             RestoreDefaultColor();
         }
 
         private void FixedUpdate()
         {
+            float localFixedDeltaTime = Time.fixedDeltaTime * localTimeScale;
             if (isBeingMagneticallyPulled)
             {
-                UpdateMagneticPull();
+                UpdateMagneticPull(localFixedDeltaTime);
                 return;
             }
 
@@ -89,7 +92,7 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            knockbackElapsedTime += Time.fixedDeltaTime;
+            knockbackElapsedTime += localFixedDeltaTime;
             float progress = Mathf.Clamp01(knockbackElapsedTime / knockbackDuration);
             float verticalOffset = 4f * progress * (1f - progress) * knockbackVerticalDistance;
             Vector2 desiredPosition = Vector2.Lerp(knockbackStartPosition, knockbackTargetPosition, progress)
@@ -136,7 +139,25 @@ namespace EchoAfterlight.Gameplay
             isKnockingBack = false;
             knockbackElapsedTime = 0f;
             staggerEndTime = float.NegativeInfinity;
+            localTimeScale = 1f;
             RestoreDefaultColor();
+        }
+
+        public void SetTimePulseScale(float timeScale)
+        {
+            float newTimeScale = Mathf.Max(0.01f, timeScale);
+            if (Mathf.Approximately(localTimeScale, newTimeScale))
+            {
+                return;
+            }
+
+            if (Time.time < staggerEndTime)
+            {
+                float remainingLocalTime = (staggerEndTime - Time.time) * localTimeScale;
+                staggerEndTime = Time.time + remainingLocalTime / newTimeScale;
+            }
+
+            localTimeScale = newTimeScale;
         }
 
         private void FlashHit()
@@ -163,7 +184,7 @@ namespace EchoAfterlight.Gameplay
         {
             if (duration > 0f)
             {
-                staggerEndTime = Time.time + duration;
+                staggerEndTime = Time.time + duration / localTimeScale;
             }
         }
 
@@ -218,7 +239,7 @@ namespace EchoAfterlight.Gameplay
             return true;
         }
 
-        private void UpdateMagneticPull()
+        private void UpdateMagneticPull(float localFixedDeltaTime)
         {
             if (magneticPullSource == null
                 || magneticPullSourceCollider == null
@@ -228,7 +249,7 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            magneticPullElapsedTime += Time.fixedDeltaTime;
+            magneticPullElapsedTime += localFixedDeltaTime;
             Bounds sourceBounds = magneticPullSourceCollider.bounds;
             Bounds targetBounds = bodyCollider.bounds;
             float horizontalDelta = sourceBounds.center.x - targetBounds.center.x;
@@ -246,10 +267,10 @@ namespace EchoAfterlight.Gameplay
                     - targetBounds.extents.x
                     - magneticPullMinimumSeparation);
             float pullSpeed = magneticPullDistanceRemaining / Mathf.Max(
-                Time.fixedDeltaTime,
-                magneticPullDuration - magneticPullElapsedTime + Time.fixedDeltaTime);
+                localFixedDeltaTime,
+                magneticPullDuration - magneticPullElapsedTime + localFixedDeltaTime);
             float requestedDistance = Mathf.Min(
-                pullSpeed * Time.fixedDeltaTime,
+                pullSpeed * localFixedDeltaTime,
                 magneticPullDistanceRemaining,
                 availableSeparation);
 

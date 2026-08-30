@@ -15,6 +15,7 @@ namespace EchoAfterlight.Player
     {
         private const float GroundSlamImpactGroundOffset = 0.02f;
         private const float MagneticPullPulseDuration = 0.18f;
+        private const float TimePulseInitialPulseDuration = 0.25f;
 
         private enum AttackDirection
         {
@@ -134,6 +135,17 @@ namespace EchoAfterlight.Player
         [SerializeField] private float magneticPullMinimumSeparation = 0.15f;
         [SerializeField] private Color magneticPullColor = new Color(0.15f, 0.85f, 1f, 0.75f);
 
+        [Header("Time Pulse")]
+        [SerializeField] private Transform timePulseVisual;
+        [SerializeField] private float timePulseEnergyCost = 50f;
+        [SerializeField] private float timePulseCooldown = 25f;
+        [SerializeField] private float timePulseDuration = 4f;
+        [SerializeField] private float timePulseRadius = 20f;
+        [SerializeField] private float enemyTimeScale = 0.1f;
+        [SerializeField] private float projectileTimeScale = 0.05f;
+        [SerializeField] private LayerMask timePulseLayerMask = ~0;
+        [SerializeField] private Color timePulseColor = new Color(0.3f, 0.95f, 1f, 0.25f);
+
         [Header("Directional Attacks")]
         [SerializeField] private SwordAttackStep upAttack = new SwordAttackStep
         {
@@ -239,6 +251,11 @@ namespace EchoAfterlight.Player
             new List<IMagneticPullTarget>(8);
         private readonly HashSet<IMagneticPullTarget> uniqueMagneticPullTargets =
             new HashSet<IMagneticPullTarget>();
+        private readonly List<Collider2D> timePulseHits = new List<Collider2D>(24);
+        private readonly HashSet<ITimePulseTarget> activeTimePulseTargets =
+            new HashSet<ITimePulseTarget>();
+        private readonly HashSet<ITimePulseTarget> currentTimePulseTargets =
+            new HashSet<ITimePulseTarget>();
         private Collider2D bodyCollider;
         private PlayerController playerController;
         private PlayerHealth playerHealth;
@@ -248,11 +265,13 @@ namespace EchoAfterlight.Player
         private SpriteRenderer chargedEnergyBeamRenderer;
         private SpriteRenderer chargedEnergySlashRenderer;
         private SpriteRenderer magneticPullRenderer;
+        private SpriteRenderer timePulseRenderer;
         private InputAction attackAction;
         private InputAction attackDirectionAction;
         private InputAction energySlashAction;
         private InputAction chargedEnergyBeamAction;
         private InputAction magneticPullAction;
+        private InputAction timePulseAction;
         private SwordAttackStep currentAttack;
         private AttackDirection currentAttackDirection;
         private AttackDirection bufferedAttackDirection;
@@ -261,6 +280,7 @@ namespace EchoAfterlight.Player
         private float nextChargedEnergyBeamTime;
         private float nextChargedEnergySlashTime;
         private float nextMagneticPullTime = float.NegativeInfinity;
+        private float nextTimePulseTime = float.NegativeInfinity;
         private float attackEndTime;
         private float swordSwingVisualEndTime;
         private float comboResetAt;
@@ -276,6 +296,8 @@ namespace EchoAfterlight.Player
         private float chargedEnergySlashVisualEndTime;
         private float magneticPullVisualStartedAt = float.NegativeInfinity;
         private float magneticPullVisualEndTime = float.NegativeInfinity;
+        private float timePulseStartedAt = float.NegativeInfinity;
+        private float timePulseEndsAt = float.NegativeInfinity;
         private float pendingEnergySlashExpiresAt;
         private float pendingChargedEnergyBeamExpiresAt;
         private float timeScaleBeforeHitStop = 1f;
@@ -290,6 +312,7 @@ namespace EchoAfterlight.Player
         private bool currentAttackGeneratesEnergy;
         private bool isChargedEnergyBeamActive;
         private bool isBladeSpinActive;
+        private bool isTimePulseActive;
         private bool hasPendingEnergySlash;
         private bool hasPendingChargedEnergyBeam;
         private bool resetComboWhenAttackEnds;
@@ -325,6 +348,7 @@ namespace EchoAfterlight.Player
             }
 
             CreateMagneticPullVisual();
+            CreateTimePulseVisual();
 
             attackAction = new InputAction("Attack", InputActionType.Button);
             attackAction.AddBinding("<Keyboard>/j");
@@ -341,6 +365,10 @@ namespace EchoAfterlight.Player
             magneticPullAction = new InputAction("Magnetic Pull", InputActionType.Button);
             magneticPullAction.AddBinding("<Keyboard>/q");
             magneticPullAction.AddBinding("<Gamepad>/leftShoulder");
+
+            timePulseAction = new InputAction("Time Pulse", InputActionType.Button);
+            timePulseAction.AddBinding("<Keyboard>/e");
+            timePulseAction.AddBinding("<Gamepad>/rightTrigger");
 
             attackDirectionAction = new InputAction(
                 "Attack Direction",
@@ -361,15 +389,18 @@ namespace EchoAfterlight.Player
             energySlashAction.Enable();
             chargedEnergyBeamAction.Enable();
             magneticPullAction.Enable();
+            timePulseAction.Enable();
             attackAction.performed += OnAttackPerformed;
             energySlashAction.performed += OnEnergySlashPerformed;
             energySlashAction.canceled += OnEnergySlashCanceled;
             chargedEnergyBeamAction.started += OnChargedEnergyBeamStarted;
             chargedEnergyBeamAction.canceled += OnChargedEnergyBeamCanceled;
             magneticPullAction.performed += OnMagneticPullPerformed;
+            timePulseAction.performed += OnTimePulsePerformed;
             if (playerHealth != null)
             {
                 playerHealth.Damaged += HandlePlayerDamaged;
+                playerHealth.Died += HandlePlayerDied;
             }
             playerController.GroundSlamStarted += HandleGroundSlamStarted;
             playerController.GroundSlamImpacted += HandleGroundSlamImpacted;
@@ -383,14 +414,17 @@ namespace EchoAfterlight.Player
             chargedEnergyBeamAction.started -= OnChargedEnergyBeamStarted;
             chargedEnergyBeamAction.canceled -= OnChargedEnergyBeamCanceled;
             magneticPullAction.performed -= OnMagneticPullPerformed;
+            timePulseAction.performed -= OnTimePulsePerformed;
             attackAction.Disable();
             attackDirectionAction.Disable();
             energySlashAction.Disable();
             chargedEnergyBeamAction.Disable();
             magneticPullAction.Disable();
+            timePulseAction.Disable();
             if (playerHealth != null)
             {
                 playerHealth.Damaged -= HandlePlayerDamaged;
+                playerHealth.Died -= HandlePlayerDied;
             }
             playerController.GroundSlamStarted -= HandleGroundSlamStarted;
             playerController.GroundSlamImpacted -= HandleGroundSlamImpacted;
@@ -414,6 +448,7 @@ namespace EchoAfterlight.Player
             HideChargedEnergyBeamVisual();
             HideChargedEnergySlashVisual();
             HideMagneticPullVisual();
+            DeactivateTimePulse();
         }
 
         private void Update()
@@ -427,6 +462,7 @@ namespace EchoAfterlight.Player
             UpdateChargedEnergyBeamVisual();
             UpdateChargedEnergySlashVisual();
             UpdateMagneticPullVisual();
+            UpdateTimePulse();
             UpdateChargedEnergyBeamCharge();
             UpdateChargedEnergySlashCharge();
 
@@ -608,6 +644,138 @@ namespace EchoAfterlight.Player
             return new Vector2(
                 bounds.center.x + facingDirection * magneticPullRange * 0.5f,
                 bounds.center.y);
+        }
+
+        private void OnTimePulsePerformed(InputAction.CallbackContext context)
+        {
+            if (playerHealth == null
+                || playerHealth.IsDead
+                || playerController.IsControlLocked
+                || IsGroundSlamBlockingCombat()
+                || isAttacking
+                || chargedEnergyBeamState != ChargedEnergyBeamState.None
+                || chargedEnergySlashState != ChargedEnergySlashState.None
+                || isTimePulseActive
+                || !playerAbilitySystem.IsUnlocked(PlayerAbilityId.TimePulse)
+                || Time.unscaledTime < nextTimePulseTime
+                || !playerEnergy.HasEnergy(timePulseEnergyCost)
+                || !playerEnergy.TrySpendEnergy(timePulseEnergyCost))
+            {
+                return;
+            }
+
+            timePulseStartedAt = Time.unscaledTime;
+            timePulseEndsAt = timePulseStartedAt + Mathf.Max(0f, timePulseDuration);
+            nextTimePulseTime = timePulseStartedAt + Mathf.Max(0f, timePulseCooldown);
+            isTimePulseActive = true;
+            ShowTimePulseVisual();
+            RefreshTimePulseTargets();
+        }
+
+        private void UpdateTimePulse()
+        {
+            if (!isTimePulseActive)
+            {
+                return;
+            }
+
+            if (playerHealth == null
+                || playerHealth.IsDead
+                || Time.unscaledTime >= timePulseEndsAt)
+            {
+                DeactivateTimePulse();
+                return;
+            }
+
+            RefreshTimePulseTargets();
+            UpdateTimePulseVisual();
+        }
+
+        private void RefreshTimePulseTargets()
+        {
+            timePulseHits.Clear();
+            currentTimePulseTargets.Clear();
+            Physics2D.OverlapCircle(
+                bodyCollider.bounds.center,
+                timePulseRadius,
+                CreateTimePulseFilter(),
+                timePulseHits);
+
+            for (int i = 0; i < timePulseHits.Count; i++)
+            {
+                Collider2D hit = timePulseHits[i];
+                if (hit == null
+                    || hit.transform == transform
+                    || hit.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                ITimePulseTarget target = hit.GetComponentInParent<ITimePulseTarget>();
+                if (target == null
+                    || !target.CanBeAffectedByTimePulse
+                    || !currentTimePulseTargets.Add(target))
+                {
+                    continue;
+                }
+
+                target.SetTimePulseScale(GetTimePulseScale(target.TargetType));
+            }
+
+            foreach (ITimePulseTarget target in activeTimePulseTargets)
+            {
+                if (!currentTimePulseTargets.Contains(target) && IsTimePulseTargetAlive(target))
+                {
+                    target.SetTimePulseScale(1f);
+                }
+            }
+
+            activeTimePulseTargets.Clear();
+            foreach (ITimePulseTarget target in currentTimePulseTargets)
+            {
+                activeTimePulseTargets.Add(target);
+            }
+        }
+
+        private float GetTimePulseScale(TimePulseTargetType targetType)
+        {
+            return targetType == TimePulseTargetType.Projectile
+                ? projectileTimeScale
+                : enemyTimeScale;
+        }
+
+        private ContactFilter2D CreateTimePulseFilter()
+        {
+            return new ContactFilter2D
+            {
+                useLayerMask = true,
+                layerMask = timePulseLayerMask,
+                useTriggers = true
+            };
+        }
+
+        private static bool IsTimePulseTargetAlive(ITimePulseTarget target)
+        {
+            return !(target is Object unityObject) || unityObject != null;
+        }
+
+        private void DeactivateTimePulse()
+        {
+            foreach (ITimePulseTarget target in activeTimePulseTargets)
+            {
+                if (IsTimePulseTargetAlive(target))
+                {
+                    target.SetTimePulseScale(1f);
+                }
+            }
+
+            activeTimePulseTargets.Clear();
+            currentTimePulseTargets.Clear();
+            timePulseHits.Clear();
+            isTimePulseActive = false;
+            timePulseStartedAt = float.NegativeInfinity;
+            timePulseEndsAt = float.NegativeInfinity;
+            HideTimePulseVisual();
         }
 
         private void TryStartEnergySlash()
@@ -1144,6 +1312,11 @@ namespace EchoAfterlight.Player
             {
                 CancelChargedEnergySlashCharge();
             }
+        }
+
+        private void HandlePlayerDied()
+        {
+            DeactivateTimePulse();
         }
 
         private bool IsGroundSlamBlockingCombat()
@@ -1950,6 +2123,76 @@ namespace EchoAfterlight.Player
             }
         }
 
+        private void CreateTimePulseVisual()
+        {
+            if (timePulseVisual == null && swordSwingVisual != null)
+            {
+                timePulseVisual = Instantiate(swordSwingVisual, transform);
+                timePulseVisual.name = "Time Pulse Visual";
+            }
+
+            if (timePulseVisual == null)
+            {
+                return;
+            }
+
+            timePulseRenderer = timePulseVisual.GetComponent<SpriteRenderer>();
+            timePulseVisual.localPosition = Vector3.zero;
+            timePulseVisual.localRotation = Quaternion.identity;
+            timePulseVisual.gameObject.SetActive(false);
+        }
+
+        private void ShowTimePulseVisual()
+        {
+            if (timePulseVisual == null)
+            {
+                return;
+            }
+
+            timePulseVisual.localPosition = transform.InverseTransformPoint(bodyCollider.bounds.center);
+            timePulseVisual.localRotation = Quaternion.identity;
+            timePulseVisual.localScale = Vector3.one * Mathf.Max(0.01f, timePulseRadius * 0.3f);
+            if (timePulseRenderer != null)
+            {
+                Color initialColor = timePulseColor;
+                initialColor.a = Mathf.Max(initialColor.a, 0.75f);
+                timePulseRenderer.color = initialColor;
+            }
+
+            timePulseVisual.gameObject.SetActive(true);
+        }
+
+        private void UpdateTimePulseVisual()
+        {
+            if (timePulseVisual == null || !timePulseVisual.gameObject.activeSelf)
+            {
+                return;
+            }
+
+            timePulseVisual.localPosition = transform.InverseTransformPoint(bodyCollider.bounds.center);
+            float elapsed = Time.unscaledTime - timePulseStartedAt;
+            float diameter = timePulseRadius * 2f;
+            float initialProgress = Mathf.Clamp01(elapsed / TimePulseInitialPulseDuration);
+            float haloPulse = 1f + Mathf.Sin(elapsed * 3f) * 0.02f;
+            float visualSize = Mathf.Lerp(diameter * 0.15f, diameter, initialProgress) * haloPulse;
+            timePulseVisual.localScale = Vector3.one * Mathf.Max(0.01f, visualSize);
+
+            if (timePulseRenderer != null)
+            {
+                Color color = timePulseColor;
+                color.a = Mathf.Lerp(Mathf.Max(timePulseColor.a, 0.75f), timePulseColor.a, initialProgress);
+                timePulseRenderer.color = color;
+            }
+        }
+
+        private void HideTimePulseVisual()
+        {
+            if (timePulseVisual != null)
+            {
+                timePulseVisual.gameObject.SetActive(false);
+            }
+        }
+
         private void OnDrawGizmosSelected()
         {
             Collider2D selectedCollider = bodyCollider != null ? bodyCollider : GetComponent<Collider2D>();
@@ -1994,6 +2237,9 @@ namespace EchoAfterlight.Player
             Gizmos.DrawWireCube(
                 GetMagneticPullAreaCenter(bounds, facingDirection),
                 new Vector3(magneticPullRange, magneticPullHeight, 0f));
+
+            Gizmos.color = timePulseColor;
+            Gizmos.DrawWireSphere(bounds.center, timePulseRadius);
         }
     }
 }

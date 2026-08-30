@@ -10,7 +10,7 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(DamageableDummy))]
-    public sealed class BasicEnemyAI : MonoBehaviour, IMagneticPullTarget
+    public sealed class BasicEnemyAI : MonoBehaviour, IMagneticPullTarget, ITimePulseTarget
     {
         private const float LastKnownPositionArrivalDistance = 0.2f;
 
@@ -83,6 +83,7 @@ namespace EchoAfterlight.Gameplay
         private readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
         private readonly RaycastHit2D[] lineOfSightHits = new RaycastHit2D[8];
         private readonly RaycastHit2D[] noiseOcclusionHits = new RaycastHit2D[16];
+        private readonly EnemyLocalClock enemyLocalClock = new EnemyLocalClock();
         private Rigidbody2D body;
         private Collider2D bodyCollider;
         private DamageableDummy damageable;
@@ -135,6 +136,8 @@ namespace EchoAfterlight.Gameplay
         private float debugNoiseRadius;
         private NoisePriority debugNoisePriority;
 
+        private EnemyLocalClock Time => enemyLocalClock;
+
         public EnemyPerceptionState PerceptionState
         {
             get
@@ -182,6 +185,7 @@ namespace EchoAfterlight.Gameplay
 
         private void Awake()
         {
+            Time.Initialize();
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<Collider2D>();
             damageable = GetComponent<DamageableDummy>();
@@ -207,6 +211,7 @@ namespace EchoAfterlight.Gameplay
 
         private void OnEnable()
         {
+            Time.Refresh();
             damageable.Died += HandleDeath;
             damageable.Damaged += HandleDamage;
             NoiseEmitter.NoiseEmitted += HandleNoise;
@@ -218,10 +223,17 @@ namespace EchoAfterlight.Gameplay
             damageable.Damaged -= HandleDamage;
             NoiseEmitter.NoiseEmitted -= HandleNoise;
             CancelHitRecovery();
+            SetTimePulseScale(1f);
+        }
+
+        private void Update()
+        {
+            Time.Refresh();
         }
 
         private void FixedUpdate()
         {
+            Time.Refresh();
             if (isDead)
             {
                 return;
@@ -364,6 +376,15 @@ namespace EchoAfterlight.Gameplay
                 distance,
                 duration,
                 minimumSeparation);
+        }
+
+        public bool CanBeAffectedByTimePulse => isActiveAndEnabled && !isDead;
+        public TimePulseTargetType TargetType => TimePulseTargetType.Enemy;
+
+        public void SetTimePulseScale(float timeScale)
+        {
+            Time.SetTimeScale(timeScale);
+            damageable.SetTimePulseScale(timeScale);
         }
 
         private void HandleDamage(DamageInfo damageInfo)

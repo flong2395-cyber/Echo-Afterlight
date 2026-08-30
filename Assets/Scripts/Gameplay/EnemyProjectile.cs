@@ -4,7 +4,7 @@ namespace EchoAfterlight.Gameplay
 {
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(Rigidbody2D))]
-    public sealed class EnemyProjectile : MonoBehaviour
+    public sealed class EnemyProjectile : MonoBehaviour, ITimePulseTarget
     {
         [SerializeField] private float speed = 6f;
         [SerializeField] private int damage = 1;
@@ -12,8 +12,12 @@ namespace EchoAfterlight.Gameplay
 
         private Rigidbody2D body;
         private Vector2 travelDirection = Vector2.right;
-        private float despawnTime;
+        private float lifetimeRemaining;
+        private float localTimeScale = 1f;
         private bool hasHitPlayer;
+
+        public bool CanBeAffectedByTimePulse => isActiveAndEnabled && !hasHitPlayer;
+        public TimePulseTargetType TargetType => TimePulseTargetType.Projectile;
 
         private void Awake()
         {
@@ -23,18 +27,31 @@ namespace EchoAfterlight.Gameplay
         private void OnEnable()
         {
             hasHitPlayer = false;
-            despawnTime = Time.time + lifetime;
+            lifetimeRemaining = lifetime;
+            localTimeScale = 1f;
+        }
+
+        private void OnDisable()
+        {
+            localTimeScale = 1f;
         }
 
         private void FixedUpdate()
         {
-            if (Time.time >= despawnTime)
+            float localFixedDeltaTime = Time.fixedDeltaTime * localTimeScale;
+            lifetimeRemaining -= localFixedDeltaTime;
+            if (lifetimeRemaining <= 0f)
             {
                 Destroy(gameObject);
                 return;
             }
 
-            body.MovePosition(body.position + travelDirection * (speed * Time.fixedDeltaTime));
+            body.MovePosition(body.position + travelDirection * (speed * localFixedDeltaTime));
+        }
+
+        public void SetTimePulseScale(float timeScale)
+        {
+            localTimeScale = Mathf.Max(0.01f, timeScale);
         }
 
         public void Initialize(float horizontalDirection)

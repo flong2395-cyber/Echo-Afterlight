@@ -578,6 +578,17 @@ MonoBehaviour:
   magneticPullDistance: 3
   magneticPullMinimumSeparation: 0.15
   magneticPullColor: {r: 0.15, g: 0.85, b: 1, a: 0.75}
+  timePulseVisual: {fileID: 0}
+  timePulseEnergyCost: 50
+  timePulseCooldown: 25
+  timePulseDuration: 4
+  timePulseRadius: 20
+  enemyTimeScale: 0.1
+  projectileTimeScale: 0.05
+  timePulseLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  timePulseColor: {r: 0.3, g: 0.95, b: 1, a: 0.25}
   upAttack:
     damage: 1
     activeTime: 0.1
