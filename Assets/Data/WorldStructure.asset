@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dd221f61d6d4108a1102e52951ebef2, type: 3}
+  m_Name: WorldStructure
+  m_EditorClassIdentifier:
+  zones:
+  - zoneId: 1
+    sceneName: Zone01_ImpactSite
+    displayName: Zona de Impacto
+    outgoingConnections:
+    - targetZoneId: 2
+      targetSpawnId: Zone02_EntryFromZone01
+      connectionType: 0
+  - zoneId: 2
+    sceneName: Zone02_MechanicalCanyon
+    displayName: Desfiladero Mecánico
+    outgoingConnections:
+    - targetZoneId: 1
+      targetSpawnId: Zone01_EntryFromZone02
+      connectionType: 0
+    - targetZoneId: 3
+      targetSpawnId: Zone03_EntryFromZone02
+      connectionType: 0
+  - zoneId: 3
+    sceneName: Zone03_CircuitCity
+    displayName: Ciudad de los Circuitos
+    outgoingConnections:
+    - targetZoneId: 2
+      targetSpawnId: Zone02_EntryFromZone03
+      connectionType: 0
+    - targetZoneId: 4
+      targetSpawnId: Zone04_EntryFromZone03
+      connectionType: 0
+    - targetZoneId: 11
+      targetSpawnId: EchoRefuge_EntryFromZone03
+      connectionType: 1
+  - zoneId: 4
+    sceneName: Zone04_ObsidianTower
+    displayName: Torre de Obsidiana
+    outgoingConnections:
+    - targetZoneId: 3
+      targetSpawnId: Zone03_EntryFromZone04
+      connectionType: 0
+    - targetZoneId: 5
+      targetSpawnId: Zone05_EntryFromZone04
+      connectionType: 0
+  - zoneId: 5
+    sceneName: Zone05_EidolonLabs
+    displayName: Laboratorios Eidolon
+    outgoingConnections:
+    - targetZoneId: 4
+      targetSpawnId: Zone04_EntryFromZone05
+      connectionType: 0
+    - targetZoneId: 6
+      targetSpawnId: Zone06_EntryFromZone05
+      connectionType: 0
+  - zoneId: 6
+    sceneName: Zone06_SilentGardens
+    displayName: Jardines Silentes
+    outgoingConnections:
+    - targetZoneId: 5
+      targetSpawnId: Zone05_EntryFromZone06
+      connectionType: 0
+    - targetZoneId: 7
+      targetSpawnId: Zone07_EntryFromZone06
+      connectionType: 0
+  - zoneId: 7
+    sceneName: Zone07_LithiumMines
+    displayName: Minas de Litio
+    outgoingConnections:
+    - targetZoneId: 6
+      targetSpawnId: Zone06_EntryFromZone07
+      connectionType: 0
+    - targetZoneId: 8
+      targetSpawnId: Zone08_EntryFromZone07
+      connectionType: 0
+  - zoneId: 8
+    sceneName: Zone08_SubmergedSanctuary
+    displayName: Santuario Sumergido
+    outgoingConnections:
+    - targetZoneId: 7
+      targetSpawnId: Zone07_EntryFromZone08
+      connectionType: 0
+    - targetZoneId: 9
+      targetSpawnId: Zone09_EntryFromZone08
+      connectionType: 0
+  - zoneId: 9
+    sceneName: Zone09_ExodusDomes
+    displayName: Cúpulas del Éxodo
+    outgoingConnections:
+    - targetZoneId: 8
+      targetSpawnId: Zone08_EntryFromZone09
+      connectionType: 0
+    - targetZoneId: 10
+      targetSpawnId: Zone10_EntryFromZone09
+      connectionType: 0
+  - zoneId: 10
+    sceneName: Zone10_FinalHorizon
+    displayName: El Horizonte Final
+    outgoingConnections:
+    - targetZoneId: 9
+      targetSpawnId: Zone09_EntryFromZone10
+      connectionType: 0
+  - zoneId: 11
+    sceneName: EchoRefuge
+    displayName: Refugio de Echo
+    outgoingConnections:
+    - targetZoneId: 3
+      targetSpawnId: Zone03_EntryFromEchoRefuge
+      connectionType: 1

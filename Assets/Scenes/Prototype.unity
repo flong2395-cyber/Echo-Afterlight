@@ -845,6 +845,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   fadeDuration: 0.2
   postTransitionLockTime: 0.12
+  worldStructure: {fileID: 0, guid: 72a4f0d9b5db43b49c6f7ad1c0c6c4f2, type: 2}
 --- !u!33 &200005
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1059,6 +1060,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3469c2c18fa4058a61b4651dbf6af36, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  targetZoneId: 0
   targetScene: TransitionTest
   targetSpawnId: TransitionTest_LeftEntry
 --- !u!1 &981000

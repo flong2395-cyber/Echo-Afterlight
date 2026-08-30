@@ -1,4 +1,5 @@
 using UnityEngine;
+using EchoAfterlight.World;
 
 namespace EchoAfterlight.Player
 {
@@ -7,6 +8,7 @@ namespace EchoAfterlight.Player
     public sealed class WorldTransitionZone : MonoBehaviour
     {
         [SerializeField] private string targetScene = string.Empty;
+        [SerializeField] private WorldZoneId targetZoneId = WorldZoneId.None;
         [SerializeField] private string targetSpawnId = string.Empty;
 
         private bool hasTriggered;
@@ -31,7 +33,10 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            hasTriggered = transitionManager.TryBeginTransition(targetScene, targetSpawnId);
+            hasTriggered = transitionManager.TryBeginTransition(
+                targetZoneId,
+                targetScene,
+                targetSpawnId);
         }
 
         private void OnTriggerExit2D(Collider2D other)

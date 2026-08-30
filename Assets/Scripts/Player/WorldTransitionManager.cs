@@ -1,4 +1,5 @@
 using System.Collections;
+using EchoAfterlight.World;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,6 +12,7 @@ namespace EchoAfterlight.Player
     {
         [SerializeField] private float fadeDuration = 0.2f;
         [SerializeField] private float postTransitionLockTime = 0.12f;
+        [SerializeField] private WorldStructure worldStructure;
 
         private PlayerController playerController;
         private Rigidbody2D body;
@@ -52,7 +54,24 @@ namespace EchoAfterlight.Player
 
         public bool TryBeginTransition(string targetScene, string targetSpawnId)
         {
+            return TryBeginTransition(WorldZoneId.None, targetScene, targetSpawnId);
+        }
+
+        public bool TryBeginTransition(
+            WorldZoneId targetZoneId,
+            string targetScene,
+            string targetSpawnId)
+        {
             string sceneName = NormalizeValue(targetScene);
+            if (targetZoneId != WorldZoneId.None)
+            {
+                if (worldStructure == null
+                    || !worldStructure.TryResolveScene(targetZoneId, out sceneName))
+                {
+                    return false;
+                }
+            }
+
             string spawnId = NormalizeValue(targetSpawnId);
             if (isTransitioning
                 || Time.unscaledTime < nextTransitionAllowedAt

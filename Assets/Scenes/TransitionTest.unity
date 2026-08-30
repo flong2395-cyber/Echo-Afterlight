@@ -257,6 +257,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3469c2c18fa4058a61b4651dbf6af36, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  targetZoneId: 0
   targetScene: Prototype
   targetSpawnId: Prototype_RightEntry
 --- !u!1 &400000
