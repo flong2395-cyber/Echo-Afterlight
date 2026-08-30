@@ -17,6 +17,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private SpriteRenderer stationRenderer;
         [SerializeField] private GameObject interactionIndicator;
         [SerializeField] private SpriteRenderer haloRenderer;
+        [SerializeField] private FastTravelMenu fastTravelMenu;
         [SerializeField] private Color inactiveColor = new Color(0.2f, 0.42f, 0.44f, 0.8f);
         [SerializeField] private Color nearbyColor = new Color(0.35f, 0.85f, 0.9f, 0.95f);
         [SerializeField] private Color activatedColor = new Color(0.75f, 1f, 1f, 1f);
@@ -56,6 +57,11 @@ namespace EchoAfterlight.Player
 
         private void Update()
         {
+            if (fastTravelMenu != null && fastTravelMenu.BlocksStationInteraction)
+            {
+                return;
+            }
+
             if (!IsPlayerNearby || !WasInteractPressedThisFrame())
             {
                 return;
@@ -90,9 +96,23 @@ namespace EchoAfterlight.Player
 
         private void Activate()
         {
-            if (playerRespawn == null
-                || respawnPoint == null
-                || !playerRespawn.ActivateSaveStation(StationId, respawnPoint))
+            if (playerRespawn == null || respawnPoint == null)
+            {
+                return;
+            }
+
+            if (isActivated && fastTravelMenu != null)
+            {
+                if (playerRespawn.ActivateSaveStation(StationId, respawnPoint))
+                {
+                    isDiscovered = true;
+                    UpdateVisualState();
+                    fastTravelMenu.Open(playerRespawn, StationId);
+                }
+                return;
+            }
+
+            if (!playerRespawn.ActivateSaveStation(StationId, respawnPoint))
             {
                 return;
             }

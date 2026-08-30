@@ -75,7 +75,8 @@ namespace EchoAfterlight.Player
         public float FacingDirection => lastHorizontalDirection;
         public bool IsDashing => isDashing;
         public bool IsGroundedForAbilities => IsGrounded();
-        public bool IsControlLocked => Time.unscaledTime < damageControlLockedUntil
+        public bool IsControlLocked => isExternalControlLocked
+            || Time.unscaledTime < damageControlLockedUntil
             || Time.time < horizontalControlLockedUntil;
         public bool IsGroundSlamActive => isGroundSlamActive;
         public bool IsGroundSlamRecovering => Time.unscaledTime < groundSlamRecoveryUntil;
@@ -116,6 +117,7 @@ namespace EchoAfterlight.Player
         private float damageControlLockedUntil = float.NegativeInfinity;
         private bool jumpCutRequested;
         private bool dashRequested;
+        private bool isExternalControlLocked;
         private bool isDashing;
         private bool isGroundSlamActive;
         private bool wasGrounded;
@@ -251,6 +253,13 @@ namespace EchoAfterlight.Player
                 lastGroundedTime = Time.time;
             }
 
+            if (isExternalControlLocked)
+            {
+                dashRequested = false;
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
             if (isGroundSlamActive)
             {
                 dashRequested = false;
@@ -342,7 +351,10 @@ namespace EchoAfterlight.Player
 
         private void OnJumpPerformed(InputAction.CallbackContext context)
         {
-            if (isGroundSlamActive || IsGroundSlamRecovering || IsEnergyShieldActive)
+            if (IsControlLocked
+                || isGroundSlamActive
+                || IsGroundSlamRecovering
+                || IsEnergyShieldActive)
             {
                 return;
             }
@@ -352,7 +364,10 @@ namespace EchoAfterlight.Player
 
         private void OnJumpCanceled(InputAction.CallbackContext context)
         {
-            if (isGroundSlamActive || IsGroundSlamRecovering || IsEnergyShieldActive)
+            if (IsControlLocked
+                || isGroundSlamActive
+                || IsGroundSlamRecovering
+                || IsEnergyShieldActive)
             {
                 return;
             }
@@ -362,7 +377,10 @@ namespace EchoAfterlight.Player
 
         private void OnDashPerformed(InputAction.CallbackContext context)
         {
-            if (isGroundSlamActive || IsGroundSlamRecovering || IsEnergyShieldActive)
+            if (IsControlLocked
+                || isGroundSlamActive
+                || IsGroundSlamRecovering
+                || IsEnergyShieldActive)
             {
                 dashRequested = false;
                 return;
@@ -410,8 +428,7 @@ namespace EchoAfterlight.Player
             return playerAbilitySystem.IsUnlocked(PlayerAbilityId.Teleport)
                 && playerEnergy.HasEnergy(teleportEnergyCost)
                 && Time.unscaledTime >= nextTeleportTime
-                && Time.unscaledTime >= damageControlLockedUntil
-                && Time.time >= horizontalControlLockedUntil
+                && !IsControlLocked
                 && !dashRequested
                 && !isDashing
                 && !isGroundSlamActive
@@ -599,6 +616,25 @@ namespace EchoAfterlight.Player
             damageControlLockedUntil = duration > 0f
                 ? Time.unscaledTime + duration
                 : float.NegativeInfinity;
+        }
+
+        public void SetExternalControlLocked(bool locked)
+        {
+            isExternalControlLocked = locked;
+            if (!locked)
+            {
+                return;
+            }
+
+            dashRequested = false;
+            isDashing = false;
+            lastJumpPressedTime = float.NegativeInfinity;
+            jumpCutRequested = false;
+            ResetTeleportInput();
+            SetDashFeedbackVisible(false);
+            body.gravityScale = defaultGravityScale;
+            body.linearVelocity = Vector2.zero;
+            playerCombat?.CancelPendingActionsForControlLock();
         }
 
         private void ApplyHorizontalMovement(float inputX, bool grounded)

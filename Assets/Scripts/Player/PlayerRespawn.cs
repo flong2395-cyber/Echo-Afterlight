@@ -76,6 +76,24 @@ namespace EchoAfterlight.Player
 
         public bool ActivateSaveStation(string stationId, Transform stationCheckpoint)
         {
+            return ActivateSaveStationInternal(stationId, stationCheckpoint, false);
+        }
+
+        public bool FastTravelToSaveStation(string stationId, Transform stationCheckpoint)
+        {
+            if (!saveData.IsStationDiscovered(stationId))
+            {
+                return false;
+            }
+
+            return ActivateSaveStationInternal(stationId, stationCheckpoint, true);
+        }
+
+        private bool ActivateSaveStationInternal(
+            string stationId,
+            Transform stationCheckpoint,
+            bool moveToCheckpoint)
+        {
             if (playerHealth.IsDead
                 || stationCheckpoint == null
                 || !saveData.SetCurrentCheckpointId(stationId))
@@ -85,6 +103,10 @@ namespace EchoAfterlight.Player
 
             checkpoint = stationCheckpoint;
             saveData.MarkStationDiscovered(stationId);
+            if (moveToCheckpoint)
+            {
+                body.position = stationCheckpoint.position;
+            }
             StopBody();
             playerHealth.RestoreFullHealth();
             playerEnergy.RestoreFullEnergy();

@@ -516,6 +516,14 @@ namespace EchoAfterlight.Player
             DeactivateEnergyShield();
         }
 
+        public void CancelPendingActionsForControlLock()
+        {
+            ClearPendingSpecialInputs();
+            ClearAttackBuffer();
+            CancelChargedEnergyBeamCharge();
+            CancelChargedEnergySlashCharge();
+        }
+
         private void Update()
         {
             UpdateEnergyShield();
@@ -571,7 +579,7 @@ namespace EchoAfterlight.Player
 
         private void OnAttackPerformed(InputAction.CallbackContext context)
         {
-            if (isEnergyShieldActive)
+            if (playerController.IsControlLocked || isEnergyShieldActive)
             {
                 ClearAttackBuffer();
                 return;
@@ -604,7 +612,7 @@ namespace EchoAfterlight.Player
 
         private void OnEnergySlashPerformed(InputAction.CallbackContext context)
         {
-            if (isEnergyShieldActive)
+            if (playerController.IsControlLocked || isEnergyShieldActive)
             {
                 return;
             }
@@ -859,7 +867,8 @@ namespace EchoAfterlight.Player
 
         private void TryStartEnergySlash()
         {
-            if (IsGroundSlamBlockingCombat()
+            if (playerController.IsControlLocked
+                || IsGroundSlamBlockingCombat()
                 || !playerAbilitySystem.IsUnlocked(PlayerAbilityId.EnergySlash)
                 || Time.time < nextAttackTime
                 || Time.time < nextEnergySlashTime)
@@ -982,7 +991,7 @@ namespace EchoAfterlight.Player
 
         private void OnChargedEnergyBeamStarted(InputAction.CallbackContext context)
         {
-            if (isEnergyShieldActive)
+            if (playerController.IsControlLocked || isEnergyShieldActive)
             {
                 return;
             }
@@ -1010,7 +1019,8 @@ namespace EchoAfterlight.Player
 
         private void TryStartChargedEnergyBeamCharge()
         {
-            if (IsGroundSlamBlockingCombat()
+            if (playerController.IsControlLocked
+                || IsGroundSlamBlockingCombat()
                 || isEnergyShieldActive
                 || chargedEnergyBeamState != ChargedEnergyBeamState.None
                 || chargedEnergySlashState != ChargedEnergySlashState.None
@@ -1089,7 +1099,8 @@ namespace EchoAfterlight.Player
             }
 
             ClearPendingSpecialInputs();
-            if (IsGroundSlamBlockingCombat()
+            if (playerController.IsControlLocked
+                || IsGroundSlamBlockingCombat()
                 || isEnergyShieldActive
                 || chargedEnergySlashState != ChargedEnergySlashState.None
                 || chargedEnergyBeamState != ChargedEnergyBeamState.None
@@ -1112,6 +1123,12 @@ namespace EchoAfterlight.Player
 
         private void UpdatePendingSpecialInputs()
         {
+            if (playerController.IsControlLocked)
+            {
+                ClearPendingSpecialInputs();
+                return;
+            }
+
             if (TryStartChargedEnergySlashFromChord())
             {
                 return;
@@ -1244,7 +1261,7 @@ namespace EchoAfterlight.Player
 
         private void UpdateAttackBuffer()
         {
-            if (IsComboEndLocked())
+            if (playerController.IsControlLocked || IsComboEndLocked())
             {
                 ClearAttackBuffer();
                 return;
