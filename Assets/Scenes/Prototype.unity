@@ -746,6 +746,9 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   checkpoint: {fileID: 710001}
   respawnDelay: 1.25
+  saveData:
+    currentCheckpointId: prototype_checkpoint
+    discoveredStationIds: []
 --- !u!114 &200010
 MonoBehaviour:
   m_ObjectHideFlags: 0

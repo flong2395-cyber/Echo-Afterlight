@@ -1,4 +1,7 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using EchoAfterlight.Core;
 using EchoAfterlight.Gameplay;
 using UnityEngine;
 
@@ -12,6 +15,7 @@ namespace EchoAfterlight.Player
     {
         [SerializeField] private Transform checkpoint;
         [SerializeField] private float respawnDelay = 1.25f;
+        [SerializeField] private SaveData saveData = new SaveData();
 
         private PlayerHealth playerHealth;
         private PlayerEnergy playerEnergy;
@@ -20,6 +24,10 @@ namespace EchoAfterlight.Player
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
 
+        public string CurrentCheckpointId => saveData.CurrentCheckpointId;
+        public IReadOnlyList<string> DiscoveredStationIds => saveData.DiscoveredStationIds;
+        public event Action<SaveData> SaveRequested;
+
         private void Awake()
         {
             playerHealth = GetComponent<PlayerHealth>();
@@ -27,6 +35,7 @@ namespace EchoAfterlight.Player
             playerController = GetComponent<PlayerController>();
             body = GetComponent<Rigidbody2D>();
             initialPosition = body.position;
+            saveData ??= new SaveData();
         }
 
         private void OnEnable()
@@ -63,6 +72,45 @@ namespace EchoAfterlight.Player
             playerEnergy.RestoreFullEnergy();
             playerController.enabled = true;
             respawnRoutine = null;
+        }
+
+        public bool ActivateSaveStation(string stationId, Transform stationCheckpoint)
+        {
+            if (playerHealth.IsDead
+                || stationCheckpoint == null
+                || !saveData.SetCurrentCheckpointId(stationId))
+            {
+                return false;
+            }
+
+            checkpoint = stationCheckpoint;
+            saveData.MarkStationDiscovered(stationId);
+            StopBody();
+            playerHealth.RestoreFullHealth();
+            playerEnergy.RestoreFullEnergy();
+            SaveRequested?.Invoke(saveData.CreateSnapshot());
+            return true;
+        }
+
+        public bool ApplySaveData(SaveData loadedData, Transform resolvedCheckpoint)
+        {
+            if (loadedData == null)
+            {
+                return false;
+            }
+
+            saveData.CopyFrom(loadedData);
+            if (resolvedCheckpoint != null)
+            {
+                checkpoint = resolvedCheckpoint;
+            }
+
+            return true;
+        }
+
+        public SaveData CreateSaveSnapshot()
+        {
+            return saveData.CreateSnapshot();
         }
 
         private void StopBody()
