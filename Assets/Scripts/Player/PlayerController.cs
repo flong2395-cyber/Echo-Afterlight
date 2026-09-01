@@ -975,7 +975,9 @@ namespace EchoAfterlight.Player
 
         private bool IsGrounded()
         {
-            return bodyCollider.Cast(Vector2.down, CreateWorldFilter(), groundHits, groundCheckDistance) > 0;
+            Collider2D groundCollider = bodyCollider != null ? bodyCollider : GetComponent<Collider2D>();
+            return groundCollider != null
+                && groundCollider.Cast(Vector2.down, CreateWorldFilter(), groundHits, groundCheckDistance) > 0;
         }
 
         private ContactFilter2D CreateWorldFilter()

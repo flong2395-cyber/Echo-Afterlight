@@ -60,6 +60,14 @@ namespace EchoAfterlight.Gameplay
             travelDirection = Vector2.right * (Mathf.Approximately(direction, 0f) ? 1f : direction);
         }
 
+        public void Initialize(Vector2 direction)
+        {
+            travelDirection = direction.sqrMagnitude > Mathf.Epsilon
+                ? direction.normalized
+                : Vector2.right;
+            transform.right = travelDirection;
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (hasHitPlayer)

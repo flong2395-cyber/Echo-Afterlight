@@ -16,6 +16,7 @@ namespace EchoAfterlight.Gameplay
     {
         [SerializeField] private BasicEnemyAI basicEnemy;
         [SerializeField] private RangedEnemyAI rangedEnemy;
+        [SerializeField] private FlyingEnemyAI flyingEnemy;
         [SerializeField] private SpriteRenderer indicatorRenderer;
         [SerializeField] private float indicatorSize = 0.3f;
 
@@ -36,7 +37,9 @@ namespace EchoAfterlight.Gameplay
                 ? basicEnemy.PerceptionState
                 : rangedEnemy != null
                     ? rangedEnemy.PerceptionState
-                    : EnemyPerceptionState.None;
+                    : flyingEnemy != null
+                        ? flyingEnemy.PerceptionState
+                        : EnemyPerceptionState.None;
 
             SetState(state);
         }
