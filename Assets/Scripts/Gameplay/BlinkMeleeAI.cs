@@ -93,6 +93,7 @@ namespace EchoAfterlight.Gameplay
         private float facingDirection = 1f;
         private float nextTargetSearchTime;
         private float nextPatrolTeleportCheck;
+        private float nextPatrolPauseCheck;
         private float patrolPauseEndsAt;
         private float nextCombatTeleportTime;
         private bool isPatrolPaused;
@@ -333,16 +334,27 @@ namespace EchoAfterlight.Gameplay
 
         private void UpdatePatrol()
         {
+            bool teleportAttemptFailed = false;
             if (Time.unscaledTime >= nextPatrolTeleportCheck)
             {
                 SchedulePatrolTeleportCheck();
-                if (Random.value <= patrolTeleportChance && TryFindPatrolTeleport(out Vector2 destination))
+                if (Random.value < patrolTeleportChance)
                 {
-                    BeginTeleport(destination);
-                    return;
-                }
+                    if (TryFindPatrolTeleport(out Vector2 destination))
+                    {
+                        BeginTeleport(destination);
+                        return;
+                    }
 
-                if (Random.value <= patrolPauseChance)
+                    teleportAttemptFailed = true;
+                }
+            }
+
+            // Pauses have their own random interval; a failed teleport falls through to walking.
+            if (!teleportAttemptFailed && Time.unscaledTime >= nextPatrolPauseCheck)
+            {
+                SchedulePatrolPauseCheck();
+                if (Random.value < patrolPauseChance)
                 {
                     StartPatrolPause();
                     return;
@@ -358,7 +370,13 @@ namespace EchoAfterlight.Gameplay
             }
 
             facingDirection = patrolDirection;
-            MoveHorizontally(patrolDirection, patrolSpeed * Time.fixedDeltaTime);
+            if (CanMoveHorizontally(patrolDirection))
+            {
+                float distanceToBoundary = Mathf.Max(0f,
+                    patrolDistance - patrolDirection * distanceFromCenter);
+                MoveHorizontally(patrolDirection,
+                    Mathf.Min(patrolSpeed * Time.fixedDeltaTime, distanceToBoundary));
+            }
         }
 
         private void SchedulePatrolTeleportCheck()
@@ -371,6 +389,13 @@ namespace EchoAfterlight.Gameplay
         {
             isPatrolPaused = true;
             patrolPauseEndsAt = Time.unscaledTime + Random.Range(patrolPauseMin, patrolPauseMax);
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+        }
+
+        private void SchedulePatrolPauseCheck()
+        {
+            nextPatrolPauseCheck = Time.unscaledTime
+                + Random.Range(patrolTeleportCheckMin, patrolTeleportCheckMax);
         }
 
         private bool UpdatePatrolPause()
@@ -382,6 +407,7 @@ namespace EchoAfterlight.Gameplay
 
             if (Time.unscaledTime < patrolPauseEndsAt)
             {
+                body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
                 return true;
             }
 
@@ -399,6 +425,7 @@ namespace EchoAfterlight.Gameplay
         {
             isPatrolPaused = false;
             patrolPauseEndsAt = float.NegativeInfinity;
+            SchedulePatrolPauseCheck();
         }
 
         private void UpdateCombat()
@@ -440,12 +467,24 @@ namespace EchoAfterlight.Gameplay
                 float candidateX = Random.Range(
                     patrolCenterX - patrolDistance,
                     patrolCenterX + patrolDistance);
-                if (Mathf.Abs(candidateX - body.position.x) < teleportAlternativeSpacing)
+                if (TryFindPatrolPlacement(candidateX, out destination))
                 {
-                    continue;
+                    return true;
                 }
+            }
 
-                if (TryFindGroundedPlacement(candidateX, body.position.y, out destination))
+            // Random samples can all miss a narrow platform. Cover the patrol span
+            // before giving up, retaining the same ground and clearance validation.
+            const int fallbackSamples = 32;
+            int firstSample = Random.Range(0, fallbackSamples);
+            for (int i = 0; i < fallbackSamples; i++)
+            {
+                float fraction = ((firstSample + i) % fallbackSamples + 0.5f) / fallbackSamples;
+                float candidateX = Mathf.Lerp(
+                    patrolCenterX - patrolDistance,
+                    patrolCenterX + patrolDistance,
+                    fraction);
+                if (TryFindPatrolPlacement(candidateX, out destination))
                 {
                     return true;
                 }
@@ -453,6 +492,13 @@ namespace EchoAfterlight.Gameplay
 
             destination = default;
             return false;
+        }
+
+        private bool TryFindPatrolPlacement(float candidateX, out Vector2 destination)
+        {
+            destination = default;
+            return Mathf.Abs(candidateX - body.position.x) >= teleportAlternativeSpacing
+                && TryFindGroundedPlacement(candidateX, body.position.y, out destination);
         }
 
         private bool TryFindCombatTeleport(out Vector2 destination)
