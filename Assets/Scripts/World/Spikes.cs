@@ -3,13 +3,13 @@ using UnityEngine;
 
 namespace EchoAfterlight.World
 {
-    public sealed class Spikes : MonoBehaviour
+    public class Spikes : MonoBehaviour
     {
         [SerializeField, Min(1)] private int damage = 1;
         [SerializeField, Min(0f)] private float reboundForce = 12f;
         [SerializeField, Min(0f)] private float minimumImpactSpeed = 0.1f;
 
-        public void HandleDamageContact(Collider2D other)
+        public virtual void HandleDamageContact(Collider2D other)
         {
             PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
             if (playerHealth == null || playerHealth.IsDead)
