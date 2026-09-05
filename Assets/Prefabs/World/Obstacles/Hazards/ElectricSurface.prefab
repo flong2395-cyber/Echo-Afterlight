@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &620000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 620000001}
+  - component: {fileID: 620000002}
+  m_Layer: 0
+  m_Name: ElectricSurface
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &620000001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 620000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 620000011}
+  - {fileID: 620000021}
+  - {fileID: 620000031}
+  m_Father: {fileID: 0}
+--- !u!114 &620000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_GameObject: {fileID: 620000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6d1f3c5b7e49d0a2c4e6f8b1d39572, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EchoAfterlight.World.ElectricSurface
+  damage: 1
+  knockbackForce: 10
+  activeColor: {r: 0.2, g: 0.9, b: 1, a: 1}
+  disabledColor: {r: 0.12, g: 0.16, b: 0.2, a: 1}
+--- !u!1 &620000010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 620000011}
+  - component: {fileID: 620000012}
+  m_Layer: 0
+  m_Name: Visual
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &620000011
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 620000010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 0.35, z: 1}
+  m_Children: []
+  m_Father: {fileID: 620000001}
+--- !u!212 &620000012
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 620000010}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_SortingLayerID: 0
+  m_SortingOrder: 4
+  m_Sprite: {fileID: 21300000, guid: 44865e6e21d140d1968be07a3c758893, type: 3}
+  m_Color: {r: 0.2, g: 0.9, b: 1, a: 1}
+  m_DrawMode: 1
+  m_Size: {x: 1, y: 1}
+--- !u!1 &620000020
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 620000021}
+  - component: {fileID: 620000022}
+  m_Layer: 0
+  m_Name: SolidCollider
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &620000021
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 620000020}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 620000001}
+--- !u!61 &620000022
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 620000020}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_IsTrigger: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1, y: 0.35}
+  m_EdgeRadius: 0
+--- !u!1 &620000030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 620000031}
+  - component: {fileID: 620000032}
+  - component: {fileID: 620000033}
+  m_Layer: 0
+  m_Name: DamageTrigger
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &620000031
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 620000030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 620000001}
+--- !u!61 &620000032
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 620000030}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_IsTrigger: 1
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1.01, y: 0.35}
+  m_EdgeRadius: 0
+--- !u!114 &620000033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 620000030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e7b1c5d9a4f48e2b6d0c8a1f3957246, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EchoAfterlight.World.ElectricSurfaceDamageTrigger

@@ -76,22 +76,27 @@ namespace EchoAfterlight.Gameplay
 
         public void TakeDamage(int damage, Vector2 hitDirection)
         {
+            TryTakeDamage(damage, hitDirection, null);
+        }
+
+        public bool TryTakeDamage(int damage, Vector2 hitDirection, Vector2? knockbackVelocity)
+        {
             if (energyShieldState?.IsEnergyShieldActive == true)
             {
                 energyShieldState.NotifyEnergyShieldBlockedHit();
-                return;
+                return false;
             }
 
             if (damage <= 0 || isDead || dashState?.IsDashing == true || Time.time < invulnerableUntil)
             {
-                return;
+                return false;
             }
 
             currentHealth = Mathf.Max(0, currentHealth - damage);
             HealthChanged?.Invoke(currentHealth, maxHealth);
             invulnerableUntil = Time.time + invulnerabilityTime;
             FlashDamage();
-            ApplyKnockback(hitDirection);
+            ApplyKnockback(hitDirection, knockbackVelocity);
             damageControlLock?.ApplyDamageControlLock(damageControlLockTime);
             Damaged?.Invoke();
 
@@ -99,6 +104,8 @@ namespace EchoAfterlight.Gameplay
             {
                 Die();
             }
+
+            return true;
         }
 
         public void RestoreFullHealth()
@@ -128,8 +135,14 @@ namespace EchoAfterlight.Gameplay
             }
         }
 
-        private void ApplyKnockback(Vector2 hitDirection)
+        private void ApplyKnockback(Vector2 hitDirection, Vector2? knockbackVelocity)
         {
+            if (knockbackVelocity.HasValue)
+            {
+                body.linearVelocity = knockbackVelocity.Value;
+                return;
+            }
+
             float horizontalDirection = Mathf.Sign(hitDirection.x);
             if (Mathf.Approximately(horizontalDirection, 0f))
             {

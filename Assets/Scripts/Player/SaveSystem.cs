@@ -34,6 +34,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private SaveData checkpointData = new SaveData();
         [SerializeField] private int currentHealth;
         [SerializeField] private float currentEnergy;
+        [SerializeField] private bool circuitCityPowerShutdown;
         [SerializeField] private string sceneName = string.Empty;
         [SerializeField] private List<AbilityLevelSaveData> abilityLevels =
             new List<AbilityLevelSaveData>();
@@ -42,6 +43,7 @@ namespace EchoAfterlight.Player
         public SaveData CheckpointData => checkpointData;
         public int CurrentHealth => currentHealth;
         public float CurrentEnergy => currentEnergy;
+        public bool CircuitCityPowerShutdown => circuitCityPowerShutdown;
         public string SceneName => sceneName;
         public IReadOnlyList<AbilityLevelSaveData> AbilityLevels =>
             abilityLevels ?? (abilityLevels = new List<AbilityLevelSaveData>());
@@ -57,6 +59,7 @@ namespace EchoAfterlight.Player
                 checkpointData = checkpointSnapshot?.CreateSnapshot() ?? new SaveData(),
                 currentHealth = playerHealth.CurrentHealth,
                 currentEnergy = playerEnergy.CurrentEnergy,
+                circuitCityPowerShutdown = CircuitCityPowerState.CircuitCityPowerShutdown,
                 sceneName = SceneManager.GetActiveScene().name
             };
 
@@ -102,6 +105,7 @@ namespace EchoAfterlight.Player
         private void OnEnable()
         {
             playerRespawn.SaveRequested += HandleSaveRequested;
+            CircuitCityPowerState.Changed += HandlePowerStateChanged;
         }
 
         private IEnumerator Start()
@@ -112,6 +116,7 @@ namespace EchoAfterlight.Player
             }
             else
             {
+                CircuitCityPowerState.Initialize(false);
                 IsInitialLoadComplete = true;
             }
         }
@@ -119,6 +124,7 @@ namespace EchoAfterlight.Player
         private void OnDisable()
         {
             playerRespawn.SaveRequested -= HandleSaveRequested;
+            CircuitCityPowerState.Changed -= HandlePowerStateChanged;
         }
 
         public bool HasSave()
@@ -182,15 +188,19 @@ namespace EchoAfterlight.Player
             HasRestoredCheckpoint = false;
             if (!HasSave())
             {
+                CircuitCityPowerState.Initialize(false);
                 IsInitialLoadComplete = true;
                 yield break;
             }
 
             if (!TryReadSaveGameData(out SaveGameData data))
             {
+                CircuitCityPowerState.Initialize(false);
                 IsInitialLoadComplete = true;
                 yield break;
             }
+
+            CircuitCityPowerState.Initialize(data.CircuitCityPowerShutdown);
 
             SaveData normalizedCheckpointData = new SaveData();
             normalizedCheckpointData.CopyFrom(data.CheckpointData);
@@ -264,6 +274,14 @@ namespace EchoAfterlight.Player
         private void HandleSaveRequested(SaveData checkpointSnapshot)
         {
             Save(checkpointSnapshot);
+        }
+
+        private void HandlePowerStateChanged(bool shutdown)
+        {
+            if (IsInitialLoadComplete && playerRespawn != null)
+            {
+                Save(playerRespawn.CreateSaveSnapshot());
+            }
         }
 
         private Transform ResolveCheckpoint(SaveData checkpointData)
