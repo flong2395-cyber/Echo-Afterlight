@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using EchoAfterlight.Core;
+using EchoAfterlight.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,7 +11,7 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(PlayerAbilitySystem))]
     [RequireComponent(typeof(PlayerEnergy))]
-    public sealed class PlayerController : MonoBehaviour, IDashState, IDamageControlLock
+    public sealed class PlayerController : MonoBehaviour, IDashState, IDamageControlLock, IWaterMovementTarget
     {
         private const float TeleportCollisionSkin = 0.02f;
         private const float TeleportFlashDuration = 0.1f;
@@ -20,6 +22,12 @@ namespace EchoAfterlight.Player
         [SerializeField] private float groundDeceleration = 55f;
         [SerializeField] private float airAcceleration = 25f;
         [SerializeField] private float airDeceleration = 15f;
+
+        [Header("Surface Movement")]
+        [Range(0f, 1f)]
+        [SerializeField] private float slipperyGroundDecelerationMultiplier = 0.25f;
+        [Min(1f)]
+        [SerializeField] private float slipperyWallSlideSpeedMultiplier = 2.5f;
 
         [Header("Jump")]
         [SerializeField] private float jumpForce = 12f;
@@ -34,6 +42,14 @@ namespace EchoAfterlight.Player
         [SerializeField] private float dashCooldown = 0.35f;
         [SerializeField] private float dashNoiseRadius = 5f;
         [SerializeField] private Transform dashFeedbackVisual;
+
+        [Header("Water Movement")]
+        [SerializeField, Range(0f, 1f)] private float waterGravityMultiplier = 0.25f;
+        [SerializeField, Min(0f)] private float maxWaterSinkSpeed = 2f;
+        [SerializeField, Range(0f, 1f)] private float waterMaxSpeedMultiplier = 0.55f;
+        [SerializeField, Range(0f, 1f)] private float waterAccelerationMultiplier = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float waterJumpMultiplier = 0.45f;
+        [SerializeField, Range(0f, 1f)] private float waterDashSpeedMultiplier = 0.65f;
 
         [Header("Wall")]
         [SerializeField] private float wallSlideSpeed = 2.5f;
@@ -80,6 +96,7 @@ namespace EchoAfterlight.Player
             || Time.time < horizontalControlLockedUntil;
         public bool IsGroundSlamActive => isGroundSlamActive;
         public bool IsGroundSlamRecovering => Time.unscaledTime < groundSlamRecoveryUntil;
+        public bool IsInToxicWater => waterVolumes.Count > 0;
         public int GroundSlamDamage => groundSlamDamage;
         public float GroundSlamImpactWidth => groundSlamImpactWidth;
         public float GroundSlamImpactHeight => groundSlamImpactHeight;
@@ -92,6 +109,7 @@ namespace EchoAfterlight.Player
         private readonly RaycastHit2D[] wallHits = new RaycastHit2D[4];
         private readonly System.Collections.Generic.List<Collider2D> teleportOverlapResults =
             new System.Collections.Generic.List<Collider2D>(8);
+        private readonly HashSet<object> waterVolumes = new HashSet<object>();
 
         private Rigidbody2D body;
         private Collider2D bodyCollider;
@@ -210,6 +228,8 @@ namespace EchoAfterlight.Player
             {
                 body.gravityScale = defaultGravityScale;
             }
+
+            waterVolumes.Clear();
         }
 
         private void OnDestroy()
@@ -221,7 +241,7 @@ namespace EchoAfterlight.Player
         private void FixedUpdate()
         {
             ApplyExternalMovement();
-            bool grounded = IsGrounded();
+            bool grounded = IsGrounded(out SurfaceType groundSurface);
             if (!grounded)
             {
                 if (body.linearVelocity.y < 0f)
@@ -321,7 +341,7 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            int wallDirection = GetWallDirection();
+            int wallDirection = GetWallDirection(out SurfaceType wallSurface);
             bool wallSliding = ShouldWallSlide(grounded, moveInput.x, wallDirection);
             bool canWallJump = !grounded
                 && wallDirection != 0
@@ -330,7 +350,7 @@ namespace EchoAfterlight.Player
             if (Time.time >= horizontalControlLockedUntil
                 && Time.unscaledTime >= damageControlLockedUntil)
             {
-                ApplyHorizontalMovement(moveInput.x, grounded);
+                ApplyHorizontalMovement(moveInput.x, grounded, groundSurface);
             }
 
             if (canWallJump && HasBufferedJumpInput())
@@ -345,7 +365,7 @@ namespace EchoAfterlight.Player
 
             if (wallSliding)
             {
-                ApplyWallSlide();
+                ApplyWallSlide(wallSurface);
             }
 
             ApplyJumpCut();
@@ -662,17 +682,41 @@ namespace EchoAfterlight.Player
             playerCombat?.CancelPendingActionsForControlLock();
         }
 
-        private void ApplyHorizontalMovement(float inputX, bool grounded)
+        private void ApplyHorizontalMovement(
+            float inputX,
+            bool grounded,
+            SurfaceType groundSurface)
         {
-            float targetVelocityX = inputX * maxMoveSpeed;
+            bool inWater = IsInToxicWater;
+            float targetVelocityX = inputX * maxMoveSpeed
+                * (inWater ? waterMaxSpeedMultiplier : 1f);
             bool hasHorizontalInput = Mathf.Abs(inputX) > 0.01f;
             float rate = GetHorizontalChangeRate(grounded, hasHorizontalInput);
+            if (inWater)
+            {
+                rate *= waterAccelerationMultiplier;
+            }
+            if (grounded
+                && groundSurface == SurfaceType.Slippery
+                && IsReducingHorizontalSpeed(body.linearVelocity.x, targetVelocityX))
+            {
+                rate *= slipperyGroundDecelerationMultiplier;
+            }
+
             float velocityX = Mathf.MoveTowards(
                 body.linearVelocity.x,
                 targetVelocityX,
                 rate * Time.fixedDeltaTime);
 
             body.linearVelocity = new Vector2(velocityX, body.linearVelocity.y);
+        }
+
+        private static bool IsReducingHorizontalSpeed(float currentVelocityX, float targetVelocityX)
+        {
+            return Mathf.Abs(targetVelocityX) < Mathf.Abs(currentVelocityX)
+                || (!Mathf.Approximately(currentVelocityX, 0f)
+                    && !Mathf.Approximately(targetVelocityX, 0f)
+                    && Mathf.Sign(targetVelocityX) != Mathf.Sign(currentVelocityX));
         }
 
         private float GetHorizontalChangeRate(bool grounded, bool hasHorizontalInput)
@@ -726,13 +770,15 @@ namespace EchoAfterlight.Player
         private void ApplyDashVelocity()
         {
             body.gravityScale = 0f;
-            body.linearVelocity = new Vector2(dashDirection * dashSpeed, 0f);
+            body.linearVelocity = new Vector2(
+                dashDirection * dashSpeed * (IsInToxicWater ? waterDashSpeedMultiplier : 1f),
+                0f);
         }
 
         private void EndDash()
         {
             isDashing = false;
-            body.gravityScale = defaultGravityScale;
+            body.gravityScale = GetNormalGravityScale();
             SetDashFeedbackVisible(false);
         }
 
@@ -880,22 +926,30 @@ namespace EchoAfterlight.Player
             }
         }
 
-        private int GetWallDirection()
+        private int GetWallDirection(out SurfaceType surfaceType)
         {
-            bool touchingLeft = IsTouchingWall(Vector2.left);
-            bool touchingRight = IsTouchingWall(Vector2.right);
+            bool touchingLeft = IsTouchingWall(Vector2.left, out SurfaceType leftSurface);
+            bool touchingRight = IsTouchingWall(Vector2.right, out SurfaceType rightSurface);
 
             if (touchingLeft)
             {
+                surfaceType = leftSurface;
                 return -1;
             }
 
+            surfaceType = touchingRight ? rightSurface : SurfaceType.Normal;
             return touchingRight ? 1 : 0;
         }
 
-        private bool IsTouchingWall(Vector2 direction)
+        private bool IsTouchingWall(Vector2 direction, out SurfaceType surfaceType)
         {
-            return bodyCollider.Cast(direction, CreateWorldFilter(), wallHits, wallCheckDistance) > 0;
+            int hitCount = bodyCollider.Cast(
+                direction,
+                CreateWorldFilter(),
+                wallHits,
+                wallCheckDistance);
+            surfaceType = GetNearestSurfaceType(wallHits, hitCount);
+            return hitCount > 0;
         }
 
         private bool ShouldWallSlide(bool grounded, float inputX, int wallDirection)
@@ -908,20 +962,23 @@ namespace EchoAfterlight.Player
                 && body.linearVelocity.y <= 0f;
         }
 
-        private void ApplyWallSlide()
+        private void ApplyWallSlide(SurfaceType surfaceType)
         {
-            body.gravityScale = defaultGravityScale;
+            float speedMultiplier = surfaceType == SurfaceType.Slippery
+                ? slipperyWallSlideSpeedMultiplier
+                : 1f;
+            body.gravityScale = GetNormalGravityScale();
             body.linearVelocity = new Vector2(
                 body.linearVelocity.x,
-                Mathf.Max(body.linearVelocity.y, -wallSlideSpeed));
+                Mathf.Max(body.linearVelocity.y, -wallSlideSpeed * speedMultiplier));
         }
 
         private void WallJump(int wallDirection)
         {
-            body.gravityScale = defaultGravityScale;
+            body.gravityScale = GetNormalGravityScale();
             body.linearVelocity = new Vector2(
                 -wallDirection * wallJumpHorizontalForce,
-                wallJumpVerticalForce);
+                wallJumpVerticalForce * (IsInToxicWater ? waterJumpMultiplier : 1f));
             horizontalControlLockedUntil = Time.time + wallJumpControlLockTime;
             lastJumpPressedTime = float.NegativeInfinity;
             lastGroundedTime = float.NegativeInfinity;
@@ -947,8 +1004,10 @@ namespace EchoAfterlight.Player
 
         private void Jump()
         {
-            body.gravityScale = defaultGravityScale;
-            body.linearVelocity = new Vector2(body.linearVelocity.x, jumpForce);
+            body.gravityScale = GetNormalGravityScale();
+            body.linearVelocity = new Vector2(
+                body.linearVelocity.x,
+                jumpForce * (IsInToxicWater ? waterJumpMultiplier : 1f));
             lastJumpPressedTime = float.NegativeInfinity;
             lastGroundedTime = float.NegativeInfinity;
             jumpCutRequested = false;
@@ -968,16 +1027,95 @@ namespace EchoAfterlight.Player
 
         private void ApplyFallGravity(bool wallSliding)
         {
-            body.gravityScale = !wallSliding && body.linearVelocity.y < 0f
-                ? defaultGravityScale * fallGravityMultiplier
-                : defaultGravityScale;
+            float gravityScale = GetNormalGravityScale();
+            if (!wallSliding && body.linearVelocity.y < 0f)
+            {
+                gravityScale *= fallGravityMultiplier;
+            }
+
+            body.gravityScale = gravityScale;
+
+            if (IsInToxicWater && body.linearVelocity.y < -maxWaterSinkSpeed)
+            {
+                float dryGravityAcceleration = Mathf.Abs(Physics2D.gravity.y * defaultGravityScale);
+                float brakingRate = Mathf.Max(
+                    1f,
+                    dryGravityAcceleration * (1f - waterGravityMultiplier));
+                float nextVerticalVelocity = Mathf.MoveTowards(
+                    body.linearVelocity.y,
+                    -maxWaterSinkSpeed,
+                    brakingRate * Time.fixedDeltaTime);
+                body.linearVelocity = new Vector2(body.linearVelocity.x, nextVerticalVelocity);
+            }
+        }
+
+        public void EnterWater(object source)
+        {
+            if (source != null)
+            {
+                waterVolumes.Add(source);
+            }
+        }
+
+        public void ExitWater(object source)
+        {
+            if (source == null)
+            {
+                return;
+            }
+
+            waterVolumes.Remove(source);
+            if (!IsInToxicWater && body != null && !isDashing && !isGroundSlamActive)
+            {
+                body.gravityScale = defaultGravityScale;
+            }
+        }
+
+        private float GetNormalGravityScale()
+        {
+            return defaultGravityScale * (IsInToxicWater ? waterGravityMultiplier : 1f);
         }
 
         private bool IsGrounded()
         {
+            return IsGrounded(out _);
+        }
+
+        private bool IsGrounded(out SurfaceType surfaceType)
+        {
             Collider2D groundCollider = bodyCollider != null ? bodyCollider : GetComponent<Collider2D>();
-            return groundCollider != null
-                && groundCollider.Cast(Vector2.down, CreateWorldFilter(), groundHits, groundCheckDistance) > 0;
+            if (groundCollider == null)
+            {
+                surfaceType = SurfaceType.Normal;
+                return false;
+            }
+
+            int hitCount = groundCollider.Cast(
+                Vector2.down,
+                CreateWorldFilter(),
+                groundHits,
+                groundCheckDistance);
+            surfaceType = GetNearestSurfaceType(groundHits, hitCount);
+            return hitCount > 0;
+        }
+
+        private static SurfaceType GetNearestSurfaceType(RaycastHit2D[] hits, int hitCount)
+        {
+            float nearestDistance = float.PositiveInfinity;
+            SurfaceType surfaceType = SurfaceType.Normal;
+            for (int i = 0; i < hitCount; i++)
+            {
+                RaycastHit2D hit = hits[i];
+                if (hit.collider == null || hit.distance >= nearestDistance)
+                {
+                    continue;
+                }
+
+                nearestDistance = hit.distance;
+                surfaceType = SurfaceModifier.GetSurfaceType(hit.collider);
+            }
+
+            return surfaceType;
         }
 
         private ContactFilter2D CreateWorldFilter()

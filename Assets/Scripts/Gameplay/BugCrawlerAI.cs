@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace EchoAfterlight.Gameplay
@@ -44,6 +45,7 @@ namespace EchoAfterlight.Gameplay
 
         private readonly RaycastHit2D[] surfaceHits = new RaycastHit2D[16];
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[16];
+        private readonly List<RaycastHit2D> obstacleHits = new List<RaycastHit2D>(16);
         private readonly EnemyLocalClock Time = new EnemyLocalClock();
 
         private Rigidbody2D body;
@@ -267,14 +269,23 @@ namespace EchoAfterlight.Gameplay
         private void FollowSurface(float movementDistance)
         {
             Vector2 tangent = GetTravelTangent(surfaceNormal);
+            if (IsBlockedByMovableObstacle(body.position + tangent * movementDistance))
+            {
+                TurnAwayFromObstacle();
+                return;
+            }
+
             if (TryFindInternalCorner(tangent, movementDistance, out RaycastHit2D cornerHit))
             {
                 float allowedDistance = Mathf.Min(
                     movementDistance,
                     Mathf.Max(0f, cornerHit.distance - Mathf.Max(0f, adhesionDistance)));
                 Vector2 cornerPosition = body.position + tangent * allowedDistance;
-                surfaceNormal = cornerHit.normal.normalized;
-                MoveToSurfacePose(cornerPosition, surfaceNormal);
+                Vector2 cornerNormal = cornerHit.normal.normalized;
+                if (MoveToSurfacePose(cornerPosition, cornerNormal))
+                {
+                    surfaceNormal = cornerNormal;
+                }
                 return;
             }
 
@@ -287,9 +298,12 @@ namespace EchoAfterlight.Gameplay
                 out RaycastHit2D surfaceHit)
                 && Vector2.Dot(surfaceHit.normal, surfaceNormal) > 0.5f)
             {
-                surfaceNormal = surfaceHit.normal.normalized;
-                Vector2 attachedPosition = surfaceHit.point + surfaceNormal * attachmentOffset;
-                MoveToSurfacePose(attachedPosition, surfaceNormal);
+                Vector2 attachedNormal = surfaceHit.normal.normalized;
+                Vector2 attachedPosition = surfaceHit.point + attachedNormal * attachmentOffset;
+                if (MoveToSurfacePose(attachedPosition, attachedNormal))
+                {
+                    surfaceNormal = attachedNormal;
+                }
                 return;
             }
 
@@ -379,7 +393,12 @@ namespace EchoAfterlight.Gameplay
                 angleStep);
             surfaceNormal = RotateVector(cornerStartNormal, externalCornerProgress).normalized;
             Vector2 cornerPosition = externalCornerPoint + surfaceNormal * attachmentOffset;
-            MoveToSurfacePose(cornerPosition, surfaceNormal);
+            if (!MoveToSurfacePose(cornerPosition, surfaceNormal))
+            {
+                surfaceNormal = cornerStartNormal;
+                isAttached = false;
+                return;
+            }
 
             if (!Mathf.Approximately(externalCornerProgress, externalCornerAngle))
             {
@@ -418,8 +437,17 @@ namespace EchoAfterlight.Gameplay
                 return false;
             }
 
-            surfaceNormal = nearestHit.normal.normalized;
-            body.position = nearestHit.point + surfaceNormal * GetAttachmentOffset();
+            Vector2 attachmentNormal = nearestHit.normal.normalized;
+            Vector2 attachmentPosition = nearestHit.point + attachmentNormal * GetAttachmentOffset();
+            if (IsBlockedByMovableObstacle(attachmentPosition))
+            {
+                body.linearVelocity = Vector2.zero;
+                body.angularVelocity = 0f;
+                return false;
+            }
+
+            surfaceNormal = attachmentNormal;
+            body.position = attachmentPosition;
             body.rotation = GetSurfaceRotation(surfaceNormal);
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
@@ -470,6 +498,7 @@ namespace EchoAfterlight.Gameplay
                 || candidate.isTrigger
                 || candidate.transform == transform
                 || candidate.transform.IsChildOf(transform)
+                || IsMovableObstacle(candidate)
                 || candidate.GetComponentInParent<PlayerHealth>() != null
                 || candidate.GetComponentInParent<DamageableDummy>() != null)
             {
@@ -490,10 +519,57 @@ namespace EchoAfterlight.Gameplay
             };
         }
 
-        private void MoveToSurfacePose(Vector2 position, Vector2 normal)
+        private static bool IsMovableObstacle(Collider2D candidate)
         {
+            return candidate != null && !candidate.isTrigger
+                && candidate.GetComponentInParent<IBugCrawlerObstacle>() != null;
+        }
+
+        private bool IsBlockedByMovableObstacle(Vector2 position)
+        {
+            Vector2 displacement = position - body.position;
+            float distance = displacement.magnitude;
+            if (distance <= Mathf.Epsilon)
+            {
+                return false;
+            }
+
+            // Obstacles remain solid even when excluded from the terrain layer mask.
+            ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
+            int hitCount = bodyCollider.Cast(displacement / distance, filter, obstacleHits,
+                distance + Mathf.Max(0.02f, adhesionDistance), true);
+            for (int i = 0; i < hitCount; i++)
+            {
+                RaycastHit2D hit = obstacleHits[i];
+                if (IsMovableObstacle(hit.collider)
+                    && Vector2.Dot(displacement, hit.normal) < 0f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void TurnAwayFromObstacle()
+        {
+            isExternalCornering = false;
+            ReverseTravelDirection();
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+        }
+
+        private bool MoveToSurfacePose(Vector2 position, Vector2 normal)
+        {
+            if (IsBlockedByMovableObstacle(position))
+            {
+                TurnAwayFromObstacle();
+                return false;
+            }
+
             body.MovePosition(position);
             body.MoveRotation(GetSurfaceRotation(normal));
+            return true;
         }
 
         private float GetAttachmentOffset()
