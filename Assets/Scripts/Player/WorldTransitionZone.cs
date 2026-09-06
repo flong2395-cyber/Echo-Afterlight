@@ -12,6 +12,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private string targetSpawnId = string.Empty;
 
         private bool hasAttempted;
+        private bool hasLoggedRejection;
 
         private void Reset()
         {
@@ -21,15 +22,15 @@ namespace EchoAfterlight.Player
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            TryTrigger(other, true);
+            TryTrigger(other);
         }
 
         private void OnTriggerStay2D(Collider2D other)
         {
-            TryTrigger(other, false);
+            TryTrigger(other);
         }
 
-        private void TryTrigger(Collider2D other, bool logEntry)
+        private void TryTrigger(Collider2D other)
         {
             if (hasAttempted)
             {
@@ -43,17 +44,27 @@ namespace EchoAfterlight.Player
                 return;
             }
 
-            if (logEntry)
+            bool accepted = transitionManager.TryBeginTransition(
+                targetZoneId,
+                targetScene,
+                targetSpawnId,
+                gameObject.scene.name);
+            if (!accepted)
             {
-                Debug.Log(
-                    $"[WorldTransition] Player entered transition to '{targetZoneId}'.", this);
+                if (!hasLoggedRejection)
+                {
+                    Debug.Log(
+                        $"[WorldTransition] Request to '{targetZoneId}' was temporarily rejected.",
+                        this);
+                    hasLoggedRejection = true;
+                }
+
+                return;
             }
 
             hasAttempted = true;
-            transitionManager.TryBeginTransition(
-                targetZoneId,
-                targetScene,
-                targetSpawnId);
+            hasLoggedRejection = false;
+            Debug.Log($"[WorldTransition] Request accepted for '{targetZoneId}'.", this);
         }
 
         private void OnTriggerExit2D(Collider2D other)
@@ -61,6 +72,7 @@ namespace EchoAfterlight.Player
             if (other.GetComponentInParent<WorldTransitionManager>() != null)
             {
                 hasAttempted = false;
+                hasLoggedRejection = false;
             }
         }
     }

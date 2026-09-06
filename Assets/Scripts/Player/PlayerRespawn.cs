@@ -22,6 +22,8 @@ namespace EchoAfterlight.Player
         private PlayerEnergy playerEnergy;
         private PlayerController playerController;
         private Rigidbody2D body;
+        private SaveStationCatalog stationCatalog;
+        private WorldTransitionManager transitionManager;
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
 
@@ -35,6 +37,9 @@ namespace EchoAfterlight.Player
             playerEnergy = GetComponent<PlayerEnergy>();
             playerController = GetComponent<PlayerController>();
             body = GetComponent<Rigidbody2D>();
+            transitionManager = GetComponent<WorldTransitionManager>();
+            SaveSystem saveSystem = GetComponent<SaveSystem>();
+            stationCatalog = saveSystem != null ? saveSystem.StationCatalog : null;
             initialPosition = body.position;
             saveData ??= new SaveData();
             SaveStation.BindAll(this, GetComponent<FastTravelMenu>());
@@ -66,6 +71,11 @@ namespace EchoAfterlight.Player
         {
             yield return new WaitForSecondsRealtime(respawnDelay);
 
+            if (checkpoint == null)
+            {
+                yield return RestoreUnloadedCheckpoint();
+            }
+
             SetCheckpointSceneActive();
             body.position = checkpoint != null
                 ? (Vector2)checkpoint.position
@@ -76,6 +86,95 @@ namespace EchoAfterlight.Player
             playerEnergy.RestoreFullEnergy();
             playerController.enabled = true;
             respawnRoutine = null;
+        }
+
+        private IEnumerator RestoreUnloadedCheckpoint()
+        {
+            string checkpointId = saveData.CurrentCheckpointId;
+            if (stationCatalog == null
+                || transitionManager == null
+                || !stationCatalog.TryResolve(checkpointId, out SaveStationCatalog.Entry station))
+            {
+                Debug.LogWarning(
+                    $"[PlayerRespawn] Checkpoint '{checkpointId}' could not be resolved; using initial position.",
+                    this);
+                yield break;
+            }
+
+            Scene sourceScene = transitionManager.ResolveCurrentWorldScene(station.SceneName);
+            Scene destinationScene = SceneManager.GetSceneByName(station.SceneName);
+            bool loadedForThisRespawn = !destinationScene.isLoaded;
+            if (!destinationScene.isLoaded)
+            {
+                if (!Application.CanStreamedLevelBeLoaded(station.SceneName))
+                {
+                    Debug.LogWarning(
+                        $"[PlayerRespawn] Checkpoint scene '{station.SceneName}' is unavailable.",
+                        this);
+                    yield break;
+                }
+
+                Debug.Log($"[PlayerRespawn] Loading checkpoint scene {station.SceneName}", this);
+                AsyncOperation loadOperation = SceneManager.LoadSceneAsync(
+                    station.SceneName,
+                    LoadSceneMode.Additive);
+                if (loadOperation == null)
+                {
+                    Debug.LogWarning(
+                        $"[PlayerRespawn] Checkpoint scene '{station.SceneName}' could not be loaded.",
+                        this);
+                    yield break;
+                }
+
+                while (!loadOperation.isDone)
+                {
+                    yield return null;
+                }
+
+                destinationScene = SceneManager.GetSceneByName(station.SceneName);
+            }
+
+            float resolveDeadline = Time.unscaledTime + 2f;
+            Transform resolvedCheckpoint = null;
+            while (Time.unscaledTime < resolveDeadline)
+            {
+                if (SaveStation.TryResolveRespawnPoint(checkpointId, out resolvedCheckpoint)
+                    && resolvedCheckpoint.gameObject.scene.handle == destinationScene.handle)
+                {
+                    break;
+                }
+
+                resolvedCheckpoint = null;
+                yield return null;
+            }
+
+            if (resolvedCheckpoint == null)
+            {
+                Debug.LogWarning(
+                    $"[PlayerRespawn] Checkpoint '{checkpointId}' was not registered in '{station.SceneName}'.",
+                    this);
+                if (sourceScene.IsValid() && sourceScene.isLoaded)
+                {
+                    SceneManager.SetActiveScene(sourceScene);
+                }
+
+                if (loadedForThisRespawn
+                    && destinationScene.IsValid()
+                    && destinationScene.isLoaded)
+                {
+                    yield return transitionManager.UnloadWorldScene(destinationScene, sourceScene);
+                }
+
+                yield break;
+            }
+
+            checkpoint = resolvedCheckpoint;
+            body.position = resolvedCheckpoint.position;
+            StopBody();
+            Physics2D.SyncTransforms();
+            SceneManager.SetActiveScene(destinationScene);
+            Debug.Log($"[PlayerRespawn] Checkpoint resolved: {checkpointId}", this);
+            yield return transitionManager.UnloadOtherWorldScenes(destinationScene);
         }
 
         public bool ActivateSaveStation(string stationId, Transform stationCheckpoint)
@@ -107,11 +206,11 @@ namespace EchoAfterlight.Player
 
             checkpoint = stationCheckpoint;
             saveData.MarkStationDiscovered(stationId);
-            SetCheckpointSceneActive();
             if (moveToCheckpoint)
             {
                 body.position = stationCheckpoint.position;
             }
+            SetCheckpointSceneActive();
             StopBody();
             playerHealth.RestoreFullHealth();
             playerHealth.RestoreFullAttempts();

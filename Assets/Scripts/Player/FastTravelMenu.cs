@@ -41,6 +41,7 @@ namespace EchoAfterlight.Player
             new HashSet<string>(StringComparer.Ordinal);
         private PlayerRespawn playerRespawn;
         private PlayerHealth playerHealth;
+        private WorldTransitionManager transitionManager;
         private int selectedIndex;
         private int openedFrame = -1;
         private int stationInteractionBlockedThroughFrame = -1;
@@ -56,6 +57,7 @@ namespace EchoAfterlight.Player
         {
             playerController ??= GetComponent<PlayerController>();
             playerHealth = GetComponent<PlayerHealth>();
+            transitionManager = GetComponent<WorldTransitionManager>();
         }
 
         private void OnEnable()
@@ -278,7 +280,11 @@ namespace EchoAfterlight.Player
 
         private IEnumerator TravelRoutine(Destination destination)
         {
+            Scene sourceScene = transitionManager != null
+                ? transitionManager.ResolveCurrentWorldScene(destination.SceneName)
+                : default;
             Scene destinationScene = SceneManager.GetSceneByName(destination.SceneName);
+            bool loadedForThisTravel = !destinationScene.isLoaded;
             if (!destinationScene.isLoaded)
             {
                 Debug.Log(
@@ -295,10 +301,21 @@ namespace EchoAfterlight.Player
                 AsyncOperation loadOperation = SceneManager.LoadSceneAsync(
                     destination.SceneName,
                     LoadSceneMode.Additive);
-                while (loadOperation != null && !loadOperation.isDone)
+                if (loadOperation == null)
+                {
+                    Debug.LogWarning(
+                        $"[FastTravel] Destination zone '{destination.SceneName}' could not be loaded.",
+                        this);
+                    FinishTravel();
+                    yield break;
+                }
+
+                while (!loadOperation.isDone)
                 {
                     yield return null;
                 }
+
+                destinationScene = SceneManager.GetSceneByName(destination.SceneName);
             }
 
             float resolveDeadline = Time.unscaledTime + 2f;
@@ -311,6 +328,10 @@ namespace EchoAfterlight.Player
                     Debug.LogWarning(
                         $"[FastTravel] Destination station '{destination.StationId}' was not registered.",
                         this);
+                    yield return RollBackFailedTravel(
+                        loadedForThisTravel,
+                        destinationScene,
+                        sourceScene);
                     FinishTravel();
                     yield break;
                 }
@@ -321,6 +342,21 @@ namespace EchoAfterlight.Player
             Debug.Log(
                 $"[FastTravel] Destination station resolved: {destination.StationId}", this);
             Scene resolvedScene = destination.RespawnPoint.gameObject.scene;
+            if (!resolvedScene.IsValid()
+                || !resolvedScene.isLoaded
+                || resolvedScene.handle != destinationScene.handle)
+            {
+                Debug.LogWarning(
+                    $"[FastTravel] Destination station '{destination.StationId}' resolved in the wrong scene.",
+                    this);
+                yield return RollBackFailedTravel(
+                    loadedForThisTravel,
+                    destinationScene,
+                    sourceScene);
+                FinishTravel();
+                yield break;
+            }
+
             if (resolvedScene.IsValid() && resolvedScene.isLoaded)
             {
                 SceneManager.SetActiveScene(resolvedScene);
@@ -329,13 +365,44 @@ namespace EchoAfterlight.Player
             bool traveled = playerRespawn.FastTravelToSaveStation(
                 destination.StationId,
                 destination.RespawnPoint);
-            if (traveled)
+            if (!traveled)
             {
-                SaveStation.RefreshRegisteredStates();
-                Debug.Log("[FastTravel] Travel completed.", this);
+                Debug.LogWarning("[FastTravel] Player rejected the destination station.", this);
+                yield return RollBackFailedTravel(
+                    loadedForThisTravel,
+                    destinationScene,
+                    sourceScene);
+                FinishTravel();
+                yield break;
+            }
+
+            SaveStation.RefreshRegisteredStates();
+            Debug.Log("[FastTravel] Travel completed.", this);
+            if (transitionManager != null)
+            {
+                yield return transitionManager.UnloadOtherWorldScenes(resolvedScene);
             }
 
             FinishTravel();
+        }
+
+        private IEnumerator RollBackFailedTravel(
+            bool loadedForThisTravel,
+            Scene destinationScene,
+            Scene sourceScene)
+        {
+            if (sourceScene.IsValid() && sourceScene.isLoaded)
+            {
+                SceneManager.SetActiveScene(sourceScene);
+            }
+
+            if (loadedForThisTravel
+                && transitionManager != null
+                && destinationScene.IsValid()
+                && destinationScene.isLoaded)
+            {
+                yield return transitionManager.UnloadWorldScene(destinationScene, sourceScene);
+            }
         }
 
         private void FinishTravel()

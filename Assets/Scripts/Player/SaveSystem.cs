@@ -91,6 +91,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private PlayerAbilitySystem abilitySystem;
 
         public string SavePath => Path.Combine(Application.persistentDataPath, fileName);
+        public SaveStationCatalog StationCatalog => stationCatalog;
         public bool IsInitialLoadComplete { get; private set; }
         public bool HasRestoredCheckpoint { get; private set; }
 
