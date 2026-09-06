@@ -9486,6 +9486,216 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7200000000000000001, guid: de3971ae6a8d4d358e6fc4d7a90f2dbe, type: 3}
   m_PrefabInstance: {fileID: 4100010201}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4200000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4200000001}
+  m_Layer: 0
+  m_Name: Phase 11 - CircuitCity Power Button Test
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4200000001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4200000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4200010002}
+  - {fileID: 4200010102}
+  - {fileID: 4200010202}
+  - {fileID: 4200010302}
+  - {fileID: 4200010402}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &4200010001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4200000001}
+    m_Modifications:
+    - target: {fileID: 730000000, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+      propertyPath: m_Name
+      value: CircuitCityPowerButton A
+      objectReference: {fileID: 0}
+    - target: {fileID: 730000001, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 730000001, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+--- !u!4 &4200010002 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 730000001, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+  m_PrefabInstance: {fileID: 4200010001}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4200010101
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4200000001}
+    m_Modifications:
+    - target: {fileID: 730000000, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+      propertyPath: m_Name
+      value: CircuitCityPowerButton B
+      objectReference: {fileID: 0}
+    - target: {fileID: 730000001, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 144
+      objectReference: {fileID: 0}
+    - target: {fileID: 730000001, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+--- !u!4 &4200010102 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 730000001, guid: f82a9d71c45e4b13af608c2d7935e146, type: 3}
+  m_PrefabInstance: {fileID: 4200010101}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4200010201
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4200000001}
+    m_Modifications:
+    - target: {fileID: 620000000, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_Name
+      value: ElectricSurface - Floor
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 149
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+--- !u!4 &4200010202 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+  m_PrefabInstance: {fileID: 4200010201}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4200010301
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4200000001}
+    m_Modifications:
+    - target: {fileID: 620000000, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_Name
+      value: ElectricSurface - Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 153
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+--- !u!4 &4200010302 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+  m_PrefabInstance: {fileID: 4200010301}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4200010401
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4200000001}
+    m_Modifications:
+    - target: {fileID: 620000000, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_Name
+      value: ElectricSurface - Ceiling
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 149
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+--- !u!4 &4200010402 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 620000001, guid: d14f8a6c2b7e49e0a3c5d9f1b8062473, type: 3}
+  m_PrefabInstance: {fileID: 4200010401}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -9559,3 +9769,4 @@ SceneRoots:
   - {fileID: 503808367}
   - {fileID: 85409172}
   - {fileID: 4100000001}
+  - {fileID: 4200000001}
