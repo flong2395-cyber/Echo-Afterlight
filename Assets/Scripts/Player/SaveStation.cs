@@ -13,7 +13,7 @@ namespace EchoAfterlight.Player
         private static PlayerRespawn runtimeRespawn;
         private static FastTravelMenu runtimeFastTravelMenu;
 
-        [SerializeField] private string stationId = "prototype_refuge_01";
+        [SerializeField] private string stationId = string.Empty;
         [SerializeField] private Transform respawnPoint;
         [SerializeField] private PlayerRespawn playerRespawn;
         [SerializeField] private SpriteRenderer stationRenderer;

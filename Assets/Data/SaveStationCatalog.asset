@@ -13,14 +13,6 @@ MonoBehaviour:
   m_Name: SaveStationCatalog
   m_EditorClassIdentifier:
   stations:
-  - stationId: prototype_refuge_01
-    sceneName: Prototype
-    context: 1
-    zoneId: 0
-  - stationId: prototype_refuge_02
-    sceneName: Prototype
-    context: 1
-    zoneId: 0
   - stationId: zone01_station_01
     sceneName: Zone01_ImpactSite
     context: 0

@@ -7,13 +7,7 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/Boot.unity
-    guid: cf33954307b54646a0f86ad8195bbf96
-  - enabled: 1
-    path: Assets/Scenes/Prototype.unity
-    guid: 35966d9e29c847448d8fefafddbd3e16
-  - enabled: 1
-    path: Assets/Scenes/TransitionTest.unity
-    guid: 89b8607af4c44ad7ab13a4d3fb824d91
+    guid: 4df291282c42b6f4280764172cbdc937
   - enabled: 1
     path: Assets/Scenes/GameplayPersistent.unity
     guid: 7eaeed80e11a47e993c1a9da8f30929e

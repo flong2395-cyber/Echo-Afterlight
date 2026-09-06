@@ -7,8 +7,7 @@ namespace EchoAfterlight.Player
 {
     public enum SaveStationContext
     {
-        Gameplay,
-        Prototype
+        Gameplay
     }
 
     [CreateAssetMenu(

@@ -314,8 +314,7 @@ namespace EchoAfterlight.Player
 
             if (stationCatalog == null
                 || !stationCatalog.TryResolve(checkpointId, out SaveStationCatalog.Entry station)
-                || station.Context != GetCurrentContext()
-                || !CanLoadStationScene(station.SceneName))
+                || station.Context != SaveStationContext.Gameplay)
             {
                 checkpointData.SetCurrentCheckpointId(initialCheckpointId);
                 Debug.LogWarning(
@@ -352,33 +351,6 @@ namespace EchoAfterlight.Player
             {
                 yield return null;
             }
-        }
-
-        private bool CanLoadStationScene(string sceneName)
-        {
-            bool isPrototypeSession = string.Equals(
-                initialCheckpointId,
-                "prototype_checkpoint",
-                StringComparison.Ordinal);
-            if (isPrototypeSession)
-            {
-                return string.Equals(sceneName, "Prototype", StringComparison.Ordinal);
-            }
-
-            return !string.Equals(sceneName, "Prototype", StringComparison.Ordinal)
-                && !string.Equals(sceneName, "Boot", StringComparison.Ordinal)
-                && !string.Equals(sceneName, "GameplayPersistent", StringComparison.Ordinal)
-                && !string.Equals(sceneName, "TransitionTest", StringComparison.Ordinal);
-        }
-
-        private SaveStationContext GetCurrentContext()
-        {
-            return string.Equals(
-                initialCheckpointId,
-                "prototype_checkpoint",
-                StringComparison.Ordinal)
-                ? SaveStationContext.Prototype
-                : SaveStationContext.Gameplay;
         }
 
         private void RestoreAbilityLevels(IReadOnlyList<AbilityLevelSaveData> savedLevels)
