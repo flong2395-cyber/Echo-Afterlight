@@ -133,11 +133,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1200001, guid: 888a09a3d962463ba03426d47b684d75, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.04
+      value: 11.01
       objectReference: {fileID: 0}
     - target: {fileID: 1200001, guid: 888a09a3d962463ba03426d47b684d75, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.26
+      value: 1.03
       objectReference: {fileID: 0}
     - target: {fileID: 1200001, guid: 888a09a3d962463ba03426d47b684d75, type: 3}
       propertyPath: m_LocalPosition.z
@@ -294,9 +294,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1100002, guid: 06c232c41e1e4d098cf0a70660a96e16, type: 3}
+      propertyPath: m_Size.y
+      value: 4.563693
+      objectReference: {fileID: 0}
+    - target: {fileID: 1100002, guid: 06c232c41e1e4d098cf0a70660a96e16, type: 3}
+      propertyPath: m_Offset.y
+      value: 1.5288553
+      objectReference: {fileID: 0}
     - target: {fileID: 1100003, guid: 06c232c41e1e4d098cf0a70660a96e16, type: 3}
       propertyPath: targetScene
-      value:
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1100003, guid: 06c232c41e1e4d098cf0a70660a96e16, type: 3}
       propertyPath: targetZoneId

@@ -200,6 +200,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1100002, guid: 06c232c41e1e4d098cf0a70660a96e16, type: 3}
+      propertyPath: m_Size.y
+      value: 6.0092244
+      objectReference: {fileID: 0}
+    - target: {fileID: 1100002, guid: 06c232c41e1e4d098cf0a70660a96e16, type: 3}
+      propertyPath: m_Offset.y
+      value: 2.5046122
+      objectReference: {fileID: 0}
     - target: {fileID: 1100003, guid: 06c232c41e1e4d098cf0a70660a96e16, type: 3}
       propertyPath: targetZoneId
       value: 1
