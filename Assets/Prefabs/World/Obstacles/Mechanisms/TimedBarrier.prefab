@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &742000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 742000001}
+  - component: {fileID: 742000002}
+  - component: {fileID: 742000003}
+  m_Layer: 0
+  m_Name: TimedBarrier
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &742000001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 742000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 742000011}
+  m_Father: {fileID: 0}
+--- !u!114 &742000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 742000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b4f1d6c2a7e49d0c5f3b8a1e6072945, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EchoAfterlight.World.TimedBarrier
+  reactivationDelay: 2
+  closeRetryInterval: 0.1
+--- !u!61 &742000003
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 742000000}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
+--- !u!1 &742000010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 742000011}
+  - component: {fileID: 742000012}
+  m_Layer: 0
+  m_Name: Visual
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &742000011
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 742000010}
+  serializedVersion: 2
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 742000001}
+--- !u!212 &742000012
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 742000010}
+  m_Enabled: 1
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_SortingLayerID: 0
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 44865e6e21d140d1968be07a3c758893, type: 3}
+  m_Color: {r: 0.35, g: 0.65, b: 0.9, a: 1}
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
