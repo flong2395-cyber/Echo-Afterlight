@@ -8,6 +8,7 @@ namespace EchoAfterlight.Gameplay
     public sealed class PlayerHealth : MonoBehaviour
     {
         [SerializeField] private int maxHealth = 5;
+        [SerializeField, Min(1)] private int maxAttempts = 3;
         [SerializeField] private float invulnerabilityTime = 0.75f;
         [SerializeField] private float horizontalKnockback = 3f;
         [SerializeField] private float verticalKnockback = 2f;
@@ -15,6 +16,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private Color damageFlashColor = Color.red;
 
         private int currentHealth;
+        private int currentAttempts;
         private Rigidbody2D body;
         private SpriteRenderer spriteRenderer;
         private IDashState dashState;
@@ -26,14 +28,18 @@ namespace EchoAfterlight.Gameplay
 
         public int CurrentHealth => currentHealth;
         public int MaxHealth => maxHealth;
+        public int CurrentAttempts => currentAttempts;
+        public int MaxAttempts => maxAttempts;
         public bool IsDead => isDead;
         public event Action<int, int> HealthChanged;
+        public event Action<int, int> AttemptsChanged;
         public event Action Damaged;
         public event Action Died;
 
         private void Awake()
         {
             currentHealth = maxHealth;
+            currentAttempts = maxAttempts;
             body = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
@@ -102,10 +108,15 @@ namespace EchoAfterlight.Gameplay
 
             if (currentHealth == 0)
             {
-                Die();
+                ResolveDepletedHealth();
             }
 
             return true;
+        }
+
+        public bool TryDepleteCurrentHealth(Vector2 hitDirection, Vector2? knockbackVelocity = null)
+        {
+            return TryTakeDamage(currentHealth, hitDirection, knockbackVelocity);
         }
 
         public void RestoreFullHealth()
@@ -124,6 +135,32 @@ namespace EchoAfterlight.Gameplay
                 spriteRenderer.color = defaultColor;
             }
 
+            HealthChanged?.Invoke(currentHealth, maxHealth);
+        }
+
+        public void RestoreFullAttempts()
+        {
+            if (currentAttempts == maxAttempts)
+            {
+                return;
+            }
+
+            currentAttempts = maxAttempts;
+            AttemptsChanged?.Invoke(currentAttempts, maxAttempts);
+        }
+
+        private void ResolveDepletedHealth()
+        {
+            currentAttempts = Mathf.Max(0, currentAttempts - 1);
+            AttemptsChanged?.Invoke(currentAttempts, maxAttempts);
+
+            if (currentAttempts == 0)
+            {
+                Die();
+                return;
+            }
+
+            currentHealth = maxHealth;
             HealthChanged?.Invoke(currentHealth, maxHealth);
         }
 
@@ -167,6 +204,13 @@ namespace EchoAfterlight.Gameplay
             }
 
             Died?.Invoke();
+        }
+
+        private void OnValidate()
+        {
+            maxHealth = Mathf.Max(1, maxHealth);
+            maxAttempts = Mathf.Max(1, maxAttempts);
+            invulnerabilityTime = Mathf.Max(0f, invulnerabilityTime);
         }
     }
 }

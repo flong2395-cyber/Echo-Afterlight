@@ -846,6 +846,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 5
+  maxAttempts: 3
   invulnerabilityTime: 0.75
   horizontalKnockback: 3
   verticalKnockback: 2

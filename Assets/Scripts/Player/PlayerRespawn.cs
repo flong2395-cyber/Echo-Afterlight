@@ -72,6 +72,7 @@ namespace EchoAfterlight.Player
                 : initialPosition;
             StopBody();
             playerHealth.RestoreFullHealth();
+            playerHealth.RestoreFullAttempts();
             playerEnergy.RestoreFullEnergy();
             playerController.enabled = true;
             respawnRoutine = null;
@@ -113,6 +114,7 @@ namespace EchoAfterlight.Player
             }
             StopBody();
             playerHealth.RestoreFullHealth();
+            playerHealth.RestoreFullAttempts();
             playerEnergy.RestoreFullEnergy();
             SaveRequested?.Invoke(saveData.CreateSnapshot());
             return true;
@@ -126,6 +128,7 @@ namespace EchoAfterlight.Player
             }
 
             saveData.CopyFrom(loadedData);
+            playerHealth.RestoreFullAttempts();
             if (resolvedCheckpoint != null)
             {
                 checkpoint = resolvedCheckpoint;
