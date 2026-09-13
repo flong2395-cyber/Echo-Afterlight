@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using EchoAfterlight.Core;
 using EchoAfterlight.Gameplay;
+using EchoAfterlight.Rewards;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -34,8 +35,12 @@ namespace EchoAfterlight.Player
         [SerializeField] private SaveData checkpointData = new SaveData();
         [SerializeField] private int currentHealth;
         [SerializeField] private float currentEnergy;
+        [SerializeField] private int maxHealth;
+        [SerializeField] private float maxEnergy;
         [SerializeField] private bool circuitCityPowerShutdown;
         [SerializeField] private string sceneName = string.Empty;
+        [SerializeField] private RewardInventorySaveData rewardInventory;
+        [SerializeField] private List<string> openedChestIds = new List<string>();
         [SerializeField] private List<AbilityLevelSaveData> abilityLevels =
             new List<AbilityLevelSaveData>();
 
@@ -43,8 +48,13 @@ namespace EchoAfterlight.Player
         public SaveData CheckpointData => checkpointData;
         public int CurrentHealth => currentHealth;
         public float CurrentEnergy => currentEnergy;
+        public int MaxHealth => maxHealth;
+        public float MaxEnergy => maxEnergy;
         public bool CircuitCityPowerShutdown => circuitCityPowerShutdown;
         public string SceneName => sceneName;
+        public RewardInventorySaveData RewardInventory => rewardInventory;
+        public IReadOnlyList<string> OpenedChestIds =>
+            openedChestIds ?? (openedChestIds = new List<string>());
         public IReadOnlyList<AbilityLevelSaveData> AbilityLevels =>
             abilityLevels ?? (abilityLevels = new List<AbilityLevelSaveData>());
 
@@ -52,15 +62,20 @@ namespace EchoAfterlight.Player
             SaveData checkpointSnapshot,
             PlayerHealth playerHealth,
             PlayerEnergy playerEnergy,
-            PlayerAbilitySystem abilitySystem)
+            PlayerAbilitySystem abilitySystem,
+            PlayerRewardInventory playerRewardInventory)
         {
             SaveGameData data = new SaveGameData
             {
                 checkpointData = checkpointSnapshot?.CreateSnapshot() ?? new SaveData(),
                 currentHealth = playerHealth.CurrentHealth,
                 currentEnergy = playerEnergy.CurrentEnergy,
+                maxHealth = playerHealth.MaxHealth,
+                maxEnergy = playerEnergy.MaxEnergy,
                 circuitCityPowerShutdown = CircuitCityPowerState.CircuitCityPowerShutdown,
-                sceneName = SceneManager.GetActiveScene().name
+                sceneName = SceneManager.GetActiveScene().name,
+                rewardInventory = playerRewardInventory?.CreateSaveData(),
+                openedChestIds = ChestStateService.CreateSnapshot()
             };
 
             Array ids = Enum.GetValues(typeof(PlayerAbilityId));
@@ -90,6 +105,8 @@ namespace EchoAfterlight.Player
         [SerializeField] private PlayerEnergy playerEnergy;
         [SerializeField] private PlayerAbilitySystem abilitySystem;
 
+        private PlayerRewardInventory playerRewardInventory;
+
         public string SavePath => Path.Combine(Application.persistentDataPath, fileName);
         public SaveStationCatalog StationCatalog => stationCatalog;
         public bool IsInitialLoadComplete { get; private set; }
@@ -101,12 +118,19 @@ namespace EchoAfterlight.Player
             playerHealth ??= GetComponent<PlayerHealth>();
             playerEnergy ??= GetComponent<PlayerEnergy>();
             abilitySystem ??= GetComponent<PlayerAbilitySystem>();
+            playerRewardInventory = GetComponent<PlayerRewardInventory>();
+            if (playerRewardInventory == null)
+            {
+                playerRewardInventory = gameObject.AddComponent<PlayerRewardInventory>();
+            }
+
         }
 
         private void OnEnable()
         {
             playerRespawn.SaveRequested += HandleSaveRequested;
             CircuitCityPowerState.Changed += HandlePowerStateChanged;
+            ChestStateService.SetSaveRequester(HandleChestStateChanged);
         }
 
         private IEnumerator Start()
@@ -126,6 +150,7 @@ namespace EchoAfterlight.Player
         {
             playerRespawn.SaveRequested -= HandleSaveRequested;
             CircuitCityPowerState.Changed -= HandlePowerStateChanged;
+            ChestStateService.ClearSaveRequester(HandleChestStateChanged);
         }
 
         public bool HasSave()
@@ -150,7 +175,8 @@ namespace EchoAfterlight.Player
                     snapshot,
                     playerHealth,
                     playerEnergy,
-                    abilitySystem);
+                    abilitySystem,
+                    playerRewardInventory);
                 string json = JsonUtility.ToJson(data, true);
                 string temporaryPath = SavePath + ".tmp";
 
@@ -190,6 +216,7 @@ namespace EchoAfterlight.Player
             if (!HasSave())
             {
                 CircuitCityPowerState.Initialize(false);
+                ChestStateService.Restore(null);
                 IsInitialLoadComplete = true;
                 yield break;
             }
@@ -197,11 +224,13 @@ namespace EchoAfterlight.Player
             if (!TryReadSaveGameData(out SaveGameData data))
             {
                 CircuitCityPowerState.Initialize(false);
+                ChestStateService.Restore(null);
                 IsInitialLoadComplete = true;
                 yield break;
             }
 
             CircuitCityPowerState.Initialize(data.CircuitCityPowerShutdown);
+            ChestStateService.Restore(data.OpenedChestIds);
 
             SaveData normalizedCheckpointData = new SaveData();
             normalizedCheckpointData.CopyFrom(data.CheckpointData);
@@ -218,9 +247,18 @@ namespace EchoAfterlight.Player
             }
 
             playerRespawn.ApplySaveData(normalizedCheckpointData, resolvedCheckpoint);
+            if (data.MaxHealth > 0)
+            {
+                playerHealth.SetMaxHealth(data.MaxHealth);
+            }
+            if (data.MaxEnergy > 0f)
+            {
+                playerEnergy.SetMaxEnergy(data.MaxEnergy);
+            }
             playerHealth.RestoreHealthTo(data.CurrentHealth);
             playerEnergy.RestoreEnergyTo(data.CurrentEnergy);
             RestoreAbilityLevels(data.AbilityLevels);
+            playerRewardInventory.ApplySaveData(data.RewardInventory);
             SaveStation.RefreshRegisteredStates();
             HasRestoredCheckpoint = !string.Equals(
                 normalizedCheckpointData.CurrentCheckpointId,
@@ -278,6 +316,14 @@ namespace EchoAfterlight.Player
         }
 
         private void HandlePowerStateChanged(bool shutdown)
+        {
+            if (IsInitialLoadComplete && playerRespawn != null)
+            {
+                Save(playerRespawn.CreateSaveSnapshot());
+            }
+        }
+
+        private void HandleChestStateChanged()
         {
             if (IsInitialLoadComplete && playerRespawn != null)
             {

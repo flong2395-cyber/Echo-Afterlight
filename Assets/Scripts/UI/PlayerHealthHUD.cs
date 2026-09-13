@@ -47,7 +47,7 @@ namespace EchoAfterlight.UI
 
         private void CreateIndicators(int count)
         {
-            for (int index = 0; index < count; index++)
+            for (int index = indicators.Count; index < count; index++)
             {
                 GameObject indicatorObject = new GameObject(
                     $"Health Indicator {index + 1}",
@@ -74,6 +74,11 @@ namespace EchoAfterlight.UI
 
         private void Refresh(int currentHealth, int maxHealth)
         {
+            if (indicators.Count < maxHealth)
+            {
+                CreateIndicators(maxHealth);
+            }
+
             int visibleCount = Mathf.Min(maxHealth, indicators.Count);
             for (int index = 0; index < visibleCount; index++)
             {

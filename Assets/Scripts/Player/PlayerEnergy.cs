@@ -38,11 +38,11 @@ namespace EchoAfterlight.Player
             return true;
         }
 
-        public void RestoreEnergy(float amount)
+        public bool RestoreEnergy(float amount)
         {
-            if (amount <= 0f)
+            if (amount <= 0f || currentEnergy >= MaxEnergy)
             {
-                return;
+                return false;
             }
 
             float previousEnergy = currentEnergy;
@@ -50,7 +50,38 @@ namespace EchoAfterlight.Player
             if (!Mathf.Approximately(previousEnergy, currentEnergy))
             {
                 NotifyEnergyChanged();
+                return true;
             }
+
+            return false;
+        }
+
+        public bool IncreaseMaxEnergy(float amount)
+        {
+            if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount))
+            {
+                return false;
+            }
+
+            maxEnergy = Mathf.Max(0f, maxEnergy) + amount;
+            currentEnergy = Mathf.Min(MaxEnergy, currentEnergy + amount);
+            NotifyEnergyChanged();
+            return true;
+        }
+
+        public void SetMaxEnergy(float value)
+        {
+            float normalizedValue = float.IsNaN(value) || float.IsInfinity(value)
+                ? 0f
+                : Mathf.Max(0f, value);
+            if (Mathf.Approximately(maxEnergy, normalizedValue))
+            {
+                return;
+            }
+
+            maxEnergy = normalizedValue;
+            currentEnergy = Mathf.Clamp(currentEnergy, 0f, MaxEnergy);
+            NotifyEnergyChanged();
         }
 
         public void RestoreFullEnergy()

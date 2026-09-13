@@ -1573,7 +1573,7 @@ namespace EchoAfterlight.Player
                 }
 
                 if (!damageable.TakeDamage(new DamageInfo(
-                    playerController.GroundSlamDamage,
+                    GetFinalAttackDamage(playerController.GroundSlamDamage),
                     new Vector2(horizontalDirection, 0f),
                     playerController.GroundSlamKnockback,
                     playerController.GroundSlamStagger,
@@ -1799,7 +1799,7 @@ namespace EchoAfterlight.Player
                 if (damageable != null && hitTargets.Add(damageable))
                 {
                     damageable.TakeDamage(new DamageInfo(
-                        activeChargedEnergyBeamDamage,
+                        GetFinalAttackDamage(activeChargedEnergyBeamDamage),
                         direction,
                         chargedEnergyBeamKnockbackMultiplier,
                         chargedEnergyBeamStaggerDuration,
@@ -1902,7 +1902,7 @@ namespace EchoAfterlight.Player
                 if (damageable != null && hitTargets.Add(damageable))
                 {
                     bool damageApplied = damageable.TakeDamage(new DamageInfo(
-                        currentAttack.damage,
+                        GetFinalAttackDamage(currentAttack.damage),
                         GetAttackDirection(),
                         currentAttack.knockbackMultiplier,
                         currentAttack.staggerDuration,
@@ -1962,7 +1962,7 @@ namespace EchoAfterlight.Player
 
                 float horizontalDirection = Mathf.Sign(hit.bounds.center.x - center.x);
                 bool damageApplied = damageable.TakeDamage(new DamageInfo(
-                    bladeSpinDamage,
+                    GetFinalAttackDamage(bladeSpinDamage),
                     new Vector2(horizontalDirection, 0f),
                     bladeSpinKnockbackMultiplier,
                     bladeSpinStaggerDuration,
@@ -1990,6 +1990,21 @@ namespace EchoAfterlight.Player
                 layerMask = damageLayerMask,
                 useTriggers = false
             };
+        }
+
+        private int GetFinalAttackDamage(int baseDamage)
+        {
+            float multiplier = 1f;
+            MonoBehaviour[] components = GetComponents<MonoBehaviour>();
+            for (int i = 0; i < components.Length; i++)
+            {
+                if (components[i] is IAttackDamageMultiplierProvider provider)
+                {
+                    multiplier *= Mathf.Max(0f, provider.AttackDamageMultiplier);
+                }
+            }
+
+            return Mathf.Max(0, Mathf.RoundToInt(baseDamage * multiplier));
         }
 
         private float GetHorizontalAttackEnergyGain()

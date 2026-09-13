@@ -688,7 +688,7 @@ namespace EchoAfterlight.Player
             SurfaceType groundSurface)
         {
             bool inWater = IsInToxicWater;
-            float targetVelocityX = inputX * maxMoveSpeed
+            float targetVelocityX = inputX * maxMoveSpeed * GetMovementSpeedMultiplier()
                 * (inWater ? waterMaxSpeedMultiplier : 1f);
             bool hasHorizontalInput = Mathf.Abs(inputX) > 0.01f;
             float rate = GetHorizontalChangeRate(grounded, hasHorizontalInput);
@@ -709,6 +709,21 @@ namespace EchoAfterlight.Player
                 rate * Time.fixedDeltaTime);
 
             body.linearVelocity = new Vector2(velocityX, body.linearVelocity.y);
+        }
+
+        private float GetMovementSpeedMultiplier()
+        {
+            float multiplier = 1f;
+            MonoBehaviour[] components = GetComponents<MonoBehaviour>();
+            for (int i = 0; i < components.Length; i++)
+            {
+                if (components[i] is IMovementSpeedMultiplierProvider provider)
+                {
+                    multiplier *= Mathf.Max(0f, provider.MovementSpeedMultiplier);
+                }
+            }
+
+            return multiplier;
         }
 
         private static bool IsReducingHorizontalSpeed(float currentVelocityX, float targetVelocityX)

@@ -124,6 +124,44 @@ namespace EchoAfterlight.Gameplay
             RestoreHealthTo(maxHealth);
         }
 
+        public bool RestoreHealth(int amount)
+        {
+            if (amount <= 0 || isDead || currentHealth >= maxHealth)
+            {
+                return false;
+            }
+
+            currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+            HealthChanged?.Invoke(currentHealth, maxHealth);
+            return true;
+        }
+
+        public bool IncreaseMaxHealth(int amount)
+        {
+            if (amount <= 0 || maxHealth > int.MaxValue - amount)
+            {
+                return false;
+            }
+
+            maxHealth += amount;
+            currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+            HealthChanged?.Invoke(currentHealth, maxHealth);
+            return true;
+        }
+
+        public void SetMaxHealth(int value)
+        {
+            int normalizedValue = Mathf.Max(1, value);
+            if (maxHealth == normalizedValue)
+            {
+                return;
+            }
+
+            maxHealth = normalizedValue;
+            currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+            HealthChanged?.Invoke(currentHealth, maxHealth);
+        }
+
         public void RestoreHealthTo(int health)
         {
             currentHealth = Mathf.Clamp(health, 0, maxHealth);
@@ -147,6 +185,18 @@ namespace EchoAfterlight.Gameplay
 
             currentAttempts = maxAttempts;
             AttemptsChanged?.Invoke(currentAttempts, maxAttempts);
+        }
+
+        public bool RestoreAttempts(int amount)
+        {
+            if (amount <= 0 || isDead || currentAttempts >= maxAttempts)
+            {
+                return false;
+            }
+
+            currentAttempts = Mathf.Min(maxAttempts, currentAttempts + amount);
+            AttemptsChanged?.Invoke(currentAttempts, maxAttempts);
+            return true;
         }
 
         private void ResolveDepletedHealth()

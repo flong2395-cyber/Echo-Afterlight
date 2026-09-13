@@ -10,6 +10,7 @@ namespace EchoAfterlight.Player
         BladeSpin = 5,
         MagneticPull = 6,
         TimePulse = 7,
-        EnergyShield = 8
+        EnergyShield = 8,
+        LastResort = 9
     }
 }
