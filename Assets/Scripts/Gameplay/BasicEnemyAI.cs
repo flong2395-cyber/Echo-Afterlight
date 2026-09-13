@@ -13,12 +13,15 @@ namespace EchoAfterlight.Gameplay
     public sealed class BasicEnemyAI : MonoBehaviour, IMagneticPullTarget, ITimePulseTarget
     {
         private const float LastKnownPositionArrivalDistance = 0.2f;
+        private const float DisengageDuration = 0.6f;
+        private const float LostSightGrace = 0.35f;
 
         private enum EnemyState
         {
             Patrol,
             Chase,
-            Stop
+            Stop,
+            Disengage
         }
 
         [Header("Target")]
@@ -107,6 +110,8 @@ namespace EchoAfterlight.Gameplay
         private float telegraphEndTime;
         private float attackEndTime;
         private float recoveryEndTime;
+        private float disengageEndsAt = float.NegativeInfinity;
+        private float lostSightStartedAt = float.NegativeInfinity;
         private float hitRecoveryEndsAt = float.NegativeInfinity;
         private float attackDirection = 1f;
         private bool isTelegraphing;
@@ -130,7 +135,6 @@ namespace EchoAfterlight.Gameplay
         private Coroutine respawnRoutine;
         private bool isDead;
         private bool isVisuallyAlerted;
-        private bool hasLoggedTargetLoss;
         private float suspicion;
         private bool hasDebugNoise;
         private Vector2 debugNoisePosition;
@@ -173,7 +177,7 @@ namespace EchoAfterlight.Gameplay
                     return EnemyPerceptionState.Suspicious;
                 }
 
-                if (state == EnemyState.Patrol)
+                if (state == EnemyState.Patrol || state == EnemyState.Disengage)
                 {
                     return EnemyPerceptionState.None;
                 }
@@ -240,6 +244,33 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (ShouldExitCombat())
+            {
+                Debug.Log("[BasicEnemy] LostSight -> Disengage");
+                ExitCombat();
+            }
+
+            bool canSeePlayer = CanSeePlayer();
+            if (state == EnemyState.Disengage)
+            {
+                if (canSeePlayer)
+                {
+                    ReengageCombat();
+                }
+                else
+                {
+                    hasCurrentLineOfSight = false;
+                    UpdateDisengage();
+                    return;
+                }
+            }
+
+            if (UpdateLostSight(canSeePlayer))
+            {
+                UpdateDisengage();
+                return;
+            }
+
             if (damageable.IsBeingMagneticallyPulled)
             {
                 return;
@@ -279,28 +310,15 @@ namespace EchoAfterlight.Gameplay
                 }
             }
 
-            float actualHorizontalDistance = target != null
-                ? Mathf.Abs(target.position.x - body.position.x)
-                : float.PositiveInfinity;
-            bool hasPhysicalLineOfSight = target != null && HasLineOfSightToTarget();
-            float visionRange = isVisuallyAlerted
-                ? Mathf.Max(detectionRange, loseTargetRange)
-                : detectionRange;
-            bool hasLineOfSight = hasPhysicalLineOfSight && actualHorizontalDistance <= visionRange;
+            hasCurrentLineOfSight = canSeePlayer;
+            UpdateSuspicion(canSeePlayer);
+            UpdateState(canSeePlayer);
 
-            if (hasLineOfSight)
+            if (state == EnemyState.Disengage)
             {
-                hasLoggedTargetLoss = false;
+                UpdateDisengage();
+                return;
             }
-            else if ((isVisuallyAlerted || isReactingToDetection) && !hasLoggedTargetLoss)
-            {
-                Debug.Log($"[BasicEnemy] Lost target | distance={actualHorizontalDistance:F2} | LOS={hasLineOfSight}");
-                hasLoggedTargetLoss = true;
-            }
-
-            hasCurrentLineOfSight = hasLineOfSight;
-            UpdateSuspicion(hasLineOfSight);
-            UpdateState(hasLineOfSight);
 
             if (isReactingToDetection)
             {
@@ -339,19 +357,28 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            UpdateAttack();
+            if (canSeePlayer)
+            {
+                UpdateAttack();
+            }
+            else
+            {
+                CancelAttack();
+            }
 
             if (isTelegraphing || isAttacking || isRecovering || state == EnemyState.Stop)
             {
                 return;
             }
 
-            float movementTargetX = !hasCurrentLineOfSight && hasLastKnownPlayerPosition
-                ? lastKnownPlayerPosition.x
-                : GetTargetReferencePosition().x;
-            float direction = state == EnemyState.Chase
-                ? Mathf.Sign(movementTargetX - body.position.x)
-                : patrolDirection;
+            float direction = patrolDirection;
+            if (state == EnemyState.Chase)
+            {
+                float movementTargetX = !hasCurrentLineOfSight && hasLastKnownPlayerPosition
+                    ? lastKnownPlayerPosition.x
+                    : target.position.x;
+                direction = Mathf.Sign(movementTargetX - body.position.x);
+            }
 
             if (Mathf.Approximately(direction, 0f))
             {
@@ -429,20 +456,22 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (!CanSeePlayer())
+            {
+                return;
+            }
+
             ClearSuspicion();
             CancelHearingInvestigation();
             CancelSearchPause();
             CancelPatrolWait();
             CancelDetectionReaction();
-
-            if (damageInfo.Attacker != null)
-            {
-                lastKnownPlayerPosition = damageInfo.Attacker.position;
-                hasLastKnownPlayerPosition = true;
-            }
-
+            CancelDisengage();
+            UpdateLastKnownPlayerPosition();
             isVisuallyAlerted = true;
-            state = hasLastKnownPlayerPosition ? EnemyState.Chase : EnemyState.Stop;
+            state = EnemyState.Chase;
+            ResetLostSight();
+            Debug.Log("[BasicEnemy] Patrol -> Combat");
         }
 
         private bool UpdateHitRecovery()
@@ -501,6 +530,7 @@ namespace EchoAfterlight.Gameplay
             CancelPatrolWait();
             CancelTurnDelay();
             CancelAttack();
+            ResetLostSight();
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
         }
 
@@ -530,6 +560,7 @@ namespace EchoAfterlight.Gameplay
             CancelHearingInvestigation();
             ClearLastKnownPlayerPosition();
             CancelPatrolWait();
+            ResetLostSight();
             isDead = false;
             respawnRoutine = null;
         }
@@ -546,13 +577,6 @@ namespace EchoAfterlight.Gameplay
         {
             if (target == null)
             {
-                CancelDetectionReaction();
-                CancelAlertMemory();
-                CancelSearchPause();
-                CancelHearingInvestigation();
-                ClearLastKnownPlayerPosition();
-                CancelHitRecovery();
-                state = EnemyState.Patrol;
                 return;
             }
 
@@ -560,11 +584,6 @@ namespace EchoAfterlight.Gameplay
             if (hasLineOfSight)
             {
                 UpdateLastKnownPlayerPosition();
-                if (isSearchingLastKnownPosition && isVisuallyAlerted)
-                {
-                    Debug.Log("[BasicEnemy] Search -> Combat");
-                }
-
                 CancelSearchPause();
                 CancelHearingInvestigation();
 
@@ -610,6 +629,12 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (isVisuallyAlerted && !hasLineOfSight)
+            {
+                state = EnemyState.Chase;
+                return;
+            }
+
             if (isInvestigatingNoise && !hasLineOfSight)
             {
                 float noiseDistance = Mathf.Abs(lastKnownPlayerPosition.x - body.position.x);
@@ -629,35 +654,6 @@ namespace EchoAfterlight.Gameplay
                 && hasLineOfSight)
             {
                 StartDetectionReaction();
-                return;
-            }
-
-            if (!hasLineOfSight && hasLastKnownPlayerPosition)
-            {
-                if (!isRememberingAlert)
-                {
-                    StartAlertMemory();
-                }
-
-                float searchDistance = Mathf.Abs(lastKnownPlayerPosition.x - body.position.x);
-                if (searchDistance <= LastKnownPositionArrivalDistance)
-                {
-                    StartSearchPause();
-                    state = EnemyState.Stop;
-                    return;
-                }
-
-                float searchDirection = Mathf.Sign(lastKnownPlayerPosition.x - body.position.x);
-                if (Time.unscaledTime >= alertMemoryEndsAt
-                    && !Mathf.Approximately(searchDirection, 0f)
-                    && !CanMoveInDirection(searchDirection))
-                {
-                    StartSearchPause();
-                    state = EnemyState.Stop;
-                    return;
-                }
-
-                state = EnemyState.Chase;
                 return;
             }
 
@@ -714,7 +710,7 @@ namespace EchoAfterlight.Gameplay
         {
             if (isDead || damageable.IsInKnockback || damageable.IsStaggered
                 || hasCurrentLineOfSight
-                || (target != null && HasLineOfSightToTarget()))
+                || CanSeePlayer())
             {
                 return;
             }
@@ -766,6 +762,7 @@ namespace EchoAfterlight.Gameplay
             CancelPatrolWait();
             CancelTurnDelay();
             CancelAttack();
+            CancelDisengage();
         }
 
         private bool IsNoiseOccluded(Vector2 noisePosition)
@@ -868,21 +865,21 @@ namespace EchoAfterlight.Gameplay
 
         private bool HasLineOfSightToTarget()
         {
-            Bounds bounds = bodyCollider.bounds;
-            float targetDeltaX = target.position.x - bounds.center.x;
-            float direction = Mathf.Sign(targetDeltaX);
-            if (Mathf.Approximately(direction, 0f))
+            Vector2 origin = bodyCollider.bounds.center;
+            Collider2D targetCollider = target.GetComponentInChildren<Collider2D>();
+            Vector2 targetPoint = targetCollider != null
+                ? targetCollider.bounds.center
+                : (Vector2)target.position;
+            Vector2 offset = targetPoint - origin;
+            float distance = offset.magnitude;
+            if (distance <= Mathf.Epsilon)
             {
                 return true;
             }
 
-            Vector2 origin = new Vector2(
-                bounds.center.x + direction * (bounds.extents.x + 0.01f),
-                bounds.center.y);
-            float distance = Mathf.Abs(target.position.x - origin.x) + 0.5f;
             int hitCount = Physics2D.Raycast(
                 origin,
-                Vector2.right * direction,
+                offset / distance,
                 CreateWorldFilter(),
                 lineOfSightHits,
                 distance);
@@ -984,6 +981,11 @@ namespace EchoAfterlight.Gameplay
 
         private void StartTelegraph()
         {
+            if (!CanSeePlayer())
+            {
+                return;
+            }
+
             CancelDetectionReaction();
             CancelPatrolWait();
             CancelTurnDelay();
@@ -1048,17 +1050,24 @@ namespace EchoAfterlight.Gameplay
             CancelTurnDelay();
             detectionReactionEndsAt = Time.unscaledTime + detectionReactionTime;
             isReactingToDetection = true;
-            Debug.Log("[BasicEnemy] Patrol -> Alert");
         }
 
         private void FinishDetectionReaction()
         {
+            if (!CanSeePlayer())
+            {
+                CancelDetectionReaction();
+                state = EnemyState.Patrol;
+                return;
+            }
+
             isReactingToDetection = false;
             detectionReactionEndsAt = float.NegativeInfinity;
             isVisuallyAlerted = true;
             ClearSuspicion();
             state = EnemyState.Chase;
-            Debug.Log("[BasicEnemy] Alert -> Combat");
+            ResetLostSight();
+            Debug.Log("[BasicEnemy] Patrol -> Combat");
 
             float directionToTarget = Mathf.Sign(GetTargetReferencePosition().x - body.position.x);
             if (!Mathf.Approximately(directionToTarget, 0f))
@@ -1103,10 +1112,6 @@ namespace EchoAfterlight.Gameplay
                 : Mathf.Sign(facingDirection);
             searchPauseEndsAt = Time.unscaledTime + searchPauseTime;
             isSearchingLastKnownPosition = true;
-            if (isVisuallyAlerted)
-            {
-                Debug.Log("[BasicEnemy] Combat -> Search");
-            }
         }
 
         private void UpdateSearchLookAround()
@@ -1126,13 +1131,162 @@ namespace EchoAfterlight.Gameplay
 
         private void FinishSearchPause()
         {
+            ExitCombat();
+        }
+
+        private void ExitCombat()
+        {
+            state = EnemyState.Disengage;
+            disengageEndsAt = Time.unscaledTime + DisengageDuration;
+            isRecovering = false;
+            recoveryEndTime = float.NegativeInfinity;
+            CancelHitRecovery();
+            CancelDetectionReaction();
+            CancelAlertMemory();
             CancelSearchPause();
             CancelHearingInvestigation();
-            CancelAlertMemory();
             ClearLastKnownPlayerPosition();
-            CancelHitRecovery();
-            state = EnemyState.Patrol;
-            Debug.Log("[BasicEnemy] Search -> Patrol");
+            CancelPatrolWait();
+            CancelTurnDelay();
+            CancelAttack();
+            ClearSuspicion();
+            hasCurrentLineOfSight = false;
+            lastMoveDirection = 0f;
+            ResetLostSight();
+
+            float directionToPatrol = patrolCenterX - body.position.x;
+            if (Mathf.Abs(directionToPatrol) > patrolDistance
+                && !Mathf.Approximately(directionToPatrol, 0f))
+            {
+                patrolDirection = Mathf.Sign(directionToPatrol);
+            }
+            else if (!Mathf.Approximately(facingDirection, 0f))
+            {
+                patrolDirection = Mathf.Sign(facingDirection);
+            }
+        }
+
+        private void UpdateDisengage()
+        {
+            float directionToPatrol = patrolCenterX - body.position.x;
+            bool isOutsidePatrol = Mathf.Abs(directionToPatrol) > patrolDistance;
+            float returnDirection = isOutsidePatrol
+                ? Mathf.Sign(directionToPatrol)
+                : patrolDirection;
+            patrolDirection = returnDirection;
+            facingDirection = returnDirection;
+
+            if (!ShouldTurnAround(returnDirection)
+                && CanMoveInDirection(returnDirection))
+            {
+                float returnSpeed = Mathf.Lerp(chaseSpeed, patrolSpeed, 0.5f);
+                MoveHorizontally(returnDirection, returnSpeed * Time.fixedDeltaTime);
+            }
+
+            if (Time.unscaledTime >= disengageEndsAt)
+            {
+                CancelDisengage();
+            }
+        }
+
+        private bool CanSeePlayer()
+        {
+            if (target == null || !HasLineOfSightToTarget())
+            {
+                return false;
+            }
+
+            float targetDeltaX = target.position.x - body.position.x;
+            float horizontalDistance = Mathf.Abs(targetDeltaX);
+            return isVisuallyAlerted
+                ? horizontalDistance <= detectionRange
+                : IsWithinInitialDetectionRange(targetDeltaX, horizontalDistance);
+        }
+
+        private void ReengageCombat()
+        {
+            disengageEndsAt = float.NegativeInfinity;
+            state = EnemyState.Chase;
+            isVisuallyAlerted = true;
+            hasCurrentLineOfSight = true;
+            UpdateLastKnownPlayerPosition();
+            ResetLostSight();
+            Debug.Log("[BasicEnemy] LostSight -> Combat");
+
+            float directionToTarget = target.position.x - body.position.x;
+            if (!Mathf.Approximately(directionToTarget, 0f))
+            {
+                facingDirection = Mathf.Sign(directionToTarget);
+                lastMoveDirection = facingDirection;
+            }
+        }
+
+        private void CancelDisengage()
+        {
+            disengageEndsAt = float.NegativeInfinity;
+            if (state == EnemyState.Disengage)
+            {
+                state = EnemyState.Patrol;
+                Debug.Log("[BasicEnemy] Disengage -> Patrol");
+            }
+        }
+
+        private bool ShouldExitCombat()
+        {
+            bool hasCombatAction = isVisuallyAlerted
+                || isReactingToDetection
+                || isTelegraphing
+                || isAttacking
+                || isRecovering;
+            return hasCombatAction
+                && target != null
+                && Vector2.Distance(body.position, target.position) > loseTargetRange;
+        }
+
+        private bool UpdateLostSight(bool canSeePlayer)
+        {
+            if (!isVisuallyAlerted)
+            {
+                ResetLostSight();
+                return false;
+            }
+
+            if (canSeePlayer)
+            {
+                if (IsLosingSight())
+                {
+                    Debug.Log("[BasicEnemy] LostSight -> Combat");
+                }
+
+                ResetLostSight();
+                return false;
+            }
+
+            CancelAttack();
+            if (!IsLosingSight())
+            {
+                lostSightStartedAt = Time.unscaledTime;
+                Debug.Log("[BasicEnemy] Combat -> LostSight");
+            }
+
+            if (Time.unscaledTime - lostSightStartedAt < LostSightGrace)
+            {
+                return false;
+            }
+
+            Debug.Log("[BasicEnemy] LostSight -> Disengage");
+            ExitCombat();
+            return true;
+        }
+
+        private bool IsLosingSight()
+        {
+            return !float.IsNegativeInfinity(lostSightStartedAt);
+        }
+
+        private void ResetLostSight()
+        {
+            lostSightStartedAt = float.NegativeInfinity;
         }
 
         private void OnDrawGizmosSelected()

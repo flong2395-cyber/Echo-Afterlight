@@ -8,6 +8,9 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(DamageableDummy))]
     public sealed class FlyingEnemyAI : MonoBehaviour, IMagneticPullTarget, ITimePulseTarget
     {
+        private const float DisengageDuration = 0.6f;
+        private const float LostSightGrace = 0.35f;
+
         private enum FlightState
         {
             Patrol,
@@ -38,6 +41,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float respawnDelay = 2f;
 
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[8];
+        private readonly RaycastHit2D[] lineOfSightHits = new RaycastHit2D[8];
         private readonly EnemyLocalClock enemyLocalClock = new EnemyLocalClock();
         private Rigidbody2D body;
         private Collider2D bodyCollider;
@@ -46,7 +50,11 @@ namespace EchoAfterlight.Gameplay
         private Vector3 initialVisualScale;
         private FlightState state;
         private float patrolDirection = 1f;
+        private float disengageStartedAt = float.NegativeInfinity;
+        private float lostSightStartedAt = float.NegativeInfinity;
         private float nextTargetLookupTime;
+        private Vector2 lastFlightDirection = Vector2.right;
+        private Vector2 disengageStartDirection = Vector2.right;
         private bool isDead;
         private Coroutine respawnRoutine;
 
@@ -56,8 +64,9 @@ namespace EchoAfterlight.Gameplay
             ? EnemyPerceptionState.None
             : state switch
             {
-                FlightState.Chase => EnemyPerceptionState.AlertedWithLineOfSight,
-                FlightState.ReturnToPatrol => EnemyPerceptionState.AlertedLastKnownPosition,
+                FlightState.Chase => IsLosingSight()
+                    ? EnemyPerceptionState.AlertedLastKnownPosition
+                    : EnemyPerceptionState.AlertedWithLineOfSight,
                 _ => EnemyPerceptionState.None
             };
 
@@ -141,29 +150,41 @@ namespace EchoAfterlight.Gameplay
 
         private void UpdateFlight()
         {
-            if (target != null)
+            bool canSeePlayer = CanSeePlayer();
+            float targetDistance = target != null
+                ? Vector2.Distance(body.position, target.position)
+                : float.PositiveInfinity;
+
+            if (state == FlightState.Chase)
             {
-                float targetDistance = Vector2.Distance(body.position, target.position);
-                if (state == FlightState.Chase)
+                if (target != null && targetDistance > loseTargetRange)
                 {
-                    if (targetDistance <= loseTargetRange)
+                    ExitCombat();
+                }
+                else if (UpdateLostSight(canSeePlayer))
+                {
+                    ExitCombat();
+                }
+                else
+                {
+                    if (target != null)
                     {
                         UpdateChase(targetDistance);
-                        return;
                     }
 
-                    state = FlightState.ReturnToPatrol;
-                }
-                else if (targetDistance <= detectionRange)
-                {
-                    state = FlightState.Chase;
-                    UpdateChase(targetDistance);
                     return;
                 }
             }
-            else if (state == FlightState.Chase)
+
+            if (canSeePlayer)
             {
-                state = FlightState.ReturnToPatrol;
+                BeginChase();
+                if (target != null)
+                {
+                    UpdateChase(targetDistance);
+                }
+
+                return;
             }
 
             if (state == FlightState.ReturnToPatrol)
@@ -175,6 +196,16 @@ namespace EchoAfterlight.Gameplay
             UpdatePatrol();
         }
 
+        private void ExitCombat()
+        {
+            state = FlightState.ReturnToPatrol;
+            disengageStartedAt = Time.unscaledTime;
+            ResetLostSight();
+            disengageStartDirection = lastFlightDirection.sqrMagnitude > Mathf.Epsilon
+                ? lastFlightDirection.normalized
+                : (initialPosition - body.position).normalized;
+        }
+
         private void UpdateChase(float targetDistance)
         {
             if (targetDistance <= minimumTargetDistance)
@@ -183,6 +214,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             Vector2 direction = ((Vector2)target.position - body.position).normalized;
+            lastFlightDirection = direction;
             float distance = Mathf.Min(
                 chaseSpeed * Time.fixedDeltaTime,
                 targetDistance - minimumTargetDistance);
@@ -203,8 +235,20 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            Vector2 direction = offset / distanceToOrigin;
-            float distance = Mathf.Min(chaseSpeed * Time.fixedDeltaTime, distanceToOrigin);
+            Vector2 returnDirection = offset / distanceToOrigin;
+            float disengageProgress = Mathf.Clamp01(
+                (Time.unscaledTime - disengageStartedAt) / DisengageDuration);
+            float smoothProgress = Mathf.SmoothStep(0f, 1f, disengageProgress);
+            Vector2 blendedDirection = Vector2.Lerp(
+                disengageStartDirection,
+                returnDirection,
+                smoothProgress);
+            Vector2 direction = blendedDirection.sqrMagnitude > Mathf.Epsilon
+                ? blendedDirection.normalized
+                : returnDirection;
+            float returnSpeed = Mathf.Lerp(chaseSpeed, patrolSpeed, smoothProgress);
+            float distance = Mathf.Min(returnSpeed * Time.fixedDeltaTime, distanceToOrigin);
+            lastFlightDirection = direction;
             FaceDirection(direction.x);
             MoveSafely(direction, distance);
         }
@@ -220,6 +264,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             float requestedDistance = Mathf.Min(patrolSpeed * Time.fixedDeltaTime, remainingDistance);
+            lastFlightDirection = Vector2.right * patrolDirection;
             FaceDirection(patrolDirection);
             float movedDistance = MoveSafely(Vector2.right * patrolDirection, requestedDistance);
             if (movedDistance + Mathf.Epsilon < requestedDistance)
@@ -281,6 +326,87 @@ namespace EchoAfterlight.Gameplay
             };
         }
 
+        private bool HasLineOfSightToTarget()
+        {
+            if (target == null)
+            {
+                return false;
+            }
+
+            Vector2 origin = bodyCollider.bounds.center;
+            Vector2 offset = (Vector2)target.position - origin;
+            float distance = offset.magnitude;
+            if (distance <= Mathf.Epsilon)
+            {
+                return true;
+            }
+
+            int hitCount = Physics2D.Raycast(
+                origin,
+                offset / distance,
+                CreateWorldFilter(),
+                lineOfSightHits,
+                distance);
+            for (int i = 0; i < hitCount; i++)
+            {
+                Collider2D hitCollider = lineOfSightHits[i].collider;
+                if (hitCollider == null
+                    || hitCollider == bodyCollider
+                    || hitCollider.transform == transform
+                    || hitCollider.transform.IsChildOf(transform)
+                    || hitCollider.transform == target
+                    || hitCollider.transform.IsChildOf(target)
+                    || hitCollider.GetComponentInParent<DamageableDummy>() != null)
+                {
+                    continue;
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+
+        private bool CanSeePlayer()
+        {
+            return target != null
+                && Vector2.Distance(body.position, target.position) <= detectionRange
+                && HasLineOfSightToTarget();
+        }
+
+        private bool UpdateLostSight(bool canSeePlayer)
+        {
+            if (canSeePlayer)
+            {
+                ResetLostSight();
+                return false;
+            }
+
+            if (!IsLosingSight())
+            {
+                lostSightStartedAt = Time.unscaledTime;
+            }
+
+            return Time.unscaledTime - lostSightStartedAt >= LostSightGrace;
+        }
+
+        private bool IsLosingSight()
+        {
+            return !float.IsNegativeInfinity(lostSightStartedAt);
+        }
+
+        private void ResetLostSight()
+        {
+            lostSightStartedAt = float.NegativeInfinity;
+        }
+
+        private void BeginChase()
+        {
+            state = FlightState.Chase;
+            disengageStartedAt = float.NegativeInfinity;
+            ResetLostSight();
+        }
+
         private void FaceDirection(float horizontalDirection)
         {
             if (enemyVisual == null || Mathf.Approximately(horizontalDirection, 0f))
@@ -328,9 +454,9 @@ namespace EchoAfterlight.Gameplay
             }
 
             TryResolveMissingTarget();
-            if (target != null)
+            if (CanSeePlayer())
             {
-                state = FlightState.Chase;
+                BeginChase();
             }
         }
 
@@ -361,6 +487,8 @@ namespace EchoAfterlight.Gameplay
             bodyCollider.enabled = true;
             SetEnemyVisible(true);
             state = FlightState.Patrol;
+            disengageStartedAt = float.NegativeInfinity;
+            ResetLostSight();
             patrolDirection = 1f;
             FaceDirection(patrolDirection);
             isDead = false;

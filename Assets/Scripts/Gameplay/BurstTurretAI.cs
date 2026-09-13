@@ -39,7 +39,10 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float detectionRange = 8f;
         [SerializeField] private float loseRange = 9f;
         [SerializeField] private float detectionCheckInterval = 0.1f;
+        [SerializeField] private LayerMask worldLayerMask = ~0;
 
+        private readonly RaycastHit2D[] lineOfSightHits = new RaycastHit2D[8];
+        private Collider2D bodyCollider;
         private TurretState state;
         private float stateStartedAt;
         private float stateEndsAt;
@@ -51,10 +54,10 @@ namespace EchoAfterlight.Gameplay
         private float nextDetectionCheckTime;
         private int shotsFired;
         private bool playerDetected;
-        private bool retractAfterBurst;
 
         private void Awake()
         {
+            bodyCollider = GetComponent<Collider2D>();
             ApplyMounting();
             SetDeploymentProgress(0f);
         }
@@ -134,7 +137,7 @@ namespace EchoAfterlight.Gameplay
 
             if (shotsFired >= shotsPerBurst)
             {
-                if (playerDetected && !retractAfterBurst)
+                if (playerDetected)
                 {
                     BeginWaiting(Mathf.Max(0f, burstCooldown));
                 }
@@ -183,7 +186,6 @@ namespace EchoAfterlight.Gameplay
         {
             state = TurretState.Burst;
             shotsFired = 0;
-            retractAfterBurst = false;
             nextShotTime = Time.time;
         }
 
@@ -235,27 +237,32 @@ namespace EchoAfterlight.Gameplay
             bool wasPlayerDetected = playerDetected;
             if (!TryResolveTarget())
             {
-                playerDetected = false;
-                if (wasPlayerDetected && state == TurretState.Burst)
-                {
-                    retractAfterBurst = true;
-                }
-
+                ExitCombat();
                 return;
             }
 
             float activeRange = playerDetected ? loseRange : detectionRange;
-            float distanceSqr = ((Vector2)(target.position - transform.position)).sqrMagnitude;
-            playerDetected = distanceSqr <= activeRange * activeRange;
-            if (wasPlayerDetected && !playerDetected && state == TurretState.Burst)
+            playerDetected = CanSeePlayer(activeRange);
+            if (wasPlayerDetected && !playerDetected)
             {
-                retractAfterBurst = true;
+                ExitCombat();
             }
+        }
+
+        private void ExitCombat()
+        {
+            playerDetected = false;
+            shotsFired = 0;
+            nextShotTime = float.PositiveInfinity;
+            stateEndsAt = float.NegativeInfinity;
+            BeginRetracting();
         }
 
         private void FireProjectile()
         {
-            if (projectileTemplate == null || firePoint == null || target == null)
+            if (projectileTemplate == null
+                || firePoint == null
+                || !CanSeePlayer(loseRange))
             {
                 return;
             }
@@ -272,6 +279,58 @@ namespace EchoAfterlight.Gameplay
                 Quaternion.identity);
             projectile.Initialize(aimDirection);
             projectile.gameObject.SetActive(true);
+        }
+
+        private bool CanSeePlayer(float range)
+        {
+            if (target == null)
+            {
+                return false;
+            }
+
+            Vector2 origin = bodyCollider.bounds.center;
+            Vector2 offset = (Vector2)target.position - origin;
+            float distance = offset.magnitude;
+            if (distance > range)
+            {
+                return false;
+            }
+
+            if (distance <= Mathf.Epsilon)
+            {
+                return true;
+            }
+
+            ContactFilter2D filter = new ContactFilter2D
+            {
+                useLayerMask = true,
+                layerMask = worldLayerMask,
+                useTriggers = false
+            };
+            int hitCount = Physics2D.Raycast(
+                origin,
+                offset / distance,
+                filter,
+                lineOfSightHits,
+                distance);
+            for (int i = 0; i < hitCount; i++)
+            {
+                Collider2D hitCollider = lineOfSightHits[i].collider;
+                if (hitCollider == null
+                    || hitCollider == bodyCollider
+                    || hitCollider.transform == transform
+                    || hitCollider.transform.IsChildOf(transform)
+                    || hitCollider.transform == target
+                    || hitCollider.transform.IsChildOf(target)
+                    || hitCollider.GetComponentInParent<DamageableDummy>() != null)
+                {
+                    continue;
+                }
+
+                return false;
+            }
+
+            return true;
         }
 
         private bool TryResolveTarget()
