@@ -12,13 +12,10 @@ EditorBuildSettings:
     path: Assets/Scenes/GameplayPersistent.unity
     guid: 7eaeed80e11a47e993c1a9da8f30929e
   - enabled: 1
-    path: Assets/Scenes/Zone01_ImpactSite.unity
+    path: Assets/Scenes/Prologue.unity
     guid: 8a9d1f8f4d3e4e1aa7fc7de8aa53a101
   - enabled: 1
-    path: Assets/Scenes/Zone02_MechanicalCanyon.unity
+    path: Assets/Scenes/Zone01_ImpactSite.unity
     guid: 2d4c6efcbab54fcda3c7f541f2ac2f12
-  - enabled: 1
-    path: Assets/Scenes/Zone03_CircuitCity.unity
-    guid: 8d65f3d18f11477a8d6c3a432d9ddf21
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

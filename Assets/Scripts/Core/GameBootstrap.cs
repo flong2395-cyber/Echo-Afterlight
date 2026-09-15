@@ -7,7 +7,7 @@ namespace EchoAfterlight.Core
     public sealed class GameBootstrap : MonoBehaviour
     {
         [SerializeField] private string initialSceneLabel = "GameplayPersistent";
-        [SerializeField] private string worldStartSceneLabel = "Zone01_ImpactSite";
+        [SerializeField] private string worldStartSceneLabel = "Prologue";
         [SerializeField] private string worldStartSpawnId = "Zone01_Initial";
 
         private static GameBootstrap instance;

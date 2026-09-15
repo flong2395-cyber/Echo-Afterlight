@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initialSceneLabel: GameplayPersistent
-  worldStartSceneLabel: Zone01_ImpactSite
+  worldStartSceneLabel: Prologue
   worldStartSpawnId: Zone01_Initial
 --- !u!1 &519420028
 GameObject:

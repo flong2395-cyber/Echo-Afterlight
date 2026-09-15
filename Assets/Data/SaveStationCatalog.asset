@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   stations:
   - stationId: zone01_station_01
-    sceneName: Zone01_ImpactSite
+    sceneName: Prologue
     context: 0
     zoneId: 1
   - stationId: zone02_station_01
-    sceneName: Zone02_MechanicalCanyon
+    sceneName: Zone01_ImpactSite
     context: 0
     zoneId: 2

@@ -14,19 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   zones:
   - zoneId: 1
+    sceneName: Prologue
+    displayName: Prólogo
+    outgoingConnections:
+    - targetZoneId: 2
+      targetSpawnId: zone01_from_prologue
+      connectionType: 0
+  - zoneId: 2
     sceneName: Zone01_ImpactSite
     displayName: Zona de Impacto
     outgoingConnections:
-    - targetZoneId: 2
-      targetSpawnId: Zone02_FromZone01
-      connectionType: 0
-  - zoneId: 2
-    sceneName: Zone02_MechanicalCanyon
-    displayName: Desfiladero Mecánico
-    outgoingConnections:
-    - targetZoneId: 1
-      targetSpawnId: Zone01_FromZone02
-      connectionType: 0
     - targetZoneId: 3
       targetSpawnId: Zone03_FromZone02
       connectionType: 0
