@@ -8,6 +8,8 @@ namespace EchoAfterlight.Camera
     {
         [Header("Camera")]
         [SerializeField] private Transform cameraTransform;
+        [SerializeField] private bool useFixedCameraReference;
+        [SerializeField] private Vector3 fixedCameraReferencePosition;
 
         [Header("Parallax")]
         [SerializeField, Range(0f, 1f)] private float horizontalParallax = 0.03f;
@@ -63,7 +65,9 @@ namespace EchoAfterlight.Camera
                     initialLayerPosition = transform.position;
                 }
 
-                initialCameraPosition = cameraTransform.position;
+                initialCameraPosition = useFixedCameraReference
+                    ? fixedCameraReferencePosition
+                    : cameraTransform.position;
                 referenceCameraTransform = cameraTransform;
                 hasCameraReference = true;
             }
