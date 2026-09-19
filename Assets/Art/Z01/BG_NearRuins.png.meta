@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 0982398365a3a6a4b84e51ffe0a9b885
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2279851893027458385
+    second: BG_NearRuins_0
+  - first:
+      213: -7386032180055742985
+    second: BG_NearRuins_1
+  - first:
+      213: 4598805660259711393
+    second: BG_NearRuins_2
+  - first:
+      213: 951595918577437695
+    second: BG_NearRuins_3
+  - first:
+      213: 5760249032476915787
+    second: BG_NearRuins_4
+  - first:
+      213: 4269252195026461906
+    second: BG_NearRuins_5
+  - first:
+      213: -4883427887475323264
+    second: BG_NearRuins_6
+  - first:
+      213: 3358986527642882933
+    second: BG_NearRuins_7
+  - first:
+      213: -4805243288729316635
+    second: BG_NearRuins_8
+  - first:
+      213: 6637578910745145319
+    second: BG_NearRuins_9
+  - first:
+      213: -3709440428410486815
+    second: BG_NearRuins_10
+  - first:
+      213: 5220075081076618902
+    second: BG_NearRuins_11
+  - first:
+      213: 941292744350799550
+    second: BG_NearRuins_12
+  - first:
+      213: 1231678667118339226
+    second: BG_NearRuins_13
+  - first:
+      213: 8575288654350486193
+    second: BG_NearRuins_14
+  - first:
+      213: -5045854527627775022
+    second: BG_NearRuins_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BG_NearRuins_0
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 722
+        width: 193
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d4760b739a3af10800000000000000
+      internalID: 2279851893027458385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_1
+      rect:
+        serializedVersion: 2
+        x: 2454
+        y: 763
+        width: 91
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f56c287dda8f7990800000000000000
+      internalID: -7386032180055742985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_2
+      rect:
+        serializedVersion: 2
+        x: 2543
+        y: 763
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9f5dae16d32df30800000000000000
+      internalID: 4598805660259711393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_3
+      rect:
+        serializedVersion: 2
+        x: 2544
+        y: 752
+        width: 44
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb0588327fb43d00800000000000000
+      internalID: 951595918577437695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2920
+        height: 755
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48f296d9f380ff40800000000000000
+      internalID: 5760249032476915787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_5
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 685
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4eb1d704e6f3b30800000000000000
+      internalID: 4269252195026461906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_6
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 674
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e0cc8b5349a3cb0800000000000000
+      internalID: -4883427887475323264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_7
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 655
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5731a7143748d9e20800000000000000
+      internalID: 3358986527642882933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_8
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 631
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e295fb20b8505db0800000000000000
+      internalID: -4805243288729316635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_9
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 626
+        width: 6
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7efa6971ada6d1c50800000000000000
+      internalID: 6637578910745145319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_10
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 623
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1efbe15759b658cc0800000000000000
+      internalID: -3709440428410486815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_11
+      rect:
+        serializedVersion: 2
+        x: 2716
+        y: 615
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696b07c01ae617840800000000000000
+      internalID: 5220075081076618902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_12
+      rect:
+        serializedVersion: 2
+        x: 2722
+        y: 620
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb69ea883c4201d00800000000000000
+      internalID: 941292744350799550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_13
+      rect:
+        serializedVersion: 2
+        x: 2617
+        y: 596
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94e307d83dc71110800000000000000
+      internalID: 1231678667118339226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_14
+      rect:
+        serializedVersion: 2
+        x: 2813
+        y: 596
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba8ff8e89b810770800000000000000
+      internalID: 8575288654350486193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_NearRuins_15
+      rect:
+        serializedVersion: 2
+        x: 2833
+        y: 593
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3337c8a0689f9b0800000000000000
+      internalID: -5045854527627775022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BG_NearRuins_0: 2279851893027458385
+      BG_NearRuins_1: -7386032180055742985
+      BG_NearRuins_10: -3709440428410486815
+      BG_NearRuins_11: 5220075081076618902
+      BG_NearRuins_12: 941292744350799550
+      BG_NearRuins_13: 1231678667118339226
+      BG_NearRuins_14: 8575288654350486193
+      BG_NearRuins_15: -5045854527627775022
+      BG_NearRuins_2: 4598805660259711393
+      BG_NearRuins_3: 951595918577437695
+      BG_NearRuins_4: 5760249032476915787
+      BG_NearRuins_5: 4269252195026461906
+      BG_NearRuins_6: -4883427887475323264
+      BG_NearRuins_7: 3358986527642882933
+      BG_NearRuins_8: -4805243288729316635
+      BG_NearRuins_9: 6637578910745145319
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

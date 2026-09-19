@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: e4e54000937fb044f965d7582a590ab8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5928481256698223989
+    second: BGRuins_0
+  - first:
+      213: -7119387364220190610
+    second: BGRuins_1
+  - first:
+      213: -7435605503657004045
+    second: BGRuins_2
+  - first:
+      213: -1191115767647167561
+    second: BGRuins_3
+  - first:
+      213: 5594985358579945996
+    second: BGRuins_4
+  - first:
+      213: 6330822116669152549
+    second: BGRuins_5
+  - first:
+      213: -4774132463799496310
+    second: BGRuins_6
+  - first:
+      213: 3011261480592293413
+    second: BGRuins_7
+  - first:
+      213: 4036371991934165613
+    second: BGRuins_8
+  - first:
+      213: -8889288656556915909
+    second: BGRuins_9
+  - first:
+      213: 8019365378662322422
+    second: BGRuins_10
+  - first:
+      213: -3429066976263910622
+    second: BGRuins_11
+  - first:
+      213: -4182127256708792831
+    second: BGRuins_12
+  - first:
+      213: -7033241054578250148
+    second: BGRuins_13
+  - first:
+      213: 4596726033413184386
+    second: BGRuins_14
+  - first:
+      213: -218482283179342226
+    second: BGRuins_15
+  - first:
+      213: 5289890270987968229
+    second: BGRuins_16
+  - first:
+      213: -3781974063666893558
+    second: BGRuins_17
+  - first:
+      213: 840517286114858773
+    second: BGRuins_18
+  - first:
+      213: -8882217564430859477
+    second: BGRuins_19
+  - first:
+      213: -5984924021815223045
+    second: BGRuins_20
+  - first:
+      213: -7681810119604426653
+    second: BGRuins_21
+  - first:
+      213: -473330822082373400
+    second: BGRuins_22
+  - first:
+      213: 9045080408813433763
+    second: BGRuins_23
+  - first:
+      213: 1966036013843431742
+    second: BGRuins_24
+  - first:
+      213: -1652422773160962084
+    second: BGRuins_25
+  - first:
+      213: 2509056456283656625
+    second: BGRuins_26
+  - first:
+      213: 5453449688613481986
+    second: BGRuins_27
+  - first:
+      213: 1739948661639664993
+    second: BGRuins_28
+  - first:
+      213: 4057861313803275722
+    second: BGRuins_29
+  - first:
+      213: -2583259657815507295
+    second: BGRuins_30
+  - first:
+      213: -6366876328433071528
+    second: BGRuins_31
+  - first:
+      213: 408955878412440047
+    second: BGRuins_32
+  - first:
+      213: -180135145321541307
+    second: BGRuins_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BGRuins_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 157
+        width: 2927
+        height: 1069
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d1f03ea42364250800000000000000
+      internalID: 5928481256698223989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_1
+      rect:
+        serializedVersion: 2
+        x: 2484
+        y: 1108
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60404199ead23d90800000000000000
+      internalID: -7119387364220190610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_2
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 1072
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3b590a03c6fc890800000000000000
+      internalID: -7435605503657004045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 353
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb1607258e487fe0800000000000000
+      internalID: -1191115767647167561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_4
+      rect:
+        serializedVersion: 2
+        x: 1635
+        y: 340
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c025ba54a8165ad40800000000000000
+      internalID: 5594985358579945996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_5
+      rect:
+        serializedVersion: 2
+        x: 2553
+        y: 334
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52d50484c299bd750800000000000000
+      internalID: 6330822116669152549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_6
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 322
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81129091dfdebdb0800000000000000
+      internalID: -4774132463799496310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_7
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 319
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52e358cbc562ac920800000000000000
+      internalID: 3011261480592293413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_8
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 328
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d626298e0f2140830800000000000000
+      internalID: 4036371991934165613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_9
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 268
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3304087017e2a480800000000000000
+      internalID: -8889288656556915909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_10
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 262
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f0db3fc2528a4f60800000000000000
+      internalID: 8019365378662322422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_11
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 268
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b44c8c0c18960d0800000000000000
+      internalID: -3429066976263910622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_12
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 259
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10eb46afa6916f5c0800000000000000
+      internalID: -4182127256708792831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_13
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 268
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e6b2a4688e46e90800000000000000
+      internalID: -7033241054578250148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_14
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 270
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b126f09f9dacf30800000000000000
+      internalID: 4596726033413184386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_15
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 260
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e660161658bc7fcf0800000000000000
+      internalID: -218482283179342226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_16
+      rect:
+        serializedVersion: 2
+        x: 2713
+        y: 265
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee5807ac27796940800000000000000
+      internalID: 5289890270987968229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_17
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 251
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0de46970aab38bc0800000000000000
+      internalID: -3781974063666893558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_18
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 253
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517937ab40e1aab00800000000000000
+      internalID: 840517286114858773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_19
+      rect:
+        serializedVersion: 2
+        x: 1553
+        y: 234
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b230d566f260cb480800000000000000
+      internalID: -8882217564430859477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_20
+      rect:
+        serializedVersion: 2
+        x: 2713
+        y: 251
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfc5008cf4741fca0800000000000000
+      internalID: -5984924021815223045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_21
+      rect:
+        serializedVersion: 2
+        x: 2725
+        y: 254
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3682afc656ab46590800000000000000
+      internalID: -7681810119604426653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_22
+      rect:
+        serializedVersion: 2
+        x: 2733
+        y: 249
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e8598800246e69f0800000000000000
+      internalID: -473330822082373400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_23
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 231
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a37b2c75b4968d70800000000000000
+      internalID: 9045080408813433763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_24
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 224
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3143cc8653c84b10800000000000000
+      internalID: 1966036013843431742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_25
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 216
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd799f22e3a6119e0800000000000000
+      internalID: -1652422773160962084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_26
+      rect:
+        serializedVersion: 2
+        x: 2607
+        y: 220
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1103ead85f1d220800000000000000
+      internalID: 2509056456283656625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_27
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 219
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e6542299b8eab40800000000000000
+      internalID: 5453449688613481986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_28
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 214
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 165d270d61a852810800000000000000
+      internalID: 1739948661639664993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_29
+      rect:
+        serializedVersion: 2
+        x: 2359
+        y: 205
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd4b0d8d5b605830800000000000000
+      internalID: 4057861313803275722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_30
+      rect:
+        serializedVersion: 2
+        x: 2364
+        y: 202
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae3f45270b662cd0800000000000000
+      internalID: -2583259657815507295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_31
+      rect:
+        serializedVersion: 2
+        x: 2313
+        y: 203
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a47e266bf44a7a0800000000000000
+      internalID: -6366876328433071528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_32
+      rect:
+        serializedVersion: 2
+        x: 2375
+        y: 212
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1d4956437eca500800000000000000
+      internalID: 408955878412440047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BGRuins_33
+      rect:
+        serializedVersion: 2
+        x: 2324
+        y: 185
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 541db8b2a08008df0800000000000000
+      internalID: -180135145321541307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BGRuins_0: 5928481256698223989
+      BGRuins_1: -7119387364220190610
+      BGRuins_10: 8019365378662322422
+      BGRuins_11: -3429066976263910622
+      BGRuins_12: -4182127256708792831
+      BGRuins_13: -7033241054578250148
+      BGRuins_14: 4596726033413184386
+      BGRuins_15: -218482283179342226
+      BGRuins_16: 5289890270987968229
+      BGRuins_17: -3781974063666893558
+      BGRuins_18: 840517286114858773
+      BGRuins_19: -8882217564430859477
+      BGRuins_2: -7435605503657004045
+      BGRuins_20: -5984924021815223045
+      BGRuins_21: -7681810119604426653
+      BGRuins_22: -473330822082373400
+      BGRuins_23: 9045080408813433763
+      BGRuins_24: 1966036013843431742
+      BGRuins_25: -1652422773160962084
+      BGRuins_26: 2509056456283656625
+      BGRuins_27: 5453449688613481986
+      BGRuins_28: 1739948661639664993
+      BGRuins_29: 4057861313803275722
+      BGRuins_3: -1191115767647167561
+      BGRuins_30: -2583259657815507295
+      BGRuins_31: -6366876328433071528
+      BGRuins_32: 408955878412440047
+      BGRuins_33: -180135145321541307
+      BGRuins_4: 5594985358579945996
+      BGRuins_5: 6330822116669152549
+      BGRuins_6: -4774132463799496310
+      BGRuins_7: 3011261480592293413
+      BGRuins_8: 4036371991934165613
+      BGRuins_9: -8889288656556915909
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
