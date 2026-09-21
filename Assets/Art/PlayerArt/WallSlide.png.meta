@@ -1,10 +1,28 @@
 fileFormatVersion: 2
-guid: 90ebd2041950e7040815c3cab366146f
+guid: 2c8916c8fe84c844a9a0629cbd880d24
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3133822843102663698
-    second: HUD_Sintonia_GlowEnergy_0
+      213: 807139013275419232
+    second: WallSlide_0
+  - first:
+      213: 4790224360120944667
+    second: WallSlide_1
+  - first:
+      213: -6619086115762078173
+    second: WallSlide_2
+  - first:
+      213: -2429806401226723591
+    second: WallSlide_3
+  - first:
+      213: 3479852064080105505
+    second: WallSlide_4
+  - first:
+      213: 8296350251560049184
+    second: WallSlide_5
+  - first:
+      213: -1474701143310345011
+    second: WallSlide_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,10 +66,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 800
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -72,10 +90,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,23 +131,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HUD_Sintonia_GlowEnergy_0
+      name: WallSlide_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 144
-        height: 118
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 564
+        height: 796
+      alignment: 9
+      pivot: {x: 0.44326241, y: 0.01633166}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2149328a5439d7b20800000000000000
-      internalID: 3133822843102663698
+      spriteID: 06204aaf7a8833b00800000000000000
+      internalID: 807139013275419232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallSlide_1
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 0
+        width: 564
+        height: 796
+      alignment: 9
+      pivot: {x: 0.43971631, y: 0.00251256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae741375a7aaf914aa8399cde9fd2ed1
+      internalID: 4790224360120944667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallSlide_2
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 0
+        width: 564
+        height: 796
+      alignment: 9
+      pivot: {x: 0.43262411, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b20c710826ac1ed47b0205d64a18f396
+      internalID: -6619086115762078173
       vertices: []
       indices: 
       edges: []
@@ -138,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4997154a5e421154aa4cc38192414939
     internalID: 0
     vertices: []
     indices: 
@@ -146,9 +208,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":564.0,"y":796.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      HUD_Sintonia_GlowEnergy_0: 3133822843102663698
+      WallSlide_0: 807139013275419232
+      WallSlide_1: 4790224360120944667
+      WallSlide_2: -6619086115762078173
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

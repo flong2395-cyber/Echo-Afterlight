@@ -114,3 +114,7 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
 Library_CORRUPT_BACKUP_*/
+
+Library_backup_*/
+
+Library.backup-*/

@@ -90,10 +90,24 @@ namespace EchoAfterlight.Player
 
         public float FacingDirection => lastHorizontalDirection;
         public bool IsDashing => isDashing;
+        public bool IsWallSliding => wallSlideDirection != 0;
+        public int WallSlideDirection => wallSlideDirection;
+        public bool IsWallJumping => wallJumpDirection != 0 && Time.time < horizontalControlLockedUntil;
+        public int WallJumpDirection => wallJumpDirection;
+        public float WallJumpProgress => IsWallJumping && wallJumpControlLockTime > 0f
+            ? Mathf.Clamp01(1f - (horizontalControlLockedUntil - Time.time) / wallJumpControlLockTime)
+            : 1f;
+        public float DashDirection => dashDirection;
+        public float DashProgress => isDashing && dashDuration > 0f
+            ? Mathf.Clamp01(1f - (dashEndTime - Time.time) / dashDuration)
+            : 0f;
+        public Transform DashFeedbackVisual => dashFeedbackVisual;
         public bool IsGroundedForAbilities => IsGrounded();
         public bool IsControlLocked => isExternalControlLocked
             || Time.unscaledTime < damageControlLockedUntil
             || Time.time < horizontalControlLockedUntil;
+        public bool IsVisualControlLocked => isExternalControlLocked
+            || Time.unscaledTime < damageControlLockedUntil;
         public bool IsGroundSlamActive => isGroundSlamActive;
         public bool IsGroundSlamRecovering => Time.unscaledTime < groundSlamRecoveryUntil;
         public bool IsInToxicWater => waterVolumes.Count > 0;
@@ -137,6 +151,8 @@ namespace EchoAfterlight.Player
         private bool dashRequested;
         private bool isExternalControlLocked;
         private bool isDashing;
+        private int wallSlideDirection;
+        private int wallJumpDirection;
         private bool isGroundSlamActive;
         private bool wasGrounded;
         private bool hasRecordedFallStart;
@@ -214,6 +230,8 @@ namespace EchoAfterlight.Player
             teleportRightAction.Disable();
             teleportLeftAction.Disable();
             isDashing = false;
+            wallSlideDirection = 0;
+            wallJumpDirection = 0;
             dashRequested = false;
             isGroundSlamActive = false;
             groundSlamRecoveryUntil = float.NegativeInfinity;
@@ -240,6 +258,7 @@ namespace EchoAfterlight.Player
 
         private void FixedUpdate()
         {
+            wallSlideDirection = 0;
             ApplyExternalMovement();
             bool grounded = IsGrounded(out SurfaceType groundSurface);
             if (!grounded)
@@ -363,6 +382,8 @@ namespace EchoAfterlight.Player
                 Jump();
             }
 
+            // Expose the existing slide decision after jump input is resolved.
+            wallSlideDirection = wallSliding && body.linearVelocity.y <= 0f ? wallDirection : 0;
             if (wallSliding)
             {
                 ApplyWallSlide(wallSurface);
@@ -767,7 +788,6 @@ namespace EchoAfterlight.Player
             isDashing = true;
             NoiseEmitter.Emit(transform.position, dashNoiseRadius, NoisePriority.Dash);
             jumpCutRequested = false;
-            SetDashFeedbackVisible(true);
             ApplyDashVelocity();
         }
 
@@ -995,6 +1015,7 @@ namespace EchoAfterlight.Player
                 -wallDirection * wallJumpHorizontalForce,
                 wallJumpVerticalForce * (IsInToxicWater ? waterJumpMultiplier : 1f));
             horizontalControlLockedUntil = Time.time + wallJumpControlLockTime;
+            wallJumpDirection = -wallDirection;
             lastJumpPressedTime = float.NegativeInfinity;
             lastGroundedTime = float.NegativeInfinity;
             jumpCutRequested = false;

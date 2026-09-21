@@ -360,6 +360,7 @@ namespace EchoAfterlight.Player
         private float currentAttackVisualScaleMultiplier = 1f;
         private Coroutine hitStopRoutine;
         private int nextComboIndex;
+        private int currentHorizontalComboVisualStep;
         private bool isAttacking;
         private bool hitConfirmAppliedThisAttack;
         private bool hitStopAppliedThisAttack;
@@ -379,6 +380,31 @@ namespace EchoAfterlight.Player
         private ChargedEnergySlashState chargedEnergySlashState;
 
         public bool IsEnergyShieldActive => isEnergyShieldActive;
+        public bool IsAttack1Active => isAttacking && currentHorizontalComboVisualStep == 1;
+        public bool IsAttack1VisualActive => currentHorizontalComboVisualStep == 1
+            && Time.time < nextAttackTime;
+        public float Attack1Elapsed => IsAttack1VisualActive
+            ? Mathf.Clamp(currentAttack.recoveryTime - (nextAttackTime - Time.time),
+                0f, currentAttack.recoveryTime)
+            : 0f;
+        public float Attack1ActiveTime => attack1.activeTime;
+        public bool IsAttack2Active => isAttacking && currentHorizontalComboVisualStep == 2;
+        public bool IsAttack2VisualActive => currentHorizontalComboVisualStep == 2
+            && Time.time < nextAttackTime;
+        public float Attack2Elapsed => IsAttack2VisualActive
+            ? Mathf.Clamp(currentAttack.recoveryTime - (nextAttackTime - Time.time),
+                0f, currentAttack.recoveryTime)
+            : 0f;
+        public float Attack2ActiveTime => attack2.activeTime;
+        public bool IsAttack3Active => isAttacking && currentHorizontalComboVisualStep == 3;
+        public bool IsAttack3VisualActive => currentHorizontalComboVisualStep == 3
+            && Time.time < nextAttackTime;
+        public float Attack3Elapsed => IsAttack3VisualActive
+            ? Mathf.Clamp(currentAttack.recoveryTime - (nextAttackTime - Time.time),
+                0f, currentAttack.recoveryTime)
+            : 0f;
+        public float Attack3ActiveTime => attack3.activeTime;
+        public Transform SwordSwingVisual => swordSwingVisual;
 
         private void Awake()
         {
@@ -502,6 +528,7 @@ namespace EchoAfterlight.Player
             }
 
             ResetCombo();
+            currentHorizontalComboVisualStep = 0;
             ClearAttackBuffer();
             comboEndLockoutUntil = float.NegativeInfinity;
             isBladeSpinActive = false;
@@ -1354,7 +1381,9 @@ namespace EchoAfterlight.Player
                 attackHeight,
                 true,
                 true,
-                swordSwingNormalColor);
+                swordSwingNormalColor,
+                showSwordVisual: false);
+            currentHorizontalComboVisualStep = nextComboIndex + 1;
             comboResetAt = Time.time + comboResetTime;
             resetComboWhenAttackEnds = nextComboIndex == 2;
             nextComboIndex++;
@@ -1418,6 +1447,7 @@ namespace EchoAfterlight.Player
             bool bladeSpin = false,
             float visualScaleMultiplier = 1f)
         {
+            currentHorizontalComboVisualStep = 0;
             isAttacking = true;
             isChargedEnergyBeamActive = false;
             isBladeSpinActive = bladeSpin;
@@ -1518,6 +1548,7 @@ namespace EchoAfterlight.Player
 
         private void HandleGroundSlamStarted()
         {
+            currentHorizontalComboVisualStep = 0;
             ClearPendingSpecialInputs();
             ClearAttackBuffer();
             CancelChargedEnergyBeamCharge();

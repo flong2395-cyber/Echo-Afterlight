@@ -1,0 +1,320 @@
+fileFormatVersion: 2
+guid: 0bd79150b56d5da4aa8769506ee0c00a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3528185928632461864
+    second: WallJump_0
+  - first:
+      213: -2833818656762783183
+    second: WallJump_1
+  - first:
+      213: -3734170583292404226
+    second: WallJump_2
+  - first:
+      213: 1614948333678964083
+    second: WallJump_3
+  - first:
+      213: 7230683449807897634
+    second: WallJump_4
+  - first:
+      213: -311755566992717588
+    second: WallJump_5
+  - first:
+      213: -6431130171904724827
+    second: WallJump_6
+  - first:
+      213: 869985584874539672
+    second: WallJump_7
+  - first:
+      213: -2741964584417892876
+    second: WallJump_8
+  - first:
+      213: -549142229732362117
+    second: WallJump_9
+  - first:
+      213: 7125964525310177868
+    second: WallJump_10
+  - first:
+      213: -7632377121658269082
+    second: WallJump_11
+  - first:
+      213: -8542153182208279768
+    second: WallJump_12
+  - first:
+      213: -774036576298579320
+    second: WallJump_13
+  - first:
+      213: -6789161167371271924
+    second: WallJump_14
+  - first:
+      213: 54809522802239350
+    second: WallJump_15
+  - first:
+      213: -1945959378316331938
+    second: WallJump_16
+  - first:
+      213: -802737710168347789
+    second: WallJump_17
+  - first:
+      213: -2166661466304905204
+    second: WallJump_18
+  - first:
+      213: 1715341822607930739
+    second: WallJump_19
+  - first:
+      213: 7087768621542637047
+    second: WallJump_20
+  - first:
+      213: 2840747704734489653
+    second: WallJump_21
+  - first:
+      213: -6317055102481789590
+    second: WallJump_22
+  - first:
+      213: 4633407939050272720
+    second: WallJump_23
+  - first:
+      213: 2366498256739281065
+    second: WallJump_24
+  - first:
+      213: -2483196277365175749
+    second: WallJump_25
+  - first:
+      213: 6692981227342989773
+    second: WallJump_26
+  - first:
+      213: -383671215550158210
+    second: WallJump_27
+  - first:
+      213: 2962164435047948273
+    second: WallJump_28
+  - first:
+      213: 7021745804050967899
+    second: WallJump_29
+  - first:
+      213: -5398177903217175921
+    second: WallJump_30
+  - first:
+      213: 1601166226712844977
+    second: WallJump_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 800
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WallJump_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 553
+        height: 796
+      alignment: 9
+      pivot: {x: 0.46112116, y: 0.0339196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a6ba1b862a6f030800000000000000
+      internalID: 3528185928632461864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallJump_1
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 0
+        width: 553
+        height: 796
+      alignment: 9
+      pivot: {x: 0.40687161, y: 0.02512563}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a97c522f04ca8d0800000000000000
+      internalID: -2833818656762783183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallJump_2
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 0
+        width: 553
+        height: 796
+      alignment: 9
+      pivot: {x: 0.43399638, y: 0.12939698}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd942493af8d2cc0800000000000000
+      internalID: -3734170583292404226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallJump_3
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 0
+        width: 553
+        height: 796
+      alignment: 9
+      pivot: {x: 0.45750452, y: 0.08542714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d2b8ff3f2796610800000000000000
+      internalID: 1614948333678964083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 340716ad67b9aa0468f9eb65014b0080
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":553.0,"y":796.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      WallJump_0: 3528185928632461864
+      WallJump_1: -2833818656762783183
+      WallJump_2: -3734170583292404226
+      WallJump_3: 1614948333678964083
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -351,7 +351,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1300003, guid: cc01cfdfeb764137ac3f740b809a53d5, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1300005, guid: cc01cfdfeb764137ac3f740b809a53d5, type: 3}
       propertyPath: targetZoneId
@@ -5266,7 +5266,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5468975118093665735, guid: a509833e57404354381f013967d06046, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

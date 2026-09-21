@@ -98,7 +98,6 @@ namespace EchoAfterlight.Gameplay
         private bool isWaitingToTurn;
         private bool isReactingToDetection;
         private bool isAlerted;
-        private bool isRememberingAlert;
         private bool isSearchingLastKnownPosition;
         private bool isHearingReaction;
         private bool isInvestigatingNoise;
@@ -708,12 +707,10 @@ namespace EchoAfterlight.Gameplay
         private void StartAlertMemory()
         {
             alertMemoryEndsAt = Time.unscaledTime + alertMemoryTime;
-            isRememberingAlert = true;
         }
 
         private void CancelAlertMemory()
         {
-            isRememberingAlert = false;
             alertMemoryEndsAt = float.NegativeInfinity;
         }
 
