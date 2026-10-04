@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using EchoAfterlight.Gameplay;
 using EchoAfterlight.Player;
 using UnityEngine;
@@ -16,25 +14,38 @@ namespace EchoAfterlight.UI
 
         [Header("Prefab visuals")]
         [SerializeField] private Image healthFillImage;
+        [SerializeField] private Image energyEmptyImage;
         [SerializeField] private Image energyFillImage;
         [SerializeField] private Image healthGlowImage;
         [SerializeField] private Image circleImage;
-        [SerializeField] private RectTransform attemptsContainer;
-        [SerializeField] private Image lifeLostImage;
+        [SerializeField] private Image[] lifeImages;
         [SerializeField] private Sprite lifeFull;
+        [SerializeField] private Sprite lifeEmpty;
+        [SerializeField] private Sprite lifeLastResort;
+        [SerializeField] private Sprite energyFill;
+        [SerializeField] private Sprite energyEmpty;
+        [SerializeField] private Sprite energyLastResortFill;
+        [SerializeField] private Sprite energyLastResortEmpty;
 
-        private readonly List<Image> attemptIcons = new List<Image>();
         private LastResortAbility lastResort;
         private PlayerAbilitySystem abilitySystem;
         private Color circleBaseColor;
-        private int displayedAttempts = -1;
-        private Coroutine lostRoutine;
 
         private void Awake()
         {
             if (circleImage != null)
             {
                 circleBaseColor = circleImage.color;
+            }
+
+            if (energyFill == null && energyFillImage != null)
+            {
+                energyFill = energyFillImage.sprite;
+            }
+
+            if (energyEmpty == null && energyEmptyImage != null)
+            {
+                energyEmpty = energyEmptyImage.sprite;
             }
 
             // Scene instances provide explicit references; the prefab also works on its own.
@@ -67,6 +78,11 @@ namespace EchoAfterlight.UI
             {
                 abilitySystem.AbilityChanged += HandleAbilityChanged;
             }
+
+            if (lastResort != null)
+            {
+                lastResort.StateChanged += HandleLastResortChanged;
+            }
         }
 
         private void Start()
@@ -75,6 +91,11 @@ namespace EchoAfterlight.UI
             {
                 lastResort = playerHealth.GetComponent<LastResortAbility>();
                 abilitySystem = playerHealth.GetComponent<PlayerAbilitySystem>();
+                if (lastResort != null)
+                {
+                    lastResort.StateChanged += HandleLastResortChanged;
+                }
+
                 if (abilitySystem != null)
                 {
                     abilitySystem.AbilityChanged += HandleAbilityChanged;
@@ -108,75 +129,84 @@ namespace EchoAfterlight.UI
             {
                 abilitySystem.AbilityChanged -= HandleAbilityChanged;
             }
+
+            if (lastResort != null)
+            {
+                lastResort.StateChanged -= HandleLastResortChanged;
+            }
         }
 
         private void RefreshHealth(int current, int maximum)
         {
-            healthFillImage.fillAmount = maximum > 0 ? Mathf.Clamp01((float)current / maximum) : 0f;
+            if (healthFillImage != null)
+            {
+                healthFillImage.fillAmount = maximum > 0
+                    ? Mathf.Clamp01((float)current / maximum)
+                    : 0f;
+            }
+
             RefreshLastResort();
         }
 
         private void RefreshEnergy(float current, float maximum)
         {
-            energyFillImage.fillAmount = maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
+            if (energyFillImage != null)
+            {
+                energyFillImage.fillAmount = maximum > 0f
+                    ? Mathf.Clamp01(current / maximum)
+                    : 0f;
+            }
+
+            ApplyEnergySprites();
         }
 
         private void RefreshAttempts(int current, int maximum)
         {
             current = Mathf.Max(0, current);
-            if (displayedAttempts == current)
+            ApplyAttemptSprites(current, maximum);
+        }
+
+        private void ApplyAttemptSprites(int current, int maximum)
+        {
+            if (lifeImages == null)
             {
                 return;
             }
 
-            int previous = displayedAttempts;
-            while (attemptIcons.Count > current)
+            for (int index = 0; index < lifeImages.Length; index++)
             {
-                int lastIndex = attemptIcons.Count - 1;
-                Image icon = attemptIcons[lastIndex];
-                attemptIcons.RemoveAt(lastIndex);
-                icon.transform.SetParent(null, false);
-                Destroy(icon.gameObject);
-            }
-
-            while (attemptIcons.Count < current)
-            {
-                GameObject iconObject = new GameObject(
-                    "LifeIcon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
-                RectTransform rect = iconObject.GetComponent<RectTransform>();
-                rect.SetParent(attemptsContainer, false);
-                rect.sizeDelta = new Vector2(53f, 68f);
-
-                Image icon = iconObject.GetComponent<Image>();
-                icon.sprite = lifeFull;
-                icon.raycastTarget = false;
-
-                LayoutElement element = iconObject.GetComponent<LayoutElement>();
-                element.preferredWidth = 53f;
-                element.preferredHeight = 68f;
-                attemptIcons.Add(icon);
-            }
-
-            displayedAttempts = current;
-            if (previous > current && lifeLostImage != null)
-            {
-                if (lostRoutine != null)
+                Image icon = lifeImages[index];
+                if (icon == null)
                 {
-                    StopCoroutine(lostRoutine);
+                    continue;
                 }
 
-                lostRoutine = StartCoroutine(ShowLostAttempt(previous - 1));
+                icon.gameObject.SetActive(index < maximum);
+                bool available = index < current;
+                icon.sprite = available
+                    ? IsLastResortActive && lifeLastResort != null
+                        ? lifeLastResort
+                        : lifeFull
+                    : lifeEmpty;
             }
         }
 
-        private IEnumerator ShowLostAttempt(int index)
+        private void ApplyEnergySprites()
         {
-            lifeLostImage.rectTransform.anchoredPosition = new Vector2(index * 60f, 0f);
-            lifeLostImage.transform.SetAsLastSibling();
-            lifeLostImage.gameObject.SetActive(true);
-            yield return new WaitForSecondsRealtime(0.45f);
-            lifeLostImage.gameObject.SetActive(false);
-            lostRoutine = null;
+            bool active = IsLastResortActive;
+            if (energyFillImage != null)
+            {
+                energyFillImage.sprite = active && energyLastResortFill != null
+                    ? energyLastResortFill
+                    : energyFill;
+            }
+
+            if (energyEmptyImage != null)
+            {
+                energyEmptyImage.sprite = active && energyLastResortEmpty != null
+                    ? energyLastResortEmpty
+                    : energyEmpty;
+            }
         }
 
         private void HandleAbilityChanged(PlayerAbilityId id, int level)
@@ -187,9 +217,20 @@ namespace EchoAfterlight.UI
             }
         }
 
+        private void HandleLastResortChanged(bool active)
+        {
+            RefreshLastResort();
+        }
+
         private void RefreshLastResort()
         {
-            bool active = lastResort != null && lastResort.IsActive;
+            bool active = IsLastResortActive;
+            if (playerHealth != null)
+            {
+                ApplyAttemptSprites(playerHealth.CurrentAttempts, playerHealth.MaxAttempts);
+            }
+
+            ApplyEnergySprites();
             if (healthGlowImage != null)
             {
                 healthGlowImage.color = new Color(1f, 1f, 1f, active ? 0.8f : 0.35f);
@@ -202,5 +243,7 @@ namespace EchoAfterlight.UI
                     : circleBaseColor;
             }
         }
+
+        private bool IsLastResortActive => lastResort != null && lastResort.IsActive;
     }
 }

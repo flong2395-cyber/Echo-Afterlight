@@ -57,6 +57,31 @@ namespace EchoAfterlight.Player
 
         private void HandleDeath()
         {
+            BeginRespawn(respawnDelay, true, true);
+        }
+
+        public bool TryRespawnAfterAttemptLoss()
+        {
+            if (playerHealth.IsDead || respawnRoutine != null)
+            {
+                return false;
+            }
+
+            Transform respawnTarget = ResolveCurrentRespawnTarget();
+            if (respawnTarget != null)
+            {
+                playerController.enabled = false;
+                StopBody();
+                CompleteRespawn(respawnTarget, false, false);
+                return true;
+            }
+
+            BeginRespawn(0f, false, false);
+            return true;
+        }
+
+        private void BeginRespawn(float delay, bool restoreAttempts, bool restoreEnergy)
+        {
             if (respawnRoutine != null)
             {
                 return;
@@ -64,28 +89,91 @@ namespace EchoAfterlight.Player
 
             playerController.enabled = false;
             StopBody();
-            respawnRoutine = StartCoroutine(RespawnAfterDelay());
+            respawnRoutine = StartCoroutine(RespawnAtCheckpoint(
+                delay,
+                restoreAttempts,
+                restoreEnergy));
         }
 
-        private IEnumerator RespawnAfterDelay()
+        private IEnumerator RespawnAtCheckpoint(
+            float delay,
+            bool restoreAttempts,
+            bool restoreEnergy)
         {
-            yield return new WaitForSecondsRealtime(respawnDelay);
-
-            if (checkpoint == null)
+            if (delay > 0f)
             {
-                yield return RestoreUnloadedCheckpoint();
+                yield return new WaitForSecondsRealtime(delay);
+            }
+            else
+            {
+                // Keep the coroutine handle valid while providing a next-frame respawn.
+                yield return null;
             }
 
-            SetCheckpointSceneActive();
-            body.position = checkpoint != null
-                ? (Vector2)checkpoint.position
+            Transform respawnTarget = ResolveCurrentRespawnTarget();
+            if (respawnTarget == null)
+            {
+                yield return RestoreUnloadedCheckpoint();
+                respawnTarget = ResolveCurrentRespawnTarget();
+            }
+
+            CompleteRespawn(respawnTarget, restoreAttempts, restoreEnergy);
+            respawnRoutine = null;
+        }
+
+        private void CompleteRespawn(
+            Transform respawnTarget,
+            bool restoreAttempts,
+            bool restoreEnergy)
+        {
+            SetSceneActive(respawnTarget);
+            body.position = respawnTarget != null
+                ? (Vector2)respawnTarget.position
                 : initialPosition;
             StopBody();
+            Physics2D.SyncTransforms();
             playerHealth.RestoreFullHealth();
-            playerHealth.RestoreFullAttempts();
-            playerEnergy.RestoreFullEnergy();
+            if (restoreAttempts)
+            {
+                playerHealth.RestoreFullAttempts();
+            }
+
+            if (restoreEnergy)
+            {
+                playerEnergy.RestoreFullEnergy();
+            }
+
             playerController.enabled = true;
-            respawnRoutine = null;
+        }
+
+        private Transform ResolveCurrentRespawnTarget()
+        {
+            Scene currentWorldScene = transitionManager != null
+                ? transitionManager.ResolveCurrentWorldScene(string.Empty)
+                : default;
+
+            if (BelongsToScene(checkpoint, currentWorldScene))
+            {
+                return checkpoint;
+            }
+
+            Transform currentSpawn = transitionManager != null
+                ? transitionManager.CurrentSpawnPoint
+                : null;
+            if (BelongsToScene(currentSpawn, currentWorldScene))
+            {
+                return currentSpawn;
+            }
+
+            return currentSpawn != null ? currentSpawn : checkpoint;
+        }
+
+        private static bool BelongsToScene(Transform target, Scene scene)
+        {
+            return target != null
+                && scene.IsValid()
+                && scene.isLoaded
+                && target.gameObject.scene.handle == scene.handle;
         }
 
         private IEnumerator RestoreUnloadedCheckpoint()
@@ -252,15 +340,20 @@ namespace EchoAfterlight.Player
 
         private void SetCheckpointSceneActive()
         {
-            if (checkpoint == null)
+            SetSceneActive(checkpoint);
+        }
+
+        private static void SetSceneActive(Transform target)
+        {
+            if (target == null)
             {
                 return;
             }
 
-            Scene checkpointScene = checkpoint.gameObject.scene;
-            if (checkpointScene.IsValid() && checkpointScene.isLoaded)
+            Scene targetScene = target.gameObject.scene;
+            if (targetScene.IsValid() && targetScene.isLoaded)
             {
-                SceneManager.SetActiveScene(checkpointScene);
+                SceneManager.SetActiveScene(targetScene);
             }
         }
     }

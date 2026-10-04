@@ -1,3 +1,4 @@
+using System;
 using EchoAfterlight.Core;
 using EchoAfterlight.Gameplay;
 using UnityEngine;
@@ -21,6 +22,7 @@ namespace EchoAfterlight.Player
         public bool IsActive { get; private set; }
         public float MovementSpeedMultiplier => IsActive ? movementSpeedMultiplier : 1f;
         public float AttackDamageMultiplier => IsActive ? attackDamageMultiplier : 1f;
+        public event Action<bool> StateChanged;
 
         private void Awake()
         {
@@ -49,7 +51,7 @@ namespace EchoAfterlight.Player
                 abilitySystem.AbilityChanged -= HandleAbilityChanged;
             }
 
-            IsActive = false;
+            SetActive(false);
         }
 
         private void HandleHealthChanged(int currentHealth, int maxHealth)
@@ -67,18 +69,29 @@ namespace EchoAfterlight.Player
 
         private void HandleDied()
         {
-            IsActive = false;
+            SetActive(false);
         }
 
         private void RefreshState()
         {
-            IsActive = abilitySystem != null
+            SetActive(abilitySystem != null
                 && playerHealth != null
                 && abilitySystem.IsUnlocked(PlayerAbilityId.LastResort)
                 && !playerHealth.IsDead
                 && playerHealth.CurrentHealth > 0
                 && playerHealth.MaxHealth > 0
-                && (float)playerHealth.CurrentHealth / playerHealth.MaxHealth <= healthThreshold;
+                && (float)playerHealth.CurrentHealth / playerHealth.MaxHealth <= healthThreshold);
+        }
+
+        private void SetActive(bool active)
+        {
+            if (IsActive == active)
+            {
+                return;
+            }
+
+            IsActive = active;
+            StateChanged?.Invoke(active);
         }
 
         private void OnValidate()

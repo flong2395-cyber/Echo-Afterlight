@@ -380,6 +380,16 @@ namespace EchoAfterlight.Player
         private ChargedEnergySlashState chargedEnergySlashState;
 
         public bool IsEnergyShieldActive => isEnergyShieldActive;
+        public bool IsBusyForCosmeticAction => isAttacking
+            || IsAttack1VisualActive
+            || IsAttack2VisualActive
+            || IsAttack3VisualActive
+            || chargedEnergyBeamState != ChargedEnergyBeamState.None
+            || chargedEnergySlashState != ChargedEnergySlashState.None
+            || isBladeSpinActive
+            || isEnergyShieldActive
+            || isTimePulseActive
+            || Time.unscaledTime < magneticPullVisualEndTime;
         public bool IsAttack1Active => isAttacking && currentHorizontalComboVisualStep == 1;
         public bool IsAttack1VisualActive => currentHorizontalComboVisualStep == 1
             && Time.time < nextAttackTime;

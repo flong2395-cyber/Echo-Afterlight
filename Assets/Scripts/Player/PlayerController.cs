@@ -104,10 +104,13 @@ namespace EchoAfterlight.Player
         public Transform DashFeedbackVisual => dashFeedbackVisual;
         public bool IsGroundedForAbilities => IsGrounded();
         public bool IsControlLocked => isExternalControlLocked
+            || isCosmeticActionLocked
             || Time.unscaledTime < damageControlLockedUntil
             || Time.time < horizontalControlLockedUntil;
         public bool IsVisualControlLocked => isExternalControlLocked
             || Time.unscaledTime < damageControlLockedUntil;
+        public bool IsExternalControlLocked => isExternalControlLocked;
+        public bool IsCosmeticActionLocked => isCosmeticActionLocked;
         public bool IsGroundSlamActive => isGroundSlamActive;
         public bool IsGroundSlamRecovering => Time.unscaledTime < groundSlamRecoveryUntil;
         public bool IsInToxicWater => waterVolumes.Count > 0;
@@ -150,6 +153,7 @@ namespace EchoAfterlight.Player
         private bool jumpCutRequested;
         private bool dashRequested;
         private bool isExternalControlLocked;
+        private bool isCosmeticActionLocked;
         private bool isDashing;
         private int wallSlideDirection;
         private int wallJumpDirection;
@@ -230,6 +234,7 @@ namespace EchoAfterlight.Player
             teleportRightAction.Disable();
             teleportLeftAction.Disable();
             isDashing = false;
+            isCosmeticActionLocked = false;
             wallSlideDirection = 0;
             wallJumpDirection = 0;
             dashRequested = false;
@@ -299,6 +304,14 @@ namespace EchoAfterlight.Player
             {
                 dashRequested = false;
                 body.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            if (isCosmeticActionLocked)
+            {
+                dashRequested = false;
+                body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+                ApplyFallGravity(false);
                 return;
             }
 
@@ -700,6 +713,27 @@ namespace EchoAfterlight.Player
             SetDashFeedbackVisible(false);
             body.gravityScale = defaultGravityScale;
             body.linearVelocity = Vector2.zero;
+            playerCombat?.CancelPendingActionsForControlLock();
+        }
+
+        public void SetCosmeticActionLocked(bool locked)
+        {
+            isCosmeticActionLocked = locked;
+            if (!locked)
+            {
+                return;
+            }
+
+            dashRequested = false;
+            isDashing = false;
+            wallSlideDirection = 0;
+            wallJumpDirection = 0;
+            lastJumpPressedTime = float.NegativeInfinity;
+            jumpCutRequested = false;
+            ResetTeleportInput();
+            SetDashFeedbackVisible(false);
+            body.gravityScale = GetNormalGravityScale();
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             playerCombat?.CancelPendingActionsForControlLock();
         }
 

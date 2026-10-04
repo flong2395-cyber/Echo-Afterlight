@@ -1,5 +1,6 @@
 using EchoAfterlight.Gameplay;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace EchoAfterlight.Player
 {
@@ -7,7 +8,17 @@ namespace EchoAfterlight.Player
     public sealed class EchoIdleVisual : MonoBehaviour
     {
         private static readonly int IdleState = Animator.StringToHash("Echo_Idle");
-        private static readonly int RunState = Animator.StringToHash("Run");
+        private static readonly int FallAsleepState = Animator.StringToHash("Echo_FallAsleep");
+        private static readonly int SleepState = Animator.StringToHash("Echo_Sleep");
+        private static readonly int SitDownState = Animator.StringToHash("SitDown");
+        private static readonly int EatChocolate1State = Animator.StringToHash("EatChocolate1");
+        private static readonly int EatChocolate2State = Animator.StringToHash("EatChocolate2");
+        private static readonly int EatChocolate3State = Animator.StringToHash("EatChocolate3");
+        private static readonly int StandUpState = Animator.StringToHash("StandUp");
+        private static readonly int EatChocolateExitParameter =
+            Animator.StringToHash("EatChocolateExitRequested");
+        private static readonly int Run1State = Animator.StringToHash("Run1");
+        private static readonly int Run2State = Animator.StringToHash("Run2");
         private static readonly int JumpTakeoffState = Animator.StringToHash("Jump_Takeoff");
         private static readonly int JumpImpulseState = Animator.StringToHash("Jump_Impulse");
         private static readonly int JumpRiseState = Animator.StringToHash("Jump_Rise");
@@ -57,10 +68,15 @@ namespace EchoAfterlight.Player
         private const float FinalFallSpeedThreshold = 6f;
         private const float TakeoffPoseDuration = 0.06f;
         private const float ImpulsePoseDuration = 0.16f;
+        private const float Run1CyclesBeforeRun2 = 3f;
+        private const float EatChocolateMaxIntroDuration = 10f;
+        private const float EatChocolateMaxExitDuration = 5f;
 
-        private enum VisualState { Hidden, Idle, Run, JumpTakeoff, JumpImpulse, JumpRise, JumpApex, JumpFall, JumpFinalFall, Dash0, Dash1, Dash2, Dash3, Dash4, WallSlide, WallJump0, WallJump1, WallJump2, WallJump3, Attack10, Attack11, Attack12, Attack13, Attack20, Attack21, Attack22, Attack23, Attack30, Attack31, Attack32, Attack33, Attack34 }
+        private enum VisualState { Hidden, Idle, Run1, Run2, JumpTakeoff, JumpImpulse, JumpRise, JumpApex, JumpFall, JumpFinalFall, Dash0, Dash1, Dash2, Dash3, Dash4, WallSlide, WallJump0, WallJump1, WallJump2, WallJump3, Attack10, Attack11, Attack12, Attack13, Attack20, Attack21, Attack22, Attack23, Attack30, Attack31, Attack32, Attack33, Attack34, FallAsleep, Sleep }
 
         [SerializeField] private Sprite firstFrame;
+        [SerializeField] private SpriteRenderer groundShadow;
+        [SerializeField, Min(0f)] private float sleepDelay = 12f;
 
         private PlayerController playerController;
         private PlayerCombat playerCombat;
@@ -68,6 +84,9 @@ namespace EchoAfterlight.Player
         private Rigidbody2D playerBody;
         private SpriteRenderer spriteRenderer;
         private Animator animator;
+        private InputAction eatChocolateAction;
+        private InputAction eatChocolateHorizontalExitAction;
+        private InputAction eatChocolateGameplayExitAction;
         private SpriteRenderer[] playerRenderers;
         private Transform dashFeedbackVisual;
         private VisualState currentState;
@@ -75,6 +94,13 @@ namespace EchoAfterlight.Player
         private bool hasTakeoff;
         private float takeoffTime;
         private float attackFacingDirection = 1f;
+        private float idleTime;
+        private float eatChocolateDeadline = float.PositiveInfinity;
+        private bool isInitialized;
+        private bool isEatingChocolate;
+        private bool eatChocolateExitRequested;
+        private bool reachedEatChocolateLoop;
+        private bool reachedStandUp;
 
         private void Awake()
         {
@@ -84,6 +110,40 @@ namespace EchoAfterlight.Player
             playerBody = GetComponentInParent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>();
+
+            eatChocolateAction = new InputAction("Eat Chocolate", InputActionType.Button);
+            eatChocolateAction.AddBinding("<Keyboard>/s");
+            eatChocolateAction.AddBinding("<Keyboard>/downArrow");
+
+            eatChocolateHorizontalExitAction = new InputAction(
+                "Exit Eat Chocolate - Move",
+                InputActionType.Value,
+                expectedControlType: "Axis");
+            eatChocolateHorizontalExitAction.AddCompositeBinding("1DAxis")
+                .With("Negative", "<Keyboard>/a")
+                .With("Negative", "<Keyboard>/leftArrow")
+                .With("Positive", "<Keyboard>/d")
+                .With("Positive", "<Keyboard>/rightArrow");
+            eatChocolateHorizontalExitAction.AddBinding("<Gamepad>/leftStick/x");
+
+            eatChocolateGameplayExitAction = new InputAction(
+                "Exit Eat Chocolate - Gameplay",
+                InputActionType.Button);
+            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/space");
+            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/leftShift");
+            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/rightShift");
+            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/j");
+            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/k");
+            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/l");
+            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/q");
+            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/e");
+            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/buttonSouth");
+            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/buttonEast");
+            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/buttonWest");
+            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/buttonNorth");
+            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/leftShoulder");
+            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/rightShoulder");
+            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/rightTrigger");
 
             animator.enabled = false;
             if (firstFrame != null)
@@ -104,10 +164,63 @@ namespace EchoAfterlight.Player
             playerRenderers = playerController.GetComponentsInChildren<SpriteRenderer>(true);
             dashFeedbackVisual = playerController.DashFeedbackVisual;
             wasGrounded = playerController.IsGroundedForAbilities;
+            isInitialized = true;
+        }
+
+        private void OnEnable()
+        {
+            idleTime = 0f;
+            eatChocolateAction?.Enable();
+            eatChocolateHorizontalExitAction?.Enable();
+            eatChocolateGameplayExitAction?.Enable();
+            if (eatChocolateAction != null)
+            {
+                eatChocolateAction.performed += HandleEatChocolatePerformed;
+                eatChocolateHorizontalExitAction.performed += HandleEatChocolateExitPerformed;
+                eatChocolateGameplayExitAction.performed += HandleEatChocolateExitPerformed;
+            }
+            if (playerHealth != null)
+            {
+                playerHealth.Damaged += HandleDamaged;
+                playerHealth.Died += HandleDied;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (eatChocolateAction != null)
+            {
+                eatChocolateAction.performed -= HandleEatChocolatePerformed;
+                eatChocolateHorizontalExitAction.performed -= HandleEatChocolateExitPerformed;
+                eatChocolateGameplayExitAction.performed -= HandleEatChocolateExitPerformed;
+            }
+            eatChocolateAction?.Disable();
+            eatChocolateHorizontalExitAction?.Disable();
+            eatChocolateGameplayExitAction?.Disable();
+            if (playerHealth != null)
+            {
+                playerHealth.Damaged -= HandleDamaged;
+                playerHealth.Died -= HandleDied;
+            }
+
+            CancelEatChocolateImmediately();
+        }
+
+        private void OnDestroy()
+        {
+            eatChocolateAction?.Dispose();
+            eatChocolateHorizontalExitAction?.Dispose();
+            eatChocolateGameplayExitAction?.Dispose();
         }
 
         private void LateUpdate()
         {
+            if (isEatingChocolate)
+            {
+                UpdateEatChocolateVisual();
+                return;
+            }
+
             bool isDashing = playerController.IsDashing;
             bool isWallJumping = playerController.IsWallJumping;
             bool isWallSliding = playerController.IsWallSliding;
@@ -204,7 +317,7 @@ namespace EchoAfterlight.Player
             else if (onGround)
             {
                 nextState = Mathf.Abs(playerBody.linearVelocity.x) >= MovingSpeedThreshold
-                    ? VisualState.Run : VisualState.Idle;
+                    ? GetRunState() : VisualState.Idle;
             }
             else if (verticalSpeed > 0f && hasTakeoff && Time.time - takeoffTime < TakeoffPoseDuration)
             {
@@ -231,6 +344,32 @@ namespace EchoAfterlight.Player
                 nextState = VisualState.JumpApex;
             }
 
+            if (nextState == VisualState.Idle)
+            {
+                if (currentState == VisualState.FallAsleep)
+                {
+                    nextState = HasFallAsleepFinished()
+                        ? VisualState.Sleep
+                        : VisualState.FallAsleep;
+                }
+                else if (currentState == VisualState.Sleep)
+                {
+                    nextState = VisualState.Sleep;
+                }
+                else
+                {
+                    idleTime += Time.deltaTime;
+                    if (idleTime >= sleepDelay)
+                    {
+                        nextState = VisualState.FallAsleep;
+                    }
+                }
+            }
+            else
+            {
+                idleTime = 0f;
+            }
+
             if (nextState == currentState)
             {
                 return;
@@ -252,7 +391,10 @@ namespace EchoAfterlight.Player
         {
             switch (state)
             {
-                case VisualState.Run: return RunState;
+                case VisualState.FallAsleep: return FallAsleepState;
+                case VisualState.Sleep: return SleepState;
+                case VisualState.Run1: return Run1State;
+                case VisualState.Run2: return Run2State;
                 case VisualState.JumpTakeoff: return JumpTakeoffState;
                 case VisualState.JumpImpulse: return JumpImpulseState;
                 case VisualState.JumpRise: return JumpRiseState;
@@ -286,12 +428,195 @@ namespace EchoAfterlight.Player
             }
         }
 
+        private bool HasFallAsleepFinished()
+        {
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            return state.shortNameHash == FallAsleepState
+                && !animator.IsInTransition(0)
+                && state.normalizedTime >= 1f;
+        }
+
+        private VisualState GetRunState()
+        {
+            if (currentState == VisualState.Run2)
+            {
+                return VisualState.Run2;
+            }
+
+            if (currentState != VisualState.Run1)
+            {
+                return VisualState.Run1;
+            }
+
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            return state.shortNameHash == Run1State
+                && !animator.IsInTransition(0)
+                && state.normalizedTime >= Run1CyclesBeforeRun2
+                    ? VisualState.Run2
+                    : VisualState.Run1;
+        }
+
+        private void HandleDamaged()
+        {
+            idleTime = 0f;
+            CancelEatChocolateImmediately();
+        }
+
+        private void HandleDied()
+        {
+            CancelEatChocolateImmediately();
+        }
+
+        private void HandleEatChocolatePerformed(InputAction.CallbackContext context)
+        {
+            if (!isEatingChocolate && CanStartEatChocolate())
+            {
+                StartEatChocolate();
+            }
+        }
+
+        private void HandleEatChocolateExitPerformed(InputAction.CallbackContext context)
+        {
+            RequestEatChocolateExit();
+        }
+
+        private bool CanStartEatChocolate()
+        {
+            return isInitialized
+                && currentState == VisualState.Idle
+                && playerController.IsGroundedForAbilities
+                && Mathf.Abs(playerBody.linearVelocity.x) < MovingSpeedThreshold
+                && Mathf.Abs(playerBody.linearVelocity.y) <= ApexSpeedThreshold
+                && !playerController.IsControlLocked
+                && !playerController.IsDashing
+                && !playerController.IsWallSliding
+                && !playerController.IsWallJumping
+                && !playerController.IsGroundSlamActive
+                && !playerController.IsGroundSlamRecovering
+                && (playerHealth == null || !playerHealth.IsDead)
+                && (playerCombat == null || !playerCombat.IsBusyForCosmeticAction)
+                && animator.HasState(0, SitDownState)
+                && animator.HasState(0, EatChocolate1State)
+                && animator.HasState(0, EatChocolate2State)
+                && animator.HasState(0, EatChocolate3State)
+                && animator.HasState(0, StandUpState);
+        }
+
+        private void StartEatChocolate()
+        {
+            isEatingChocolate = true;
+            eatChocolateExitRequested = false;
+            reachedEatChocolateLoop = false;
+            reachedStandUp = false;
+            eatChocolateDeadline = Time.unscaledTime + EatChocolateMaxIntroDuration;
+            idleTime = 0f;
+            spriteRenderer.flipX = playerController.FacingDirection < 0f;
+            playerController.SetCosmeticActionLocked(true);
+            animator.enabled = true;
+            animator.SetBool(EatChocolateExitParameter, false);
+            animator.Play(SitDownState, 0, 0f);
+        }
+
+        private void RequestEatChocolateExit()
+        {
+            if (!isEatingChocolate || eatChocolateExitRequested)
+            {
+                return;
+            }
+
+            eatChocolateExitRequested = true;
+            if (reachedEatChocolateLoop)
+            {
+                animator.SetBool(EatChocolateExitParameter, true);
+                eatChocolateDeadline = Time.unscaledTime + EatChocolateMaxExitDuration;
+            }
+        }
+
+        private void UpdateEatChocolateVisual()
+        {
+            if (playerController.IsExternalControlLocked
+                || (playerHealth != null && playerHealth.IsDead))
+            {
+                CancelEatChocolateImmediately();
+                return;
+            }
+
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            if (state.shortNameHash == EatChocolate2State
+                || state.shortNameHash == EatChocolate3State)
+            {
+                if (!reachedEatChocolateLoop)
+                {
+                    reachedEatChocolateLoop = true;
+                    if (eatChocolateExitRequested)
+                    {
+                        animator.SetBool(EatChocolateExitParameter, true);
+                        eatChocolateDeadline = Time.unscaledTime + EatChocolateMaxExitDuration;
+                    }
+                    else
+                    {
+                        eatChocolateDeadline = float.PositiveInfinity;
+                    }
+                }
+            }
+            else if (state.shortNameHash == StandUpState)
+            {
+                if (!reachedStandUp)
+                {
+                    reachedStandUp = true;
+                    eatChocolateDeadline = Time.unscaledTime + EatChocolateMaxExitDuration;
+                }
+            }
+            else if (reachedStandUp && state.shortNameHash == IdleState)
+            {
+                FinishEatChocolate();
+                return;
+            }
+
+            if (Time.unscaledTime > eatChocolateDeadline)
+            {
+                CancelEatChocolateImmediately();
+            }
+        }
+
+        private void FinishEatChocolate()
+        {
+            animator.SetBool(EatChocolateExitParameter, false);
+            playerController.SetCosmeticActionLocked(false);
+            isEatingChocolate = false;
+            eatChocolateExitRequested = false;
+            reachedEatChocolateLoop = false;
+            reachedStandUp = false;
+            eatChocolateDeadline = float.PositiveInfinity;
+            currentState = VisualState.Idle;
+            idleTime = 0f;
+        }
+
+        private void CancelEatChocolateImmediately()
+        {
+            if (!isEatingChocolate)
+            {
+                return;
+            }
+
+            animator.SetBool(EatChocolateExitParameter, false);
+            playerController.SetCosmeticActionLocked(false);
+            isEatingChocolate = false;
+            eatChocolateExitRequested = false;
+            reachedEatChocolateLoop = false;
+            reachedStandUp = false;
+            eatChocolateDeadline = float.PositiveInfinity;
+            currentState = VisualState.Hidden;
+            idleTime = 0f;
+        }
+
         private bool HasActivePriorityVisual(bool isDashing, bool isAttackVisual)
         {
             foreach (SpriteRenderer renderer in playerRenderers)
             {
                 if (renderer != null
                     && renderer != spriteRenderer
+                    && renderer != groundShadow
                     && renderer.enabled
                     && renderer.gameObject.activeInHierarchy
                     && !(isDashing && dashFeedbackVisual != null

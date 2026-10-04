@@ -20,10 +20,12 @@ namespace EchoAfterlight.Player
         private bool isTransitioning;
         private float fadeAlpha;
         private float nextTransitionAllowedAt;
+        private Transform currentSpawnPoint;
         private readonly HashSet<WorldZoneId> unresolvedZoneWarnings =
             new HashSet<WorldZoneId>();
 
         public bool IsTransitioning => isTransitioning;
+        public Transform CurrentSpawnPoint => currentSpawnPoint;
 
         private void Awake()
         {
@@ -72,6 +74,7 @@ namespace EchoAfterlight.Player
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
             Physics2D.SyncTransforms();
+            currentSpawnPoint = spawnPoint;
             return true;
         }
 
@@ -302,6 +305,7 @@ namespace EchoAfterlight.Player
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
             Physics2D.SyncTransforms();
+            currentSpawnPoint = spawnPoint;
             SceneManager.SetActiveScene(destinationScene);
             Debug.Log($"[WorldTransition] Spawn resolved: {targetSpawnId}", this);
 

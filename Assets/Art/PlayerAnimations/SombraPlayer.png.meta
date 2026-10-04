@@ -1,0 +1,1092 @@
+fileFormatVersion: 2
+guid: 79014582b7c0d0b4d8ca86913458a86e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -788173243984383762
+    second: SombraPlayer_0
+  - first:
+      213: -7845929431135168327
+    second: SombraPlayer_1
+  - first:
+      213: -6380636543543991624
+    second: SombraPlayer_2
+  - first:
+      213: -3683694653082682792
+    second: SombraPlayer_3
+  - first:
+      213: -7711822604555616642
+    second: SombraPlayer_4
+  - first:
+      213: 233770097630155756
+    second: SombraPlayer_5
+  - first:
+      213: -5867160387450610882
+    second: SombraPlayer_6
+  - first:
+      213: -1543055696194876369
+    second: SombraPlayer_7
+  - first:
+      213: -7149610500589579874
+    second: SombraPlayer_8
+  - first:
+      213: 8950236092214540216
+    second: SombraPlayer_9
+  - first:
+      213: -7485075121253275935
+    second: SombraPlayer_10
+  - first:
+      213: 773847663942159836
+    second: SombraPlayer_11
+  - first:
+      213: -4246832466050588933
+    second: SombraPlayer_12
+  - first:
+      213: 1869696113302778659
+    second: SombraPlayer_13
+  - first:
+      213: 1139332981603716841
+    second: SombraPlayer_14
+  - first:
+      213: 4940673086772407598
+    second: SombraPlayer_15
+  - first:
+      213: -1055079259250608274
+    second: SombraPlayer_16
+  - first:
+      213: 8785601109313804153
+    second: SombraPlayer_17
+  - first:
+      213: -3960589203179501306
+    second: SombraPlayer_18
+  - first:
+      213: 3894228177098859258
+    second: SombraPlayer_19
+  - first:
+      213: -625400914361010086
+    second: SombraPlayer_20
+  - first:
+      213: -8069257113502624323
+    second: SombraPlayer_21
+  - first:
+      213: 6381389660143637669
+    second: SombraPlayer_22
+  - first:
+      213: 8537401737958884403
+    second: SombraPlayer_23
+  - first:
+      213: -8637394372338242292
+    second: SombraPlayer_24
+  - first:
+      213: 6387208156238057054
+    second: SombraPlayer_25
+  - first:
+      213: -2640089915962775019
+    second: SombraPlayer_26
+  - first:
+      213: 5355306067238330738
+    second: SombraPlayer_27
+  - first:
+      213: -6971384304746208932
+    second: SombraPlayer_28
+  - first:
+      213: 4197758678499414652
+    second: SombraPlayer_29
+  - first:
+      213: -8556722935491992372
+    second: SombraPlayer_30
+  - first:
+      213: -9152302456251206413
+    second: SombraPlayer_31
+  - first:
+      213: 8385207613775877591
+    second: SombraPlayer_32
+  - first:
+      213: -5609624354878532743
+    second: SombraPlayer_33
+  - first:
+      213: 1532595651102684176
+    second: SombraPlayer_34
+  - first:
+      213: -6355466101482607960
+    second: SombraPlayer_35
+  - first:
+      213: -8386159114286581706
+    second: SombraPlayer_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SombraPlayer_0
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 0
+        width: 1483
+        height: 646
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0f7da4c98df05f0800000000000000
+      internalID: -788173243984383762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_1
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 449
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8d76c70c8ad1390800000000000000
+      internalID: -7845929431135168327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_2
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 432
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b22f25aedc6377a0800000000000000
+      internalID: -6380636543543991624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_3
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 441
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a3006ea33e0ecc0800000000000000
+      internalID: -3683694653082682792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_4
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 417
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e72ac333a1af490800000000000000
+      internalID: -7711822604555616642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_5
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 416
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce39a5c4aa48e3300800000000000000
+      internalID: 233770097630155756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_6
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 415
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b53c196b8a39ea0800000000000000
+      internalID: -5867160387450610882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_7
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 401
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c49af0507f59ae0800000000000000
+      internalID: -1543055696194876369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_8
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 400
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9194f5412b77cc90800000000000000
+      internalID: -7149610500589579874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_9
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 385
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7f3543e40a53c70800000000000000
+      internalID: 8950236092214540216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_10
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 337
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e6a598b5dbaf1890800000000000000
+      internalID: -7485075121253275935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_11
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 336
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cddc98fa9524dba00800000000000000
+      internalID: 773847663942159836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_12
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 328
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfe55707f583015c0800000000000000
+      internalID: -4246832466050588933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_13
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 128
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323375f75be72f910800000000000000
+      internalID: 1869696113302778659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_14
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 136
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee40617f49bfcf00800000000000000
+      internalID: 1139332981603716841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_15
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 132
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2de660eefbc09440800000000000000
+      internalID: 4940673086772407598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_16
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 138
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e673c76f00b9b51f0800000000000000
+      internalID: -1055079259250608274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_17
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 122
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9775dea29a9bce970800000000000000
+      internalID: 8785601109313804153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_18
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 120
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6090d339a192909c0800000000000000
+      internalID: -3960589203179501306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_19
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 118
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af26b4205e31b0630800000000000000
+      internalID: 3894228177098859258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_20
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 85
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58be419e212257f0800000000000000
+      internalID: -625400914361010086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_21
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 102
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db5d164786d340090800000000000000
+      internalID: -8069257113502624323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_22
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 98
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4563af5104f8850800000000000000
+      internalID: 6381389660143637669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_23
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 79
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33487d7c5a1fa7670800000000000000
+      internalID: 8537401737958884403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_24
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 90
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d22dbc49fc12880800000000000000
+      internalID: -8637394372338242292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_25
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 79
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e0c0b2afbe3a850800000000000000
+      internalID: 6387208156238057054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_26
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51aa2ff85348c5bd0800000000000000
+      internalID: -2640089915962775019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_27
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 71
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2712c399e7ed15a40800000000000000
+      internalID: 5355306067238330738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_28
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 77
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c516eda29eaa04f90800000000000000
+      internalID: -6971384304746208932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_29
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 49
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7255c4074f614a30800000000000000
+      internalID: 4197758678499414652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_30
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 54
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4ef8c53d9604980800000000000000
+      internalID: -8556722935491992372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_31
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 55
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f43632386d7cf080800000000000000
+      internalID: -9152302456251206413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_32
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 53
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d51303e5ed3e5470800000000000000
+      internalID: 8385207613775877591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_33
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 45
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973d51cce5c9622b0800000000000000
+      internalID: -5609624354878532743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_34
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014b848ef9fd44510800000000000000
+      internalID: 1532595651102684176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_35
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 23
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aaa71fd049dcc7a0800000000000000
+      internalID: -6355466101482607960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SombraPlayer_36
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6383b03a7b06e9b80800000000000000
+      internalID: -8386159114286581706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SombraPlayer_0: -788173243984383762
+      SombraPlayer_1: -7845929431135168327
+      SombraPlayer_10: -7485075121253275935
+      SombraPlayer_11: 773847663942159836
+      SombraPlayer_12: -4246832466050588933
+      SombraPlayer_13: 1869696113302778659
+      SombraPlayer_14: 1139332981603716841
+      SombraPlayer_15: 4940673086772407598
+      SombraPlayer_16: -1055079259250608274
+      SombraPlayer_17: 8785601109313804153
+      SombraPlayer_18: -3960589203179501306
+      SombraPlayer_19: 3894228177098859258
+      SombraPlayer_2: -6380636543543991624
+      SombraPlayer_20: -625400914361010086
+      SombraPlayer_21: -8069257113502624323
+      SombraPlayer_22: 6381389660143637669
+      SombraPlayer_23: 8537401737958884403
+      SombraPlayer_24: -8637394372338242292
+      SombraPlayer_25: 6387208156238057054
+      SombraPlayer_26: -2640089915962775019
+      SombraPlayer_27: 5355306067238330738
+      SombraPlayer_28: -6971384304746208932
+      SombraPlayer_29: 4197758678499414652
+      SombraPlayer_3: -3683694653082682792
+      SombraPlayer_30: -8556722935491992372
+      SombraPlayer_31: -9152302456251206413
+      SombraPlayer_32: 8385207613775877591
+      SombraPlayer_33: -5609624354878532743
+      SombraPlayer_34: 1532595651102684176
+      SombraPlayer_35: -6355466101482607960
+      SombraPlayer_36: -8386159114286581706
+      SombraPlayer_4: -7711822604555616642
+      SombraPlayer_5: 233770097630155756
+      SombraPlayer_6: -5867160387450610882
+      SombraPlayer_7: -1543055696194876369
+      SombraPlayer_8: -7149610500589579874
+      SombraPlayer_9: 8950236092214540216
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

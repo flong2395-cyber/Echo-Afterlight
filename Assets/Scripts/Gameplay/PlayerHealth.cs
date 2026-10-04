@@ -119,6 +119,19 @@ namespace EchoAfterlight.Gameplay
             return TryTakeDamage(currentHealth, hitDirection, knockbackVelocity);
         }
 
+        public bool TryConsumeAttempt()
+        {
+            if (isDead || currentAttempts <= 0)
+            {
+                return false;
+            }
+
+            currentHealth = 0;
+            HealthChanged?.Invoke(currentHealth, maxHealth);
+            ResolveDepletedHealth();
+            return true;
+        }
+
         public void RestoreFullHealth()
         {
             RestoreHealthTo(maxHealth);
