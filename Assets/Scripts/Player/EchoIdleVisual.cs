@@ -1,106 +1,91 @@
 using EchoAfterlight.Gameplay;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace EchoAfterlight.Player
 {
     [RequireComponent(typeof(SpriteRenderer), typeof(Animator))]
     public sealed class EchoIdleVisual : MonoBehaviour
     {
-        private static readonly int IdleState = Animator.StringToHash("Echo_Idle");
-        private static readonly int FallAsleepState = Animator.StringToHash("Echo_FallAsleep");
-        private static readonly int SleepState = Animator.StringToHash("Echo_Sleep");
-        private static readonly int SitDownState = Animator.StringToHash("SitDown");
-        private static readonly int EatChocolate1State = Animator.StringToHash("EatChocolate1");
-        private static readonly int EatChocolate2State = Animator.StringToHash("EatChocolate2");
-        private static readonly int EatChocolate3State = Animator.StringToHash("EatChocolate3");
-        private static readonly int StandUpState = Animator.StringToHash("StandUp");
-        private static readonly int EatChocolateExitParameter =
-            Animator.StringToHash("EatChocolateExitRequested");
-        private static readonly int Run1State = Animator.StringToHash("Run1");
-        private static readonly int Run2State = Animator.StringToHash("Run2");
-        private static readonly int JumpTakeoffState = Animator.StringToHash("Jump_Takeoff");
-        private static readonly int JumpImpulseState = Animator.StringToHash("Jump_Impulse");
-        private static readonly int JumpRiseState = Animator.StringToHash("Jump_Rise");
-        private static readonly int JumpApexState = Animator.StringToHash("Jump_Apex");
-        private static readonly int JumpFallState = Animator.StringToHash("Jump_Fall");
-        private static readonly int JumpFinalFallState = Animator.StringToHash("Jump_FinalFall");
-        private static readonly int WallSlideState = Animator.StringToHash("Wall_Slide");
-        private static readonly int[] WallJumpStates =
-        {
-            Animator.StringToHash("WallJump_0"),
-            Animator.StringToHash("WallJump_1"),
-            Animator.StringToHash("WallJump_2"),
-            Animator.StringToHash("WallJump_3")
-        };
-        private static readonly int[] Attack1States =
-        {
-            Animator.StringToHash("Attack1_0"),
-            Animator.StringToHash("Attack1_1"),
-            Animator.StringToHash("Attack1_2"),
-            Animator.StringToHash("Attack1_3")
-        };
-        private static readonly int[] Attack2States =
-        {
-            Animator.StringToHash("Attack2_0"),
-            Animator.StringToHash("Attack2_1"),
-            Animator.StringToHash("Attack2_2"),
-            Animator.StringToHash("Attack2_3")
-        };
-        private static readonly int[] Attack3States =
-        {
-            Animator.StringToHash("Attack3_0"),
-            Animator.StringToHash("Attack3_1"),
-            Animator.StringToHash("Attack3_2"),
-            Animator.StringToHash("Attack3_3"),
-            Animator.StringToHash("Attack3_4")
-        };
+        private const int BaseLayerIndex = 0;
+        private const string BaseLayerPath = "Base Layer.";
+        private static readonly int IdleState = StateHash("Echo_Idle");
+        private static readonly int FallAsleepState = StateHash("Echo_FallAsleep");
+        private static readonly int SleepState = StateHash("Echo_Sleep");
+        private static readonly int HurtState = StateHash("Hurt");
+        private static readonly int DeathState = StateHash("Death");
+        private static readonly int NormalToShadowState = StateHash("Normal_To_Shadow");
+        private static readonly int ShadowIdleState = StateHash("Shadow-Idle");
+        private static readonly int ShadowIdle2State = StateHash("Shadow-Idle2");
+        private static readonly int ShadowRunState = StateHash("Shadow-Run");
+        private static readonly int ShadowJumpState = StateHash("Shadow-Jump");
+        private static readonly int ShadowHurtState = StateHash("Shadow_Hurt");
+        private static readonly int ShadowToNormalState = StateHash("Shadow_To_Normal");
+        private static readonly int SeraphIdleState = StateHash("Seraph_Idle");
+        private static readonly int SeraphIdle2State = StateHash("Seraph_Idle2");
+        private static readonly int Run1State = StateHash("Run1");
+        private static readonly int Run2State = StateHash("Run2");
+        private static readonly int JumpState = StateHash("Jump");
+        private static readonly int Attack1State = StateHash("Attack1");
+        private static readonly int Attack2State = StateHash("Attack2");
+        private static readonly int Attack3State = StateHash("Attack3");
         private static readonly int[] DashStates =
         {
-            Animator.StringToHash("Dash_0"),
-            Animator.StringToHash("Dash_1"),
-            Animator.StringToHash("Dash_2"),
-            Animator.StringToHash("Dash_3"),
-            Animator.StringToHash("Dash_4")
+            StateHash("Dash_0"),
+            StateHash("Dash_1"),
+            StateHash("Dash_2"),
+            StateHash("Dash_3"),
+            StateHash("Dash_4")
         };
         private const float MovingSpeedThreshold = 0.05f;
-        private const float ApexSpeedThreshold = 1f;
-        private const float FinalFallSpeedThreshold = 6f;
-        private const float TakeoffPoseDuration = 0.06f;
-        private const float ImpulsePoseDuration = 0.16f;
         private const float Run1CyclesBeforeRun2 = 3f;
-        private const float EatChocolateMaxIntroDuration = 10f;
-        private const float EatChocolateMaxExitDuration = 5f;
+        private const float DeathAnimationDuration = 1.2f;
 
-        private enum VisualState { Hidden, Idle, Run1, Run2, JumpTakeoff, JumpImpulse, JumpRise, JumpApex, JumpFall, JumpFinalFall, Dash0, Dash1, Dash2, Dash3, Dash4, WallSlide, WallJump0, WallJump1, WallJump2, WallJump3, Attack10, Attack11, Attack12, Attack13, Attack20, Attack21, Attack22, Attack23, Attack30, Attack31, Attack32, Attack33, Attack34, FallAsleep, Sleep }
+        private enum VisualState { Hidden, Idle, Run1, Run2, Jump, Attack1, Attack2, Attack3, Dash0, Dash1, Dash2, Dash3, Dash4, FallAsleep, Sleep, Hurt, Death, ShadowIdle, ShadowIdle2, ShadowRun, ShadowJump, SeraphIdle, SeraphIdle2 }
 
         [SerializeField] private Sprite firstFrame;
         [SerializeField] private SpriteRenderer groundShadow;
         [SerializeField, Min(0f)] private float sleepDelay = 12f;
 
+        [Header("Shadow Idle")]
+        [SerializeField, Min(0f)] private float shadowIdle2MinimumDelay = 6f;
+        [SerializeField, Min(0f)] private float shadowIdle2MaximumDelay = 12f;
+
+        [Header("Seraph Idle")]
+        [SerializeField, Min(0f)] private float seraphIdle2MinimumDelay = 5f;
+        [SerializeField, Min(0f)] private float seraphIdle2MaximumDelay = 9f;
+
         private PlayerController playerController;
         private PlayerCombat playerCombat;
         private PlayerHealth playerHealth;
+        private LastResortAbility lastResort;
+        private EssencePowerAbility essencePower;
+        private SeraphLevitationVisual seraphLevitation;
         private Rigidbody2D playerBody;
         private SpriteRenderer spriteRenderer;
         private Animator animator;
-        private InputAction eatChocolateAction;
-        private InputAction eatChocolateHorizontalExitAction;
-        private InputAction eatChocolateGameplayExitAction;
         private SpriteRenderer[] playerRenderers;
         private Transform dashFeedbackVisual;
         private VisualState currentState;
-        private bool wasGrounded;
-        private bool hasTakeoff;
-        private float takeoffTime;
         private float attackFacingDirection = 1f;
         private float idleTime;
-        private float eatChocolateDeadline = float.PositiveInfinity;
-        private bool isInitialized;
-        private bool isEatingChocolate;
-        private bool eatChocolateExitRequested;
-        private bool reachedEatChocolateLoop;
-        private bool reachedStandUp;
+        private bool isHurtVisualActive;
+        private bool isDeathVisualActive;
+        private float deathStartedAt;
+        private float visualTransitionEndsAt;
+        private bool isShadowVisualTransitionActive;
+        private bool ownsUnscaledAnimatorMode;
+        private AnimatorUpdateMode updateModeBeforeShadowTransition;
+        private float shadowIdle2Elapsed;
+        private float shadowIdle2Delay = float.PositiveInfinity;
+        private bool isShadowIdle2Active;
+        private bool wasShadowIdle2Eligible;
+        private float seraphIdle2Elapsed;
+        private float seraphIdle2Delay = float.PositiveInfinity;
+        private bool isSeraphIdle2Active;
+        private bool wasSeraphIdle2Eligible;
+
+        public bool IsDeathAnimationComplete => !isDeathVisualActive
+            || Time.unscaledTime >= deathStartedAt + DeathAnimationDuration;
 
         private void Awake()
         {
@@ -110,40 +95,7 @@ namespace EchoAfterlight.Player
             playerBody = GetComponentInParent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>();
-
-            eatChocolateAction = new InputAction("Eat Chocolate", InputActionType.Button);
-            eatChocolateAction.AddBinding("<Keyboard>/s");
-            eatChocolateAction.AddBinding("<Keyboard>/downArrow");
-
-            eatChocolateHorizontalExitAction = new InputAction(
-                "Exit Eat Chocolate - Move",
-                InputActionType.Value,
-                expectedControlType: "Axis");
-            eatChocolateHorizontalExitAction.AddCompositeBinding("1DAxis")
-                .With("Negative", "<Keyboard>/a")
-                .With("Negative", "<Keyboard>/leftArrow")
-                .With("Positive", "<Keyboard>/d")
-                .With("Positive", "<Keyboard>/rightArrow");
-            eatChocolateHorizontalExitAction.AddBinding("<Gamepad>/leftStick/x");
-
-            eatChocolateGameplayExitAction = new InputAction(
-                "Exit Eat Chocolate - Gameplay",
-                InputActionType.Button);
-            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/space");
-            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/leftShift");
-            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/rightShift");
-            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/j");
-            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/k");
-            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/l");
-            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/q");
-            eatChocolateGameplayExitAction.AddBinding("<Keyboard>/e");
-            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/buttonSouth");
-            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/buttonEast");
-            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/buttonWest");
-            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/buttonNorth");
-            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/leftShoulder");
-            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/rightShoulder");
-            eatChocolateGameplayExitAction.AddBinding("<Gamepad>/rightTrigger");
+            seraphLevitation = GetComponent<SeraphLevitationVisual>();
 
             animator.enabled = false;
             if (firstFrame != null)
@@ -163,66 +115,108 @@ namespace EchoAfterlight.Player
             // Combat effects are already created by Awake before Start runs.
             playerRenderers = playerController.GetComponentsInChildren<SpriteRenderer>(true);
             dashFeedbackVisual = playerController.DashFeedbackVisual;
-            wasGrounded = playerController.IsGroundedForAbilities;
-            isInitialized = true;
+            BindLastResort();
+            BindEssencePower();
         }
 
         private void OnEnable()
         {
             idleTime = 0f;
-            eatChocolateAction?.Enable();
-            eatChocolateHorizontalExitAction?.Enable();
-            eatChocolateGameplayExitAction?.Enable();
-            if (eatChocolateAction != null)
-            {
-                eatChocolateAction.performed += HandleEatChocolatePerformed;
-                eatChocolateHorizontalExitAction.performed += HandleEatChocolateExitPerformed;
-                eatChocolateGameplayExitAction.performed += HandleEatChocolateExitPerformed;
-            }
             if (playerHealth != null)
             {
                 playerHealth.Damaged += HandleDamaged;
                 playerHealth.Died += HandleDied;
+                playerHealth.HealthChanged += HandleHealthChanged;
             }
+            if (playerController != null)
+            {
+                playerController.Jumped += HandleJumped;
+                playerController.WallJumped += HandleWallJumped;
+                playerController.Landed += HandleLanded;
+            }
+
+            BindLastResort();
+            BindEssencePower();
         }
 
         private void OnDisable()
         {
-            if (eatChocolateAction != null)
-            {
-                eatChocolateAction.performed -= HandleEatChocolatePerformed;
-                eatChocolateHorizontalExitAction.performed -= HandleEatChocolateExitPerformed;
-                eatChocolateGameplayExitAction.performed -= HandleEatChocolateExitPerformed;
-            }
-            eatChocolateAction?.Disable();
-            eatChocolateHorizontalExitAction?.Disable();
-            eatChocolateGameplayExitAction?.Disable();
             if (playerHealth != null)
             {
                 playerHealth.Damaged -= HandleDamaged;
                 playerHealth.Died -= HandleDied;
+                playerHealth.HealthChanged -= HandleHealthChanged;
+            }
+            if (playerController != null)
+            {
+                playerController.Jumped -= HandleJumped;
+                playerController.WallJumped -= HandleWallJumped;
+                playerController.Landed -= HandleLanded;
             }
 
-            CancelEatChocolateImmediately();
-        }
+            if (lastResort != null)
+            {
+                lastResort.TransformationStarted -= HandleShadowTransformationStarted;
+                lastResort.StateChanged -= HandleShadowStateChanged;
+            }
 
-        private void OnDestroy()
-        {
-            eatChocolateAction?.Dispose();
-            eatChocolateHorizontalExitAction?.Dispose();
-            eatChocolateGameplayExitAction?.Dispose();
+            if (essencePower != null)
+            {
+                essencePower.SeraphStateChanged -= HandleSeraphStateChanged;
+            }
+
+            RestoreAnimatorUpdateMode();
+            ClearShadowIdle2Timer();
+            ClearSeraphIdle2Timer();
+            seraphLevitation?.SetSecondaryIdleActive(false);
         }
 
         private void LateUpdate()
         {
-            if (isEatingChocolate)
+            if (lastResort == null)
             {
-                UpdateEatChocolateVisual();
+                BindLastResort();
+            }
+
+            if (essencePower == null)
+            {
+                BindEssencePower();
+            }
+
+            if (isShadowVisualTransitionActive)
+            {
+                if (Time.unscaledTime < visualTransitionEndsAt)
+                {
+                    return;
+                }
+
+                isShadowVisualTransitionActive = false;
+                RestoreAnimatorUpdateMode();
+                currentState = VisualState.Hidden;
+            }
+
+            bool grounded = playerController.IsGroundedForAbilities;
+            if (groundShadow != null)
+            {
+                groundShadow.enabled = grounded;
+            }
+
+            if (isDeathVisualActive)
+            {
                 return;
             }
 
+            if (isHurtVisualActive)
+            {
+                if (!HasHurtFinished())
+                {
+                    return;
+                }
+
+                isHurtVisualActive = false;
+            }
+
             bool isDashing = playerController.IsDashing;
-            bool isWallJumping = playerController.IsWallJumping;
             bool isWallSliding = playerController.IsWallSliding;
             bool isAttack1Active = playerCombat != null && playerCombat.IsAttack1Active;
             bool isAttack1Visual = playerCombat != null && playerCombat.IsAttack1VisualActive;
@@ -232,32 +226,20 @@ namespace EchoAfterlight.Player
             bool isAttack3Visual = playerCombat != null && playerCombat.IsAttack3VisualActive;
             bool isAttackActive = isAttack1Active || isAttack2Active || isAttack3Active;
             bool isAttackVisual = isAttack1Visual || isAttack2Visual || isAttack3Visual;
-            if (isAttackActive)
+            bool wasAttackVisual = currentState == VisualState.Attack1
+                || currentState == VisualState.Attack2
+                || currentState == VisualState.Attack3;
+            if (isAttackVisual && !wasAttackVisual)
             {
-                // The hitbox uses live FacingDirection; keep the sprite on that same side.
+                // Capture facing on the first visual frame and keep the full combo stable.
                 attackFacingDirection = playerController.FacingDirection;
             }
             spriteRenderer.flipX = isAttackVisual && (!isDashing || isAttackActive)
                 ? attackFacingDirection < 0f
                 : isDashing ? playerController.DashDirection < 0f
-                : isWallJumping ? playerController.WallJumpDirection < 0
+                : playerController.IsWallJumping ? playerController.WallJumpDirection < 0
                 : isWallSliding ? playerController.WallSlideDirection > 0
                 : playerController.FacingDirection < 0f;
-
-            bool grounded = playerController.IsGroundedForAbilities;
-            float verticalSpeed = playerBody.linearVelocity.y;
-            // The ground cast can still touch the floor on the first frame of the upward impulse.
-            bool onGround = grounded && verticalSpeed <= ApexSpeedThreshold;
-            if (wasGrounded && !onGround && verticalSpeed > ApexSpeedThreshold)
-            {
-                takeoffTime = Time.time;
-                hasTakeoff = true;
-            }
-            if (onGround)
-            {
-                hasTakeoff = false;
-            }
-            wasGrounded = onGround;
 
             bool canPlayVisual = !playerController.IsGroundSlamActive
                 && !playerController.IsGroundSlamRecovering
@@ -273,31 +255,15 @@ namespace EchoAfterlight.Player
             }
             else if (isAttack1Visual && (!isDashing || isAttack1Active))
             {
-                float elapsed = playerCombat.Attack1Elapsed;
-                float activeTime = playerCombat.Attack1ActiveTime;
-                nextState = elapsed < activeTime * 0.25f ? VisualState.Attack10
-                    : elapsed < activeTime * 0.5f ? VisualState.Attack11
-                    : elapsed < activeTime ? VisualState.Attack12
-                    : VisualState.Attack13;
+                nextState = VisualState.Attack1;
             }
             else if (isAttack2Visual && (!isDashing || isAttack2Active))
             {
-                float elapsed = playerCombat.Attack2Elapsed;
-                float activeTime = playerCombat.Attack2ActiveTime;
-                nextState = elapsed < activeTime * 0.25f ? VisualState.Attack20
-                    : elapsed < activeTime * 0.5f ? VisualState.Attack21
-                    : elapsed < activeTime ? VisualState.Attack22
-                    : VisualState.Attack23;
+                nextState = VisualState.Attack2;
             }
             else if (isAttack3Visual && (!isDashing || isAttack3Active))
             {
-                float elapsed = playerCombat.Attack3Elapsed;
-                float activeTime = playerCombat.Attack3ActiveTime;
-                nextState = elapsed < activeTime * 0.25f ? VisualState.Attack30
-                    : elapsed < activeTime * 0.5f ? VisualState.Attack31
-                    : elapsed < activeTime * 0.75f ? VisualState.Attack32
-                    : elapsed < activeTime ? VisualState.Attack33
-                    : VisualState.Attack34;
+                nextState = VisualState.Attack3;
             }
             else if (isDashing)
             {
@@ -305,46 +271,27 @@ namespace EchoAfterlight.Player
                 nextState = (VisualState)((int)VisualState.Dash0
                     + Mathf.Min(4, Mathf.FloorToInt(playerController.DashProgress * 5f)));
             }
-            else if (isWallJumping)
-            {
-                nextState = (VisualState)((int)VisualState.WallJump0
-                    + Mathf.Min(3, Mathf.FloorToInt(playerController.WallJumpProgress * 4f)));
-            }
-            else if (isWallSliding)
-            {
-                nextState = VisualState.WallSlide;
-            }
-            else if (onGround)
-            {
-                nextState = Mathf.Abs(playerBody.linearVelocity.x) >= MovingSpeedThreshold
-                    ? GetRunState() : VisualState.Idle;
-            }
-            else if (verticalSpeed > 0f && hasTakeoff && Time.time - takeoffTime < TakeoffPoseDuration)
-            {
-                nextState = VisualState.JumpTakeoff;
-            }
-            else if (verticalSpeed > 0f && hasTakeoff && Time.time - takeoffTime < ImpulsePoseDuration)
-            {
-                nextState = VisualState.JumpImpulse;
-            }
-            else if (verticalSpeed > ApexSpeedThreshold)
-            {
-                nextState = VisualState.JumpRise;
-            }
-            else if (verticalSpeed < -FinalFallSpeedThreshold)
-            {
-                nextState = VisualState.JumpFinalFall;
-            }
-            else if (verticalSpeed < -ApexSpeedThreshold)
-            {
-                nextState = VisualState.JumpFall;
-            }
             else
             {
-                nextState = VisualState.JumpApex;
+                nextState = grounded
+                    ? (Mathf.Abs(playerBody.linearVelocity.x) >= MovingSpeedThreshold
+                        ? GetRunState()
+                        : VisualState.Idle)
+                    : VisualState.Jump;
             }
 
-            if (nextState == VisualState.Idle)
+            if (essencePower != null && essencePower.IsSeraphActive)
+            {
+                idleTime = 0f;
+                ClearShadowIdle2Timer();
+                nextState = ResolveSeraphVisualState(nextState);
+            }
+            else if (lastResort != null && lastResort.IsActive)
+            {
+                idleTime = 0f;
+                nextState = ResolveShadowVisualState(nextState);
+            }
+            else if (nextState == VisualState.Idle)
             {
                 if (currentState == VisualState.FallAsleep)
                 {
@@ -370,6 +317,7 @@ namespace EchoAfterlight.Player
                 idleTime = 0f;
             }
 
+            seraphLevitation?.SetSecondaryIdleActive(nextState == VisualState.SeraphIdle2);
             if (nextState == currentState)
             {
                 return;
@@ -379,7 +327,7 @@ namespace EchoAfterlight.Player
             animator.enabled = nextState != VisualState.Hidden;
             if (nextState != VisualState.Hidden)
             {
-                animator.Play(GetStateHash(nextState), 0, 0f);
+                PlayVisualState(nextState);
             }
             else
             {
@@ -395,45 +343,306 @@ namespace EchoAfterlight.Player
                 case VisualState.Sleep: return SleepState;
                 case VisualState.Run1: return Run1State;
                 case VisualState.Run2: return Run2State;
-                case VisualState.JumpTakeoff: return JumpTakeoffState;
-                case VisualState.JumpImpulse: return JumpImpulseState;
-                case VisualState.JumpRise: return JumpRiseState;
-                case VisualState.JumpApex: return JumpApexState;
-                case VisualState.JumpFall: return JumpFallState;
-                case VisualState.JumpFinalFall: return JumpFinalFallState;
-                case VisualState.WallSlide: return WallSlideState;
-                case VisualState.WallJump0:
-                case VisualState.WallJump1:
-                case VisualState.WallJump2:
-                case VisualState.WallJump3: return WallJumpStates[(int)state - (int)VisualState.WallJump0];
-                case VisualState.Attack10:
-                case VisualState.Attack11:
-                case VisualState.Attack12:
-                case VisualState.Attack13: return Attack1States[(int)state - (int)VisualState.Attack10];
-                case VisualState.Attack20:
-                case VisualState.Attack21:
-                case VisualState.Attack22:
-                case VisualState.Attack23: return Attack2States[(int)state - (int)VisualState.Attack20];
-                case VisualState.Attack30:
-                case VisualState.Attack31:
-                case VisualState.Attack32:
-                case VisualState.Attack33:
-                case VisualState.Attack34: return Attack3States[(int)state - (int)VisualState.Attack30];
+                case VisualState.Jump: return JumpState;
+                case VisualState.Attack1: return Attack1State;
+                case VisualState.Attack2: return Attack2State;
+                case VisualState.Attack3: return Attack3State;
                 case VisualState.Dash0:
                 case VisualState.Dash1:
                 case VisualState.Dash2:
                 case VisualState.Dash3:
                 case VisualState.Dash4: return DashStates[(int)state - (int)VisualState.Dash0];
+                case VisualState.Hurt: return HurtState;
+                case VisualState.Death: return DeathState;
+                case VisualState.ShadowIdle: return ShadowIdleState;
+                case VisualState.ShadowIdle2: return ShadowIdle2State;
+                case VisualState.ShadowRun: return ShadowRunState;
+                case VisualState.ShadowJump: return ShadowJumpState;
+                case VisualState.SeraphIdle: return SeraphIdleState;
+                case VisualState.SeraphIdle2: return SeraphIdle2State;
                 default: return IdleState;
             }
         }
 
+        private static int StateHash(string stateName)
+        {
+            return Animator.StringToHash(BaseLayerPath + stateName);
+        }
+
+        private static string GetStateName(VisualState state)
+        {
+            switch (state)
+            {
+                case VisualState.FallAsleep: return "Echo_FallAsleep";
+                case VisualState.Sleep: return "Echo_Sleep";
+                case VisualState.Run1: return "Run1";
+                case VisualState.Run2: return "Run2";
+                case VisualState.Jump: return "Jump";
+                case VisualState.Attack1: return "Attack1";
+                case VisualState.Attack2: return "Attack2";
+                case VisualState.Attack3: return "Attack3";
+                case VisualState.Dash0: return "Dash_0";
+                case VisualState.Dash1: return "Dash_1";
+                case VisualState.Dash2: return "Dash_2";
+                case VisualState.Dash3: return "Dash_3";
+                case VisualState.Dash4: return "Dash_4";
+                case VisualState.Hurt: return "Hurt";
+                case VisualState.Death: return "Death";
+                case VisualState.ShadowIdle: return "Shadow-Idle";
+                case VisualState.ShadowIdle2: return "Shadow-Idle2";
+                case VisualState.ShadowRun: return "Shadow-Run";
+                case VisualState.ShadowJump: return "Shadow-Jump";
+                case VisualState.SeraphIdle: return "Seraph_Idle";
+                case VisualState.SeraphIdle2: return "Seraph_Idle2";
+                default: return "Echo_Idle";
+            }
+        }
+
+        private bool PlayState(int stateHash, string stateName)
+        {
+            if (!animator.HasState(BaseLayerIndex, stateHash))
+            {
+                Debug.LogError(
+                    $"Echo Animator state '{BaseLayerPath}{stateName}' does not exist on layer {BaseLayerIndex}.",
+                    this);
+                return false;
+            }
+
+            animator.Play(stateHash, BaseLayerIndex, 0f);
+            return true;
+        }
+
+        private void PlayVisualState(VisualState state)
+        {
+            string normalStateName = GetStateName(state);
+            if (essencePower != null && essencePower.IsSeraphActive)
+            {
+                if (state == VisualState.SeraphIdle || state == VisualState.SeraphIdle2)
+                {
+                    PlayState(GetStateHash(state), normalStateName);
+                    return;
+                }
+
+                // Seraph-specific movement/combat clips take precedence as they are added.
+                // Existing states remain available so gameplay visuals are never hidden.
+                string seraphStateName = "Seraph_" + normalStateName;
+                int seraphStateHash = StateHash(seraphStateName);
+                if (animator.HasState(BaseLayerIndex, seraphStateHash))
+                {
+                    PlayState(seraphStateHash, seraphStateName);
+                }
+                else
+                {
+                    PlayState(GetStateHash(state), normalStateName);
+                }
+
+                return;
+            }
+
+            if (lastResort != null && lastResort.IsActive)
+            {
+                if (state == VisualState.ShadowIdle
+                    || state == VisualState.ShadowIdle2
+                    || state == VisualState.ShadowRun
+                    || state == VisualState.ShadowJump)
+                {
+                    PlayState(GetStateHash(state), normalStateName);
+                    return;
+                }
+
+                string shadowStateName = "Shadow_" + normalStateName;
+                int shadowStateHash = StateHash(shadowStateName);
+                if (animator.HasState(BaseLayerIndex, shadowStateHash))
+                {
+                    PlayState(shadowStateHash, shadowStateName);
+                }
+
+                // Future Shadow states take precedence as they are added. Until then,
+                // remain in Shadow-Idle instead of exposing a normal sprite.
+                else
+                {
+                    const string shadowIdleStateName = "Shadow-Idle";
+                    if (animator.HasState(BaseLayerIndex, ShadowIdleState))
+                    {
+                        PlayState(ShadowIdleState, shadowIdleStateName);
+                    }
+                    else
+                    {
+                        animator.enabled = false;
+                    }
+                }
+
+                return;
+            }
+
+            PlayState(GetStateHash(state), normalStateName);
+        }
+
         private bool HasFallAsleepFinished()
         {
-            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-            return state.shortNameHash == FallAsleepState
-                && !animator.IsInTransition(0)
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(BaseLayerIndex);
+            return state.fullPathHash == FallAsleepState
+                && !animator.IsInTransition(BaseLayerIndex)
                 && state.normalizedTime >= 1f;
+        }
+
+        private bool HasHurtFinished()
+        {
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(BaseLayerIndex);
+            int expectedState = lastResort != null
+                && lastResort.IsActive
+                && animator.HasState(BaseLayerIndex, ShadowHurtState)
+                    ? ShadowHurtState
+                    : HurtState;
+
+            if (lastResort != null
+                && lastResort.IsActive
+                && expectedState == HurtState
+                && state.fullPathHash != HurtState)
+            {
+                return true;
+            }
+
+            return state.fullPathHash == expectedState
+                && !animator.IsInTransition(BaseLayerIndex)
+                && state.normalizedTime >= 1f;
+        }
+
+        private VisualState ResolveShadowVisualState(VisualState requestedState)
+        {
+            bool isRunning = requestedState == VisualState.Run1
+                || requestedState == VisualState.Run2;
+            bool isJumping = requestedState == VisualState.Jump;
+            bool eligible = requestedState == VisualState.Idle;
+            if (!eligible)
+            {
+                if (wasShadowIdle2Eligible || isShadowIdle2Active)
+                {
+                    ResetShadowIdle2Timer();
+                }
+
+                wasShadowIdle2Eligible = false;
+                isShadowIdle2Active = false;
+                if (requestedState == VisualState.Hidden)
+                {
+                    return VisualState.ShadowIdle;
+                }
+
+                if (isRunning)
+                {
+                    return VisualState.ShadowRun;
+                }
+
+                return isJumping ? VisualState.ShadowJump : requestedState;
+            }
+
+            wasShadowIdle2Eligible = true;
+            if (isShadowIdle2Active)
+            {
+                if (!HasShadowIdle2Finished())
+                {
+                    return VisualState.ShadowIdle2;
+                }
+
+                isShadowIdle2Active = false;
+                ResetShadowIdle2Timer();
+                wasShadowIdle2Eligible = true;
+                return VisualState.ShadowIdle;
+            }
+
+            shadowIdle2Elapsed += Time.deltaTime;
+            if (shadowIdle2Elapsed >= shadowIdle2Delay)
+            {
+                isShadowIdle2Active = true;
+                return VisualState.ShadowIdle2;
+            }
+
+            return VisualState.ShadowIdle;
+        }
+
+        private bool HasShadowIdle2Finished()
+        {
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(BaseLayerIndex);
+            return state.fullPathHash == ShadowIdle2State
+                && !animator.IsInTransition(BaseLayerIndex)
+                && state.normalizedTime >= 1f;
+        }
+
+        private VisualState ResolveSeraphVisualState(VisualState requestedState)
+        {
+            bool eligible = requestedState == VisualState.Idle;
+            if (!eligible)
+            {
+                if (wasSeraphIdle2Eligible || isSeraphIdle2Active)
+                {
+                    ResetSeraphIdle2Timer();
+                }
+
+                wasSeraphIdle2Eligible = false;
+                isSeraphIdle2Active = false;
+                return requestedState == VisualState.Hidden
+                    ? VisualState.SeraphIdle
+                    : requestedState;
+            }
+
+            wasSeraphIdle2Eligible = true;
+            if (isSeraphIdle2Active)
+            {
+                AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(BaseLayerIndex);
+                bool finished = state.fullPathHash == SeraphIdle2State
+                    && !animator.IsInTransition(BaseLayerIndex)
+                    && state.normalizedTime >= 1f;
+                if (!finished)
+                {
+                    return VisualState.SeraphIdle2;
+                }
+
+                isSeraphIdle2Active = false;
+                ResetSeraphIdle2Timer();
+                wasSeraphIdle2Eligible = true;
+                return VisualState.SeraphIdle;
+            }
+
+            seraphIdle2Elapsed += Time.deltaTime;
+            if (seraphIdle2Elapsed >= seraphIdle2Delay)
+            {
+                isSeraphIdle2Active = true;
+                return VisualState.SeraphIdle2;
+            }
+
+            return VisualState.SeraphIdle;
+        }
+
+        private void ResetSeraphIdle2Timer()
+        {
+            seraphIdle2Elapsed = 0f;
+            seraphIdle2Delay = Random.Range(
+                seraphIdle2MinimumDelay,
+                Mathf.Max(seraphIdle2MinimumDelay, seraphIdle2MaximumDelay));
+        }
+
+        private void ClearSeraphIdle2Timer()
+        {
+            seraphIdle2Elapsed = 0f;
+            seraphIdle2Delay = float.PositiveInfinity;
+            isSeraphIdle2Active = false;
+            wasSeraphIdle2Eligible = false;
+        }
+
+        private void ResetShadowIdle2Timer()
+        {
+            shadowIdle2Elapsed = 0f;
+            shadowIdle2Delay = Random.Range(
+                shadowIdle2MinimumDelay,
+                Mathf.Max(shadowIdle2MinimumDelay, shadowIdle2MaximumDelay));
+        }
+
+        private void ClearShadowIdle2Timer()
+        {
+            shadowIdle2Elapsed = 0f;
+            shadowIdle2Delay = float.PositiveInfinity;
+            isShadowIdle2Active = false;
+            wasShadowIdle2Eligible = false;
         }
 
         private VisualState GetRunState()
@@ -448,9 +657,9 @@ namespace EchoAfterlight.Player
                 return VisualState.Run1;
             }
 
-            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-            return state.shortNameHash == Run1State
-                && !animator.IsInTransition(0)
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(BaseLayerIndex);
+            return state.fullPathHash == Run1State
+                && !animator.IsInTransition(BaseLayerIndex)
                 && state.normalizedTime >= Run1CyclesBeforeRun2
                     ? VisualState.Run2
                     : VisualState.Run1;
@@ -459,155 +668,200 @@ namespace EchoAfterlight.Player
         private void HandleDamaged()
         {
             idleTime = 0f;
-            CancelEatChocolateImmediately();
+            ResetShadowIdle2Timer();
+            ResetSeraphIdle2Timer();
+            wasShadowIdle2Eligible = false;
+            isShadowIdle2Active = false;
+            isHurtVisualActive = true;
+            currentState = VisualState.Hurt;
+            animator.enabled = true;
+            PlayVisualState(VisualState.Hurt);
         }
 
         private void HandleDied()
         {
-            CancelEatChocolateImmediately();
-        }
-
-        private void HandleEatChocolatePerformed(InputAction.CallbackContext context)
-        {
-            if (!isEatingChocolate && CanStartEatChocolate())
-            {
-                StartEatChocolate();
-            }
-        }
-
-        private void HandleEatChocolateExitPerformed(InputAction.CallbackContext context)
-        {
-            RequestEatChocolateExit();
-        }
-
-        private bool CanStartEatChocolate()
-        {
-            return isInitialized
-                && currentState == VisualState.Idle
-                && playerController.IsGroundedForAbilities
-                && Mathf.Abs(playerBody.linearVelocity.x) < MovingSpeedThreshold
-                && Mathf.Abs(playerBody.linearVelocity.y) <= ApexSpeedThreshold
-                && !playerController.IsControlLocked
-                && !playerController.IsDashing
-                && !playerController.IsWallSliding
-                && !playerController.IsWallJumping
-                && !playerController.IsGroundSlamActive
-                && !playerController.IsGroundSlamRecovering
-                && (playerHealth == null || !playerHealth.IsDead)
-                && (playerCombat == null || !playerCombat.IsBusyForCosmeticAction)
-                && animator.HasState(0, SitDownState)
-                && animator.HasState(0, EatChocolate1State)
-                && animator.HasState(0, EatChocolate2State)
-                && animator.HasState(0, EatChocolate3State)
-                && animator.HasState(0, StandUpState);
-        }
-
-        private void StartEatChocolate()
-        {
-            isEatingChocolate = true;
-            eatChocolateExitRequested = false;
-            reachedEatChocolateLoop = false;
-            reachedStandUp = false;
-            eatChocolateDeadline = Time.unscaledTime + EatChocolateMaxIntroDuration;
+            ClearShadowIdle2Timer();
+            ClearSeraphIdle2Timer();
+            isHurtVisualActive = false;
+            isDeathVisualActive = true;
+            deathStartedAt = Time.unscaledTime;
+            currentState = VisualState.Death;
             idleTime = 0f;
-            spriteRenderer.flipX = playerController.FacingDirection < 0f;
-            playerController.SetCosmeticActionLocked(true);
             animator.enabled = true;
-            animator.SetBool(EatChocolateExitParameter, false);
-            animator.Play(SitDownState, 0, 0f);
+            PlayVisualState(VisualState.Death);
         }
 
-        private void RequestEatChocolateExit()
+        private void HandleHealthChanged(int currentHealth, int maxHealth)
         {
-            if (!isEatingChocolate || eatChocolateExitRequested)
+            if (!isDeathVisualActive || currentHealth <= 0 || playerHealth.IsDead)
             {
                 return;
             }
 
-            eatChocolateExitRequested = true;
-            if (reachedEatChocolateLoop)
-            {
-                animator.SetBool(EatChocolateExitParameter, true);
-                eatChocolateDeadline = Time.unscaledTime + EatChocolateMaxExitDuration;
-            }
-        }
-
-        private void UpdateEatChocolateVisual()
-        {
-            if (playerController.IsExternalControlLocked
-                || (playerHealth != null && playerHealth.IsDead))
-            {
-                CancelEatChocolateImmediately();
-                return;
-            }
-
-            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-            if (state.shortNameHash == EatChocolate2State
-                || state.shortNameHash == EatChocolate3State)
-            {
-                if (!reachedEatChocolateLoop)
-                {
-                    reachedEatChocolateLoop = true;
-                    if (eatChocolateExitRequested)
-                    {
-                        animator.SetBool(EatChocolateExitParameter, true);
-                        eatChocolateDeadline = Time.unscaledTime + EatChocolateMaxExitDuration;
-                    }
-                    else
-                    {
-                        eatChocolateDeadline = float.PositiveInfinity;
-                    }
-                }
-            }
-            else if (state.shortNameHash == StandUpState)
-            {
-                if (!reachedStandUp)
-                {
-                    reachedStandUp = true;
-                    eatChocolateDeadline = Time.unscaledTime + EatChocolateMaxExitDuration;
-                }
-            }
-            else if (reachedStandUp && state.shortNameHash == IdleState)
-            {
-                FinishEatChocolate();
-                return;
-            }
-
-            if (Time.unscaledTime > eatChocolateDeadline)
-            {
-                CancelEatChocolateImmediately();
-            }
-        }
-
-        private void FinishEatChocolate()
-        {
-            animator.SetBool(EatChocolateExitParameter, false);
-            playerController.SetCosmeticActionLocked(false);
-            isEatingChocolate = false;
-            eatChocolateExitRequested = false;
-            reachedEatChocolateLoop = false;
-            reachedStandUp = false;
-            eatChocolateDeadline = float.PositiveInfinity;
+            isDeathVisualActive = false;
+            isHurtVisualActive = false;
             currentState = VisualState.Idle;
             idleTime = 0f;
+            animator.enabled = true;
+            PlayVisualState(VisualState.Idle);
         }
 
-        private void CancelEatChocolateImmediately()
+        private void HandleJumped()
         {
-            if (!isEatingChocolate)
+            if (isDeathVisualActive || isHurtVisualActive)
             {
                 return;
             }
 
-            animator.SetBool(EatChocolateExitParameter, false);
-            playerController.SetCosmeticActionLocked(false);
-            isEatingChocolate = false;
-            eatChocolateExitRequested = false;
-            reachedEatChocolateLoop = false;
-            reachedStandUp = false;
-            eatChocolateDeadline = float.PositiveInfinity;
-            currentState = VisualState.Hidden;
             idleTime = 0f;
+            currentState = lastResort != null && lastResort.IsActive
+                ? VisualState.ShadowJump
+                : VisualState.Jump;
+            animator.enabled = true;
+            PlayVisualState(currentState);
+        }
+
+        private void HandleWallJumped(int jumpDirection)
+        {
+            if (isDeathVisualActive || isHurtVisualActive)
+            {
+                return;
+            }
+
+            spriteRenderer.flipX = jumpDirection < 0;
+            currentState = lastResort != null && lastResort.IsActive
+                ? VisualState.ShadowJump
+                : VisualState.Jump;
+            idleTime = 0f;
+            animator.enabled = true;
+            PlayVisualState(currentState);
+        }
+
+        private void HandleLanded()
+        {
+            idleTime = 0f;
+        }
+
+        private void BindLastResort()
+        {
+            LastResortAbility candidate = GetComponentInParent<LastResortAbility>();
+            if (candidate == null || candidate == lastResort)
+            {
+                return;
+            }
+
+            if (lastResort != null)
+            {
+                lastResort.TransformationStarted -= HandleShadowTransformationStarted;
+                lastResort.StateChanged -= HandleShadowStateChanged;
+            }
+
+            lastResort = candidate;
+            lastResort.TransformationStarted += HandleShadowTransformationStarted;
+            lastResort.StateChanged += HandleShadowStateChanged;
+        }
+
+        private void BindEssencePower()
+        {
+            EssencePowerAbility candidate = GetComponentInParent<EssencePowerAbility>();
+            if (candidate == null || candidate == essencePower)
+            {
+                return;
+            }
+
+            if (essencePower != null)
+            {
+                essencePower.SeraphStateChanged -= HandleSeraphStateChanged;
+            }
+
+            essencePower = candidate;
+            essencePower.SeraphStateChanged += HandleSeraphStateChanged;
+            if (essencePower.IsSeraphActive)
+            {
+                ResetSeraphIdle2Timer();
+            }
+        }
+
+        private void HandleSeraphStateChanged(bool active)
+        {
+            idleTime = 0f;
+            isHurtVisualActive = false;
+            if (active)
+            {
+                ResetSeraphIdle2Timer();
+            }
+            else
+            {
+                ClearSeraphIdle2Timer();
+                seraphLevitation?.SetSecondaryIdleActive(false);
+            }
+
+            currentState = VisualState.Hidden;
+        }
+
+        private void HandleShadowTransformationStarted(bool toShadow, float duration)
+        {
+            idleTime = 0f;
+            ClearShadowIdle2Timer();
+            isHurtVisualActive = false;
+            isShadowVisualTransitionActive = duration > 0f;
+            visualTransitionEndsAt = Time.unscaledTime + Mathf.Max(0f, duration);
+            updateModeBeforeShadowTransition = animator.updateMode;
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            ownsUnscaledAnimatorMode = true;
+            animator.enabled = true;
+
+            int stateHash = toShadow ? NormalToShadowState : ShadowToNormalState;
+            string stateName = toShadow ? "Normal_To_Shadow" : "Shadow_To_Normal";
+            if (!animator.HasState(BaseLayerIndex, stateHash))
+            {
+                isShadowVisualTransitionActive = false;
+                RestoreAnimatorUpdateMode();
+                currentState = VisualState.Hidden;
+                return;
+            }
+
+            currentState = VisualState.Hidden;
+            PlayState(stateHash, stateName);
+        }
+
+        private void HandleShadowStateChanged(bool active)
+        {
+            if (active)
+            {
+                ResetShadowIdle2Timer();
+            }
+            else
+            {
+                ClearShadowIdle2Timer();
+            }
+
+            if (!isShadowVisualTransitionActive)
+            {
+                currentState = VisualState.Hidden;
+            }
+        }
+
+        private void OnValidate()
+        {
+            sleepDelay = Mathf.Max(0f, sleepDelay);
+            shadowIdle2MinimumDelay = Mathf.Max(0f, shadowIdle2MinimumDelay);
+            shadowIdle2MaximumDelay = Mathf.Max(
+                shadowIdle2MinimumDelay,
+                shadowIdle2MaximumDelay);
+            seraphIdle2MinimumDelay = Mathf.Max(0f, seraphIdle2MinimumDelay);
+            seraphIdle2MaximumDelay = Mathf.Max(
+                seraphIdle2MinimumDelay,
+                seraphIdle2MaximumDelay);
+        }
+
+        private void RestoreAnimatorUpdateMode()
+        {
+            if (ownsUnscaledAnimatorMode && animator != null)
+            {
+                animator.updateMode = updateModeBeforeShadowTransition;
+                ownsUnscaledAnimatorMode = false;
+            }
         }
 
         private bool HasActivePriorityVisual(bool isDashing, bool isAttackVisual)

@@ -1,0 +1,486 @@
+fileFormatVersion: 2
+guid: ed03adf0b2ef47544836a03093214fe7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3713061083758027514
+    second: HitImpact_A3_0
+  - first:
+      213: -2132839330961336980
+    second: HitImpact_A3_1
+  - first:
+      213: 2195107393896888821
+    second: HitImpact_A3_2
+  - first:
+      213: 3368815006489050305
+    second: HitImpact_A3_3
+  - first:
+      213: -317095293246745971
+    second: HitImpact_A3_4
+  - first:
+      213: -3824100177967971060
+    second: HitImpact_A3_5
+  - first:
+      213: -3671491179641279491
+    second: HitImpact_A3_6
+  - first:
+      213: -4578230838492471901
+    second: HitImpact_A3_7
+  - first:
+      213: -3055998203123834194
+    second: HitImpact_A3_8
+  - first:
+      213: 4920932840809328980
+    second: HitImpact_A3_9
+  - first:
+      213: 598884507759271802
+    second: HitImpact_A3_10
+  - first:
+      213: 9029589931852451347
+    second: HitImpact_A3_11
+  - first:
+      213: -7268419840591422218
+    second: HitImpact_A3_12
+  - first:
+      213: -8817285518584399584
+    second: HitImpact_A3_13
+  - first:
+      213: 1741979554864542709
+    second: HitImpact_A3_14
+  - first:
+      213: -1745750701508130258
+    second: HitImpact_A3_15
+  - first:
+      213: -7699265799463369423
+    second: HitImpact_A3_16
+  - first:
+      213: -1063992401620332603
+    second: HitImpact_A3_17
+  - first:
+      213: 5734933322392463624
+    second: HitImpact_A3_18
+  - first:
+      213: -1300808919154604728
+    second: HitImpact_A3_19
+  - first:
+      213: 5330215789917105483
+    second: HitImpact_A3_20
+  - first:
+      213: -2235797114625411122
+    second: HitImpact_A3_21
+  - first:
+      213: 136035863678004902
+    second: HitImpact_A3_22
+  - first:
+      213: -8531877537311768381
+    second: HitImpact_A3_23
+  - first:
+      213: 8720143202669917683
+    second: HitImpact_A3_24
+  - first:
+      213: -4633721958762884730
+    second: HitImpact_A3_25
+  - first:
+      213: -4543734151432723321
+    second: HitImpact_A3_26
+  - first:
+      213: 1999826063084018048
+    second: HitImpact_A3_27
+  - first:
+      213: -2594855472220200881
+    second: HitImpact_A3_28
+  - first:
+      213: 2882131423810356073
+    second: HitImpact_A3_29
+  - first:
+      213: -561486839635941403
+    second: HitImpact_A3_30
+  - first:
+      213: 1934721797642310656
+    second: HitImpact_A3_31
+  - first:
+      213: 2590688751890337254
+    second: HitImpact_A3_32
+  - first:
+      213: -6712681577268117606
+    second: HitImpact_A3_33
+  - first:
+      213: -2062513810298890001
+    second: HitImpact_A3_34
+  - first:
+      213: -1735211715027197921
+    second: HitImpact_A3_35
+  - first:
+      213: -2139023490213484715
+    second: HitImpact_A3_36
+  - first:
+      213: -9177131447313164350
+    second: HitImpact_A3_37
+  - first:
+      213: 8427170953213792996
+    second: HitImpact_A3_38
+  - first:
+      213: 50065403393061737
+    second: HitImpact_A3_39
+  - first:
+      213: 6509530157342930037
+    second: HitImpact_A3_40
+  - first:
+      213: 5834773835071530279
+    second: HitImpact_A3_41
+  - first:
+      213: -9203766038636862515
+    second: HitImpact_A3_42
+  - first:
+      213: -8549296723782697060
+    second: HitImpact_A3_43
+  - first:
+      213: -9148011848501996177
+    second: HitImpact_A3_44
+  - first:
+      213: 5043608888409303592
+    second: HitImpact_A3_45
+  - first:
+      213: 4438163076811581227
+    second: HitImpact_A3_46
+  - first:
+      213: -1100312816772060944
+    second: HitImpact_A3_47
+  - first:
+      213: 7893064804892379007
+    second: HitImpact_A3_48
+  - first:
+      213: 1678858833613175122
+    second: HitImpact_A3_49
+  - first:
+      213: 8791297051199371781
+    second: HitImpact_A3_50
+  - first:
+      213: -4432727114232201419
+    second: HitImpact_A3_51
+  - first:
+      213: 1413511446336796042
+    second: HitImpact_A3_52
+  - first:
+      213: 4801067003012099219
+    second: HitImpact_A3_53
+  - first:
+      213: -5991459816686223232
+    second: HitImpact_A3_54
+  - first:
+      213: 2216552063024871647
+    second: HitImpact_A3_55
+  - first:
+      213: 6303289652069195488
+    second: HitImpact_A3_56
+  - first:
+      213: -1257776958018583024
+    second: HitImpact_A3_57
+  - first:
+      213: -184831934832736764
+    second: HitImpact_A3_58
+  - first:
+      213: -3933421908279266214
+    second: HitImpact_A3_59
+  - first:
+      213: 6282760141817590582
+    second: HitImpact_A3_60
+  - first:
+      213: 4049128384862983625
+    second: HitImpact_A3_61
+  - first:
+      213: 2801947256042301799
+    second: HitImpact_A3_62
+  - first:
+      213: -6553165153294695697
+    second: HitImpact_A3_63
+  - first:
+      213: -9089825061737271684
+    second: HitImpact_A3_64
+  - first:
+      213: 8887870215173492849
+    second: HitImpact_A3_65
+  - first:
+      213: 8131482545215651128
+    second: HitImpact_A3_66
+  - first:
+      213: 4955029404342779035
+    second: HitImpact_A3_67
+  - first:
+      213: -7837645049893822095
+    second: HitImpact_A3_68
+  - first:
+      213: 3229137240928818233
+    second: HitImpact_A3_69
+  - first:
+      213: 2087851779697008308
+    second: HitImpact_A3_70
+  - first:
+      213: -5098874576880584056
+    second: HitImpact_A3_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HitImpact_A3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af269be0261778330800000000000000
+      internalID: 3713061083758027514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A3_1
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c655113cde1a662e0800000000000000
+      internalID: -2132839330961336980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A3_2
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9be096b86967e10800000000000000
+      internalID: 2195107393896888821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A3_3
+      rect:
+        serializedVersion: 2
+        x: 2148
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ccf8cf466f60ce20800000000000000
+      internalID: 3368815006489050305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A3_4
+      rect:
+        serializedVersion: 2
+        x: 2864
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d825416c283799bf0800000000000000
+      internalID: -317095293246745971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A3_5
+      rect:
+        serializedVersion: 2
+        x: 3580
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0506ba26211eeac0800000000000000
+      internalID: -3824100177967971060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6bfe8bc9b58f58e4088bd2dadd0a4c34
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":716.0,"y":739.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      HitImpact_A3_0: 3713061083758027514
+      HitImpact_A3_1: -2132839330961336980
+      HitImpact_A3_2: 2195107393896888821
+      HitImpact_A3_3: 3368815006489050305
+      HitImpact_A3_4: -317095293246745971
+      HitImpact_A3_5: -3824100177967971060
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -16,6 +16,7 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float knockbackVerticalDistance = 0.25f;
         [SerializeField] private float knockbackDuration = 0.1f;
         [SerializeField] private bool deactivateOnDeath = true;
+        [SerializeField, Min(0f)] private float essenceReward = 10f;
 
         private readonly RaycastHit2D[] movementHits = new RaycastHit2D[16];
         private int currentHealth;
@@ -47,8 +48,10 @@ namespace EchoAfterlight.Gameplay
             && !isBeingMagneticallyPulled;
         public bool IsStaggered => Time.time < staggerEndTime;
         public bool IsDead => currentHealth <= 0;
+        public float EssenceReward => Mathf.Max(0f, essenceReward);
         public event Action Died;
         public event Action<DamageInfo> Damaged;
+        public static event Action<DamageableDummy, DamageInfo> Defeated;
 
         private void Awake()
         {
@@ -121,6 +124,7 @@ namespace EchoAfterlight.Gameplay
 
             if (currentHealth == 0)
             {
+                Defeated?.Invoke(this, damageInfo);
                 Died?.Invoke();
 
                 if (deactivateOnDeath)
@@ -130,6 +134,12 @@ namespace EchoAfterlight.Gameplay
             }
 
             return true;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetDefeatedEvent()
+        {
+            Defeated = null;
         }
 
         public void RestoreFullHealth()

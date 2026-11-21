@@ -136,7 +136,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -156,9 +156,9 @@ TextureImporter:
       name: Death_1
       rect:
         serializedVersion: 2
-        x: 452
+        x: 367
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -178,9 +178,9 @@ TextureImporter:
       name: Death_2
       rect:
         serializedVersion: 2
-        x: 904
+        x: 734
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -200,9 +200,9 @@ TextureImporter:
       name: Death_3
       rect:
         serializedVersion: 2
-        x: 1356
+        x: 1101
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -222,9 +222,9 @@ TextureImporter:
       name: Death_4
       rect:
         serializedVersion: 2
-        x: 1808
+        x: 1468
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -244,9 +244,9 @@ TextureImporter:
       name: Death_5
       rect:
         serializedVersion: 2
-        x: 2260
+        x: 1835
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -254,9 +254,9 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 29429e33828b6afa0800000000000000
+      spriteID: 6eff02ffb7ded8743998aceac04b4981
       internalID: -5789737788129074030
       vertices: []
       indices: 
@@ -276,7 +276,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":452.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":367.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Death_0: 6991849013916550155
       Death_1: -276728812324164698

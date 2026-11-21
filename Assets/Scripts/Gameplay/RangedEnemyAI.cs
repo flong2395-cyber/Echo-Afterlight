@@ -12,9 +12,22 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(DamageableDummy))]
     public sealed class RangedEnemyAI : MonoBehaviour, IMagneticPullTarget, ITimePulseTarget
     {
+        private enum VisualState
+        {
+            None,
+            Idle1,
+            Idle2,
+            Walk,
+            Attack
+        }
+
         private const float LastKnownPositionArrivalDistance = 0.2f;
         private const float DisengageDuration = 0.6f;
         private const float LostSightGrace = 0.35f;
+        private static readonly int Idle1State = Animator.StringToHash("Base Layer.Idle1");
+        private static readonly int Idle2State = Animator.StringToHash("Base Layer.Idle2");
+        private static readonly int WalkState = Animator.StringToHash("Base Layer.Walk");
+        private static readonly int AttackState = Animator.StringToHash("Base Layer.Attack");
 
         [Header("Target")]
         [SerializeField] private Transform target;
@@ -59,6 +72,23 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private float projectileSpawnOffset = 0.35f;
         [SerializeField] private float hitRecoveryTime = 0.12f;
 
+        [Header("Projectile Burst")]
+        [SerializeField, Min(1)] private int projectilesPerBurst = 1;
+        [SerializeField, Min(0f)] private float burstShotInterval = 0.35f;
+        [SerializeField, Min(0f)] private float burstCooldown = 3f;
+
+        [Header("Patrol Idle")]
+        [SerializeField] private bool enablePatrolIdle;
+        [SerializeField, Min(0f)] private float patrolIdleIntervalMin = 4f;
+        [SerializeField, Min(0f)] private float patrolIdleIntervalMax = 8f;
+        [SerializeField, Min(0f)] private float patrolIdleDurationMin = 2f;
+        [SerializeField, Min(0f)] private float patrolIdleDurationMax = 4f;
+        [SerializeField, Range(0f, 1f)] private float patrolIdle2Chance = 0.35f;
+
+        [Header("Visual Animation")]
+        [SerializeField] private Animator visualAnimator;
+        [SerializeField] private SpriteRenderer visualRenderer;
+
         [Header("Death")]
         [SerializeField] private Transform enemyVisual;
         [SerializeField] private float deathDelay = 0.35f;
@@ -90,6 +120,9 @@ namespace EchoAfterlight.Gameplay
         private float shotDirection = 1f;
         private float telegraphEndTime;
         private float nextAttackTime;
+        private float nextBurstShotTime = float.PositiveInfinity;
+        private int burstShotsFired;
+        private bool isBurstActive;
         private float hitRecoveryEndsAt = float.NegativeInfinity;
         private float disengageEndsAt = float.NegativeInfinity;
         private float lostSightStartedAt = float.NegativeInfinity;
@@ -105,6 +138,13 @@ namespace EchoAfterlight.Gameplay
         private float noisePriorityMemoryEndsAt = float.NegativeInfinity;
         private float hearingRetargetAllowedAt = float.NegativeInfinity;
         private bool isWaitingAtPatrolEnd;
+        private bool isPatrolIdling;
+        private float patrolIdleEndsAt = float.NegativeInfinity;
+        private float patrolActiveElapsed;
+        private float patrolIdleInterval;
+        private bool useSecondaryPatrolIdle;
+        private bool movedThisFixedStep;
+        private VisualState currentVisualState;
         private Vector2 lastKnownPlayerPosition;
         private bool hasLastKnownPlayerPosition;
         private bool isDead;
@@ -171,6 +211,7 @@ namespace EchoAfterlight.Gameplay
             bodyCollider = GetComponent<Collider2D>();
             damageable = GetComponent<DamageableDummy>();
             initialPosition = body.position;
+            ResetPatrolIdleCycle();
 
             if (target == null)
             {
@@ -198,6 +239,8 @@ namespace EchoAfterlight.Gameplay
             damageable.Damaged -= HandleDamage;
             NoiseEmitter.NoiseEmitted -= HandleNoise;
             CancelHitRecovery();
+            CancelAttackSequence();
+            CancelPatrolIdle(true);
             SetTimePulseScale(1f);
         }
 
@@ -206,9 +249,15 @@ namespace EchoAfterlight.Gameplay
             Time.Refresh();
         }
 
+        private void LateUpdate()
+        {
+            UpdateVisualPresentation();
+        }
+
         private void FixedUpdate()
         {
             Time.Refresh();
+            movedThisFixedStep = false;
             if (isDead)
             {
                 return;
@@ -253,7 +302,8 @@ namespace EchoAfterlight.Gameplay
                 CancelPatrolWait();
                 CancelSearchPause();
                 CancelTurnDelay();
-                CancelTelegraph();
+                CancelAttackSequence();
+                CancelPatrolIdle(true);
                 return;
             }
 
@@ -263,7 +313,8 @@ namespace EchoAfterlight.Gameplay
                 CancelPatrolWait();
                 CancelSearchPause();
                 CancelTurnDelay();
-                CancelTelegraph();
+                CancelAttackSequence();
+                CancelPatrolIdle(true);
                 return;
             }
 
@@ -444,9 +495,15 @@ namespace EchoAfterlight.Gameplay
 
                 if (Time.time >= telegraphEndTime)
                 {
-                    FireProjectile();
+                    BeginBurst();
                 }
 
+                return;
+            }
+
+            if (isBurstActive)
+            {
+                UpdateBurst();
                 return;
             }
 
@@ -532,7 +589,9 @@ namespace EchoAfterlight.Gameplay
 
         private Vector2 GetTargetReferencePosition()
         {
-            return hasLastKnownPlayerPosition ? lastKnownPlayerPosition : target.position;
+            return hasLastKnownPlayerPosition
+                ? lastKnownPlayerPosition
+                : (Vector2)target.position;
         }
 
         private void ClearLastKnownPlayerPosition()
@@ -547,7 +606,7 @@ namespace EchoAfterlight.Gameplay
             Vector2 origin = bodyCollider.bounds.center;
             Collider2D targetCollider = target.GetComponentInChildren<Collider2D>();
             Vector2 targetPoint = targetCollider != null
-                ? targetCollider.bounds.center
+                ? (Vector2)targetCollider.bounds.center
                 : (Vector2)target.position;
             Vector2 offset = targetPoint - origin;
             float distance = offset.magnitude;
@@ -621,36 +680,106 @@ namespace EchoAfterlight.Gameplay
             telegraphVisual.gameObject.SetActive(true);
         }
 
-        private void FireProjectile()
+        private void BeginBurst()
         {
             if (!CanSeePlayer())
             {
-                CancelTelegraph();
+                CancelAttackSequence();
                 return;
             }
 
             isTelegraphing = false;
-            HideTelegraph();
-            nextAttackTime = Time.time + attackCooldown;
+            isBurstActive = true;
+            burstShotsFired = 0;
+            nextBurstShotTime = Time.time;
+            FireNextBurstProjectile();
+        }
 
-            if (projectileTemplate == null)
+        private void UpdateBurst()
+        {
+            if (!CanSeePlayer())
             {
+                CancelAttackSequence(true);
                 return;
             }
 
-            Bounds bounds = bodyCollider.bounds;
-            Vector2 spawnPosition = new Vector2(
-                bounds.center.x + shotDirection * (bounds.extents.x + projectileSpawnOffset),
-                bounds.center.y);
-            EnemyProjectile projectile = Instantiate(projectileTemplate, spawnPosition, Quaternion.identity);
-            projectile.Initialize(shotDirection);
-            projectile.gameObject.SetActive(true);
+            if (Time.time >= nextBurstShotTime)
+            {
+                FireNextBurstProjectile();
+            }
+        }
+
+        private void FireNextBurstProjectile()
+        {
+            if (!CanSeePlayer())
+            {
+                CancelAttackSequence(true);
+                return;
+            }
+
+            float targetDirection = Mathf.Sign(target.position.x - body.position.x);
+            if (!Mathf.Approximately(targetDirection, 0f))
+            {
+                facingDirection = targetDirection;
+                shotDirection = targetDirection;
+            }
+
+            if (projectileTemplate != null)
+            {
+                Bounds bounds = bodyCollider.bounds;
+                Vector2 spawnPosition = new Vector2(
+                    bounds.center.x + shotDirection * (bounds.extents.x + projectileSpawnOffset),
+                    bounds.center.y);
+                EnemyProjectile projectile = Instantiate(
+                    projectileTemplate,
+                    spawnPosition,
+                    Quaternion.identity);
+                projectile.Initialize(shotDirection);
+                projectile.gameObject.SetActive(true);
+            }
+
+            burstShotsFired++;
+            if (burstShotsFired >= Mathf.Max(1, projectilesPerBurst))
+            {
+                FinishBurst();
+                return;
+            }
+
+            nextBurstShotTime = Time.time + burstShotInterval;
+        }
+
+        private void FinishBurst()
+        {
+            isBurstActive = false;
+            burstShotsFired = 0;
+            nextBurstShotTime = float.PositiveInfinity;
+            HideTelegraph();
+            nextAttackTime = Time.time + GetAttackCooldown();
+        }
+
+        private float GetAttackCooldown()
+        {
+            return projectilesPerBurst > 1 ? burstCooldown : attackCooldown;
         }
 
         private void CancelTelegraph()
         {
+            CancelAttackSequence();
+        }
+
+        private void CancelAttackSequence(bool applyBurstCooldown = false)
+        {
+            bool wasBursting = isBurstActive;
             isTelegraphing = false;
+            isBurstActive = false;
+            burstShotsFired = 0;
+            nextBurstShotTime = float.PositiveInfinity;
             HideTelegraph();
+
+            if (applyBurstCooldown && wasBursting)
+            {
+                nextAttackTime = Time.time + GetAttackCooldown();
+            }
         }
 
         private void StartDetectionReaction()
@@ -661,6 +790,7 @@ namespace EchoAfterlight.Gameplay
             }
 
             CancelTurnDelay();
+            CancelPatrolIdle(true);
             CancelAlertMemory();
             detectionReactionEndsAt = Time.unscaledTime + detectionReactionTime;
             isReactingToDetection = true;
@@ -800,6 +930,7 @@ namespace EchoAfterlight.Gameplay
 
             CancelSearchPause();
             CancelPatrolWait();
+            CancelPatrolIdle(true);
             CancelTurnDelay();
             CancelTelegraph();
             CancelDisengage();
@@ -1076,6 +1207,16 @@ namespace EchoAfterlight.Gameplay
 
         private void UpdatePatrol()
         {
+            if (isPatrolIdling)
+            {
+                if (Time.unscaledTime < patrolIdleEndsAt)
+                {
+                    return;
+                }
+
+                FinishPatrolIdle();
+            }
+
             if (isWaitingAtPatrolEnd)
             {
                 if (Time.unscaledTime < patrolWaitEndsAt)
@@ -1084,6 +1225,12 @@ namespace EchoAfterlight.Gameplay
                 }
 
                 FinishPatrolWait();
+            }
+
+            if (enablePatrolIdle && patrolActiveElapsed >= patrolIdleInterval)
+            {
+                StartPatrolIdle();
+                return;
             }
 
             float minimumX = initialPosition.x - patrolDistance;
@@ -1105,6 +1252,53 @@ namespace EchoAfterlight.Gameplay
             }
 
             MoveHorizontally(patrolDirection, patrolSpeed * Time.fixedDeltaTime);
+            if (enablePatrolIdle)
+            {
+                patrolActiveElapsed += Time.fixedDeltaTime;
+            }
+        }
+
+        private void StartPatrolIdle()
+        {
+            if (!enablePatrolIdle || isPatrolIdling)
+            {
+                return;
+            }
+
+            CancelTurnDelay();
+            patrolIdleEndsAt = Time.unscaledTime + Random.Range(
+                patrolIdleDurationMin,
+                patrolIdleDurationMax);
+            useSecondaryPatrolIdle = Random.value < patrolIdle2Chance;
+            isPatrolIdling = true;
+        }
+
+        private void FinishPatrolIdle()
+        {
+            isPatrolIdling = false;
+            patrolIdleEndsAt = float.NegativeInfinity;
+            useSecondaryPatrolIdle = false;
+            ResetPatrolIdleCycle();
+        }
+
+        private void CancelPatrolIdle(bool restartCycle)
+        {
+            bool wasPatrolIdling = isPatrolIdling;
+            isPatrolIdling = false;
+            patrolIdleEndsAt = float.NegativeInfinity;
+            useSecondaryPatrolIdle = false;
+            if (restartCycle && wasPatrolIdling)
+            {
+                ResetPatrolIdleCycle();
+            }
+        }
+
+        private void ResetPatrolIdleCycle()
+        {
+            patrolActiveElapsed = 0f;
+            patrolIdleInterval = Random.Range(
+                patrolIdleIntervalMin,
+                patrolIdleIntervalMax);
         }
 
         private void StartPatrolWait()
@@ -1204,6 +1398,63 @@ namespace EchoAfterlight.Gameplay
             }
 
             body.MovePosition(body.position + Vector2.right * (direction * allowedDistance));
+            movedThisFixedStep = true;
+        }
+
+        private void UpdateVisualPresentation()
+        {
+            if (visualRenderer != null && !Mathf.Approximately(facingDirection, 0f))
+            {
+                visualRenderer.flipX = facingDirection < 0f;
+            }
+
+            if (visualAnimator == null || !visualAnimator.isActiveAndEnabled)
+            {
+                return;
+            }
+
+            VisualState requestedState;
+            if (isTelegraphing || isBurstActive)
+            {
+                requestedState = VisualState.Attack;
+            }
+            else if (isPatrolIdling)
+            {
+                requestedState = useSecondaryPatrolIdle
+                    ? VisualState.Idle2
+                    : VisualState.Idle1;
+            }
+            else if (movedThisFixedStep)
+            {
+                requestedState = VisualState.Walk;
+            }
+            else
+            {
+                requestedState = VisualState.Idle1;
+            }
+
+            if (requestedState == currentVisualState)
+            {
+                return;
+            }
+
+            currentVisualState = requestedState;
+            visualAnimator.CrossFadeInFixedTime(GetVisualStateHash(requestedState), 0.08f);
+        }
+
+        private static int GetVisualStateHash(VisualState state)
+        {
+            switch (state)
+            {
+                case VisualState.Idle2:
+                    return Idle2State;
+                case VisualState.Walk:
+                    return WalkState;
+                case VisualState.Attack:
+                    return AttackState;
+                default:
+                    return Idle1State;
+            }
         }
 
         private float GetAllowedHorizontalDistance(float direction, float distance)
@@ -1290,9 +1541,12 @@ namespace EchoAfterlight.Gameplay
                 FaceAttacker(damageInfo.Attacker);
             }
 
+            CancelPatrolIdle(true);
+
             if (damageInfo.StaggerDuration > 0f)
             {
                 CancelHitRecovery();
+                CancelAttackSequence(true);
                 hitRecoveryPending = true;
             }
 
@@ -1367,7 +1621,8 @@ namespace EchoAfterlight.Gameplay
             ClearAlertState();
             CancelPatrolWait();
             CancelTurnDelay();
-            CancelTelegraph();
+            CancelAttackSequence();
+            CancelPatrolIdle(true);
             respawnRoutine = StartCoroutine(RespawnAfterDeath());
         }
 
@@ -1393,6 +1648,7 @@ namespace EchoAfterlight.Gameplay
             ClearAlertState();
             shotDirection = 1f;
             nextAttackTime = Time.time + attackCooldown;
+            ResetPatrolIdleCycle();
             isDead = false;
             respawnRoutine = null;
         }
@@ -1403,6 +1659,18 @@ namespace EchoAfterlight.Gameplay
             {
                 enemyVisual.gameObject.SetActive(visible);
             }
+        }
+
+        private void OnValidate()
+        {
+            projectilesPerBurst = Mathf.Max(1, projectilesPerBurst);
+            burstShotInterval = Mathf.Max(0f, burstShotInterval);
+            burstCooldown = Mathf.Max(0f, burstCooldown);
+            patrolIdleIntervalMin = Mathf.Max(0f, patrolIdleIntervalMin);
+            patrolIdleIntervalMax = Mathf.Max(patrolIdleIntervalMin, patrolIdleIntervalMax);
+            patrolIdleDurationMin = Mathf.Max(0f, patrolIdleDurationMin);
+            patrolIdleDurationMax = Mathf.Max(patrolIdleDurationMin, patrolIdleDurationMax);
+            patrolIdle2Chance = Mathf.Clamp01(patrolIdle2Chance);
         }
     }
 }

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 630005}
   - component: {fileID: 630006}
   m_Layer: 0
-  m_Name: Basic Enemy
+  m_Name: BasicEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39,6 +39,33 @@ Transform:
   - {fileID: 660001}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &630004
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630000}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_GravityScale: 0
+  m_Material: {fileID: 6200000, guid: 94895fc8f4b345ea9781eb07dc894089, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!61 &630002
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -97,40 +124,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa5e2400b8df4103aeb197f29800c288, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 5
+  maxHealth: 30
   hitFlashSeconds: 0.06
   hitColor: {r: 1, g: 1, b: 1, a: 1}
   knockbackDistance: 0.5
   knockbackVerticalDistance: 0.25
   knockbackDuration: 0.1
   deactivateOnDeath: 0
---- !u!50 &630004
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 630000}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0
-  m_GravityScale: 0
-  m_Material: {fileID: 6200000, guid: 94895fc8f4b345ea9781eb07dc894089, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
+  essenceReward: 1
 --- !u!114 &630005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,6 +189,8 @@ MonoBehaviour:
   playerLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  animator: {fileID: 640003}
+  visualRenderer: {fileID: 640002}
   enemyVisual: {fileID: 640001}
   deathDelay: 0.35
   respawnDelay: 2
@@ -214,8 +217,9 @@ GameObject:
   m_Component:
   - component: {fileID: 640001}
   - component: {fileID: 640002}
+  - component: {fileID: 640003}
   m_Layer: 0
-  m_Name: Basic Enemy Visual
+  m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -230,9 +234,9 @@ Transform:
   m_GameObject: {fileID: 640000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0.4001, y: -0.64, z: 0}
+  m_LocalScale: {x: 1.4, y: 0.8399999, z: 1.75}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 630001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -285,8 +289,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 44865e6e21d140d1968be07a3c758893, type: 3}
-  m_Color: {r: 0.85, g: 0.25, b: 0.95, a: 1}
+  m_Sprite: {fileID: 2809501107098840951, guid: 9555298f5b5b7f64abfefd22f761a944, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -296,6 +300,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &640003
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640000}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c0c0c0c0c0c0c0c0c0c0c0c0c0c0c001, type: 2}
+  m_CullingMode: 1
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &650000
 GameObject:
   m_ObjectHideFlags: 0
@@ -495,6 +521,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   basicEnemy: {fileID: 630005}
   rangedEnemy: {fileID: 0}
+  flyingEnemy: {fileID: 0}
   indicatorRenderer: {fileID: 660002}
   indicatorSize: 0.3
-

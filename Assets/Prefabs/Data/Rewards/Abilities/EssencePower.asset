@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fa085e4fff2405f86f9927ae8618058, type: 3}
+  m_Name: EssencePower
+  m_EditorClassIdentifier:
+  rewardId: ability_essence_potion
+  displayName: Essence Power
+  description: Defeat enemies to fill the golden Essence bar, then transform Echo into Seraph.
+  icon: {fileID: 0}
+  rewardType: 6
+  amount: 1
+  abilityId: 10
+  unlockId: ability_essence_potion

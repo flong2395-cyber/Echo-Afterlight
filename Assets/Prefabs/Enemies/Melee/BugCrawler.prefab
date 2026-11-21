@@ -119,6 +119,7 @@ MonoBehaviour:
   knockbackVerticalDistance: 0.25
   knockbackDuration: 0.1
   deactivateOnDeath: 0
+  essenceReward: 10
 --- !u!114 &760005
 MonoBehaviour:
   m_ObjectHideFlags: 0

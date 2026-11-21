@@ -27,6 +27,7 @@ namespace EchoAfterlight.UI
         private PlayerController playerController;
         private Action collected;
         private Action canceled;
+        private Func<bool> collectReward;
         private int shownFrame;
         private bool isClosing;
 
@@ -50,12 +51,14 @@ namespace EchoAfterlight.UI
             RewardDefinition rewardDefinition,
             GameObject rewardRecipient,
             Action onCollected,
-            Action onCanceled)
+            Action onCanceled,
+            Func<bool> rewardCollector = null)
         {
             reward = rewardDefinition;
             recipient = rewardRecipient;
             collected = onCollected;
             canceled = onCanceled;
+            collectReward = rewardCollector;
             shownFrame = Time.frameCount;
             isClosing = false;
 
@@ -108,7 +111,15 @@ namespace EchoAfterlight.UI
 
         private void TryCollect()
         {
-            if (isClosing || !RewardDeliverySystem.TryGrant(recipient, reward))
+            if (isClosing)
+            {
+                return;
+            }
+
+            bool granted = collectReward != null
+                ? collectReward.Invoke()
+                : RewardDeliverySystem.TryGrant(recipient, reward);
+            if (!granted)
             {
                 return;
             }
@@ -116,6 +127,7 @@ namespace EchoAfterlight.UI
             Action callback = collected;
             collected = null;
             canceled = null;
+            collectReward = null;
             callback?.Invoke();
         }
 
@@ -137,6 +149,7 @@ namespace EchoAfterlight.UI
             Action callback = invokeCanceled ? canceled : null;
             canceled = null;
             collected = null;
+            collectReward = null;
             callback?.Invoke();
             Destroy(gameObject);
         }

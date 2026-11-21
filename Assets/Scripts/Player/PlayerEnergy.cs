@@ -56,6 +56,24 @@ namespace EchoAfterlight.Player
             return false;
         }
 
+        public float DrainEnergy(float amount)
+        {
+            if (amount <= 0f || currentEnergy <= 0f)
+            {
+                return 0f;
+            }
+
+            float previousEnergy = currentEnergy;
+            currentEnergy = Mathf.Max(0f, currentEnergy - amount);
+            float drained = previousEnergy - currentEnergy;
+            if (drained > 0f)
+            {
+                NotifyEnergyChanged();
+            }
+
+            return drained;
+        }
+
         public bool IncreaseMaxEnergy(float amount)
         {
             if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount))

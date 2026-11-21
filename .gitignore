@@ -118,3 +118,5 @@ Library_CORRUPT_BACKUP_*/
 Library_backup_*/
 
 Library.backup-*/
+
+/RecoveryBackups/

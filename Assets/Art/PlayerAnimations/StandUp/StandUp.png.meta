@@ -142,7 +142,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -162,9 +162,9 @@ TextureImporter:
       name: StandUp_1
       rect:
         serializedVersion: 2
-        x: 452
+        x: 367
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -184,9 +184,9 @@ TextureImporter:
       name: StandUp_2
       rect:
         serializedVersion: 2
-        x: 904
+        x: 734
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -206,9 +206,9 @@ TextureImporter:
       name: StandUp_3
       rect:
         serializedVersion: 2
-        x: 1356
+        x: 1101
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -228,9 +228,9 @@ TextureImporter:
       name: StandUp_4
       rect:
         serializedVersion: 2
-        x: 1808
+        x: 1468
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -250,9 +250,9 @@ TextureImporter:
       name: StandUp_5
       rect:
         serializedVersion: 2
-        x: 2260
+        x: 1835
         y: 0
-        width: 452
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -282,7 +282,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":452.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":367.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       StandUp_0: -7567854335051158074
       StandUp_1: 4268208114599347235

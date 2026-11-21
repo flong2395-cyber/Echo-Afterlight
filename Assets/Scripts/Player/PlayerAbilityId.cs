@@ -11,6 +11,8 @@ namespace EchoAfterlight.Player
         MagneticPull = 6,
         TimePulse = 7,
         EnergyShield = 8,
-        LastResort = 9
+        LastResort = 9,
+        // Value 10 intentionally preserves EssencePotion saves and serialized assets.
+        EssencePower = 10
     }
 }

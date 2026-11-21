@@ -134,7 +134,7 @@ namespace EchoAfterlight.World
         {
             Vector2 direction = MoveDirection;
             Vector2 origin = solidCollider != null
-                ? solidCollider.bounds.center
+                ? (Vector2)solidCollider.bounds.center
                 : body.position;
             int hitCount = Physics2D.Raycast(
                 origin,

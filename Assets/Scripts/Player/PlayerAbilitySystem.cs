@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using EchoAfterlight.Gameplay;
 using UnityEngine;
 
 namespace EchoAfterlight.Player
@@ -17,7 +18,9 @@ namespace EchoAfterlight.Player
             new PlayerAbilityState(PlayerAbilityId.BladeSpin, 0),
             new PlayerAbilityState(PlayerAbilityId.MagneticPull, 0),
             new PlayerAbilityState(PlayerAbilityId.TimePulse, 0),
-            new PlayerAbilityState(PlayerAbilityId.EnergyShield, 0)
+            new PlayerAbilityState(PlayerAbilityId.EnergyShield, 0),
+            new PlayerAbilityState(PlayerAbilityId.LastResort, 0),
+            new PlayerAbilityState(PlayerAbilityId.EssencePower, 0)
         };
 
         public event Action<PlayerAbilityId, int> AbilityChanged;
@@ -25,6 +28,27 @@ namespace EchoAfterlight.Player
         private void Awake()
         {
             NormalizeAbilityStates();
+            EnsureAbilityComponents();
+        }
+
+        private void EnsureAbilityComponents()
+        {
+            if (GetComponent<PlayerHealth>() == null
+                || GetComponent<PlayerEnergy>() == null
+                || GetComponent<PlayerController>() == null)
+            {
+                return;
+            }
+
+            if (GetComponent<LastResortAbility>() == null)
+            {
+                gameObject.AddComponent<LastResortAbility>();
+            }
+
+            if (GetComponent<EssencePowerAbility>() == null)
+            {
+                gameObject.AddComponent<EssencePowerAbility>();
+            }
         }
 
         private void OnValidate()
@@ -51,6 +75,15 @@ namespace EchoAfterlight.Player
             }
 
             return SetLevel(id, 1);
+        }
+
+        /// <summary>
+        /// Narrative events can call this when the story awards Last Resort.
+        /// Calling it more than once is harmless and does not bypass its runtime conditions.
+        /// </summary>
+        public bool UnlockLastResortFromStory()
+        {
+            return Unlock(PlayerAbilityId.LastResort);
         }
 
         public bool SetLevel(PlayerAbilityId id, int level)

@@ -133,7 +133,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 458
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -153,9 +153,9 @@ TextureImporter:
       name: SitDown_1
       rect:
         serializedVersion: 2
-        x: 458
+        x: 367
         y: 0
-        width: 458
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -175,9 +175,9 @@ TextureImporter:
       name: SitDown_2
       rect:
         serializedVersion: 2
-        x: 916
+        x: 734
         y: 0
-        width: 458
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -197,9 +197,9 @@ TextureImporter:
       name: SitDown_3
       rect:
         serializedVersion: 2
-        x: 1374
+        x: 1101
         y: 0
-        width: 458
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -219,9 +219,9 @@ TextureImporter:
       name: SitDown_4
       rect:
         serializedVersion: 2
-        x: 1832
+        x: 1468
         y: 0
-        width: 458
+        width: 367
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -251,7 +251,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":458.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":367.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       SitDown_0: 2828635418841156384
       SitDown_1: -5605472598619102860

@@ -1,0 +1,2418 @@
+fileFormatVersion: 2
+guid: aa7721e86670cf94da6fb2f95a59ff27
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2067527200674304830
+    second: HitImpact_A4_0
+  - first:
+      213: 7824175847187126666
+    second: HitImpact_A4_1
+  - first:
+      213: -3747723421654528013
+    second: HitImpact_A4_2
+  - first:
+      213: -6158852652097614894
+    second: HitImpact_A4_3
+  - first:
+      213: 5439788689151017249
+    second: HitImpact_A4_4
+  - first:
+      213: 8177755070237439671
+    second: HitImpact_A4_5
+  - first:
+      213: -235641908174310547
+    second: HitImpact_A4_6
+  - first:
+      213: -5115491097429829072
+    second: HitImpact_A4_7
+  - first:
+      213: 2809563708676523851
+    second: HitImpact_A4_8
+  - first:
+      213: 1642280629910969437
+    second: HitImpact_A4_9
+  - first:
+      213: 7700397781430600088
+    second: HitImpact_A4_10
+  - first:
+      213: 7780540044713753545
+    second: HitImpact_A4_11
+  - first:
+      213: 1544072207827375252
+    second: HitImpact_A4_12
+  - first:
+      213: 7724839769628734148
+    second: HitImpact_A4_13
+  - first:
+      213: -1235080218535394067
+    second: HitImpact_A4_14
+  - first:
+      213: 2190145501680617167
+    second: HitImpact_A4_15
+  - first:
+      213: -6735144091211787086
+    second: HitImpact_A4_16
+  - first:
+      213: 6231119445370725344
+    second: HitImpact_A4_17
+  - first:
+      213: -8326795686894911917
+    second: HitImpact_A4_18
+  - first:
+      213: -8666055225479084956
+    second: HitImpact_A4_19
+  - first:
+      213: 6728725969694702745
+    second: HitImpact_A4_20
+  - first:
+      213: -4637355705125427608
+    second: HitImpact_A4_21
+  - first:
+      213: 5198056942178670283
+    second: HitImpact_A4_22
+  - first:
+      213: 1713943115956168658
+    second: HitImpact_A4_23
+  - first:
+      213: 4816578094187751137
+    second: HitImpact_A4_24
+  - first:
+      213: 6442084908265033940
+    second: HitImpact_A4_25
+  - first:
+      213: 5875322962422911221
+    second: HitImpact_A4_26
+  - first:
+      213: 8992837469637023097
+    second: HitImpact_A4_27
+  - first:
+      213: 5721733758492994300
+    second: HitImpact_A4_28
+  - first:
+      213: 4992854678645705470
+    second: HitImpact_A4_29
+  - first:
+      213: 9204222085083632042
+    second: HitImpact_A4_30
+  - first:
+      213: -9155570352325626261
+    second: HitImpact_A4_31
+  - first:
+      213: -7074530151343872764
+    second: HitImpact_A4_32
+  - first:
+      213: 5066210437251695777
+    second: HitImpact_A4_33
+  - first:
+      213: -703086000826650869
+    second: HitImpact_A4_34
+  - first:
+      213: 144595922816142387
+    second: HitImpact_A4_35
+  - first:
+      213: 4194125525536399255
+    second: HitImpact_A4_36
+  - first:
+      213: -8008483800947584092
+    second: HitImpact_A4_37
+  - first:
+      213: 2880317154798510768
+    second: HitImpact_A4_38
+  - first:
+      213: 898718743102383035
+    second: HitImpact_A4_39
+  - first:
+      213: -6982165779549355208
+    second: HitImpact_A4_40
+  - first:
+      213: -3100433627473176563
+    second: HitImpact_A4_41
+  - first:
+      213: -4731278895380353296
+    second: HitImpact_A4_42
+  - first:
+      213: -5417673223576191823
+    second: HitImpact_A4_43
+  - first:
+      213: 6692086358910624922
+    second: HitImpact_A4_44
+  - first:
+      213: 1488488602256045943
+    second: HitImpact_A4_45
+  - first:
+      213: 404739583997991359
+    second: HitImpact_A4_46
+  - first:
+      213: -4029312707060865268
+    second: HitImpact_A4_47
+  - first:
+      213: -8677661020957527018
+    second: HitImpact_A4_48
+  - first:
+      213: -6383217723621473302
+    second: HitImpact_A4_49
+  - first:
+      213: -2837734171910364687
+    second: HitImpact_A4_50
+  - first:
+      213: -5962575283586824517
+    second: HitImpact_A4_51
+  - first:
+      213: -820630858134308167
+    second: HitImpact_A4_52
+  - first:
+      213: -1688972114660546732
+    second: HitImpact_A4_53
+  - first:
+      213: 7589168394982630311
+    second: HitImpact_A4_54
+  - first:
+      213: 4564067641776761248
+    second: HitImpact_A4_55
+  - first:
+      213: -5215840749023216195
+    second: HitImpact_A4_56
+  - first:
+      213: -3776061700626033122
+    second: HitImpact_A4_57
+  - first:
+      213: 1414972457350925257
+    second: HitImpact_A4_58
+  - first:
+      213: 8129763181535061563
+    second: HitImpact_A4_59
+  - first:
+      213: -8740106984622684599
+    second: HitImpact_A4_60
+  - first:
+      213: -5491497800512488424
+    second: HitImpact_A4_61
+  - first:
+      213: 2355767718689713008
+    second: HitImpact_A4_62
+  - first:
+      213: -4848696366373782305
+    second: HitImpact_A4_63
+  - first:
+      213: -38350477467911933
+    second: HitImpact_A4_64
+  - first:
+      213: 3042849272131425050
+    second: HitImpact_A4_65
+  - first:
+      213: 3227075925358076274
+    second: HitImpact_A4_66
+  - first:
+      213: -2995292366702058348
+    second: HitImpact_A4_67
+  - first:
+      213: 8956960184447176566
+    second: HitImpact_A4_68
+  - first:
+      213: 3441283644048439784
+    second: HitImpact_A4_69
+  - first:
+      213: -8366465188283310061
+    second: HitImpact_A4_70
+  - first:
+      213: -2230649052196572571
+    second: HitImpact_A4_71
+  - first:
+      213: -58168213573277272
+    second: HitImpact_A4_72
+  - first:
+      213: 4554522469237702858
+    second: HitImpact_A4_73
+  - first:
+      213: -8978289306702751341
+    second: HitImpact_A4_74
+  - first:
+      213: 7508049825789147664
+    second: HitImpact_A4_75
+  - first:
+      213: 3832819688226366508
+    second: HitImpact_A4_76
+  - first:
+      213: -8254557414230280119
+    second: HitImpact_A4_77
+  - first:
+      213: -4794355511172811484
+    second: HitImpact_A4_78
+  - first:
+      213: -6385209443101954436
+    second: HitImpact_A4_79
+  - first:
+      213: 8484250680416482481
+    second: HitImpact_A4_80
+  - first:
+      213: 2807285252848737393
+    second: HitImpact_A4_81
+  - first:
+      213: 5260418674974208703
+    second: HitImpact_A4_82
+  - first:
+      213: -5383915210258547421
+    second: HitImpact_A4_83
+  - first:
+      213: -6259853734406731700
+    second: HitImpact_A4_84
+  - first:
+      213: -8395901966599421986
+    second: HitImpact_A4_85
+  - first:
+      213: 8591443828975007439
+    second: HitImpact_A4_86
+  - first:
+      213: 6352440613377055212
+    second: HitImpact_A4_87
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HitImpact_A4_0
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 578
+        width: 65
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cca95817faae43e0800000000000000
+      internalID: -2067527200674304830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_1
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 691
+        width: 41
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8997cf8a7e059c60800000000000000
+      internalID: 7824175847187126666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_2
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 675
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ffcedf77696dfbc0800000000000000
+      internalID: -3747723421654528013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_3
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 691
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dbcfb7d42c578aa0800000000000000
+      internalID: -6158852652097614894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_4
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 675
+        width: 60
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121c806ddf20e7b40800000000000000
+      internalID: 5439788689151017249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 37
+        width: 1788
+        height: 635
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6f6a5a8e83d7170800000000000000
+      internalID: 8177755070237439671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_6
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 643
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d633319dee4dabcf0800000000000000
+      internalID: -235641908174310547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_7
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 628
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a950e23ff1209b0800000000000000
+      internalID: -5115491097429829072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_8
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 634
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b474e7dae439df620800000000000000
+      internalID: 2809563708676523851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_9
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 638
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c195f188d8ac610800000000000000
+      internalID: 1642280629910969437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_10
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 630
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8918067dbfe4dda60800000000000000
+      internalID: 7700397781430600088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_11
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 629
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb7dd592f70afb60800000000000000
+      internalID: 7780540044713753545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_12
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 634
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4949a1ffd75ad6510800000000000000
+      internalID: 1544072207827375252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_13
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 612
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2f78fa7d4243b60800000000000000
+      internalID: 7724839769628734148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_14
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 608
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de40611c51d1cdee0800000000000000
+      internalID: -1235080218535394067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_15
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 617
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6c71adab5f46e10800000000000000
+      internalID: 2190145501680617167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_16
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 610
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b410442226f782a0800000000000000
+      internalID: -6735144091211787086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_17
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 618
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e3e9562f12697650800000000000000
+      internalID: 6231119445370725344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_18
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 548
+        width: 64
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ebf55a077417c80800000000000000
+      internalID: -8326795686894911917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_19
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 594
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464c669efacfbb780800000000000000
+      internalID: -8666055225479084956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_20
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 603
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c399e7e9c316d50800000000000000
+      internalID: 6728725969694702745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_21
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 594
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8662ed25e8dc4afb0800000000000000
+      internalID: -4637355705125427608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_22
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 594
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc610d89f35332840800000000000000
+      internalID: 5198056942178670283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 164
+        width: 510
+        height: 431
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d72bcfde2629c710800000000000000
+      internalID: 1713943115956168658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_24
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 566
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e62df0e14ce7d240800000000000000
+      internalID: 4816578094187751137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_25
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 573
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0da0aa712e66950800000000000000
+      internalID: 6442084908265033940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_26
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 578
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0d9e30b17598150800000000000000
+      internalID: 5875322962422911221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_27
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 570
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9759984580afccc70800000000000000
+      internalID: 8992837469637023097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_28
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 562
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfae55ec98ea76f40800000000000000
+      internalID: 5721733758492994300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_29
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 554
+        width: 27
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa03df70ee2a4540800000000000000
+      internalID: 4992854678645705470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_30
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 560
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa117376837fbbf70800000000000000
+      internalID: 9204222085083632042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_31
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 566
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b667889d541e0f080800000000000000
+      internalID: -9155570352325626261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_32
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 550
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405ab505f4832dd90800000000000000
+      internalID: -7074530151343872764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_33
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 562
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a483cdfc8bce4640800000000000000
+      internalID: 5066210437251695777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_34
+      rect:
+        serializedVersion: 2
+        x: 1685
+        y: 542
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f6d22e1032e36f0800000000000000
+      internalID: -703086000826650869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_35
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 548
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c0d67c935b10200800000000000000
+      internalID: 144595922816142387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_36
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 555
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fdefca1f6843a30800000000000000
+      internalID: 4194125525536399255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_37
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 553
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a39c0fe9662cd090800000000000000
+      internalID: -8008483800947584092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_38
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 552
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b2aa341131f8f720800000000000000
+      internalID: 2880317154798510768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_39
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 552
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb36a9b6fe3e87c00800000000000000
+      internalID: 898718743102383035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_40
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 552
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8338213773d5a1f90800000000000000
+      internalID: -6982165779549355208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_41
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 554
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0819c8ea0c09f4d0800000000000000
+      internalID: -3100433627473176563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_42
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 546
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe2d8b79ee175eb0800000000000000
+      internalID: -4731278895380353296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_43
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 554
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc789f38ee80d4b0800000000000000
+      internalID: -5417673223576191823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_44
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 546
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94ea1556111fdc50800000000000000
+      internalID: 6692086358910624922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_45
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 546
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77770b55f7c28a410800000000000000
+      internalID: 1488488602256045943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_46
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 532
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb95dbad18ced9500800000000000000
+      internalID: 404739583997991359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_47
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 516
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c076baee0710518c0800000000000000
+      internalID: -4029312707060865268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_48
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 516
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 614b2941741c29780800000000000000
+      internalID: -8677661020957527018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_49
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 178
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae38093dc414a67a0800000000000000
+      internalID: -6383217723621473302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_50
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 188
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f1ab4c3ec75e98d0800000000000000
+      internalID: -2837734171910364687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_51
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 181
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb68843ee5da04da0800000000000000
+      internalID: -5962575283586824517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_52
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 180
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba3e2915988c94f0800000000000000
+      internalID: -820630858134308167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_53
+      rect:
+        serializedVersion: 2
+        x: 2061
+        y: 178
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4572e1e6fc09f88e0800000000000000
+      internalID: -1688972114660546732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_54
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 176
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3af833274225960800000000000000
+      internalID: 7589168394982630311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_55
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 178
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a965f6b653d65f30800000000000000
+      internalID: 4564067641776761248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_56
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 158
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbdb675397c9d97b0800000000000000
+      internalID: -5215840749023216195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_57
+      rect:
+        serializedVersion: 2
+        x: 1953
+        y: 160
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e165a34c3ebb89bc0800000000000000
+      internalID: -3776061700626033122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_58
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 177
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb0d5ff3fdf2a310800000000000000
+      internalID: 1414972457350925257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_59
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 166
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36627f4a88b2d070800000000000000
+      internalID: 8129763181535061563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_60
+      rect:
+        serializedVersion: 2
+        x: 1788
+        y: 160
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94687aa2107e4b680800000000000000
+      internalID: -8740106984622684599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_61
+      rect:
+        serializedVersion: 2
+        x: 1802
+        y: 161
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c3d9b78d74ac3b0800000000000000
+      internalID: -5491497800512488424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_62
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 158
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b25dd324e51b020800000000000000
+      internalID: 2355767718689713008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_63
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 164
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc30922858f5bcb0800000000000000
+      internalID: -4848696366373782305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_64
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 106
+        width: 52
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309fe85a170c77ff0800000000000000
+      internalID: -38350477467911933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_65
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 129
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1313729a4f5a3a20800000000000000
+      internalID: 3042849272131425050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_66
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 146
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271ee22d470e8cc20800000000000000
+      internalID: 3227075925358076274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_67
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 132
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 494e84456759e66d0800000000000000
+      internalID: -2995292366702058348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_68
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 130
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f8a4de4d38d4c70800000000000000
+      internalID: 8956960184447176566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_69
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 117
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e97ed6dd35e1cf20800000000000000
+      internalID: 3441283644048439784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_70
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 127
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310a3ba1d3854eb80800000000000000
+      internalID: -8366465188283310061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_71
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 101
+        width: 9
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562f24961842b01e0800000000000000
+      internalID: -2230649052196572571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_72
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 146
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9eeb46158513ff0800000000000000
+      internalID: -58168213573277272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_73
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 130
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0c27c0e0ae43f30800000000000000
+      internalID: 4554522469237702858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_74
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 148
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3995b4fc175b66380800000000000000
+      internalID: -8978289306702751341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_75
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 144
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a78168983f13860800000000000000
+      internalID: 7508049825789147664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_76
+      rect:
+        serializedVersion: 2
+        x: 1569
+        y: 146
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c242bd40339e03530800000000000000
+      internalID: 3832819688226366508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_77
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 128
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 948bcba24cbe17d80800000000000000
+      internalID: -8254557414230280119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_78
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 112
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425bb9d6017077db0800000000000000
+      internalID: -4794355511172811484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_79
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 103
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e207f77dd2367a0800000000000000
+      internalID: -6385209443101954436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_80
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 95
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b43797da0d1eb570800000000000000
+      internalID: 8484250680416482481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_81
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 112
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17cdd37501b75f620800000000000000
+      internalID: 2807285252848737393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_82
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 112
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb23babf9e2c00940800000000000000
+      internalID: 5260418674974208703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_83
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 114
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d77b734ad7845b0800000000000000
+      internalID: -5383915210258547421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_84
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 93
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48c8c6d1388029a0800000000000000
+      internalID: -6259853734406731700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_85
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 95
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf76df05a3cb7b80800000000000000
+      internalID: -8395901966599421986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_86
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6f6cd94a0fa3770800000000000000
+      internalID: 8591443828975007439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A4_87
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 81
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce99a19c417682850800000000000000
+      internalID: 6352440613377055212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HitImpact_A4_0: -2067527200674304830
+      HitImpact_A4_1: 7824175847187126666
+      HitImpact_A4_10: 7700397781430600088
+      HitImpact_A4_11: 7780540044713753545
+      HitImpact_A4_12: 1544072207827375252
+      HitImpact_A4_13: 7724839769628734148
+      HitImpact_A4_14: -1235080218535394067
+      HitImpact_A4_15: 2190145501680617167
+      HitImpact_A4_16: -6735144091211787086
+      HitImpact_A4_17: 6231119445370725344
+      HitImpact_A4_18: -8326795686894911917
+      HitImpact_A4_19: -8666055225479084956
+      HitImpact_A4_2: -3747723421654528013
+      HitImpact_A4_20: 6728725969694702745
+      HitImpact_A4_21: -4637355705125427608
+      HitImpact_A4_22: 5198056942178670283
+      HitImpact_A4_23: 1713943115956168658
+      HitImpact_A4_24: 4816578094187751137
+      HitImpact_A4_25: 6442084908265033940
+      HitImpact_A4_26: 5875322962422911221
+      HitImpact_A4_27: 8992837469637023097
+      HitImpact_A4_28: 5721733758492994300
+      HitImpact_A4_29: 4992854678645705470
+      HitImpact_A4_3: -6158852652097614894
+      HitImpact_A4_30: 9204222085083632042
+      HitImpact_A4_31: -9155570352325626261
+      HitImpact_A4_32: -7074530151343872764
+      HitImpact_A4_33: 5066210437251695777
+      HitImpact_A4_34: -703086000826650869
+      HitImpact_A4_35: 144595922816142387
+      HitImpact_A4_36: 4194125525536399255
+      HitImpact_A4_37: -8008483800947584092
+      HitImpact_A4_38: 2880317154798510768
+      HitImpact_A4_39: 898718743102383035
+      HitImpact_A4_4: 5439788689151017249
+      HitImpact_A4_40: -6982165779549355208
+      HitImpact_A4_41: -3100433627473176563
+      HitImpact_A4_42: -4731278895380353296
+      HitImpact_A4_43: -5417673223576191823
+      HitImpact_A4_44: 6692086358910624922
+      HitImpact_A4_45: 1488488602256045943
+      HitImpact_A4_46: 404739583997991359
+      HitImpact_A4_47: -4029312707060865268
+      HitImpact_A4_48: -8677661020957527018
+      HitImpact_A4_49: -6383217723621473302
+      HitImpact_A4_5: 8177755070237439671
+      HitImpact_A4_50: -2837734171910364687
+      HitImpact_A4_51: -5962575283586824517
+      HitImpact_A4_52: -820630858134308167
+      HitImpact_A4_53: -1688972114660546732
+      HitImpact_A4_54: 7589168394982630311
+      HitImpact_A4_55: 4564067641776761248
+      HitImpact_A4_56: -5215840749023216195
+      HitImpact_A4_57: -3776061700626033122
+      HitImpact_A4_58: 1414972457350925257
+      HitImpact_A4_59: 8129763181535061563
+      HitImpact_A4_6: -235641908174310547
+      HitImpact_A4_60: -8740106984622684599
+      HitImpact_A4_61: -5491497800512488424
+      HitImpact_A4_62: 2355767718689713008
+      HitImpact_A4_63: -4848696366373782305
+      HitImpact_A4_64: -38350477467911933
+      HitImpact_A4_65: 3042849272131425050
+      HitImpact_A4_66: 3227075925358076274
+      HitImpact_A4_67: -2995292366702058348
+      HitImpact_A4_68: 8956960184447176566
+      HitImpact_A4_69: 3441283644048439784
+      HitImpact_A4_7: -5115491097429829072
+      HitImpact_A4_70: -8366465188283310061
+      HitImpact_A4_71: -2230649052196572571
+      HitImpact_A4_72: -58168213573277272
+      HitImpact_A4_73: 4554522469237702858
+      HitImpact_A4_74: -8978289306702751341
+      HitImpact_A4_75: 7508049825789147664
+      HitImpact_A4_76: 3832819688226366508
+      HitImpact_A4_77: -8254557414230280119
+      HitImpact_A4_78: -4794355511172811484
+      HitImpact_A4_79: -6385209443101954436
+      HitImpact_A4_8: 2809563708676523851
+      HitImpact_A4_80: 8484250680416482481
+      HitImpact_A4_81: 2807285252848737393
+      HitImpact_A4_82: 5260418674974208703
+      HitImpact_A4_83: -5383915210258547421
+      HitImpact_A4_84: -6259853734406731700
+      HitImpact_A4_85: -8395901966599421986
+      HitImpact_A4_86: 8591443828975007439
+      HitImpact_A4_87: 6352440613377055212
+      HitImpact_A4_9: 1642280629910969437
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,393 @@
+fileFormatVersion: 2
+guid: d5a63d0b5715f3f41832cca616fd638c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6112694148849311862
+    second: HitImpact_A2_0
+  - first:
+      213: -4299266973067594373
+    second: HitImpact_A2_1
+  - first:
+      213: -7358076837225342700
+    second: HitImpact_A2_2
+  - first:
+      213: 9152860579235245143
+    second: HitImpact_A2_3
+  - first:
+      213: -1800428518946550547
+    second: HitImpact_A2_4
+  - first:
+      213: -8910486606462404881
+    second: HitImpact_A2_5
+  - first:
+      213: -788855702139389597
+    second: HitImpact_A2_6
+  - first:
+      213: 774551824044803527
+    second: HitImpact_A2_7
+  - first:
+      213: 5500072495844941910
+    second: HitImpact_A2_8
+  - first:
+      213: 7764497558449156833
+    second: HitImpact_A2_9
+  - first:
+      213: -748812330457047930
+    second: HitImpact_A2_10
+  - first:
+      213: -3655991918774858323
+    second: HitImpact_A2_11
+  - first:
+      213: 8780108182151954613
+    second: HitImpact_A2_12
+  - first:
+      213: 2865748413620648048
+    second: HitImpact_A2_13
+  - first:
+      213: -1698946144274575908
+    second: HitImpact_A2_14
+  - first:
+      213: -5834167174540452722
+    second: HitImpact_A2_15
+  - first:
+      213: 7057097022306936884
+    second: HitImpact_A2_16
+  - first:
+      213: 6887306564696831190
+    second: HitImpact_A2_17
+  - first:
+      213: -6264232076674440224
+    second: HitImpact_A2_18
+  - first:
+      213: -1229200303135003039
+    second: HitImpact_A2_19
+  - first:
+      213: -510833232139055919
+    second: HitImpact_A2_20
+  - first:
+      213: 2499710591157382149
+    second: HitImpact_A2_21
+  - first:
+      213: 6761109968257954424
+    second: HitImpact_A2_22
+  - first:
+      213: 2134103354949601102
+    second: HitImpact_A2_23
+  - first:
+      213: 7877189449832272130
+    second: HitImpact_A2_24
+  - first:
+      213: -109803499730108964
+    second: HitImpact_A2_25
+  - first:
+      213: -2815762132522510461
+    second: HitImpact_A2_26
+  - first:
+      213: 6887756408483137792
+    second: HitImpact_A2_27
+  - first:
+      213: 5914115569437276486
+    second: HitImpact_A2_28
+  - first:
+      213: -8544012003102500005
+    second: HitImpact_A2_29
+  - first:
+      213: -4063550728943834830
+    second: HitImpact_A2_30
+  - first:
+      213: 3238729989893560573
+    second: HitImpact_A2_31
+  - first:
+      213: -5273803269425571919
+    second: HitImpact_A2_32
+  - first:
+      213: -9030937679358920307
+    second: HitImpact_A2_33
+  - first:
+      213: -6918175216441223915
+    second: HitImpact_A2_34
+  - first:
+      213: -4785123072537271409
+    second: HitImpact_A2_35
+  - first:
+      213: -4172057419761955450
+    second: HitImpact_A2_36
+  - first:
+      213: -6923087871841676077
+    second: HitImpact_A2_37
+  - first:
+      213: 6857652956437546844
+    second: HitImpact_A2_38
+  - first:
+      213: -4880633726709459497
+    second: HitImpact_A2_39
+  - first:
+      213: -2736348530433823936
+    second: HitImpact_A2_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HitImpact_A2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f5a3dde095b2ba0800000000000000
+      internalID: -6112694148849311862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A2_1
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75bcbb677fe554c0800000000000000
+      internalID: -4299266973067594373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A2_2
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419572fe91cd2e990800000000000000
+      internalID: -7358076837225342700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A2_3
+      rect:
+        serializedVersion: 2
+        x: 2148
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c2effe33e750f70800000000000000
+      internalID: 9152860579235245143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A2_4
+      rect:
+        serializedVersion: 2
+        x: 2864
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec45b41dc79307e0800000000000000
+      internalID: -1800428518946550547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitImpact_A2_5
+      rect:
+        serializedVersion: 2
+        x: 3580
+        y: 0
+        width: 716
+        height: 739
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe6bee524a7975480800000000000000
+      internalID: -8910486606462404881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 751ccb705e9b16e45aca28eaff9a5ad3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":716.0,"y":739.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      HitImpact_A2_0: -6112694148849311862
+      HitImpact_A2_1: -4299266973067594373
+      HitImpact_A2_2: -7358076837225342700
+      HitImpact_A2_3: 9152860579235245143
+      HitImpact_A2_4: -1800428518946550547
+      HitImpact_A2_5: -8910486606462404881
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

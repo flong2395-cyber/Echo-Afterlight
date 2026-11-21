@@ -9,46 +9,32 @@ namespace EchoAfterlight.UI
     [RequireComponent(typeof(Canvas))]
     public sealed class PlayerStatusHUD : MonoBehaviour
     {
+        private const int HealthSlotCount = 10;
+        private const int HalfStepsPerSlot = 2;
+
+        [Header("Player state")]
         [SerializeField] private PlayerHealth playerHealth;
         [SerializeField] private PlayerEnergy playerEnergy;
+        [SerializeField] private EssencePowerAbility essencePower;
 
-        [Header("Prefab visuals")]
-        [SerializeField] private Image healthFillImage;
-        [SerializeField] private Image energyEmptyImage;
-        [SerializeField] private Image energyFillImage;
-        [SerializeField] private Image healthGlowImage;
-        [SerializeField] private Image circleImage;
+        [Header("Sintonía visuals")]
+        [SerializeField] private Image[] healthImages;
+        [SerializeField] private Sprite healthFullSprite;
+        [SerializeField] private Sprite healthHalfSprite;
+        [SerializeField] private Sprite healthEmptySprite;
         [SerializeField] private Image[] lifeImages;
-        [SerializeField] private Sprite lifeFull;
-        [SerializeField] private Sprite lifeEmpty;
-        [SerializeField] private Sprite lifeLastResort;
-        [SerializeField] private Sprite energyFill;
-        [SerializeField] private Sprite energyEmpty;
-        [SerializeField] private Sprite energyLastResortFill;
-        [SerializeField] private Sprite energyLastResortEmpty;
+        [SerializeField] private RectTransform energyFillMask;
+        [SerializeField] private Image essenceEmptyImage;
+        [SerializeField] private Image essenceFillImage;
+        [SerializeField] private Image essenceGlowImage;
+        [SerializeField, Min(0.01f)] private float essenceGlowCycleDuration = 2f;
 
-        private LastResortAbility lastResort;
-        private PlayerAbilitySystem abilitySystem;
-        private Color circleBaseColor;
+        private float energyFillWidth;
+        private float essenceGlowElapsed;
+        private bool isEssenceGlowActive;
 
         private void Awake()
         {
-            if (circleImage != null)
-            {
-                circleBaseColor = circleImage.color;
-            }
-
-            if (energyFill == null && energyFillImage != null)
-            {
-                energyFill = energyFillImage.sprite;
-            }
-
-            if (energyEmpty == null && energyEmptyImage != null)
-            {
-                energyEmpty = energyEmptyImage.sprite;
-            }
-
-            // Scene instances provide explicit references; the prefab also works on its own.
             if (playerHealth == null)
             {
                 playerHealth = FindAnyObjectByType<PlayerHealth>();
@@ -58,6 +44,18 @@ namespace EchoAfterlight.UI
             {
                 playerEnergy = FindAnyObjectByType<PlayerEnergy>();
             }
+
+            if (essencePower == null)
+            {
+                essencePower = FindAnyObjectByType<EssencePowerAbility>();
+            }
+
+            if (energyFillMask != null)
+            {
+                energyFillWidth = energyFillMask.sizeDelta.x;
+            }
+
+            ConfigureEssenceImages();
         }
 
         private void OnEnable()
@@ -65,8 +63,7 @@ namespace EchoAfterlight.UI
             if (playerHealth != null)
             {
                 playerHealth.HealthChanged += RefreshHealth;
-                playerHealth.AttemptsChanged += RefreshAttempts;
-                playerHealth.Died += RefreshLastResort;
+                playerHealth.AttemptsChanged += RefreshLives;
             }
 
             if (playerEnergy != null)
@@ -74,41 +71,28 @@ namespace EchoAfterlight.UI
                 playerEnergy.EnergyChanged += RefreshEnergy;
             }
 
-            if (abilitySystem != null)
+            if (essencePower != null)
             {
-                abilitySystem.AbilityChanged += HandleAbilityChanged;
+                essencePower.StateChanged += RefreshEssence;
             }
 
-            if (lastResort != null)
-            {
-                lastResort.StateChanged += HandleLastResortChanged;
-            }
+            RefreshEssence();
         }
 
         private void Start()
         {
             if (playerHealth != null)
             {
-                lastResort = playerHealth.GetComponent<LastResortAbility>();
-                abilitySystem = playerHealth.GetComponent<PlayerAbilitySystem>();
-                if (lastResort != null)
-                {
-                    lastResort.StateChanged += HandleLastResortChanged;
-                }
-
-                if (abilitySystem != null)
-                {
-                    abilitySystem.AbilityChanged += HandleAbilityChanged;
-                }
-
                 RefreshHealth(playerHealth.CurrentHealth, playerHealth.MaxHealth);
-                RefreshAttempts(playerHealth.CurrentAttempts, playerHealth.MaxAttempts);
+                RefreshLives(playerHealth.CurrentAttempts, playerHealth.MaxAttempts);
             }
 
             if (playerEnergy != null)
             {
                 RefreshEnergy(playerEnergy.CurrentEnergy, playerEnergy.MaxEnergy);
             }
+
+            RefreshEssence();
         }
 
         private void OnDisable()
@@ -116,8 +100,7 @@ namespace EchoAfterlight.UI
             if (playerHealth != null)
             {
                 playerHealth.HealthChanged -= RefreshHealth;
-                playerHealth.AttemptsChanged -= RefreshAttempts;
-                playerHealth.Died -= RefreshLastResort;
+                playerHealth.AttemptsChanged -= RefreshLives;
             }
 
             if (playerEnergy != null)
@@ -125,125 +108,202 @@ namespace EchoAfterlight.UI
                 playerEnergy.EnergyChanged -= RefreshEnergy;
             }
 
-            if (abilitySystem != null)
+            if (essencePower != null)
             {
-                abilitySystem.AbilityChanged -= HandleAbilityChanged;
+                essencePower.StateChanged -= RefreshEssence;
             }
 
-            if (lastResort != null)
+            StopEssenceGlow();
+        }
+
+        private void Update()
+        {
+            if (!isEssenceGlowActive || essenceFillImage == null || essenceGlowImage == null)
             {
-                lastResort.StateChanged -= HandleLastResortChanged;
+                return;
             }
+
+            essenceGlowElapsed = Mathf.Repeat(
+                essenceGlowElapsed + Time.deltaTime,
+                essenceGlowCycleDuration);
+            float normalizedCycle = essenceGlowElapsed / essenceGlowCycleDuration;
+            float glowOpacity = normalizedCycle < 0.5f
+                ? normalizedCycle * 2f
+                : (1f - normalizedCycle) * 2f;
+            SetImageAlpha(essenceGlowImage, glowOpacity);
         }
 
         private void RefreshHealth(int current, int maximum)
         {
-            if (healthFillImage != null)
+            int visibleHalfSteps = CalculateVisibleHealthHalfSteps(current, maximum);
+
+            for (int index = 0; index < HealthSlotCount; index++)
             {
-                healthFillImage.fillAmount = maximum > 0
-                    ? Mathf.Clamp01((float)current / maximum)
-                    : 0f;
+                if (healthImages == null || index >= healthImages.Length)
+                {
+                    break;
+                }
+
+                Image healthImage = healthImages[index];
+                if (healthImage == null)
+                {
+                    continue;
+                }
+
+                int halfStepsForSlot = visibleHalfSteps - index * HalfStepsPerSlot;
+                healthImage.sprite = halfStepsForSlot >= HalfStepsPerSlot
+                    ? healthFullSprite
+                    : halfStepsForSlot == 1
+                        ? healthHalfSprite
+                        : healthEmptySprite;
             }
-
-            RefreshLastResort();
         }
 
-        private void RefreshEnergy(float current, float maximum)
-        {
-            if (energyFillImage != null)
-            {
-                energyFillImage.fillAmount = maximum > 0f
-                    ? Mathf.Clamp01(current / maximum)
-                    : 0f;
-            }
-
-            ApplyEnergySprites();
-        }
-
-        private void RefreshAttempts(int current, int maximum)
-        {
-            current = Mathf.Max(0, current);
-            ApplyAttemptSprites(current, maximum);
-        }
-
-        private void ApplyAttemptSprites(int current, int maximum)
+        private void RefreshLives(int current, int maximum)
         {
             if (lifeImages == null)
             {
                 return;
             }
 
+            int visibleLives = CalculateVisibleLives(current, maximum);
             for (int index = 0; index < lifeImages.Length; index++)
             {
-                Image icon = lifeImages[index];
-                if (icon == null)
+                Image lifeImage = lifeImages[index];
+                if (lifeImage != null)
                 {
-                    continue;
+                    lifeImage.gameObject.SetActive(index < visibleLives);
                 }
-
-                icon.gameObject.SetActive(index < maximum);
-                bool available = index < current;
-                icon.sprite = available
-                    ? IsLastResortActive && lifeLastResort != null
-                        ? lifeLastResort
-                        : lifeFull
-                    : lifeEmpty;
             }
         }
 
-        private void ApplyEnergySprites()
+        private void RefreshEnergy(float current, float maximum)
         {
-            bool active = IsLastResortActive;
-            if (energyFillImage != null)
+            if (energyFillMask == null)
             {
-                energyFillImage.sprite = active && energyLastResortFill != null
-                    ? energyLastResortFill
-                    : energyFill;
+                return;
             }
 
-            if (energyEmptyImage != null)
-            {
-                energyEmptyImage.sprite = active && energyLastResortEmpty != null
-                    ? energyLastResortEmpty
-                    : energyEmpty;
-            }
+            float normalizedEnergy = maximum > 0f
+                ? Mathf.Clamp01(current / maximum)
+                : 0f;
+            Vector2 size = energyFillMask.sizeDelta;
+            size.x = energyFillWidth * normalizedEnergy;
+            energyFillMask.sizeDelta = size;
         }
 
-        private void HandleAbilityChanged(PlayerAbilityId id, int level)
+        private void RefreshEssence()
         {
-            if (id == PlayerAbilityId.LastResort)
+            float normalizedEssence = essencePower != null
+                ? Mathf.Clamp01(essencePower.CurrentEssence / essencePower.MaxEssence)
+                : 0f;
+
+            if (essenceEmptyImage != null)
             {
-                RefreshLastResort();
+                essenceEmptyImage.enabled = true;
+                SetImageAlpha(essenceEmptyImage, 1f);
+            }
+
+            if (essenceFillImage != null)
+            {
+                essenceFillImage.enabled = normalizedEssence > 0f;
+                essenceFillImage.fillAmount = normalizedEssence;
+            }
+
+            if (normalizedEssence >= 1f)
+            {
+                StartEssenceGlow();
+            }
+            else
+            {
+                StopEssenceGlow();
             }
         }
 
-        private void HandleLastResortChanged(bool active)
+        private void ConfigureEssenceImages()
         {
-            RefreshLastResort();
+            if (essenceEmptyImage != null)
+            {
+                essenceEmptyImage.type = Image.Type.Simple;
+                essenceEmptyImage.color = Color.white;
+            }
+
+            if (essenceFillImage != null)
+            {
+                essenceFillImage.type = Image.Type.Filled;
+                essenceFillImage.fillMethod = Image.FillMethod.Vertical;
+                essenceFillImage.fillOrigin = (int)Image.OriginVertical.Bottom;
+                essenceFillImage.color = Color.white;
+            }
+
+            if (essenceGlowImage != null)
+            {
+                essenceGlowImage.type = Image.Type.Simple;
+                essenceGlowImage.color = new Color(1f, 1f, 1f, 0f);
+                essenceGlowImage.enabled = false;
+            }
         }
 
-        private void RefreshLastResort()
+        private void StartEssenceGlow()
         {
-            bool active = IsLastResortActive;
-            if (playerHealth != null)
+            if (isEssenceGlowActive)
             {
-                ApplyAttemptSprites(playerHealth.CurrentAttempts, playerHealth.MaxAttempts);
+                return;
             }
 
-            ApplyEnergySprites();
-            if (healthGlowImage != null)
+            isEssenceGlowActive = essenceFillImage != null && essenceGlowImage != null;
+            essenceGlowElapsed = 0f;
+            if (essenceFillImage != null)
             {
-                healthGlowImage.color = new Color(1f, 1f, 1f, active ? 0.8f : 0.35f);
+                essenceFillImage.enabled = true;
+                essenceFillImage.fillAmount = 1f;
+                SetImageAlpha(essenceFillImage, 1f);
             }
 
-            if (circleImage != null)
+            if (essenceGlowImage != null)
             {
-                circleImage.color = active
-                    ? new Color(1f, 0.72f, 0.83f, 1f)
-                    : circleBaseColor;
+                essenceGlowImage.enabled = isEssenceGlowActive;
+                SetImageAlpha(essenceGlowImage, 0f);
             }
         }
 
-        private bool IsLastResortActive => lastResort != null && lastResort.IsActive;
+        private void StopEssenceGlow()
+        {
+            isEssenceGlowActive = false;
+            essenceGlowElapsed = 0f;
+            if (essenceFillImage != null)
+            {
+                SetImageAlpha(essenceFillImage, 1f);
+            }
+
+            if (essenceGlowImage != null)
+            {
+                SetImageAlpha(essenceGlowImage, 0f);
+                essenceGlowImage.enabled = false;
+            }
+        }
+
+        private static void SetImageAlpha(Image image, float alpha)
+        {
+            Color color = image.color;
+            color.a = alpha;
+            image.color = color;
+        }
+
+        private static int CalculateVisibleHealthHalfSteps(int current, int maximum)
+        {
+            if (maximum <= 0)
+            {
+                return 0;
+            }
+
+            float normalizedHealth = Mathf.Clamp01((float)current / maximum);
+            return Mathf.RoundToInt(normalizedHealth * HealthSlotCount * HalfStepsPerSlot);
+        }
+
+        private static int CalculateVisibleLives(int current, int maximum)
+        {
+            return Mathf.Clamp(current, 0, Mathf.Max(0, maximum));
+        }
     }
 }

@@ -5,6 +5,53 @@ using UnityEngine.InputSystem;
 
 namespace EchoAfterlight.Player
 {
+    internal static class PlayerInteractionInput
+    {
+        private static int consumedFrame = -1;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private static int developmentResetConsumedFrame = -1;
+#endif
+
+        public static bool TryConsumePressedThisFrame()
+        {
+            bool wasPressed =
+                (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+                || (Gamepad.current != null
+                    && Gamepad.current.buttonSouth.wasPressedThisFrame);
+            if (!wasPressed || consumedFrame == Time.frameCount)
+            {
+                return false;
+            }
+
+            consumedFrame = Time.frameCount;
+            return true;
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public static bool TryConsumeDevelopmentResetPressedThisFrame()
+        {
+            bool wasPressed = Keyboard.current != null
+                && Keyboard.current.f9Key.wasPressedThisFrame;
+            if (!wasPressed || developmentResetConsumedFrame == Time.frameCount)
+            {
+                return false;
+            }
+
+            developmentResetConsumedFrame = Time.frameCount;
+            return true;
+        }
+#endif
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRuntimeState()
+        {
+            consumedFrame = -1;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            developmentResetConsumedFrame = -1;
+#endif
+        }
+    }
+
     [DisallowMultipleComponent]
     [RequireComponent(typeof(BoxCollider2D))]
     public sealed class InteractiveWorldTransition : MonoBehaviour
@@ -73,7 +120,8 @@ namespace EchoAfterlight.Player
                 || nearbyTransitionManager == null
                 || overlappingPlayerColliders.Count == 0
                 || nearbyTransitionManager.IsTransitioning
-                || !WasInteractPressedThisFrame())
+                || IsPlayerInteractionLocked()
+                || !PlayerInteractionInput.TryConsumePressedThisFrame())
             {
                 return;
             }
@@ -92,6 +140,14 @@ namespace EchoAfterlight.Player
                 // An unanimated prefab remains usable without an Animator Controller.
                 ExecuteTransition();
             }
+        }
+
+        private bool IsPlayerInteractionLocked()
+        {
+            PlayerController controller = nearbyTransitionManager != null
+                ? nearbyTransitionManager.GetComponent<PlayerController>()
+                : null;
+            return controller != null && controller.IsExternalControlLocked;
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -205,10 +261,5 @@ namespace EchoAfterlight.Player
             }
         }
 
-        private static bool WasInteractPressedThisFrame()
-        {
-            return (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
-                || (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame);
-        }
     }
 }

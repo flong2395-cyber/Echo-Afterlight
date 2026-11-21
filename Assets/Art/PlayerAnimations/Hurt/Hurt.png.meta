@@ -11,51 +11,6 @@ TextureImporter:
   - first:
       213: -3720053754089064719
     second: Hurt_2
-  - first:
-      213: 5649970053243570431
-    second: Hurt_3
-  - first:
-      213: -371187646486735994
-    second: Hurt_4
-  - first:
-      213: 1177448812329152706
-    second: Hurt_5
-  - first:
-      213: 7933592967420663305
-    second: Hurt_6
-  - first:
-      213: 7273187483062910031
-    second: Hurt_7
-  - first:
-      213: -1817361991890795262
-    second: Hurt_8
-  - first:
-      213: -2270139407860209000
-    second: Hurt_9
-  - first:
-      213: -1530035385177744352
-    second: Hurt_10
-  - first:
-      213: -1594775402449041300
-    second: Hurt_11
-  - first:
-      213: 2613454359409402267
-    second: Hurt_12
-  - first:
-      213: 4456403835247727152
-    second: Hurt_13
-  - first:
-      213: -2919361725218032385
-    second: Hurt_14
-  - first:
-      213: -7596089925820088084
-    second: Hurt_15
-  - first:
-      213: -1127819593939285392
-    second: Hurt_16
-  - first:
-      213: 6905827832230521594
-    second: Hurt_17
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,8 +55,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 350
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -169,7 +124,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 452
+        width: 500
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -189,9 +144,9 @@ TextureImporter:
       name: Hurt_1
       rect:
         serializedVersion: 2
-        x: 452
+        x: 500
         y: 0
-        width: 452
+        width: 500
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -211,9 +166,9 @@ TextureImporter:
       name: Hurt_2
       rect:
         serializedVersion: 2
-        x: 904
+        x: 1000
         y: 0
-        width: 452
+        width: 500
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -225,72 +180,6 @@ TextureImporter:
       bones: []
       spriteID: 1f6b92202d6bf5cc0800000000000000
       internalID: -3720053754089064719
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hurt_3
-      rect:
-        serializedVersion: 2
-        x: 1356
-        y: 0
-        width: 452
-        height: 724
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ff88d2f14d9b86e40800000000000000
-      internalID: 5649970053243570431
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hurt_4
-      rect:
-        serializedVersion: 2
-        x: 1808
-        y: 0
-        width: 452
-        height: 724
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 683152a5dc649daf0800000000000000
-      internalID: -371187646486735994
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hurt_5
-      rect:
-        serializedVersion: 2
-        x: 2260
-        y: 0
-        width: 452
-        height: 724
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2c0b518d473275010800000000000000
-      internalID: 1177448812329152706
       vertices: []
       indices: 
       edges: []
@@ -309,14 +198,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":452.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":500.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Hurt_0: -2048800907179887802
       Hurt_1: 490842205202310979
       Hurt_2: -3720053754089064719
-      Hurt_3: 5649970053243570431
-      Hurt_4: -371187646486735994
-      Hurt_5: 1177448812329152706
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

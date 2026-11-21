@@ -1,0 +1,417 @@
+fileFormatVersion: 2
+guid: 4ad85abc5301eb64a9b8f008f02390f0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 380778497002981839
+    second: EnemyFlyMob2_0
+  - first:
+      213: -6386873547537527690
+    second: EnemyFlyMob2_1
+  - first:
+      213: -608798359925492728
+    second: EnemyFlyMob2_2
+  - first:
+      213: -2883281458790766217
+    second: EnemyFlyMob2_3
+  - first:
+      213: -1901243602452137812
+    second: EnemyFlyMob2_4
+  - first:
+      213: -4140133960047417476
+    second: EnemyFlyMob2_5
+  - first:
+      213: -6377414284901507712
+    second: EnemyFlyMob2_6
+  - first:
+      213: -9066677781381359067
+    second: EnemyFlyMob2_7
+  - first:
+      213: -7670779259943174606
+    second: EnemyFlyMob2_8
+  - first:
+      213: -8347446473915523614
+    second: EnemyFlyMob2_9
+  - first:
+      213: -5724465562235381552
+    second: EnemyFlyMob2_10
+  - first:
+      213: 6113289597561298863
+    second: EnemyFlyMob2_11
+  - first:
+      213: 391709629366628390
+    second: EnemyFlyMob2_12
+  - first:
+      213: -4868668065504420364
+    second: EnemyFlyMob2_13
+  - first:
+      213: -67983217711370076
+    second: EnemyFlyMob2_14
+  - first:
+      213: -33338969533748431
+    second: EnemyFlyMob2_15
+  - first:
+      213: 6973663533070327725
+    second: EnemyFlyMob2_16
+  - first:
+      213: 2999662874669414722
+    second: EnemyFlyMob2_17
+  - first:
+      213: -5677270230458025392
+    second: EnemyFlyMob2_18
+  - first:
+      213: -8225300457471576485
+    second: EnemyFlyMob2_19
+  - first:
+      213: 931864724743803439
+    second: EnemyFlyMob2_20
+  - first:
+      213: -2692861310481323736
+    second: EnemyFlyMob2_21
+  - first:
+      213: 9040009127265756094
+    second: EnemyFlyMob2_22
+  - first:
+      213: 2628083099865775460
+    second: EnemyFlyMob2_23
+  - first:
+      213: 4861261675245004977
+    second: EnemyFlyMob2_24
+  - first:
+      213: 2747697545629556227
+    second: EnemyFlyMob2_25
+  - first:
+      213: 7719900838139762722
+    second: EnemyFlyMob2_26
+  - first:
+      213: 433530847340371248
+    second: EnemyFlyMob2_27
+  - first:
+      213: -893293291719803450
+    second: EnemyFlyMob2_28
+  - first:
+      213: -5561656601614361531
+    second: EnemyFlyMob2_29
+  - first:
+      213: 5480771819465769643
+    second: EnemyFlyMob2_30
+  - first:
+      213: -4440875798702626179
+    second: EnemyFlyMob2_31
+  - first:
+      213: -6514466866174014776
+    second: EnemyFlyMob2_32
+  - first:
+      213: 5898419989749195293
+    second: EnemyFlyMob2_33
+  - first:
+      213: -543196055609875473
+    second: EnemyFlyMob2_34
+  - first:
+      213: -3564056887151343340
+    second: EnemyFlyMob2_35
+  - first:
+      213: -5271261986262844890
+    second: EnemyFlyMob2_36
+  - first:
+      213: -1851308848453539822
+    second: EnemyFlyMob2_37
+  - first:
+      213: -3410019256477476402
+    second: EnemyFlyMob2_38
+  - first:
+      213: -1686882663240921050
+    second: EnemyFlyMob2_39
+  - first:
+      213: 820898902667751891
+    second: EnemyFlyMob2_40
+  - first:
+      213: -5262899762769655818
+    second: EnemyFlyMob2_41
+  - first:
+      213: 4392329422163905252
+    second: EnemyFlyMob2_42
+  - first:
+      213: 4489463730327154592
+    second: EnemyFlyMob2_43
+  - first:
+      213: -2170701370699193628
+    second: EnemyFlyMob2_44
+  - first:
+      213: -2310965761559808342
+    second: EnemyFlyMob2_45
+  - first:
+      213: -797801299703003801
+    second: EnemyFlyMob2_46
+  - first:
+      213: 4799550514279002710
+    second: EnemyFlyMob2_47
+  - first:
+      213: -4339823818498696226
+    second: EnemyFlyMob2_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EnemyFlyMob2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 407
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc948fb860cc84500800000000000000
+      internalID: 380778497002981839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyFlyMob2_1
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 0
+        width: 407
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ccfadf8544d57a0800000000000000
+      internalID: -6386873547537527690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyFlyMob2_2
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 0
+        width: 407
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804fcc00e1d1d87f0800000000000000
+      internalID: -608798359925492728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyFlyMob2_3
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 0
+        width: 407
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7796e4d1ac68cf7d0800000000000000
+      internalID: -2883281458790766217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyFlyMob2_4
+      rect:
+        serializedVersion: 2
+        x: 1628
+        y: 0
+        width: 407
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca83b5c440d6d95e0800000000000000
+      internalID: -1901243602452137812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EnemyFlyMob2_5
+      rect:
+        serializedVersion: 2
+        x: 2035
+        y: 0
+        width: 407
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c77a7d4491a4b86c0800000000000000
+      internalID: -4140133960047417476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6260a9e978696564188404caeaeff786
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":407.0,"y":496.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      EnemyFlyMob2_0: 380778497002981839
+      EnemyFlyMob2_1: -6386873547537527690
+      EnemyFlyMob2_2: -608798359925492728
+      EnemyFlyMob2_3: -2883281458790766217
+      EnemyFlyMob2_4: -1901243602452137812
+      EnemyFlyMob2_5: -4140133960047417476
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

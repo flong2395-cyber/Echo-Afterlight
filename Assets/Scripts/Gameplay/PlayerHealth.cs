@@ -93,24 +93,61 @@ namespace EchoAfterlight.Gameplay
                 return false;
             }
 
-            if (damage <= 0 || isDead || dashState?.IsDashing == true || Time.time < invulnerableUntil)
+            if (damage <= 0
+                || isDead
+                || dashState?.IsDashing == true
+                || Time.time < invulnerableUntil
+                || IsDamageImmune())
             {
                 return false;
             }
 
-            currentHealth = Mathf.Max(0, currentHealth - damage);
-            HealthChanged?.Invoke(currentHealth, maxHealth);
-            invulnerableUntil = Time.time + invulnerabilityTime;
-            FlashDamage();
-            ApplyKnockback(hitDirection, knockbackVelocity);
-            damageControlLock?.ApplyDamageControlLock(damageControlLockTime);
-            Damaged?.Invoke();
+            int effectiveDamage = GetModifiedIncomingDamage(damage);
+            if (effectiveDamage <= 0)
+            {
+                return false;
+            }
 
-            if (currentHealth == 0)
+            bool absorbed = TryAbsorbIncomingDamage(effectiveDamage);
+            if (!absorbed)
+            {
+                currentHealth = Mathf.Max(0, currentHealth - effectiveDamage);
+                HealthChanged?.Invoke(currentHealth, maxHealth);
+            }
+
+            invulnerableUntil = Time.time + invulnerabilityTime;
+            if (!IsDamageImmune())
+            {
+                FlashDamage();
+                ApplyKnockback(hitDirection, knockbackVelocity);
+                damageControlLock?.ApplyDamageControlLock(damageControlLockTime);
+                Damaged?.Invoke();
+            }
+
+            if (!absorbed && currentHealth == 0)
             {
                 ResolveDepletedHealth();
             }
 
+            return true;
+        }
+
+        public bool DrainHealthWithoutDamage(int amount, int minimumHealth)
+        {
+            int clampedMinimum = Mathf.Clamp(minimumHealth, 1, maxHealth);
+            if (amount <= 0 || isDead || currentHealth <= clampedMinimum)
+            {
+                return false;
+            }
+
+            int nextHealth = Mathf.Max(clampedMinimum, currentHealth - amount);
+            if (nextHealth == currentHealth)
+            {
+                return false;
+            }
+
+            currentHealth = nextHealth;
+            HealthChanged?.Invoke(currentHealth, maxHealth);
             return true;
         }
 
@@ -252,6 +289,51 @@ namespace EchoAfterlight.Gameplay
             body.linearVelocity = new Vector2(
                 horizontalDirection * horizontalKnockback,
                 verticalKnockback);
+        }
+
+        private bool IsDamageImmune()
+        {
+            MonoBehaviour[] components = GetComponents<MonoBehaviour>();
+            for (int i = 0; i < components.Length; i++)
+            {
+                if (components[i] is IDamageImmunityProvider provider
+                    && provider.IsDamageImmune)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool TryAbsorbIncomingDamage(int damage)
+        {
+            MonoBehaviour[] components = GetComponents<MonoBehaviour>();
+            for (int i = 0; i < components.Length; i++)
+            {
+                if (components[i] is IIncomingDamageAbsorber absorber
+                    && absorber.TryAbsorbIncomingDamage(damage))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private int GetModifiedIncomingDamage(int baseDamage)
+        {
+            float multiplier = 1f;
+            MonoBehaviour[] components = GetComponents<MonoBehaviour>();
+            for (int i = 0; i < components.Length; i++)
+            {
+                if (components[i] is IIncomingDamageMultiplierProvider provider)
+                {
+                    multiplier *= Mathf.Max(0f, provider.IncomingDamageMultiplier);
+                }
+            }
+
+            return Mathf.Max(1, Mathf.RoundToInt(baseDamage * multiplier));
         }
 
         private void Die()

@@ -57,6 +57,7 @@ namespace EchoAfterlight.Player
         [SerializeField] private float wallJumpVerticalForce = 12f;
         [SerializeField] private float wallJumpControlLockTime = 0.15f;
         [SerializeField] private float wallCheckDistance = 0.08f;
+        [SerializeField] private LayerMask wallLayerMask = ~0;
 
         [Header("Ground Check")]
         [SerializeField] private float groundCheckDistance = 0.08f;
@@ -94,9 +95,9 @@ namespace EchoAfterlight.Player
         public int WallSlideDirection => wallSlideDirection;
         public bool IsWallJumping => wallJumpDirection != 0 && Time.time < horizontalControlLockedUntil;
         public int WallJumpDirection => wallJumpDirection;
-        public float WallJumpProgress => IsWallJumping && wallJumpControlLockTime > 0f
-            ? Mathf.Clamp01(1f - (horizontalControlLockedUntil - Time.time) / wallJumpControlLockTime)
-            : 1f;
+        public event Action Jumped;
+        public event Action<int> WallJumped;
+        public event Action Landed;
         public float DashDirection => dashDirection;
         public float DashProgress => isDashing && dashDuration > 0f
             ? Mathf.Clamp01(1f - (dashEndTime - Time.time) / dashDuration)
@@ -104,13 +105,11 @@ namespace EchoAfterlight.Player
         public Transform DashFeedbackVisual => dashFeedbackVisual;
         public bool IsGroundedForAbilities => IsGrounded();
         public bool IsControlLocked => isExternalControlLocked
-            || isCosmeticActionLocked
             || Time.unscaledTime < damageControlLockedUntil
             || Time.time < horizontalControlLockedUntil;
         public bool IsVisualControlLocked => isExternalControlLocked
             || Time.unscaledTime < damageControlLockedUntil;
         public bool IsExternalControlLocked => isExternalControlLocked;
-        public bool IsCosmeticActionLocked => isCosmeticActionLocked;
         public bool IsGroundSlamActive => isGroundSlamActive;
         public bool IsGroundSlamRecovering => Time.unscaledTime < groundSlamRecoveryUntil;
         public bool IsInToxicWater => waterVolumes.Count > 0;
@@ -153,12 +152,12 @@ namespace EchoAfterlight.Player
         private bool jumpCutRequested;
         private bool dashRequested;
         private bool isExternalControlLocked;
-        private bool isCosmeticActionLocked;
         private bool isDashing;
         private int wallSlideDirection;
         private int wallJumpDirection;
         private bool isGroundSlamActive;
         private bool wasGrounded;
+        private bool suppressLandingForNextGroundCheck;
         private bool hasRecordedFallStart;
         private float fallStartY;
         private float lastAirborneVerticalVelocity;
@@ -209,6 +208,10 @@ namespace EchoAfterlight.Player
 
         private void OnEnable()
         {
+            wasGrounded = IsGrounded();
+            hasRecordedFallStart = false;
+            lastAirborneVerticalVelocity = body != null ? body.linearVelocity.y : 0f;
+            suppressLandingForNextGroundCheck = false;
             moveAction.Enable();
             jumpAction.Enable();
             dashAction.Enable();
@@ -234,7 +237,6 @@ namespace EchoAfterlight.Player
             teleportRightAction.Disable();
             teleportLeftAction.Disable();
             isDashing = false;
-            isCosmeticActionLocked = false;
             wallSlideDirection = 0;
             wallJumpDirection = 0;
             dashRequested = false;
@@ -266,6 +268,7 @@ namespace EchoAfterlight.Player
             wallSlideDirection = 0;
             ApplyExternalMovement();
             bool grounded = IsGrounded(out SurfaceType groundSurface);
+            bool landedThisStep = !wasGrounded && grounded;
             if (!grounded)
             {
                 if (body.linearVelocity.y < 0f)
@@ -294,6 +297,23 @@ namespace EchoAfterlight.Player
                 hasRecordedFallStart = false;
             }
 
+            if (landedThisStep
+                && !suppressLandingForNextGroundCheck
+                && !isExternalControlLocked
+                && lastAirborneVerticalVelocity < 0f)
+            {
+                Landed?.Invoke();
+            }
+
+            if (grounded)
+            {
+                // Do not let an old descent velocity turn a one-frame ground-check
+                // irregularity into a second landing event.
+                lastAirborneVerticalVelocity = 0f;
+            }
+
+            suppressLandingForNextGroundCheck = false;
+
             wasGrounded = grounded;
             if (grounded)
             {
@@ -304,14 +324,6 @@ namespace EchoAfterlight.Player
             {
                 dashRequested = false;
                 body.linearVelocity = Vector2.zero;
-                return;
-            }
-
-            if (isCosmeticActionLocked)
-            {
-                dashRequested = false;
-                body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
-                ApplyFallGravity(false);
                 return;
             }
 
@@ -511,6 +523,7 @@ namespace EchoAfterlight.Player
             ShowTeleportFeedback(origin, destination, now);
             body.position = destination;
             body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+            suppressLandingForNextGroundCheck = true;
             nextTeleportTime = now + Mathf.Max(0f, teleportCooldown);
             ResetTeleportInput();
         }
@@ -702,6 +715,12 @@ namespace EchoAfterlight.Player
             isExternalControlLocked = locked;
             if (!locked)
             {
+                // External transitions can reposition the body. Rebase contact state
+                // so unlocking after a respawn or fast travel cannot emit Landed.
+                wasGrounded = IsGrounded();
+                hasRecordedFallStart = false;
+                lastAirborneVerticalVelocity = body != null ? body.linearVelocity.y : 0f;
+                suppressLandingForNextGroundCheck = false;
                 return;
             }
 
@@ -713,27 +732,6 @@ namespace EchoAfterlight.Player
             SetDashFeedbackVisible(false);
             body.gravityScale = defaultGravityScale;
             body.linearVelocity = Vector2.zero;
-            playerCombat?.CancelPendingActionsForControlLock();
-        }
-
-        public void SetCosmeticActionLocked(bool locked)
-        {
-            isCosmeticActionLocked = locked;
-            if (!locked)
-            {
-                return;
-            }
-
-            dashRequested = false;
-            isDashing = false;
-            wallSlideDirection = 0;
-            wallJumpDirection = 0;
-            lastJumpPressedTime = float.NegativeInfinity;
-            jumpCutRequested = false;
-            ResetTeleportInput();
-            SetDashFeedbackVisible(false);
-            body.gravityScale = GetNormalGravityScale();
-            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
             playerCombat?.CancelPendingActionsForControlLock();
         }
 
@@ -1014,7 +1012,7 @@ namespace EchoAfterlight.Player
         {
             int hitCount = bodyCollider.Cast(
                 direction,
-                CreateWorldFilter(),
+                CreateWallFilter(),
                 wallHits,
                 wallCheckDistance);
             surfaceType = GetNearestSurfaceType(wallHits, hitCount);
@@ -1050,6 +1048,7 @@ namespace EchoAfterlight.Player
                 wallJumpVerticalForce * (IsInToxicWater ? waterJumpMultiplier : 1f));
             horizontalControlLockedUntil = Time.time + wallJumpControlLockTime;
             wallJumpDirection = -wallDirection;
+            WallJumped?.Invoke(wallJumpDirection);
             lastJumpPressedTime = float.NegativeInfinity;
             lastGroundedTime = float.NegativeInfinity;
             jumpCutRequested = false;
@@ -1081,6 +1080,7 @@ namespace EchoAfterlight.Player
             lastJumpPressedTime = float.NegativeInfinity;
             lastGroundedTime = float.NegativeInfinity;
             jumpCutRequested = false;
+            Jumped?.Invoke();
         }
 
         private void ApplyJumpCut()
@@ -1194,6 +1194,16 @@ namespace EchoAfterlight.Player
             {
                 useLayerMask = true,
                 layerMask = groundLayerMask,
+                useTriggers = false
+            };
+        }
+
+        private ContactFilter2D CreateWallFilter()
+        {
+            return new ContactFilter2D
+            {
+                useLayerMask = true,
+                layerMask = wallLayerMask,
                 useTriggers = false
             };
         }

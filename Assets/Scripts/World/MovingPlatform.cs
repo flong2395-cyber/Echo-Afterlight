@@ -177,7 +177,9 @@ namespace EchoAfterlight.World
 
         private void OnDrawGizmos()
         {
-            Vector3 gizmoPointA = Application.isPlaying ? pointA : transform.position;
+            Vector3 gizmoPointA = Application.isPlaying
+                ? (Vector3)pointA
+                : transform.position;
             Vector3 gizmoPointB = gizmoPointA + (Vector3)(GetTravelDirection() * Mathf.Max(0f, distance));
 
             Gizmos.color = Color.cyan;

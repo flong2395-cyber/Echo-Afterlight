@@ -60,7 +60,10 @@ namespace EchoAfterlight.Player
 
         private void Update()
         {
-            if (fastTravelMenu != null && fastTravelMenu.BlocksStationInteraction)
+            if ((fastTravelMenu != null && fastTravelMenu.BlocksStationInteraction)
+                || (playerRespawn != null
+                    && playerRespawn.GetComponent<PlayerController>() is PlayerController controller
+                    && controller.IsExternalControlLocked))
             {
                 return;
             }

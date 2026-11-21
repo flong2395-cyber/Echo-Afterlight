@@ -130,10 +130,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 307
+        width: 282
         height: 724
-      alignment: 9
-      pivot: {x: 0.56514658, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -150,12 +150,12 @@ TextureImporter:
       name: idle2_1
       rect:
         serializedVersion: 2
-        x: 307
+        x: 282
         y: 0
-        width: 307
+        width: 282
         height: 724
-      alignment: 9
-      pivot: {x: 0.529315961, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -172,12 +172,12 @@ TextureImporter:
       name: idle2_2
       rect:
         serializedVersion: 2
-        x: 614
+        x: 564
         y: 0
-        width: 307
+        width: 282
         height: 724
-      alignment: 9
-      pivot: {x: 0.53257329, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -194,12 +194,12 @@ TextureImporter:
       name: idle2_3
       rect:
         serializedVersion: 2
-        x: 921
+        x: 846
         y: 0
-        width: 307
+        width: 282
         height: 724
-      alignment: 9
-      pivot: {x: 0.464169381, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -216,12 +216,12 @@ TextureImporter:
       name: idle2_4
       rect:
         serializedVersion: 2
-        x: 1228
+        x: 1128
         y: 0
-        width: 307
+        width: 282
         height: 724
-      alignment: 9
-      pivot: {x: 0.454397394, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -238,12 +238,12 @@ TextureImporter:
       name: idle2_5
       rect:
         serializedVersion: 2
-        x: 1535
+        x: 1410
         y: 0
-        width: 307
+        width: 282
         height: 724
-      alignment: 9
-      pivot: {x: 0.43485342, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -260,9 +260,9 @@ TextureImporter:
       name: idle2_6
       rect:
         serializedVersion: 2
-        x: 1842
+        x: 1692
         y: 0
-        width: 307
+        width: 282
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -282,12 +282,12 @@ TextureImporter:
       name: idle2_7
       rect:
         serializedVersion: 2
-        x: 2149
+        x: 1974
         y: 0
-        width: 307
+        width: 282
         height: 724
-      alignment: 9
-      pivot: {x: 0.506514658, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -314,7 +314,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":307.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":282.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       idle2_0: -4243389574673483943
       idle2_1: -8683696539369610142

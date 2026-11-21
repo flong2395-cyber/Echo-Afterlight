@@ -14,6 +14,8 @@ namespace EchoAfterlight.Player
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class PlayerRespawn : MonoBehaviour
     {
+        private const float DeathFinalPoseHoldDuration = 1f;
+
         [SerializeField] private Transform checkpoint;
         [SerializeField] private float respawnDelay = 1.25f;
         [SerializeField] private SaveData saveData = new SaveData();
@@ -21,11 +23,15 @@ namespace EchoAfterlight.Player
         private PlayerHealth playerHealth;
         private PlayerEnergy playerEnergy;
         private PlayerController playerController;
+        private EchoIdleVisual deathVisual;
         private Rigidbody2D body;
         private SaveStationCatalog stationCatalog;
         private WorldTransitionManager transitionManager;
         private Vector2 initialPosition;
         private Coroutine respawnRoutine;
+        private float gravityScaleBeforeDeath;
+        private RigidbodyConstraints2D constraintsBeforeDeath;
+        private bool isDeathPhysicsSuspended;
 
         public string CurrentCheckpointId => saveData.CurrentCheckpointId;
         public IReadOnlyList<string> DiscoveredStationIds => saveData.DiscoveredStationIds;
@@ -36,6 +42,7 @@ namespace EchoAfterlight.Player
             playerHealth = GetComponent<PlayerHealth>();
             playerEnergy = GetComponent<PlayerEnergy>();
             playerController = GetComponent<PlayerController>();
+            deathVisual = GetComponentInChildren<EchoIdleVisual>(true);
             body = GetComponent<Rigidbody2D>();
             transitionManager = GetComponent<WorldTransitionManager>();
             SaveSystem saveSystem = GetComponent<SaveSystem>();
@@ -88,7 +95,15 @@ namespace EchoAfterlight.Player
             }
 
             playerController.enabled = false;
-            StopBody();
+            if (playerHealth.IsDead)
+            {
+                SuspendDeathPhysics();
+            }
+            else
+            {
+                StopBody();
+            }
+
             respawnRoutine = StartCoroutine(RespawnAtCheckpoint(
                 delay,
                 restoreAttempts,
@@ -100,14 +115,33 @@ namespace EchoAfterlight.Player
             bool restoreAttempts,
             bool restoreEnergy)
         {
-            if (delay > 0f)
+            float earliestRespawnTime = Time.unscaledTime + Mathf.Max(0f, delay);
+            bool waitForDeathVisual = playerHealth.IsDead && deathVisual != null;
+
+            // Died subscribers run in registration order. Wait one frame so the visual
+            // has entered Death before querying its completion state.
+            yield return null;
+
+            if (waitForDeathVisual)
             {
-                yield return new WaitForSecondsRealtime(delay);
+                while (!deathVisual.IsDeathAnimationComplete)
+                {
+                    yield return null;
+                }
+
+                float finalPoseReleaseTime = Time.unscaledTime + DeathFinalPoseHoldDuration;
+                while (Time.unscaledTime < earliestRespawnTime
+                    || Time.unscaledTime < finalPoseReleaseTime)
+                {
+                    yield return null;
+                }
             }
             else
             {
-                // Keep the coroutine handle valid while providing a next-frame respawn.
-                yield return null;
+                while (Time.unscaledTime < earliestRespawnTime)
+                {
+                    yield return null;
+                }
             }
 
             Transform respawnTarget = ResolveCurrentRespawnTarget();
@@ -131,6 +165,7 @@ namespace EchoAfterlight.Player
                 ? (Vector2)respawnTarget.position
                 : initialPosition;
             StopBody();
+            RestoreDeathPhysics();
             Physics2D.SyncTransforms();
             playerHealth.RestoreFullHealth();
             if (restoreAttempts)
@@ -336,6 +371,34 @@ namespace EchoAfterlight.Player
         {
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
+        }
+
+        private void SuspendDeathPhysics()
+        {
+            if (isDeathPhysicsSuspended)
+            {
+                return;
+            }
+
+            gravityScaleBeforeDeath = body.gravityScale;
+            constraintsBeforeDeath = body.constraints;
+            isDeathPhysicsSuspended = true;
+
+            StopBody();
+            body.gravityScale = 0f;
+            body.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+
+        private void RestoreDeathPhysics()
+        {
+            if (!isDeathPhysicsSuspended)
+            {
+                return;
+            }
+
+            body.gravityScale = gravityScaleBeforeDeath;
+            body.constraints = constraintsBeforeDeath;
+            isDeathPhysicsSuspended = false;
         }
 
         private void SetCheckpointSceneActive()

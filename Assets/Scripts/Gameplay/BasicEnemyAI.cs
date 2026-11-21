@@ -12,6 +12,7 @@ namespace EchoAfterlight.Gameplay
     [RequireComponent(typeof(DamageableDummy))]
     public sealed class BasicEnemyAI : MonoBehaviour, IMagneticPullTarget, ITimePulseTarget
     {
+        private static readonly int IsMovingAnimatorParameter = Animator.StringToHash("IsMoving");
         private const float LastKnownPositionArrivalDistance = 0.2f;
         private const float DisengageDuration = 0.6f;
         private const float LostSightGrace = 0.35f;
@@ -77,6 +78,10 @@ namespace EchoAfterlight.Gameplay
         [SerializeField] private Color activeAttackColor = new Color(1f, 0.25f, 0.15f, 0.85f);
         [SerializeField] private LayerMask playerLayerMask = ~0;
 
+        [Header("Visual")]
+        [SerializeField] private Animator animator;
+        [SerializeField] private SpriteRenderer visualRenderer;
+
         [Header("Death")]
         [SerializeField] private Transform enemyVisual;
         [SerializeField] private float deathDelay = 0.35f;
@@ -140,6 +145,8 @@ namespace EchoAfterlight.Gameplay
         private Vector2 debugNoisePosition;
         private float debugNoiseRadius;
         private NoisePriority debugNoisePriority;
+        private bool movedThisFixedStep;
+        private bool isWalkAnimationActive;
 
         private EnemyLocalClock Time => enemyLocalClock;
 
@@ -197,6 +204,12 @@ namespace EchoAfterlight.Gameplay
             patrolCenterX = transform.position.x;
             initialPosition = body.position;
 
+            if (enemyVisual != null)
+            {
+                animator ??= enemyVisual.GetComponent<Animator>();
+                visualRenderer ??= enemyVisual.GetComponent<SpriteRenderer>();
+            }
+
             if (target == null)
             {
                 GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -237,6 +250,13 @@ namespace EchoAfterlight.Gameplay
         }
 
         private void FixedUpdate()
+        {
+            movedThisFixedStep = false;
+            UpdateMovement();
+            UpdateVisuals();
+        }
+
+        private void UpdateMovement()
         {
             Time.Refresh();
             if (isDead)
@@ -852,7 +872,9 @@ namespace EchoAfterlight.Gameplay
 
         private Vector2 GetTargetReferencePosition()
         {
-            return hasLastKnownPlayerPosition ? lastKnownPlayerPosition : target.position;
+            return hasLastKnownPlayerPosition
+                ? lastKnownPlayerPosition
+                : (Vector2)target.position;
         }
 
         private void ClearLastKnownPlayerPosition()
@@ -868,7 +890,7 @@ namespace EchoAfterlight.Gameplay
             Vector2 origin = bodyCollider.bounds.center;
             Collider2D targetCollider = target.GetComponentInChildren<Collider2D>();
             Vector2 targetPoint = targetCollider != null
-                ? targetCollider.bounds.center
+                ? (Vector2)targetCollider.bounds.center
                 : (Vector2)target.position;
             Vector2 offset = targetPoint - origin;
             float distance = offset.magnitude;
@@ -941,6 +963,22 @@ namespace EchoAfterlight.Gameplay
             }
 
             body.MovePosition(body.position + Vector2.right * (direction * allowedDistance));
+            movedThisFixedStep = true;
+        }
+
+        private void UpdateVisuals()
+        {
+            if (animator != null && isWalkAnimationActive != movedThisFixedStep)
+            {
+                isWalkAnimationActive = movedThisFixedStep;
+                animator.SetBool(IsMovingAnimatorParameter, isWalkAnimationActive);
+            }
+
+            if (visualRenderer != null && !Mathf.Approximately(facingDirection, 0f))
+            {
+                // The source artwork faces right; flip it only when the AI faces left.
+                visualRenderer.flipX = facingDirection < 0f;
+            }
         }
 
         private void UpdateAttack()

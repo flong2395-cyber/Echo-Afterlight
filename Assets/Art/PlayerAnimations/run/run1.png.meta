@@ -139,7 +139,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 392
+        width: 381
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -159,9 +159,9 @@ TextureImporter:
       name: run1_1
       rect:
         serializedVersion: 2
-        x: 392
+        x: 381
         y: 0
-        width: 392
+        width: 381
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -181,9 +181,9 @@ TextureImporter:
       name: run1_2
       rect:
         serializedVersion: 2
-        x: 784
+        x: 762
         y: 0
-        width: 392
+        width: 381
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -203,9 +203,9 @@ TextureImporter:
       name: run1_3
       rect:
         serializedVersion: 2
-        x: 1176
+        x: 1143
         y: 0
-        width: 392
+        width: 381
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -225,9 +225,9 @@ TextureImporter:
       name: run1_4
       rect:
         serializedVersion: 2
-        x: 1568
+        x: 1524
         y: 0
-        width: 391
+        width: 381
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -247,9 +247,9 @@ TextureImporter:
       name: run1_5
       rect:
         serializedVersion: 2
-        x: 1959
+        x: 1905
         y: 0
-        width: 392
+        width: 381
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -269,9 +269,9 @@ TextureImporter:
       name: run1_6
       rect:
         serializedVersion: 2
-        x: 2351
+        x: 2286
         y: 0
-        width: 392
+        width: 381
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -291,9 +291,9 @@ TextureImporter:
       name: run1_7
       rect:
         serializedVersion: 2
-        x: 2743
+        x: 2667
         y: 0
-        width: 392
+        width: 381
         height: 724
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -323,7 +323,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":391.875,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":381.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       run1_0: 2839316697585857279
       run1_1: -7306411499882901909

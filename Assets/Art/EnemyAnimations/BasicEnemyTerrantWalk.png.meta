@@ -1,0 +1,418 @@
+fileFormatVersion: 2
+guid: 24ced25a53774f440a0d8dc3d14dff6e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8548508063657054845
+    second: BasicEnemyTerrantWalk_0
+  - first:
+      213: -572942501240097730
+    second: BasicEnemyTerrantWalk_1
+  - first:
+      213: -4859747748103973474
+    second: BasicEnemyTerrantWalk_2
+  - first:
+      213: 6217944051865088994
+    second: BasicEnemyTerrantWalk_3
+  - first:
+      213: 6983131996282947428
+    second: BasicEnemyTerrantWalk_4
+  - first:
+      213: -9143631913440687228
+    second: BasicEnemyTerrantWalk_5
+  - first:
+      213: -7972098095931588661
+    second: BasicEnemyTerrantWalk_6
+  - first:
+      213: -2434720997253677381
+    second: BasicEnemyTerrantWalk_7
+  - first:
+      213: 7727049759210966631
+    second: BasicEnemyTerrantWalk_8
+  - first:
+      213: 1581103473721590835
+    second: BasicEnemyTerrantWalk_9
+  - first:
+      213: 5125908696622549444
+    second: BasicEnemyTerrantWalk_10
+  - first:
+      213: 1834366401466603834
+    second: BasicEnemyTerrantWalk_11
+  - first:
+      213: -617191367879432670
+    second: BasicEnemyTerrantWalk_12
+  - first:
+      213: -6195802838113620550
+    second: BasicEnemyTerrantWalk_13
+  - first:
+      213: 4512836455416967532
+    second: BasicEnemyTerrantWalk_14
+  - first:
+      213: -2409702276537832684
+    second: BasicEnemyTerrantWalk_15
+  - first:
+      213: 9164308266580880582
+    second: BasicEnemyTerrantWalk_16
+  - first:
+      213: -1654905922023130588
+    second: BasicEnemyTerrantWalk_17
+  - first:
+      213: 5185211978452443829
+    second: BasicEnemyTerrantWalk_18
+  - first:
+      213: 2675967272659267504
+    second: BasicEnemyTerrantWalk_19
+  - first:
+      213: 3487148039867879089
+    second: BasicEnemyTerrantWalk_20
+  - first:
+      213: -1105008553431821890
+    second: BasicEnemyTerrantWalk_21
+  - first:
+      213: -7883097854126845114
+    second: BasicEnemyTerrantWalk_22
+  - first:
+      213: -5646982359465102723
+    second: BasicEnemyTerrantWalk_23
+  - first:
+      213: 3740668023845925729
+    second: BasicEnemyTerrantWalk_24
+  - first:
+      213: -1602876472967636641
+    second: BasicEnemyTerrantWalk_25
+  - first:
+      213: 8875547975707897336
+    second: BasicEnemyTerrantWalk_26
+  - first:
+      213: 7899591589856082370
+    second: BasicEnemyTerrantWalk_27
+  - first:
+      213: 6021688412712416105
+    second: BasicEnemyTerrantWalk_28
+  - first:
+      213: -8236010159647500050
+    second: BasicEnemyTerrantWalk_29
+  - first:
+      213: 9206554488467763071
+    second: BasicEnemyTerrantWalk_30
+  - first:
+      213: -7733637086784125870
+    second: BasicEnemyTerrantWalk_31
+  - first:
+      213: 6436268512250589140
+    second: BasicEnemyTerrantWalk_32
+  - first:
+      213: -318702903893019483
+    second: BasicEnemyTerrantWalk_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BasicEnemyTerrantWalk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 454
+        height: 766
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7257ddbac662a670800000000000000
+      internalID: 8548508063657054845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BasicEnemyTerrantWalk_1
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 0
+        width: 454
+        height: 766
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e343cd8a4df7c08f0800000000000000
+      internalID: -572942501240097730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BasicEnemyTerrantWalk_2
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 0
+        width: 454
+        height: 766
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e951240db25be8cb0800000000000000
+      internalID: -4859747748103973474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BasicEnemyTerrantWalk_3
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 0
+        width: 454
+        height: 766
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3fbaccb239a4650800000000000000
+      internalID: 6217944051865088994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BasicEnemyTerrantWalk_4
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 0
+        width: 454
+        height: 766
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4670c1a6d8119e060800000000000000
+      internalID: 6983131996282947428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BasicEnemyTerrantWalk_5
+      rect:
+        serializedVersion: 2
+        x: 2270
+        y: 0
+        width: 454
+        height: 766
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48b4172483b4b1180800000000000000
+      internalID: -9143631913440687228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BasicEnemyTerrantWalk_6
+      rect:
+        serializedVersion: 2
+        x: 2724
+        y: 0
+        width: 454
+        height: 766
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcffd6d050b6d5190800000000000000
+      internalID: -7972098095931588661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BasicEnemyTerrantWalk_7
+      rect:
+        serializedVersion: 2
+        x: 3178
+        y: 0
+        width: 454
+        height: 766
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe72871722263ed0800000000000000
+      internalID: -2434720997253677381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: abb7e90e8b37ba1468db14064bb80f3c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":454.0,"y":766.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      BasicEnemyTerrantWalk_0: 8548508063657054845
+      BasicEnemyTerrantWalk_1: -572942501240097730
+      BasicEnemyTerrantWalk_2: -4859747748103973474
+      BasicEnemyTerrantWalk_3: 6217944051865088994
+      BasicEnemyTerrantWalk_4: 6983131996282947428
+      BasicEnemyTerrantWalk_5: -9143631913440687228
+      BasicEnemyTerrantWalk_6: -7972098095931588661
+      BasicEnemyTerrantWalk_7: -2434720997253677381
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

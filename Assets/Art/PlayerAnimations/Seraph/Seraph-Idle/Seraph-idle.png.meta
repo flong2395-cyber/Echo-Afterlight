@@ -1,0 +1,430 @@
+fileFormatVersion: 2
+guid: 159fe36abb4887a4e8d9237dced1d06e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8722616222827481962
+    second: Seraph-idle_0
+  - first:
+      213: -3241148289376198812
+    second: Seraph-idle_1
+  - first:
+      213: -5077288912073065268
+    second: Seraph-idle_2
+  - first:
+      213: -7064580179993442310
+    second: Seraph-idle_3
+  - first:
+      213: -7416461022378490709
+    second: Seraph-idle_4
+  - first:
+      213: 6009180668831167900
+    second: Seraph-idle_5
+  - first:
+      213: 2976274497909070065
+    second: Seraph-idle_6
+  - first:
+      213: 7475735777480022076
+    second: Seraph-idle_7
+  - first:
+      213: -8328645269279860474
+    second: Seraph-idle_8
+  - first:
+      213: 678462277988189958
+    second: Seraph-idle_9
+  - first:
+      213: 1854622592407992924
+    second: Seraph-idle_10
+  - first:
+      213: 290347244996734060
+    second: Seraph-idle_11
+  - first:
+      213: -4400296639670851101
+    second: Seraph-idle_12
+  - first:
+      213: 8607417641103106597
+    second: Seraph-idle_13
+  - first:
+      213: -6238893154030817967
+    second: Seraph-idle_14
+  - first:
+      213: 774829859733537002
+    second: Seraph-idle_15
+  - first:
+      213: -8944354584010135034
+    second: Seraph-idle_16
+  - first:
+      213: 1991608152178184076
+    second: Seraph-idle_17
+  - first:
+      213: 54665956827861719
+    second: Seraph-idle_18
+  - first:
+      213: 917856829139270451
+    second: Seraph-idle_19
+  - first:
+      213: -6241987265278402307
+    second: Seraph-idle_20
+  - first:
+      213: 1958915060973372568
+    second: Seraph-idle_21
+  - first:
+      213: 8158508831148469377
+    second: Seraph-idle_22
+  - first:
+      213: -108055677402553699
+    second: Seraph-idle_23
+  - first:
+      213: 1022266485573121713
+    second: Seraph-idle_24
+  - first:
+      213: 7577711321551918511
+    second: Seraph-idle_25
+  - first:
+      213: -9187983285040429370
+    second: Seraph-idle_26
+  - first:
+      213: 3065930558045764645
+    second: Seraph-idle_27
+  - first:
+      213: -4246549175200418458
+    second: Seraph-idle_28
+  - first:
+      213: 8722881567297534410
+    second: Seraph-idle_29
+  - first:
+      213: -3115488579226320710
+    second: Seraph-idle_30
+  - first:
+      213: -6010113229463590873
+    second: Seraph-idle_31
+  - first:
+      213: 164177232766209838
+    second: Seraph-idle_32
+  - first:
+      213: -4074315125952947576
+    second: Seraph-idle_33
+  - first:
+      213: 687408165616377627
+    second: Seraph-idle_34
+  - first:
+      213: -610873318509203422
+    second: Seraph-idle_35
+  - first:
+      213: -5283206413118143641
+    second: Seraph-idle_36
+  - first:
+      213: -2101971301940968438
+    second: Seraph-idle_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Seraph-idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 337
+        height: 693
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b01b18d35fc0970800000000000000
+      internalID: 8722616222827481962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seraph-idle_1
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 0
+        width: 337
+        height: 693
+      alignment: 7
+      pivot: {x: 0.49703264, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46fdd5b9dc02503d0800000000000000
+      internalID: -3241148289376198812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seraph-idle_2
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 0
+        width: 337
+        height: 693
+      alignment: 7
+      pivot: {x: 0.48813057, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cccfad592a8d989b0800000000000000
+      internalID: -5077288912073065268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seraph-idle_3
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 0
+        width: 337
+        height: 693
+      alignment: 7
+      pivot: {x: 0.49703264, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af7c93c81c195fd90800000000000000
+      internalID: -7064580179993442310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seraph-idle_4
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 0
+        width: 337
+        height: 693
+      alignment: 7
+      pivot: {x: 0.49406528, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba489968eff631990800000000000000
+      internalID: -7416461022378490709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seraph-idle_5
+      rect:
+        serializedVersion: 2
+        x: 1685
+        y: 0
+        width: 337
+        height: 693
+      alignment: 7
+      pivot: {x: 0.48813057, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9573d4faf5e46350800000000000000
+      internalID: 6009180668831167900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seraph-idle_6
+      rect:
+        serializedVersion: 2
+        x: 2022
+        y: 0
+        width: 337
+        height: 693
+      alignment: 7
+      pivot: {x: 0.50296736, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f89ce903e9dd4920800000000000000
+      internalID: 2976274497909070065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seraph-idle_7
+      rect:
+        serializedVersion: 2
+        x: 2359
+        y: 0
+        width: 337
+        height: 693
+      alignment: 7
+      pivot: {x: 0.5059347, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38106bd4162fb760800000000000000
+      internalID: 7475735777480022076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ebd64813728b77941a884edcbe375627
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":337.0,"y":693.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Seraph-idle_0: 8722616222827481962
+      Seraph-idle_1: -3241148289376198812
+      Seraph-idle_2: -5077288912073065268
+      Seraph-idle_3: -7064580179993442310
+      Seraph-idle_4: -7416461022378490709
+      Seraph-idle_5: 6009180668831167900
+      Seraph-idle_6: 2976274497909070065
+      Seraph-idle_7: 7475735777480022076
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
