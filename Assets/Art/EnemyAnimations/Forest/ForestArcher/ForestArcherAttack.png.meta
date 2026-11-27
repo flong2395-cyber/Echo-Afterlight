@@ -1,0 +1,428 @@
+fileFormatVersion: 2
+guid: 0cf43c6b71ac7a546927be17bcd90e14
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8061199414812633907
+    second: ForestArcherAttack_0
+  - first:
+      213: 414034839758471061
+    second: ForestArcherAttack_1
+  - first:
+      213: 2401233547615612269
+    second: ForestArcherAttack_2
+  - first:
+      213: -2101406172026661319
+    second: ForestArcherAttack_3
+  - first:
+      213: -8424597342432393483
+    second: ForestArcherAttack_4
+  - first:
+      213: -1239286035814754285
+    second: ForestArcherAttack_5
+  - first:
+      213: 6821518124775330559
+    second: ForestArcherAttack_6
+  - first:
+      213: 3124023854149504732
+    second: ForestArcherAttack_7
+  - first:
+      213: 5824804761556100576
+    second: ForestArcherAttack_8
+  - first:
+      213: -7498766321445658456
+    second: ForestArcherAttack_9
+  - first:
+      213: 2501878270964311249
+    second: ForestArcherAttack_10
+  - first:
+      213: 8812935003241637891
+    second: ForestArcherAttack_11
+  - first:
+      213: -130104504287182557
+    second: ForestArcherAttack_12
+  - first:
+      213: -5370019747042505855
+    second: ForestArcherAttack_13
+  - first:
+      213: 2614008298460443945
+    second: ForestArcherAttack_14
+  - first:
+      213: -2829422007199135164
+    second: ForestArcherAttack_15
+  - first:
+      213: 6880662101191667071
+    second: ForestArcherAttack_16
+  - first:
+      213: -1602297965580361266
+    second: ForestArcherAttack_17
+  - first:
+      213: 8601571487181784471
+    second: ForestArcherAttack_18
+  - first:
+      213: -3553816088629542081
+    second: ForestArcherAttack_19
+  - first:
+      213: 3894457820030269131
+    second: ForestArcherAttack_20
+  - first:
+      213: 8037541279914825698
+    second: ForestArcherAttack_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ForestArcherAttack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b6e7f58222fdf60800000000000000
+      internalID: 8061199414812633907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_1
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f707c3e72feb500800000000000000
+      internalID: 414034839758471061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_2
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d21647035e25120800000000000000
+      internalID: 2401233547615612269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_3
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9369983683e46d2e0800000000000000
+      internalID: -2101406172026661319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_4
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f60e9c3a51d51b80800000000000000
+      internalID: -8424597342432393483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_5
+      rect:
+        serializedVersion: 2
+        x: 2255
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318d82c9aeb2dcee0800000000000000
+      internalID: -1239286035814754285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_6
+      rect:
+        serializedVersion: 2
+        x: 2706
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff25f10b796eaae50800000000000000
+      internalID: 6821518124775330559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_7
+      rect:
+        serializedVersion: 2
+        x: 3157
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde8d60c423ca5b20800000000000000
+      internalID: 3124023854149504732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_8
+      rect:
+        serializedVersion: 2
+        x: 3608
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e52e8ac11dd5d050800000000000000
+      internalID: 5824804761556100576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherAttack_9
+      rect:
+        serializedVersion: 2
+        x: 4059
+        y: 0
+        width: 451
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a0a194c2c70fe790800000000000000
+      internalID: -7498766321445658456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 731e9cf348f4964458518786bb236cff
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":10.0,"y":1.0},"gridSpriteSize":{"x":451.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ForestArcherAttack_0: 8061199414812633907
+      ForestArcherAttack_1: 414034839758471061
+      ForestArcherAttack_2: 2401233547615612269
+      ForestArcherAttack_3: -2101406172026661319
+      ForestArcherAttack_4: -8424597342432393483
+      ForestArcherAttack_5: -1239286035814754285
+      ForestArcherAttack_6: 6821518124775330559
+      ForestArcherAttack_7: 3124023854149504732
+      ForestArcherAttack_8: 5824804761556100576
+      ForestArcherAttack_9: -7498766321445658456
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

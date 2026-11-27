@@ -1,0 +1,424 @@
+fileFormatVersion: 2
+guid: 0f0fd59019ffb31449329dadff425b45
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1145274722669437689
+    second: ForestArcherJumpBack_0
+  - first:
+      213: -1695799261485038196
+    second: ForestArcherJumpBack_1
+  - first:
+      213: 4563171660938060479
+    second: ForestArcherJumpBack_2
+  - first:
+      213: -1122474835088103987
+    second: ForestArcherJumpBack_3
+  - first:
+      213: 5449464334827393903
+    second: ForestArcherJumpBack_4
+  - first:
+      213: -931012178421812059
+    second: ForestArcherJumpBack_5
+  - first:
+      213: 2205811306082118906
+    second: ForestArcherJumpBack_6
+  - first:
+      213: 4742861742382996608
+    second: ForestArcherJumpBack_7
+  - first:
+      213: 7989764627755921821
+    second: ForestArcherJumpBack_8
+  - first:
+      213: 6569092818775341260
+    second: ForestArcherJumpBack_9
+  - first:
+      213: -3767669677004612990
+    second: ForestArcherJumpBack_10
+  - first:
+      213: -7681106124488457717
+    second: ForestArcherJumpBack_11
+  - first:
+      213: 5879161424929328909
+    second: ForestArcherJumpBack_12
+  - first:
+      213: 730887035073135254
+    second: ForestArcherJumpBack_13
+  - first:
+      213: 3120254239309751054
+    second: ForestArcherJumpBack_14
+  - first:
+      213: -1528383031000222754
+    second: ForestArcherJumpBack_15
+  - first:
+      213: 6898715624570021835
+    second: ForestArcherJumpBack_16
+  - first:
+      213: -7524593796051406213
+    second: ForestArcherJumpBack_17
+  - first:
+      213: 7948448601323622855
+    second: ForestArcherJumpBack_18
+  - first:
+      213: 1445897538029235883
+    second: ForestArcherJumpBack_19
+  - first:
+      213: 7775119468960516300
+    second: ForestArcherJumpBack_20
+  - first:
+      213: -6337839713215695818
+    second: ForestArcherJumpBack_21
+  - first:
+      213: 8406238274211454808
+    second: ForestArcherJumpBack_22
+  - first:
+      213: 3117679940030225503
+    second: ForestArcherJumpBack_23
+  - first:
+      213: 5864464228927979438
+    second: ForestArcherJumpBack_24
+  - first:
+      213: 1033822172810123956
+    second: ForestArcherJumpBack_25
+  - first:
+      213: 3619338590653976568
+    second: ForestArcherJumpBack_26
+  - first:
+      213: 4672586419354515053
+    second: ForestArcherJumpBack_27
+  - first:
+      213: 8475245993800824911
+    second: ForestArcherJumpBack_28
+  - first:
+      213: 2268228624784612832
+    second: ForestArcherJumpBack_29
+  - first:
+      213: 8597417960802281594
+    second: ForestArcherJumpBack_30
+  - first:
+      213: 5415004221387313220
+    second: ForestArcherJumpBack_31
+  - first:
+      213: 1642190233989197300
+    second: ForestArcherJumpBack_32
+  - first:
+      213: 4220498642806185510
+    second: ForestArcherJumpBack_33
+  - first:
+      213: -5267649782581776594
+    second: ForestArcherJumpBack_34
+  - first:
+      213: 1471113436316460052
+    second: ForestArcherJumpBack_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ForestArcherJumpBack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 525
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f222f6da45d4ef00800000000000000
+      internalID: 1145274722669437689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherJumpBack_1
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 0
+        width: 525
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8580d07e8f4778e0800000000000000
+      internalID: -1695799261485038196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherJumpBack_2
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 0
+        width: 525
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2a75be274a35f30800000000000000
+      internalID: 4563171660938060479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherJumpBack_3
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 0
+        width: 525
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc52249a51b2c60f0800000000000000
+      internalID: -1122474835088103987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherJumpBack_4
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 0
+        width: 525
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f631c85a0f260ab40800000000000000
+      internalID: 5449464334827393903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherJumpBack_5
+      rect:
+        serializedVersion: 2
+        x: 2625
+        y: 0
+        width: 525
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4fa9f3b516413f0800000000000000
+      internalID: -931012178421812059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherJumpBack_6
+      rect:
+        serializedVersion: 2
+        x: 3150
+        y: 0
+        width: 525
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afca09c22bd9c9e10800000000000000
+      internalID: 2205811306082118906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestArcherJumpBack_7
+      rect:
+        serializedVersion: 2
+        x: 3675
+        y: 0
+        width: 525
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c578d30a702d140800000000000000
+      internalID: 4742861742382996608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 11846aeb71b045147ade5043cb071026
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":525.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ForestArcherJumpBack_0: 1145274722669437689
+      ForestArcherJumpBack_1: -1695799261485038196
+      ForestArcherJumpBack_2: 4563171660938060479
+      ForestArcherJumpBack_3: -1122474835088103987
+      ForestArcherJumpBack_4: 5449464334827393903
+      ForestArcherJumpBack_5: -931012178421812059
+      ForestArcherJumpBack_6: 2205811306082118906
+      ForestArcherJumpBack_7: 4742861742382996608
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
