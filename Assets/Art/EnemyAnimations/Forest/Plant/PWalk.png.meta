@@ -1,0 +1,480 @@
+fileFormatVersion: 2
+guid: 070693a924faf8942ae770d9cc120d88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 654125267579693747
+    second: PWalk_0
+  - first:
+      213: -7127896443840967906
+    second: PWalk_1
+  - first:
+      213: -8078552179170668677
+    second: PWalk_2
+  - first:
+      213: -7949453216313816045
+    second: PWalk_3
+  - first:
+      213: 3105539401149248080
+    second: PWalk_4
+  - first:
+      213: 9176279422123234343
+    second: PWalk_5
+  - first:
+      213: 7744205564783461370
+    second: PWalk_6
+  - first:
+      213: -7078788038690223496
+    second: PWalk_7
+  - first:
+      213: -3221873036433495981
+    second: PWalk_8
+  - first:
+      213: -2164181459713353376
+    second: PWalk_9
+  - first:
+      213: -1151448886705411361
+    second: PWalk_10
+  - first:
+      213: 7477600213197249906
+    second: PWalk_11
+  - first:
+      213: -8387355539902576765
+    second: PWalk_12
+  - first:
+      213: 3994992379220811372
+    second: PWalk_13
+  - first:
+      213: 6262864784108695407
+    second: PWalk_14
+  - first:
+      213: 6099501033810396088
+    second: PWalk_15
+  - first:
+      213: -876399805714927114
+    second: PWalk_16
+  - first:
+      213: -5047551665111960105
+    second: PWalk_17
+  - first:
+      213: 8728985744528910638
+    second: PWalk_18
+  - first:
+      213: 6045383588832118526
+    second: PWalk_19
+  - first:
+      213: 3196759617079223824
+    second: PWalk_20
+  - first:
+      213: 2111858545867605931
+    second: PWalk_21
+  - first:
+      213: -3014314344150054869
+    second: PWalk_22
+  - first:
+      213: -3233309358712979885
+    second: PWalk_23
+  - first:
+      213: 4914187830586697304
+    second: PWalk_24
+  - first:
+      213: -5027534480674813859
+    second: PWalk_25
+  - first:
+      213: -4738101705677452625
+    second: PWalk_26
+  - first:
+      213: -2308529987147840716
+    second: PWalk_27
+  - first:
+      213: 8388320817030361547
+    second: PWalk_28
+  - first:
+      213: -292423188514059485
+    second: PWalk_29
+  - first:
+      213: 5015143891421213423
+    second: PWalk_30
+  - first:
+      213: 6816208027911041819
+    second: PWalk_31
+  - first:
+      213: 3552611133236043601
+    second: PWalk_32
+  - first:
+      213: -3091906718368878312
+    second: PWalk_33
+  - first:
+      213: -670313344785502386
+    second: PWalk_34
+  - first:
+      213: -7770609109380066546
+    second: PWalk_35
+  - first:
+      213: -323427968604653746
+    second: PWalk_36
+  - first:
+      213: 945895128678129220
+    second: PWalk_37
+  - first:
+      213: 6415158107907966908
+    second: PWalk_38
+  - first:
+      213: 2736616812389014053
+    second: PWalk_39
+  - first:
+      213: -2349611876391740955
+    second: PWalk_40
+  - first:
+      213: 2939670416690793699
+    second: PWalk_41
+  - first:
+      213: -1090559417844953488
+    second: PWalk_42
+  - first:
+      213: 3154194205173170578
+    second: PWalk_43
+  - first:
+      213: -748030196519121220
+    second: PWalk_44
+  - first:
+      213: -3309852914077172007
+    second: PWalk_45
+  - first:
+      213: 7718130456486319387
+    second: PWalk_46
+  - first:
+      213: -4625790546374697740
+    second: PWalk_47
+  - first:
+      213: 6606045326723301890
+    second: PWalk_48
+  - first:
+      213: -6635716711861531305
+    second: PWalk_49
+  - first:
+      213: -6097618670615381268
+    second: PWalk_50
+  - first:
+      213: -1372379410472199653
+    second: PWalk_51
+  - first:
+      213: -7196362219951037324
+    second: PWalk_52
+  - first:
+      213: -2722732343526551485
+    second: PWalk_53
+  - first:
+      213: 4464798340611346898
+    second: PWalk_54
+  - first:
+      213: -5087942151726493572
+    second: PWalk_55
+  - first:
+      213: -2432740342945290449
+    second: PWalk_56
+  - first:
+      213: 1787548552061055011
+    second: PWalk_57
+  - first:
+      213: -3956968225716951293
+    second: PWalk_58
+  - first:
+      213: -9202516167850628945
+    second: PWalk_59
+  - first:
+      213: 3497713184840308341
+    second: PWalk_60
+  - first:
+      213: 252559201038844793
+    second: PWalk_61
+  - first:
+      213: 7352431636681289089
+    second: PWalk_62
+  - first:
+      213: 8328267814014356633
+    second: PWalk_63
+  - first:
+      213: -3500920593627460613
+    second: PWalk_64
+  - first:
+      213: -6926417492849132677
+    second: PWalk_65
+  - first:
+      213: 5062496805268998688
+    second: PWalk_66
+  - first:
+      213: 1630768150130091011
+    second: PWalk_67
+  - first:
+      213: 964871009802702157
+    second: PWalk_68
+  - first:
+      213: 9086535916799440384
+    second: PWalk_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PWalk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 362
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bae1b4177be31900800000000000000
+      internalID: 654125267579693747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PWalk_1
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 362
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1bc61513ff941d90800000000000000
+      internalID: -7127896443840967906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PWalk_2
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 362
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f0315589733ef80800000000000000
+      internalID: -8078552179170668677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PWalk_3
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 362
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c4703fa6edda190800000000000000
+      internalID: -7949453216313816045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PWalk_4
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 362
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 052fa79a1a7191b20800000000000000
+      internalID: 3105539401149248080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PWalk_5
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 0
+        width: 362
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724d1633481b85f70800000000000000
+      internalID: 9176279422123234343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1bf2f5e8497f1054ab0120fd1ffb8899
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":362.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PWalk_0: 654125267579693747
+      PWalk_1: -7127896443840967906
+      PWalk_2: -8078552179170668677
+      PWalk_3: -7949453216313816045
+      PWalk_4: 3105539401149248080
+      PWalk_5: 9176279422123234343
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

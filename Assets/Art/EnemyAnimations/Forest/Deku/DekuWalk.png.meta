@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 2d5bad15fff198f4e8edd17379c34215
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1027744516329795646
+    second: DekuWalk_0
+  - first:
+      213: -7548612540292908001
+    second: DekuWalk_1
+  - first:
+      213: 2908493672582372
+    second: DekuWalk_2
+  - first:
+      213: 4844737421866268951
+    second: DekuWalk_3
+  - first:
+      213: 1441802696366558454
+    second: DekuWalk_4
+  - first:
+      213: 381204347513361825
+    second: DekuWalk_5
+  - first:
+      213: 2971010544852079891
+    second: DekuWalk_6
+  - first:
+      213: -5894265699046843438
+    second: DekuWalk_7
+  - first:
+      213: -4323877204475435463
+    second: DekuWalk_8
+  - first:
+      213: -8112032955689585646
+    second: DekuWalk_9
+  - first:
+      213: -3134507075460669554
+    second: DekuWalk_10
+  - first:
+      213: -348462030189201230
+    second: DekuWalk_11
+  - first:
+      213: -21351182359004283
+    second: DekuWalk_12
+  - first:
+      213: 849724407659147272
+    second: DekuWalk_13
+  - first:
+      213: -5350028642122733427
+    second: DekuWalk_14
+  - first:
+      213: 4623025037937956955
+    second: DekuWalk_15
+  - first:
+      213: 1563583636853954375
+    second: DekuWalk_16
+  - first:
+      213: 646462443493280138
+    second: DekuWalk_17
+  - first:
+      213: -6074593496880269458
+    second: DekuWalk_18
+  - first:
+      213: 7678068663076393951
+    second: DekuWalk_19
+  - first:
+      213: 8435147440344199965
+    second: DekuWalk_20
+  - first:
+      213: 3459149155023107802
+    second: DekuWalk_21
+  - first:
+      213: 6281989006272991663
+    second: DekuWalk_22
+  - first:
+      213: 738019592695490128
+    second: DekuWalk_23
+  - first:
+      213: -9170167888212605803
+    second: DekuWalk_24
+  - first:
+      213: -1792432472780297492
+    second: DekuWalk_25
+  - first:
+      213: -6811609953198347568
+    second: DekuWalk_26
+  - first:
+      213: -1928469164753134736
+    second: DekuWalk_27
+  - first:
+      213: -7303287995886970444
+    second: DekuWalk_28
+  - first:
+      213: -5502539213238156773
+    second: DekuWalk_29
+  - first:
+      213: 7171590817441539561
+    second: DekuWalk_30
+  - first:
+      213: 4566449813578303885
+    second: DekuWalk_31
+  - first:
+      213: -64277985599293143
+    second: DekuWalk_32
+  - first:
+      213: -819876255623683705
+    second: DekuWalk_33
+  - first:
+      213: -2706464725512259659
+    second: DekuWalk_34
+  - first:
+      213: 6308954027686963218
+    second: DekuWalk_35
+  - first:
+      213: 4076178559287708189
+    second: DekuWalk_36
+  - first:
+      213: 1681474600350229798
+    second: DekuWalk_37
+  - first:
+      213: 4408831416528821197
+    second: DekuWalk_38
+  - first:
+      213: 9026461231300822232
+    second: DekuWalk_39
+  - first:
+      213: -8814229058170069997
+    second: DekuWalk_40
+  - first:
+      213: -7253555961311029737
+    second: DekuWalk_41
+  - first:
+      213: -1490975957810005057
+    second: DekuWalk_42
+  - first:
+      213: 205172859813718712
+    second: DekuWalk_43
+  - first:
+      213: -9042284729194456410
+    second: DekuWalk_44
+  - first:
+      213: 4977903037224591610
+    second: DekuWalk_45
+  - first:
+      213: -3403627986503904204
+    second: DekuWalk_46
+  - first:
+      213: 4181113648831019333
+    second: DekuWalk_47
+  - first:
+      213: 314710689346277892
+    second: DekuWalk_48
+  - first:
+      213: 8404683801130034528
+    second: DekuWalk_49
+  - first:
+      213: 1455314330300467148
+    second: DekuWalk_50
+  - first:
+      213: -1222624572529575417
+    second: DekuWalk_51
+  - first:
+      213: 5242208237170842087
+    second: DekuWalk_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DekuWalk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 386
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf8e40cec7bcb1f0800000000000000
+      internalID: -1027744516329795646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuWalk_1
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 0
+        width: 386
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c38cc83e0fd3790800000000000000
+      internalID: -7548612540292908001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuWalk_2
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 0
+        width: 386
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec8f2472455a0000800000000000000
+      internalID: 2908493672582372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuWalk_3
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 0
+        width: 386
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71971644407fb3340800000000000000
+      internalID: 4844737421866268951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuWalk_4
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 0
+        width: 386
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc0121d9ef420410800000000000000
+      internalID: 1441802696366558454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuWalk_5
+      rect:
+        serializedVersion: 2
+        x: 1930
+        y: 0
+        width: 386
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a55e58955f4a4500800000000000000
+      internalID: 381204347513361825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fc4de703e8351a64988b4a9ff2d736b0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":386.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      DekuWalk_0: -1027744516329795646
+      DekuWalk_1: -7548612540292908001
+      DekuWalk_2: 2908493672582372
+      DekuWalk_3: 4844737421866268951
+      DekuWalk_4: 1441802696366558454
+      DekuWalk_5: 381204347513361825
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

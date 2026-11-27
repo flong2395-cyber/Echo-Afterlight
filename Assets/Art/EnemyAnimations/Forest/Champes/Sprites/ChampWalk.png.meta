@@ -1,0 +1,399 @@
+fileFormatVersion: 2
+guid: 39026060a09c2a047bbc109582c22800
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1643988989011740104
+    second: ChampWalk_0
+  - first:
+      213: -4108494589902025567
+    second: ChampWalk_1
+  - first:
+      213: 2875234119665548671
+    second: ChampWalk_2
+  - first:
+      213: 4377476781642421505
+    second: ChampWalk_3
+  - first:
+      213: -8255833620386669782
+    second: ChampWalk_4
+  - first:
+      213: -5992356283035459031
+    second: ChampWalk_5
+  - first:
+      213: -9137582715487926614
+    second: ChampWalk_6
+  - first:
+      213: 8957176934699985870
+    second: ChampWalk_7
+  - first:
+      213: 8520060531056963339
+    second: ChampWalk_8
+  - first:
+      213: 1955662403809444400
+    second: ChampWalk_9
+  - first:
+      213: -4328030485394151856
+    second: ChampWalk_10
+  - first:
+      213: 6940350318992318299
+    second: ChampWalk_11
+  - first:
+      213: -3027594908088418575
+    second: ChampWalk_12
+  - first:
+      213: -7626590463713488485
+    second: ChampWalk_13
+  - first:
+      213: 8228471624996006562
+    second: ChampWalk_14
+  - first:
+      213: 1663699497702812223
+    second: ChampWalk_15
+  - first:
+      213: 5672465436590879410
+    second: ChampWalk_16
+  - first:
+      213: 2913915726912650903
+    second: ChampWalk_17
+  - first:
+      213: 55586612678527399
+    second: ChampWalk_18
+  - first:
+      213: -3570428128568391870
+    second: ChampWalk_19
+  - first:
+      213: 7737496023131033722
+    second: ChampWalk_20
+  - first:
+      213: 1938684817478162732
+    second: ChampWalk_21
+  - first:
+      213: -6761049404297754115
+    second: ChampWalk_22
+  - first:
+      213: 7128981814855267195
+    second: ChampWalk_23
+  - first:
+      213: -3567189993639488871
+    second: ChampWalk_24
+  - first:
+      213: 4235955874799609013
+    second: ChampWalk_25
+  - first:
+      213: 5393724635006023911
+    second: ChampWalk_26
+  - first:
+      213: -4737655893051572382
+    second: ChampWalk_27
+  - first:
+      213: -4493095023569593081
+    second: ChampWalk_28
+  - first:
+      213: 2829602535576258423
+    second: ChampWalk_29
+  - first:
+      213: 6046220834002944316
+    second: ChampWalk_30
+  - first:
+      213: 1142927892143375531
+    second: ChampWalk_31
+  - first:
+      213: 2570290913221107345
+    second: ChampWalk_32
+  - first:
+      213: 6851561660304761706
+    second: ChampWalk_33
+  - first:
+      213: -6112781103556491931
+    second: ChampWalk_34
+  - first:
+      213: -5212582617112034440
+    second: ChampWalk_35
+  - first:
+      213: 3043130684713044338
+    second: ChampWalk_36
+  - first:
+      213: 6095810975819621038
+    second: ChampWalk_37
+  - first:
+      213: -372877716758044688
+    second: ChampWalk_38
+  - first:
+      213: 646876214455312650
+    second: ChampWalk_39
+  - first:
+      213: -5467317112321262488
+    second: ChampWalk_40
+  - first:
+      213: -2235724580014186164
+    second: ChampWalk_41
+  - first:
+      213: 1236721655886225711
+    second: ChampWalk_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ChampWalk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c5c2b8764f90d610800000000000000
+      internalID: 1643988989011740104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampWalk_1
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac864f20f1bbf6c0800000000000000
+      internalID: -4108494589902025567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampWalk_2
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d7fbcb232e6e720800000000000000
+      internalID: 2875234119665548671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampWalk_3
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1051156a0fbefbc30800000000000000
+      internalID: 4377476781642421505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampWalk_4
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b102440136d6d80800000000000000
+      internalID: -8255833620386669782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampWalk_5
+      rect:
+        serializedVersion: 2
+        x: 1895
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 922671e95bfd6dca0800000000000000
+      internalID: -5992356283035459031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bbdf0d1d6fb002f4580164fe141ba8e6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":379.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ChampWalk_0: 1643988989011740104
+      ChampWalk_1: -4108494589902025567
+      ChampWalk_2: 2875234119665548671
+      ChampWalk_3: 4377476781642421505
+      ChampWalk_4: -8255833620386669782
+      ChampWalk_5: -5992356283035459031
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

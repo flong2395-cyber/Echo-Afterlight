@@ -1,0 +1,387 @@
+fileFormatVersion: 2
+guid: e0b8db0d97561b8449a6046cb4660214
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3553561084953331157
+    second: ChampIdle2_0
+  - first:
+      213: -823590913694717607
+    second: ChampIdle2_1
+  - first:
+      213: 5846202815752562090
+    second: ChampIdle2_2
+  - first:
+      213: -5244096750717713999
+    second: ChampIdle2_3
+  - first:
+      213: 50112118323183909
+    second: ChampIdle2_4
+  - first:
+      213: -837688494945128289
+    second: ChampIdle2_5
+  - first:
+      213: 6720150057605870336
+    second: ChampIdle2_6
+  - first:
+      213: -9107423458753658332
+    second: ChampIdle2_7
+  - first:
+      213: 5896048701692353264
+    second: ChampIdle2_8
+  - first:
+      213: -2013259111766305350
+    second: ChampIdle2_9
+  - first:
+      213: 3671840491102208758
+    second: ChampIdle2_10
+  - first:
+      213: 1062151082382841799
+    second: ChampIdle2_11
+  - first:
+      213: -5017653572237184976
+    second: ChampIdle2_12
+  - first:
+      213: -2252074791749338571
+    second: ChampIdle2_13
+  - first:
+      213: -1187717671475924317
+    second: ChampIdle2_14
+  - first:
+      213: -8043044483834596762
+    second: ChampIdle2_15
+  - first:
+      213: 3742851719217632472
+    second: ChampIdle2_16
+  - first:
+      213: -1225000153415997133
+    second: ChampIdle2_17
+  - first:
+      213: -3222987157151234058
+    second: ChampIdle2_18
+  - first:
+      213: -528012707208553106
+    second: ChampIdle2_19
+  - first:
+      213: 503415397825969086
+    second: ChampIdle2_20
+  - first:
+      213: 9174627450875234076
+    second: ChampIdle2_21
+  - first:
+      213: 930099871452803524
+    second: ChampIdle2_22
+  - first:
+      213: 4074331922633617742
+    second: ChampIdle2_23
+  - first:
+      213: -6508322244000372800
+    second: ChampIdle2_24
+  - first:
+      213: -3193360429834395767
+    second: ChampIdle2_25
+  - first:
+      213: 3448321891731131327
+    second: ChampIdle2_26
+  - first:
+      213: 841909437563003909
+    second: ChampIdle2_27
+  - first:
+      213: 8574803562709271270
+    second: ChampIdle2_28
+  - first:
+      213: 4458680877344942162
+    second: ChampIdle2_29
+  - first:
+      213: -4895034069088179116
+    second: ChampIdle2_30
+  - first:
+      213: -4848557264583984243
+    second: ChampIdle2_31
+  - first:
+      213: 6359745325408074968
+    second: ChampIdle2_32
+  - first:
+      213: -5698713978057327509
+    second: ChampIdle2_33
+  - first:
+      213: 267589525094029111
+    second: ChampIdle2_34
+  - first:
+      213: -4872081992972128245
+    second: ChampIdle2_35
+  - first:
+      213: -1544785054018770100
+    second: ChampIdle2_36
+  - first:
+      213: 1590444543063751183
+    second: ChampIdle2_37
+  - first:
+      213: -1031867368579046783
+    second: ChampIdle2_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ChampIdle2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d58b4caaf8c05130800000000000000
+      internalID: 3553561084953331157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampIdle2_1
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959acf47d640294f0800000000000000
+      internalID: -823590913694717607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampIdle2_2
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5e1d58c72e12150800000000000000
+      internalID: 5846202815752562090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampIdle2_3
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1c0b52ac93937b0800000000000000
+      internalID: -5244096750717713999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampIdle2_4
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5218893c4b802b000800000000000000
+      internalID: 50112118323183909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampIdle2_5
+      rect:
+        serializedVersion: 2
+        x: 1895
+        y: 0
+        width: 379
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f903d5a80ceef54f0800000000000000
+      internalID: -837688494945128289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 05ac28c70c6b1d74a925968563dfd030
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":379.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ChampIdle2_0: 3553561084953331157
+      ChampIdle2_1: -823590913694717607
+      ChampIdle2_2: 5846202815752562090
+      ChampIdle2_3: -5244096750717713999
+      ChampIdle2_4: 50112118323183909
+      ChampIdle2_5: -837688494945128289
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

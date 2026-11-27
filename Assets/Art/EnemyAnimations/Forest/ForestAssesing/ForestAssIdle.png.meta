@@ -1,0 +1,415 @@
+fileFormatVersion: 2
+guid: de191414fb8cd95479d0feb2fa9eb0d8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5563879287445430374
+    second: ForestAssIdle_0
+  - first:
+      213: 1895558450702916219
+    second: ForestAssIdle_1
+  - first:
+      213: 795287818098820548
+    second: ForestAssIdle_2
+  - first:
+      213: -7862543799332051636
+    second: ForestAssIdle_3
+  - first:
+      213: -1802172917450528621
+    second: ForestAssIdle_4
+  - first:
+      213: 3500234290055802841
+    second: ForestAssIdle_5
+  - first:
+      213: -351102351312511319
+    second: ForestAssIdle_6
+  - first:
+      213: -666493638272491773
+    second: ForestAssIdle_7
+  - first:
+      213: 8521231721766759649
+    second: ForestAssIdle_8
+  - first:
+      213: -5010009538270048997
+    second: ForestAssIdle_9
+  - first:
+      213: -7690682427056722102
+    second: ForestAssIdle_10
+  - first:
+      213: 8672886917841433642
+    second: ForestAssIdle_11
+  - first:
+      213: -9067410572424411603
+    second: ForestAssIdle_12
+  - first:
+      213: -3666379024175106751
+    second: ForestAssIdle_13
+  - first:
+      213: 2059769355234991553
+    second: ForestAssIdle_14
+  - first:
+      213: 5481363516872935189
+    second: ForestAssIdle_15
+  - first:
+      213: -3854794172387380093
+    second: ForestAssIdle_16
+  - first:
+      213: 4110081644523106734
+    second: ForestAssIdle_17
+  - first:
+      213: 739487967770614122
+    second: ForestAssIdle_18
+  - first:
+      213: 4340928705693065226
+    second: ForestAssIdle_19
+  - first:
+      213: -1060113189219320662
+    second: ForestAssIdle_20
+  - first:
+      213: 8599301353593502014
+    second: ForestAssIdle_21
+  - first:
+      213: 4866362976477774550
+    second: ForestAssIdle_22
+  - first:
+      213: -2475728474526061734
+    second: ForestAssIdle_23
+  - first:
+      213: 3514833790198101294
+    second: ForestAssIdle_24
+  - first:
+      213: -4047729985447443587
+    second: ForestAssIdle_25
+  - first:
+      213: 7300123487178425493
+    second: ForestAssIdle_26
+  - first:
+      213: -677049358757300425
+    second: ForestAssIdle_27
+  - first:
+      213: 8497115754004697007
+    second: ForestAssIdle_28
+  - first:
+      213: -2368046411164657455
+    second: ForestAssIdle_29
+  - first:
+      213: 7704783083838833905
+    second: ForestAssIdle_30
+  - first:
+      213: 7884015994050191552
+    second: ForestAssIdle_31
+  - first:
+      213: 4096397143728276307
+    second: ForestAssIdle_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ForestAssIdle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 368
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660a655bbbed63d40800000000000000
+      internalID: 5563879287445430374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssIdle_1
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 0
+        width: 368
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a13292e506e4a10800000000000000
+      internalID: 1895558450702916219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssIdle_2
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 0
+        width: 368
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5c9f39e0e690b00800000000000000
+      internalID: 795287818098820548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssIdle_3
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 0
+        width: 368
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45ecd17212a2e290800000000000000
+      internalID: -7862543799332051636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssIdle_4
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 0
+        width: 368
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3982887a7456df6e0800000000000000
+      internalID: -1802172917450528621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssIdle_5
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 0
+        width: 368
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dfea61ba84539030800000000000000
+      internalID: 3500234290055802841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssIdle_6
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 0
+        width: 368
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae963e8542a02bf0800000000000000
+      internalID: -351102351312511319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssIdle_7
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 0
+        width: 368
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30fd5b5319320c6f0800000000000000
+      internalID: -666493638272491773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ea70f2e257cd7af41b245766f0057ac8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":368.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ForestAssIdle_0: 5563879287445430374
+      ForestAssIdle_1: 1895558450702916219
+      ForestAssIdle_2: 795287818098820548
+      ForestAssIdle_3: -7862543799332051636
+      ForestAssIdle_4: -1802172917450528621
+      ForestAssIdle_5: 3500234290055802841
+      ForestAssIdle_6: -351102351312511319
+      ForestAssIdle_7: -666493638272491773
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

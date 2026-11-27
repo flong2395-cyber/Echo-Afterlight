@@ -1,0 +1,700 @@
+fileFormatVersion: 2
+guid: 14fbab98f2a334d48b4f880e78da970a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2895602462721374851
+    second: PAttack_0
+  - first:
+      213: -4335724408435192899
+    second: PAttack_1
+  - first:
+      213: 3304391987597426194
+    second: PAttack_2
+  - first:
+      213: 8062633822045094466
+    second: PAttack_3
+  - first:
+      213: -2791765544969737304
+    second: PAttack_4
+  - first:
+      213: -5100970253906837582
+    second: PAttack_5
+  - first:
+      213: 592473574621192566
+    second: PAttack_6
+  - first:
+      213: 83191843578364154
+    second: PAttack_7
+  - first:
+      213: -6741006756412532352
+    second: PAttack_8
+  - first:
+      213: 7872118361436773304
+    second: PAttack_9
+  - first:
+      213: -5664755330925837465
+    second: PAttack_10
+  - first:
+      213: 3958912772835789579
+    second: PAttack_11
+  - first:
+      213: 8331752330206824502
+    second: PAttack_12
+  - first:
+      213: 8403500613561814108
+    second: PAttack_13
+  - first:
+      213: -4665618801623641055
+    second: PAttack_14
+  - first:
+      213: 5102466244656678834
+    second: PAttack_15
+  - first:
+      213: -9021602627847050633
+    second: PAttack_16
+  - first:
+      213: 7703644547854133744
+    second: PAttack_17
+  - first:
+      213: -7659299608748952872
+    second: PAttack_18
+  - first:
+      213: -6708452768804418331
+    second: PAttack_19
+  - first:
+      213: 5462900120964909343
+    second: PAttack_20
+  - first:
+      213: -228593714270443770
+    second: PAttack_21
+  - first:
+      213: 8610092711731193360
+    second: PAttack_22
+  - first:
+      213: -4460928583965684215
+    second: PAttack_23
+  - first:
+      213: -5647986902637756076
+    second: PAttack_24
+  - first:
+      213: 1107425396651723643
+    second: PAttack_25
+  - first:
+      213: -5477125173222546770
+    second: PAttack_26
+  - first:
+      213: 2293705865443966042
+    second: PAttack_27
+  - first:
+      213: 6481053160382548561
+    second: PAttack_28
+  - first:
+      213: 9171499410988215584
+    second: PAttack_29
+  - first:
+      213: -9197909674061313721
+    second: PAttack_30
+  - first:
+      213: 5278264403902818872
+    second: PAttack_31
+  - first:
+      213: -3743009107144696488
+    second: PAttack_32
+  - first:
+      213: -1679275222686660421
+    second: PAttack_33
+  - first:
+      213: 533703215058531821
+    second: PAttack_34
+  - first:
+      213: -3254946041165850006
+    second: PAttack_35
+  - first:
+      213: 7078643276968839115
+    second: PAttack_36
+  - first:
+      213: -4607354914839559299
+    second: PAttack_37
+  - first:
+      213: 5151558176588182390
+    second: PAttack_38
+  - first:
+      213: 467904272349905368
+    second: PAttack_39
+  - first:
+      213: -1434799163302552004
+    second: PAttack_40
+  - first:
+      213: 4944942452230718673
+    second: PAttack_41
+  - first:
+      213: 4472911500112477111
+    second: PAttack_42
+  - first:
+      213: -7434236049557316068
+    second: PAttack_43
+  - first:
+      213: 5391679620763641805
+    second: PAttack_44
+  - first:
+      213: 2994273170482454457
+    second: PAttack_45
+  - first:
+      213: -7067972499112149750
+    second: PAttack_46
+  - first:
+      213: -3981822268074754561
+    second: PAttack_47
+  - first:
+      213: -2182757896480125729
+    second: PAttack_48
+  - first:
+      213: -3321950817684558695
+    second: PAttack_49
+  - first:
+      213: 354478991383424148
+    second: PAttack_50
+  - first:
+      213: 1026752282137953015
+    second: PAttack_51
+  - first:
+      213: 1372943204974975802
+    second: PAttack_52
+  - first:
+      213: -3622797745324384961
+    second: PAttack_53
+  - first:
+      213: -4306628689683594746
+    second: PAttack_54
+  - first:
+      213: 7773487461102515232
+    second: PAttack_55
+  - first:
+      213: 9119108087322684833
+    second: PAttack_56
+  - first:
+      213: -5726312276369003041
+    second: PAttack_57
+  - first:
+      213: 8252970533336602920
+    second: PAttack_58
+  - first:
+      213: 7897364688859548478
+    second: PAttack_59
+  - first:
+      213: 6867046352411500633
+    second: PAttack_60
+  - first:
+      213: 4748605172088835088
+    second: PAttack_61
+  - first:
+      213: 877970040455222620
+    second: PAttack_62
+  - first:
+      213: 7077604418315285418
+    second: PAttack_63
+  - first:
+      213: 7801311075431866362
+    second: PAttack_64
+  - first:
+      213: 219974233672981532
+    second: PAttack_65
+  - first:
+      213: 1368798449281898836
+    second: PAttack_66
+  - first:
+      213: 3599568741438524777
+    second: PAttack_67
+  - first:
+      213: 5284553631029246160
+    second: PAttack_68
+  - first:
+      213: 4151861535596882667
+    second: PAttack_69
+  - first:
+      213: -2565189178974262686
+    second: PAttack_70
+  - first:
+      213: -891485366521884288
+    second: PAttack_71
+  - first:
+      213: -50155393168628556
+    second: PAttack_72
+  - first:
+      213: 3490644401031523934
+    second: PAttack_73
+  - first:
+      213: -5863291023794700710
+    second: PAttack_74
+  - first:
+      213: -8456568883860203086
+    second: PAttack_75
+  - first:
+      213: 6498473597595351272
+    second: PAttack_76
+  - first:
+      213: -7267019044990264030
+    second: PAttack_77
+  - first:
+      213: -195497974382069081
+    second: PAttack_78
+  - first:
+      213: 8695839379052521699
+    second: PAttack_79
+  - first:
+      213: 1670288355744627068
+    second: PAttack_80
+  - first:
+      213: -3946022479469490317
+    second: PAttack_81
+  - first:
+      213: 1792973878523596648
+    second: PAttack_82
+  - first:
+      213: -5058865484048049377
+    second: PAttack_83
+  - first:
+      213: -3814761634060842475
+    second: PAttack_84
+  - first:
+      213: 5111021212836921379
+    second: PAttack_85
+  - first:
+      213: -3911138265440657051
+    second: PAttack_86
+  - first:
+      213: 8001448455478694293
+    second: PAttack_87
+  - first:
+      213: -565677435554285365
+    second: PAttack_88
+  - first:
+      213: 7247596059927055241
+    second: PAttack_89
+  - first:
+      213: 7259559015286883114
+    second: PAttack_90
+  - first:
+      213: 3363627238996351817
+    second: PAttack_91
+  - first:
+      213: -2298914790211276539
+    second: PAttack_92
+  - first:
+      213: 4971302810663995549
+    second: PAttack_93
+  - first:
+      213: -2891503487030730551
+    second: PAttack_94
+  - first:
+      213: 2484040820267336868
+    second: PAttack_95
+  - first:
+      213: 6857985515584135789
+    second: PAttack_96
+  - first:
+      213: 4699587070438512037
+    second: PAttack_97
+  - first:
+      213: 6256259896558070213
+    second: PAttack_98
+  - first:
+      213: -733430885915935626
+    second: PAttack_99
+  - first:
+      213: -2069141718479328231
+    second: PAttack_100
+  - first:
+      213: -1212293623505314884
+    second: PAttack_101
+  - first:
+      213: -1113879963931207823
+    second: PAttack_102
+  - first:
+      213: -6275337724292506978
+    second: PAttack_103
+  - first:
+      213: 3257325528641699744
+    second: PAttack_104
+  - first:
+      213: -819435954838789581
+    second: PAttack_105
+  - first:
+      213: -1815917108649332669
+    second: PAttack_106
+  - first:
+      213: -5210652612021317119
+    second: PAttack_107
+  - first:
+      213: -6422165031698193443
+    second: PAttack_108
+  - first:
+      213: 3644697995695469012
+    second: PAttack_109
+  - first:
+      213: 301970724729508850
+    second: PAttack_110
+  - first:
+      213: 1819159160694443769
+    second: PAttack_111
+  - first:
+      213: 4549393892017214530
+    second: PAttack_112
+  - first:
+      213: 62021248014548296
+    second: PAttack_113
+  - first:
+      213: 2445832046785497253
+    second: PAttack_114
+  - first:
+      213: 3113931076735752465
+    second: PAttack_115
+  - first:
+      213: 2839991846383396689
+    second: PAttack_116
+  - first:
+      213: 3433399243165249494
+    second: PAttack_117
+  - first:
+      213: -6686998384617961263
+    second: PAttack_118
+  - first:
+      213: 7352376338823350111
+    second: PAttack_119
+  - first:
+      213: -3540221735778641828
+    second: PAttack_120
+  - first:
+      213: 3092270232402199080
+    second: PAttack_121
+  - first:
+      213: -2647430196453097370
+    second: PAttack_122
+  - first:
+      213: 7546596445724967861
+    second: PAttack_123
+  - first:
+      213: -563583381980543907
+    second: PAttack_124
+  - first:
+      213: -1453540971331287230
+    second: PAttack_125
+  - first:
+      213: -5621729116924644776
+    second: PAttack_126
+  - first:
+      213: -861258266157141887
+    second: PAttack_127
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PAttack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 550
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38af049291f3f2820800000000000000
+      internalID: 2895602462721374851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PAttack_1
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 0
+        width: 550
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbbca374f9964d3c0800000000000000
+      internalID: -4335724408435192899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PAttack_2
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 0
+        width: 550
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e346b510f8bdd20800000000000000
+      internalID: 3304391987597426194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PAttack_3
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 0
+        width: 550
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2424c055eba34ef60800000000000000
+      internalID: 8062633822045094466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PAttack_4
+      rect:
+        serializedVersion: 2
+        x: 2200
+        y: 0
+        width: 550
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab67eb3708a149d0800000000000000
+      internalID: -2791765544969737304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PAttack_5
+      rect:
+        serializedVersion: 2
+        x: 2750
+        y: 0
+        width: 550
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf7c068496b539b0800000000000000
+      internalID: -5100970253906837582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PAttack_6
+      rect:
+        serializedVersion: 2
+        x: 3300
+        y: 0
+        width: 550
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 678c51aa29dda5e4aad5c3f59bf3d111
+      internalID: 592473574621192566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PAttack_7
+      rect:
+        serializedVersion: 2
+        x: 3850
+        y: 0
+        width: 550
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74cebfbe6b22b6145b2cb5a92b8b3e5f
+      internalID: 83191843578364154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c37d56c705f46b14d898d5e0ba80f37a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":550.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PAttack_0: 2895602462721374851
+      PAttack_1: -4335724408435192899
+      PAttack_2: 3304391987597426194
+      PAttack_3: 8062633822045094466
+      PAttack_4: -2791765544969737304
+      PAttack_5: -5100970253906837582
+      PAttack_6: 592473574621192566
+      PAttack_7: 83191843578364154
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

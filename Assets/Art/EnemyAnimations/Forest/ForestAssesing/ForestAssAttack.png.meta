@@ -1,0 +1,840 @@
+fileFormatVersion: 2
+guid: a169b8206edb21c4f8a504e43f7f3bcb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2331416154015945538
+    second: ForestAssAttack_0
+  - first:
+      213: -2317563033258184585
+    second: ForestAssAttack_1
+  - first:
+      213: -8114659732025068498
+    second: ForestAssAttack_2
+  - first:
+      213: -2526392299688364337
+    second: ForestAssAttack_3
+  - first:
+      213: 2999667339738048106
+    second: ForestAssAttack_4
+  - first:
+      213: 5307942793332692393
+    second: ForestAssAttack_5
+  - first:
+      213: -6192957448035533271
+    second: ForestAssAttack_6
+  - first:
+      213: -1495283841525546895
+    second: ForestAssAttack_7
+  - first:
+      213: 7277676293513137235
+    second: ForestAssAttack_8
+  - first:
+      213: -7705785720063509471
+    second: ForestAssAttack_9
+  - first:
+      213: 4350985233559718812
+    second: ForestAssAttack_10
+  - first:
+      213: -1392974060479945327
+    second: ForestAssAttack_11
+  - first:
+      213: 3327586038004023074
+    second: ForestAssAttack_12
+  - first:
+      213: -6183011363898486131
+    second: ForestAssAttack_13
+  - first:
+      213: -5442964215066839891
+    second: ForestAssAttack_14
+  - first:
+      213: -1524068600711716290
+    second: ForestAssAttack_15
+  - first:
+      213: 2766009160670454061
+    second: ForestAssAttack_16
+  - first:
+      213: 5312392972891783296
+    second: ForestAssAttack_17
+  - first:
+      213: 5596236421224623781
+    second: ForestAssAttack_18
+  - first:
+      213: -5559850620252156682
+    second: ForestAssAttack_19
+  - first:
+      213: -6481713038531969293
+    second: ForestAssAttack_20
+  - first:
+      213: 2011226188265867559
+    second: ForestAssAttack_21
+  - first:
+      213: 5707636047871238616
+    second: ForestAssAttack_22
+  - first:
+      213: -4828024184364341411
+    second: ForestAssAttack_23
+  - first:
+      213: 343885904977190953
+    second: ForestAssAttack_24
+  - first:
+      213: 4706694916835082653
+    second: ForestAssAttack_25
+  - first:
+      213: 7221008951079703826
+    second: ForestAssAttack_26
+  - first:
+      213: 6210780679969447287
+    second: ForestAssAttack_27
+  - first:
+      213: 2515007515006909466
+    second: ForestAssAttack_28
+  - first:
+      213: 5973278182973395445
+    second: ForestAssAttack_29
+  - first:
+      213: 1640133242505543815
+    second: ForestAssAttack_30
+  - first:
+      213: 8701736950756117523
+    second: ForestAssAttack_31
+  - first:
+      213: -5141304080880692122
+    second: ForestAssAttack_32
+  - first:
+      213: 5681938118628263327
+    second: ForestAssAttack_33
+  - first:
+      213: -4214012830008754966
+    second: ForestAssAttack_34
+  - first:
+      213: -1896518976936810975
+    second: ForestAssAttack_35
+  - first:
+      213: -4650299648927548923
+    second: ForestAssAttack_36
+  - first:
+      213: 7936651201965515807
+    second: ForestAssAttack_37
+  - first:
+      213: 932750025326161260
+    second: ForestAssAttack_38
+  - first:
+      213: -6179128840466785228
+    second: ForestAssAttack_39
+  - first:
+      213: 5898227648415401483
+    second: ForestAssAttack_40
+  - first:
+      213: -7470153936309672611
+    second: ForestAssAttack_41
+  - first:
+      213: 4288949784114348342
+    second: ForestAssAttack_42
+  - first:
+      213: 6627071430594684200
+    second: ForestAssAttack_43
+  - first:
+      213: 959982919866538381
+    second: ForestAssAttack_44
+  - first:
+      213: -1523631365414659343
+    second: ForestAssAttack_45
+  - first:
+      213: 8085445891038437370
+    second: ForestAssAttack_46
+  - first:
+      213: 3098345974416687776
+    second: ForestAssAttack_47
+  - first:
+      213: 8667085363625849806
+    second: ForestAssAttack_48
+  - first:
+      213: 2699049112209899042
+    second: ForestAssAttack_49
+  - first:
+      213: 7280800907971998613
+    second: ForestAssAttack_50
+  - first:
+      213: -837091125504885241
+    second: ForestAssAttack_51
+  - first:
+      213: 3117242874620355537
+    second: ForestAssAttack_52
+  - first:
+      213: -3807674892305450431
+    second: ForestAssAttack_53
+  - first:
+      213: 580154832423917950
+    second: ForestAssAttack_54
+  - first:
+      213: 6443607495297997897
+    second: ForestAssAttack_55
+  - first:
+      213: -5449508877010621730
+    second: ForestAssAttack_56
+  - first:
+      213: -8542010697405341922
+    second: ForestAssAttack_57
+  - first:
+      213: 8574706547691574557
+    second: ForestAssAttack_58
+  - first:
+      213: -793913873701608531
+    second: ForestAssAttack_59
+  - first:
+      213: 2166124255844678918
+    second: ForestAssAttack_60
+  - first:
+      213: 6043231636095392386
+    second: ForestAssAttack_61
+  - first:
+      213: -7784313598581882795
+    second: ForestAssAttack_62
+  - first:
+      213: -8372404346788215211
+    second: ForestAssAttack_63
+  - first:
+      213: -1209388814350032481
+    second: ForestAssAttack_64
+  - first:
+      213: 601897331079769865
+    second: ForestAssAttack_65
+  - first:
+      213: -3645502327409543965
+    second: ForestAssAttack_66
+  - first:
+      213: 4719630299729676106
+    second: ForestAssAttack_67
+  - first:
+      213: 1975215153944434566
+    second: ForestAssAttack_68
+  - first:
+      213: 2088396078434921989
+    second: ForestAssAttack_69
+  - first:
+      213: -4598358902642677253
+    second: ForestAssAttack_70
+  - first:
+      213: -1980663464061841650
+    second: ForestAssAttack_71
+  - first:
+      213: -1573190307766214615
+    second: ForestAssAttack_72
+  - first:
+      213: 203745435033035702
+    second: ForestAssAttack_73
+  - first:
+      213: -6811290101154258641
+    second: ForestAssAttack_74
+  - first:
+      213: 8235964645123223363
+    second: ForestAssAttack_75
+  - first:
+      213: -75116497609816017
+    second: ForestAssAttack_76
+  - first:
+      213: 4025897601026889061
+    second: ForestAssAttack_77
+  - first:
+      213: 5981185051759915911
+    second: ForestAssAttack_78
+  - first:
+      213: -5360766201261757858
+    second: ForestAssAttack_79
+  - first:
+      213: 8675927295428982617
+    second: ForestAssAttack_80
+  - first:
+      213: -2410498272701260872
+    second: ForestAssAttack_81
+  - first:
+      213: 5344426923130596161
+    second: ForestAssAttack_82
+  - first:
+      213: 5118172282140935601
+    second: ForestAssAttack_83
+  - first:
+      213: 7172727448257963691
+    second: ForestAssAttack_84
+  - first:
+      213: -1301883522063024465
+    second: ForestAssAttack_85
+  - first:
+      213: -775180424064085627
+    second: ForestAssAttack_86
+  - first:
+      213: 2776082119781728726
+    second: ForestAssAttack_87
+  - first:
+      213: -4590147177027305506
+    second: ForestAssAttack_88
+  - first:
+      213: -6171588115973147084
+    second: ForestAssAttack_89
+  - first:
+      213: 1426287238477572374
+    second: ForestAssAttack_90
+  - first:
+      213: 3553592802650881274
+    second: ForestAssAttack_91
+  - first:
+      213: 7942252182955391084
+    second: ForestAssAttack_92
+  - first:
+      213: 3583724984725339992
+    second: ForestAssAttack_93
+  - first:
+      213: 2478244094929151480
+    second: ForestAssAttack_94
+  - first:
+      213: -2016169683595182263
+    second: ForestAssAttack_95
+  - first:
+      213: -3461425135736891417
+    second: ForestAssAttack_96
+  - first:
+      213: 549030860748884737
+    second: ForestAssAttack_97
+  - first:
+      213: -6628267458909289271
+    second: ForestAssAttack_98
+  - first:
+      213: -477555760882384135
+    second: ForestAssAttack_99
+  - first:
+      213: 5559283782805135218
+    second: ForestAssAttack_100
+  - first:
+      213: -8297347792453001923
+    second: ForestAssAttack_101
+  - first:
+      213: 8794806856548865427
+    second: ForestAssAttack_102
+  - first:
+      213: 6933704809922758898
+    second: ForestAssAttack_103
+  - first:
+      213: -1096317416829415042
+    second: ForestAssAttack_104
+  - first:
+      213: -8029146295966046696
+    second: ForestAssAttack_105
+  - first:
+      213: -7996249194015290834
+    second: ForestAssAttack_106
+  - first:
+      213: -6190230898342652923
+    second: ForestAssAttack_107
+  - first:
+      213: 4216956397028265345
+    second: ForestAssAttack_108
+  - first:
+      213: -8619841812906487496
+    second: ForestAssAttack_109
+  - first:
+      213: -1811601206823827917
+    second: ForestAssAttack_110
+  - first:
+      213: 148719381335542253
+    second: ForestAssAttack_111
+  - first:
+      213: 2574409898402231844
+    second: ForestAssAttack_112
+  - first:
+      213: 79675569518589243
+    second: ForestAssAttack_113
+  - first:
+      213: 6913686540797141176
+    second: ForestAssAttack_114
+  - first:
+      213: -4521101040256548241
+    second: ForestAssAttack_115
+  - first:
+      213: -8404376563304439183
+    second: ForestAssAttack_116
+  - first:
+      213: -5673910890721697830
+    second: ForestAssAttack_117
+  - first:
+      213: -6525017613389814136
+    second: ForestAssAttack_118
+  - first:
+      213: -2548228349663874570
+    second: ForestAssAttack_119
+  - first:
+      213: 5108383065966637337
+    second: ForestAssAttack_120
+  - first:
+      213: -2105722591627630880
+    second: ForestAssAttack_121
+  - first:
+      213: -9114348572469052158
+    second: ForestAssAttack_122
+  - first:
+      213: 4912934188909928432
+    second: ForestAssAttack_123
+  - first:
+      213: -7882920087467770981
+    second: ForestAssAttack_124
+  - first:
+      213: -1747658216314689754
+    second: ForestAssAttack_125
+  - first:
+      213: -2416023627343085712
+    second: ForestAssAttack_126
+  - first:
+      213: -1163213465030590514
+    second: ForestAssAttack_127
+  - first:
+      213: -8271174234863767902
+    second: ForestAssAttack_128
+  - first:
+      213: -4149124596217438169
+    second: ForestAssAttack_129
+  - first:
+      213: 3749684074086583395
+    second: ForestAssAttack_130
+  - first:
+      213: 3149222425797012725
+    second: ForestAssAttack_131
+  - first:
+      213: -9148616900733949690
+    second: ForestAssAttack_132
+  - first:
+      213: -3302666830020024229
+    second: ForestAssAttack_133
+  - first:
+      213: 2173083060874643882
+    second: ForestAssAttack_134
+  - first:
+      213: -7561246487156975624
+    second: ForestAssAttack_135
+  - first:
+      213: 6596058978030108289
+    second: ForestAssAttack_136
+  - first:
+      213: 7650479668179293727
+    second: ForestAssAttack_137
+  - first:
+      213: -8571614334542797155
+    second: ForestAssAttack_138
+  - first:
+      213: 2991833622294843506
+    second: ForestAssAttack_139
+  - first:
+      213: -7392314547140794487
+    second: ForestAssAttack_140
+  - first:
+      213: -1980723548862350466
+    second: ForestAssAttack_141
+  - first:
+      213: 8371217257222123807
+    second: ForestAssAttack_142
+  - first:
+      213: 1227297565924667349
+    second: ForestAssAttack_143
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ForestAssAttack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2435ab3c3aada5020800000000000000
+      internalID: 2331416154015945538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_1
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 770b11243bc56dfd0800000000000000
+      internalID: -2317563033258184585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_2
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e24ba7f87ffe26f80800000000000000
+      internalID: -8114659732025068498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_3
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6facdb69370fcd0800000000000000
+      internalID: -2526392299688364337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_4
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a666d657d85f0a920800000000000000
+      internalID: 2999667339738048106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_5
+      rect:
+        serializedVersion: 2
+        x: 2435
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a590bc09d999a940800000000000000
+      internalID: 5307942793332692393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_6
+      rect:
+        serializedVersion: 2
+        x: 2922
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e7bb043023e0aa0800000000000000
+      internalID: -6192957448035533271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_7
+      rect:
+        serializedVersion: 2
+        x: 3409
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1700d7bb44faf3be0800000000000000
+      internalID: -1495283841525546895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_8
+      rect:
+        serializedVersion: 2
+        x: 3896
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35cc129b7008ff460800000000000000
+      internalID: 7277676293513137235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_9
+      rect:
+        serializedVersion: 2
+        x: 4383
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c3650f6bc8f0590800000000000000
+      internalID: -7705785720063509471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_10
+      rect:
+        serializedVersion: 2
+        x: 4870
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b0c45740ec16c30800000000000000
+      internalID: 4350985233559718812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssAttack_11
+      rect:
+        serializedVersion: 2
+        x: 5357
+        y: 0
+        width: 487
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19562c7e8792bace0800000000000000
+      internalID: -1392974060479945327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0ef442dd610021e41b60b30bdddb2eee
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":12.0,"y":1.0},"gridSpriteSize":{"x":487.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ForestAssAttack_0: 2331416154015945538
+      ForestAssAttack_1: -2317563033258184585
+      ForestAssAttack_10: 4350985233559718812
+      ForestAssAttack_11: -1392974060479945327
+      ForestAssAttack_2: -8114659732025068498
+      ForestAssAttack_3: -2526392299688364337
+      ForestAssAttack_4: 2999667339738048106
+      ForestAssAttack_5: 5307942793332692393
+      ForestAssAttack_6: -6192957448035533271
+      ForestAssAttack_7: -1495283841525546895
+      ForestAssAttack_8: 7277676293513137235
+      ForestAssAttack_9: -7705785720063509471
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

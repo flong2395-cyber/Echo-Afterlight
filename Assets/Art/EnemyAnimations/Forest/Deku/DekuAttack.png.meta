@@ -1,0 +1,460 @@
+fileFormatVersion: 2
+guid: 54cca26ef97068d4dbefe4d1cdcf0431
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1948753181066547956
+    second: DekuAttack_0
+  - first:
+      213: -8231428146734663659
+    second: DekuAttack_1
+  - first:
+      213: 1491658076761200943
+    second: DekuAttack_2
+  - first:
+      213: -3351076580507990500
+    second: DekuAttack_3
+  - first:
+      213: 4931942722508324836
+    second: DekuAttack_4
+  - first:
+      213: -3054203105895872190
+    second: DekuAttack_5
+  - first:
+      213: 8255419999336110431
+    second: DekuAttack_6
+  - first:
+      213: 7129745625548758035
+    second: DekuAttack_7
+  - first:
+      213: 4898532006827416226
+    second: DekuAttack_8
+  - first:
+      213: -5245199041539560074
+    second: DekuAttack_9
+  - first:
+      213: 7675218812987687166
+    second: DekuAttack_10
+  - first:
+      213: -7993589524276214742
+    second: DekuAttack_11
+  - first:
+      213: -9092121198580453094
+    second: DekuAttack_12
+  - first:
+      213: 6843885144588072320
+    second: DekuAttack_13
+  - first:
+      213: -1719755729335206190
+    second: DekuAttack_14
+  - first:
+      213: 3758276572035739489
+    second: DekuAttack_15
+  - first:
+      213: -6886708892441728029
+    second: DekuAttack_16
+  - first:
+      213: 7982989811181644712
+    second: DekuAttack_17
+  - first:
+      213: -3509682053890643313
+    second: DekuAttack_18
+  - first:
+      213: 4819167693333941393
+    second: DekuAttack_19
+  - first:
+      213: 6727911968208003403
+    second: DekuAttack_20
+  - first:
+      213: 1999345990825337585
+    second: DekuAttack_21
+  - first:
+      213: -1628093328120295232
+    second: DekuAttack_22
+  - first:
+      213: 2820475039540440540
+    second: DekuAttack_23
+  - first:
+      213: -2938336649254901763
+    second: DekuAttack_24
+  - first:
+      213: -5547972633252595823
+    second: DekuAttack_25
+  - first:
+      213: -1836622136170781319
+    second: DekuAttack_26
+  - first:
+      213: -8456458199559325025
+    second: DekuAttack_27
+  - first:
+      213: 831945405143955999
+    second: DekuAttack_28
+  - first:
+      213: -5547691198178577005
+    second: DekuAttack_29
+  - first:
+      213: 5794020788743217480
+    second: DekuAttack_30
+  - first:
+      213: 2691149057060984575
+    second: DekuAttack_31
+  - first:
+      213: -1183663603727838288
+    second: DekuAttack_32
+  - first:
+      213: 4227314444501136069
+    second: DekuAttack_33
+  - first:
+      213: -2093898345026058457
+    second: DekuAttack_34
+  - first:
+      213: -3352396764598266537
+    second: DekuAttack_35
+  - first:
+      213: 1494855449887379047
+    second: DekuAttack_36
+  - first:
+      213: 9113528697751263529
+    second: DekuAttack_37
+  - first:
+      213: 4092763511056154240
+    second: DekuAttack_38
+  - first:
+      213: -2207544675749437156
+    second: DekuAttack_39
+  - first:
+      213: 701706062230027453
+    second: DekuAttack_40
+  - first:
+      213: -9191679539153659419
+    second: DekuAttack_41
+  - first:
+      213: -5427346333131351046
+    second: DekuAttack_42
+  - first:
+      213: 5292245163696240748
+    second: DekuAttack_43
+  - first:
+      213: 3152619401871398011
+    second: DekuAttack_44
+  - first:
+      213: -7504499992119756165
+    second: DekuAttack_45
+  - first:
+      213: -6843766883201488049
+    second: DekuAttack_46
+  - first:
+      213: 1200183739689633928
+    second: DekuAttack_47
+  - first:
+      213: 2447519307774750965
+    second: DekuAttack_48
+  - first:
+      213: 6977077573804806841
+    second: DekuAttack_49
+  - first:
+      213: 128400798605510142
+    second: DekuAttack_50
+  - first:
+      213: 4634090944441472030
+    second: DekuAttack_51
+  - first:
+      213: 3088931806656237799
+    second: DekuAttack_52
+  - first:
+      213: 1586883296476603241
+    second: DekuAttack_53
+  - first:
+      213: 3108735048415737732
+    second: DekuAttack_54
+  - first:
+      213: 2147536083104283160
+    second: DekuAttack_55
+  - first:
+      213: 2640113384350803497
+    second: DekuAttack_56
+  - first:
+      213: 8178013923279673918
+    second: DekuAttack_57
+  - first:
+      213: 8954837705283152057
+    second: DekuAttack_58
+  - first:
+      213: 6105251292600663728
+    second: DekuAttack_59
+  - first:
+      213: -2017149019848622963
+    second: DekuAttack_60
+  - first:
+      213: 7044744047420386836
+    second: DekuAttack_61
+  - first:
+      213: 1132542994646915450
+    second: DekuAttack_62
+  - first:
+      213: -2403617342984140416
+    second: DekuAttack_63
+  - first:
+      213: 143580140204010184
+    second: DekuAttack_64
+  - first:
+      213: 3792069417087296306
+    second: DekuAttack_65
+  - first:
+      213: 7447559043548536310
+    second: DekuAttack_66
+  - first:
+      213: 1411977780980538479
+    second: DekuAttack_67
+  - first:
+      213: -2706412040784018428
+    second: DekuAttack_68
+  - first:
+      213: 5602316834639760636
+    second: DekuAttack_69
+  - first:
+      213: -8423900266034014927
+    second: DekuAttack_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 3
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DekuAttack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 541
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2526871bc5b0b10800000000000000
+      internalID: 1948753181066547956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuAttack_1
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 0
+        width: 541
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5187ab766b714cd80800000000000000
+      internalID: -8231428146734663659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuAttack_2
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 0
+        width: 541
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2991bf1e1f63b410800000000000000
+      internalID: 1491658076761200943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuAttack_3
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 0
+        width: 541
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16c0b3da959e71d0800000000000000
+      internalID: -3351076580507990500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuAttack_4
+      rect:
+        serializedVersion: 2
+        x: 2164
+        y: 0
+        width: 541
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef7eab86c7c17440800000000000000
+      internalID: 4931942722508324836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 82f40faa81e633947ba3e0180b5e3e8b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":541.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      DekuAttack_0: 1948753181066547956
+      DekuAttack_1: -8231428146734663659
+      DekuAttack_2: 1491658076761200943
+      DekuAttack_3: -3351076580507990500
+      DekuAttack_4: 4931942722508324836
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

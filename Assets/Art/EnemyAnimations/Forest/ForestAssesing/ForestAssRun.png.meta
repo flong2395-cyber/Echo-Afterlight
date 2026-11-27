@@ -1,0 +1,541 @@
+fileFormatVersion: 2
+guid: f0da086d96acbff469c81161f8f2e8f0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7103166277813983559
+    second: ForestAssRun_0
+  - first:
+      213: -6243346590503317738
+    second: ForestAssRun_1
+  - first:
+      213: -1976994569903526911
+    second: ForestAssRun_2
+  - first:
+      213: 2629490341921468598
+    second: ForestAssRun_3
+  - first:
+      213: 7374944098434097434
+    second: ForestAssRun_4
+  - first:
+      213: -8881764173449833875
+    second: ForestAssRun_5
+  - first:
+      213: -6500679147972380520
+    second: ForestAssRun_6
+  - first:
+      213: -2762388161407246957
+    second: ForestAssRun_7
+  - first:
+      213: -3973400800594399268
+    second: ForestAssRun_8
+  - first:
+      213: 950388162566779047
+    second: ForestAssRun_9
+  - first:
+      213: 6272460808553939046
+    second: ForestAssRun_10
+  - first:
+      213: 4149911668442227291
+    second: ForestAssRun_11
+  - first:
+      213: -8764701895765313785
+    second: ForestAssRun_12
+  - first:
+      213: -1606079618352356496
+    second: ForestAssRun_13
+  - first:
+      213: -2697921300622160260
+    second: ForestAssRun_14
+  - first:
+      213: 4284811370133681288
+    second: ForestAssRun_15
+  - first:
+      213: 3996990879845599911
+    second: ForestAssRun_16
+  - first:
+      213: 4656889751379772107
+    second: ForestAssRun_17
+  - first:
+      213: 7609430704958600055
+    second: ForestAssRun_18
+  - first:
+      213: 8373016991402657245
+    second: ForestAssRun_19
+  - first:
+      213: -8213564002764273250
+    second: ForestAssRun_20
+  - first:
+      213: -7904999905087361703
+    second: ForestAssRun_21
+  - first:
+      213: -8272371587746546390
+    second: ForestAssRun_22
+  - first:
+      213: -2060984794697814980
+    second: ForestAssRun_23
+  - first:
+      213: 5529103373427018460
+    second: ForestAssRun_24
+  - first:
+      213: 6735482029719166951
+    second: ForestAssRun_25
+  - first:
+      213: 1695695099236817873
+    second: ForestAssRun_26
+  - first:
+      213: 6895829313427752585
+    second: ForestAssRun_27
+  - first:
+      213: -4363062127677663125
+    second: ForestAssRun_28
+  - first:
+      213: 3000873888830371677
+    second: ForestAssRun_29
+  - first:
+      213: -4975435623420120768
+    second: ForestAssRun_30
+  - first:
+      213: 30950303183510639
+    second: ForestAssRun_31
+  - first:
+      213: 673176302845758238
+    second: ForestAssRun_32
+  - first:
+      213: 2560009626328405272
+    second: ForestAssRun_33
+  - first:
+      213: 7358592857389902271
+    second: ForestAssRun_34
+  - first:
+      213: 8161210944731617789
+    second: ForestAssRun_35
+  - first:
+      213: -437890663431990226
+    second: ForestAssRun_36
+  - first:
+      213: -4981360240190076090
+    second: ForestAssRun_37
+  - first:
+      213: 8223105190645854216
+    second: ForestAssRun_38
+  - first:
+      213: 6731283563994438461
+    second: ForestAssRun_39
+  - first:
+      213: 9006122206025610824
+    second: ForestAssRun_40
+  - first:
+      213: -54938741603055535
+    second: ForestAssRun_41
+  - first:
+      213: -4496752587966043647
+    second: ForestAssRun_42
+  - first:
+      213: 8886375915564548669
+    second: ForestAssRun_43
+  - first:
+      213: 4053471302516145898
+    second: ForestAssRun_44
+  - first:
+      213: -6225035605517275492
+    second: ForestAssRun_45
+  - first:
+      213: 8065895327208715917
+    second: ForestAssRun_46
+  - first:
+      213: -7156702527555237475
+    second: ForestAssRun_47
+  - first:
+      213: 3315362483850657056
+    second: ForestAssRun_48
+  - first:
+      213: 7260019486461824105
+    second: ForestAssRun_49
+  - first:
+      213: -7028290927731109182
+    second: ForestAssRun_50
+  - first:
+      213: -3975609826399479113
+    second: ForestAssRun_51
+  - first:
+      213: 6806888859709497660
+    second: ForestAssRun_52
+  - first:
+      213: -6076895277230541227
+    second: ForestAssRun_53
+  - first:
+      213: -2422176413266817968
+    second: ForestAssRun_54
+  - first:
+      213: 790893857135934780
+    second: ForestAssRun_55
+  - first:
+      213: -6568188421672414254
+    second: ForestAssRun_56
+  - first:
+      213: -644198079011415407
+    second: ForestAssRun_57
+  - first:
+      213: -3926464193759697602
+    second: ForestAssRun_58
+  - first:
+      213: 8942942954713061878
+    second: ForestAssRun_59
+  - first:
+      213: 2639187962310277782
+    second: ForestAssRun_60
+  - first:
+      213: 8085981296776894677
+    second: ForestAssRun_61
+  - first:
+      213: 8641500560092972412
+    second: ForestAssRun_62
+  - first:
+      213: -2201278702315677880
+    second: ForestAssRun_63
+  - first:
+      213: -4428115322571056076
+    second: ForestAssRun_64
+  - first:
+      213: 8122197602274601364
+    second: ForestAssRun_65
+  - first:
+      213: 1688731551041536007
+    second: ForestAssRun_66
+  - first:
+      213: 3976315052428133119
+    second: ForestAssRun_67
+  - first:
+      213: -3110769500253816220
+    second: ForestAssRun_68
+  - first:
+      213: 8004371101116097866
+    second: ForestAssRun_69
+  - first:
+      213: -7157214574453390016
+    second: ForestAssRun_70
+  - first:
+      213: -6622421715844329424
+    second: ForestAssRun_71
+  - first:
+      213: 4783708648270224465
+    second: ForestAssRun_72
+  - first:
+      213: 2091616859762754410
+    second: ForestAssRun_73
+  - first:
+      213: -439426311377664287
+    second: ForestAssRun_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ForestAssRun_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 470
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b62d5e87eb7c6d90800000000000000
+      internalID: -7103166277813983559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssRun_1
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 0
+        width: 470
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61f4767ca5d2b59a0800000000000000
+      internalID: -6243346590503317738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssRun_2
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 0
+        width: 470
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c260ac9ed4094e0800000000000000
+      internalID: -1976994569903526911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssRun_3
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 0
+        width: 470
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b0bc8ac883dd7420800000000000000
+      internalID: 2629490341921468598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssRun_4
+      rect:
+        serializedVersion: 2
+        x: 1880
+        y: 0
+        width: 470
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1127895590195660800000000000000
+      internalID: 7374944098434097434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssRun_5
+      rect:
+        serializedVersion: 2
+        x: 2350
+        y: 0
+        width: 470
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d625bb6ba82adb480800000000000000
+      internalID: -8881764173449833875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssRun_6
+      rect:
+        serializedVersion: 2
+        x: 2820
+        y: 0
+        width: 470
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898315ac1c2f8c5a0800000000000000
+      internalID: -6500679147972380520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForestAssRun_7
+      rect:
+        serializedVersion: 2
+        x: 3290
+        y: 0
+        width: 470
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d939b5a960aa9d0800000000000000
+      internalID: -2762388161407246957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8d39849a8f9c36c43aa8506f05cc453e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":470.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ForestAssRun_0: -7103166277813983559
+      ForestAssRun_1: -6243346590503317738
+      ForestAssRun_2: -1976994569903526911
+      ForestAssRun_3: 2629490341921468598
+      ForestAssRun_4: 7374944098434097434
+      ForestAssRun_5: -8881764173449833875
+      ForestAssRun_6: -6500679147972380520
+      ForestAssRun_7: -2762388161407246957
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

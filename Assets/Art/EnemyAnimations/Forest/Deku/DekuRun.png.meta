@@ -1,0 +1,399 @@
+fileFormatVersion: 2
+guid: dde1ee32b5716fa418ea71e1b1765fe7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4220647056911741300
+    second: DekuRun_0
+  - first:
+      213: -1069502266452186259
+    second: DekuRun_1
+  - first:
+      213: -132558646860035159
+    second: DekuRun_2
+  - first:
+      213: -1419604974856353558
+    second: DekuRun_3
+  - first:
+      213: 7096809007671500725
+    second: DekuRun_4
+  - first:
+      213: 1183247405329884590
+    second: DekuRun_5
+  - first:
+      213: -538752121307014766
+    second: DekuRun_6
+  - first:
+      213: 1120415435424355479
+    second: DekuRun_7
+  - first:
+      213: -7821815497472892971
+    second: DekuRun_8
+  - first:
+      213: -3003603087086755066
+    second: DekuRun_9
+  - first:
+      213: -2674281477318437940
+    second: DekuRun_10
+  - first:
+      213: -6709974607650190110
+    second: DekuRun_11
+  - first:
+      213: -2162486889328267262
+    second: DekuRun_12
+  - first:
+      213: -4134128807043115465
+    second: DekuRun_13
+  - first:
+      213: -1423129554650352805
+    second: DekuRun_14
+  - first:
+      213: -8510357785733982940
+    second: DekuRun_15
+  - first:
+      213: -6828182801658580012
+    second: DekuRun_16
+  - first:
+      213: 5659649544535190701
+    second: DekuRun_17
+  - first:
+      213: -2703152293336514392
+    second: DekuRun_18
+  - first:
+      213: 8597961274574140106
+    second: DekuRun_19
+  - first:
+      213: 3988873533555300447
+    second: DekuRun_20
+  - first:
+      213: 6677419935184602527
+    second: DekuRun_21
+  - first:
+      213: -4131669116798507534
+    second: DekuRun_22
+  - first:
+      213: -338097335831510139
+    second: DekuRun_23
+  - first:
+      213: -4651272960255229315
+    second: DekuRun_24
+  - first:
+      213: 4783946114708629044
+    second: DekuRun_25
+  - first:
+      213: -8883373603921526530
+    second: DekuRun_26
+  - first:
+      213: 2569924886110670805
+    second: DekuRun_27
+  - first:
+      213: 1553943076953890252
+    second: DekuRun_28
+  - first:
+      213: 2222477494965645668
+    second: DekuRun_29
+  - first:
+      213: 8866577606064526037
+    second: DekuRun_30
+  - first:
+      213: 6157571546516017579
+    second: DekuRun_31
+  - first:
+      213: -9003550792775302620
+    second: DekuRun_32
+  - first:
+      213: 6397309224255283434
+    second: DekuRun_33
+  - first:
+      213: -663635071323428237
+    second: DekuRun_34
+  - first:
+      213: 2291816089789032717
+    second: DekuRun_35
+  - first:
+      213: -4038623672772901081
+    second: DekuRun_36
+  - first:
+      213: 5289481631670412677
+    second: DekuRun_37
+  - first:
+      213: -5192655143574961864
+    second: DekuRun_38
+  - first:
+      213: -452958945367874022
+    second: DekuRun_39
+  - first:
+      213: -6091572454867626473
+    second: DekuRun_40
+  - first:
+      213: -717734233338745241
+    second: DekuRun_41
+  - first:
+      213: -6884442932481106567
+    second: DekuRun_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DekuRun_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 402
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e4a7a1ddf3d65c0800000000000000
+      internalID: -4220647056911741300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuRun_1
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 0
+        width: 402
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b64a9ea5d5821f0800000000000000
+      internalID: -1069502266452186259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuRun_2
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 0
+        width: 402
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab400eec9e092ef0800000000000000
+      internalID: -132558646860035159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuRun_3
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 0
+        width: 402
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae84f48fbcc8c4ce0800000000000000
+      internalID: -1419604974856353558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuRun_4
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 0
+        width: 402
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf5d05213eec7260800000000000000
+      internalID: 7096809007671500725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DekuRun_5
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 0
+        width: 402
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5271cfe3dbb6010800000000000000
+      internalID: 1183247405329884590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 812b5aa734fffce4a8748f200698d6f1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":402.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      DekuRun_0: -4220647056911741300
+      DekuRun_1: -1069502266452186259
+      DekuRun_2: -132558646860035159
+      DekuRun_3: -1419604974856353558
+      DekuRun_4: 7096809007671500725
+      DekuRun_5: 1183247405329884590
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

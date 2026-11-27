@@ -1,0 +1,456 @@
+fileFormatVersion: 2
+guid: a5a7fca9b4efe2d45817a4cb0510bb3b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7617365661138300944
+    second: ChampAttack_0
+  - first:
+      213: 1918136639085079648
+    second: ChampAttack_1
+  - first:
+      213: 5758348084945328969
+    second: ChampAttack_2
+  - first:
+      213: -6963580127694442154
+    second: ChampAttack_3
+  - first:
+      213: -7947375865748274097
+    second: ChampAttack_4
+  - first:
+      213: -4219454285971718079
+    second: ChampAttack_5
+  - first:
+      213: -1438183753386529163
+    second: ChampAttack_6
+  - first:
+      213: 2939771714083469730
+    second: ChampAttack_7
+  - first:
+      213: 1380324762619802819
+    second: ChampAttack_8
+  - first:
+      213: -5421726155146731129
+    second: ChampAttack_9
+  - first:
+      213: 8192803326231489883
+    second: ChampAttack_10
+  - first:
+      213: 2318393583331236665
+    second: ChampAttack_11
+  - first:
+      213: 8436817160638563463
+    second: ChampAttack_12
+  - first:
+      213: 2422741653703383543
+    second: ChampAttack_13
+  - first:
+      213: 7531350473672073058
+    second: ChampAttack_14
+  - first:
+      213: -8139681143669508521
+    second: ChampAttack_15
+  - first:
+      213: -8844728582505133139
+    second: ChampAttack_16
+  - first:
+      213: 4636014633173256675
+    second: ChampAttack_17
+  - first:
+      213: -1245619260003044208
+    second: ChampAttack_18
+  - first:
+      213: 5748027279187724171
+    second: ChampAttack_19
+  - first:
+      213: -4643525678765801264
+    second: ChampAttack_20
+  - first:
+      213: 6367187708193254069
+    second: ChampAttack_21
+  - first:
+      213: 1436701294206987826
+    second: ChampAttack_22
+  - first:
+      213: 9183477004374235439
+    second: ChampAttack_23
+  - first:
+      213: 4604340940787252776
+    second: ChampAttack_24
+  - first:
+      213: 6669096108249135336
+    second: ChampAttack_25
+  - first:
+      213: 5476500831362542673
+    second: ChampAttack_26
+  - first:
+      213: -8116106173398631132
+    second: ChampAttack_27
+  - first:
+      213: -8864350798716102927
+    second: ChampAttack_28
+  - first:
+      213: 6291058285187928250
+    second: ChampAttack_29
+  - first:
+      213: 3177944218285047775
+    second: ChampAttack_30
+  - first:
+      213: -6603722999923556029
+    second: ChampAttack_31
+  - first:
+      213: -5625249234566081031
+    second: ChampAttack_32
+  - first:
+      213: -269021840095187379
+    second: ChampAttack_33
+  - first:
+      213: 752230837822735159
+    second: ChampAttack_34
+  - first:
+      213: 6468211035393793442
+    second: ChampAttack_35
+  - first:
+      213: -397750440445215866
+    second: ChampAttack_36
+  - first:
+      213: -6799116339098592917
+    second: ChampAttack_37
+  - first:
+      213: -9205699823525041469
+    second: ChampAttack_38
+  - first:
+      213: -1680734104140309575
+    second: ChampAttack_39
+  - first:
+      213: -110275185633571259
+    second: ChampAttack_40
+  - first:
+      213: 4318937322742194586
+    second: ChampAttack_41
+  - first:
+      213: 1739926000786073858
+    second: ChampAttack_42
+  - first:
+      213: 3184855522524178801
+    second: ChampAttack_43
+  - first:
+      213: 8280913919994372781
+    second: ChampAttack_44
+  - first:
+      213: -8600336758175409995
+    second: ChampAttack_45
+  - first:
+      213: 9133568229148918723
+    second: ChampAttack_46
+  - first:
+      213: 8090317702959128205
+    second: ChampAttack_47
+  - first:
+      213: 608283320029612385
+    second: ChampAttack_48
+  - first:
+      213: -2698432391416100904
+    second: ChampAttack_49
+  - first:
+      213: 8674936250344682802
+    second: ChampAttack_50
+  - first:
+      213: -8523141524448753801
+    second: ChampAttack_51
+  - first:
+      213: 675827036566371509
+    second: ChampAttack_52
+  - first:
+      213: 8647936928253125657
+    second: ChampAttack_53
+  - first:
+      213: -548668323010434850
+    second: ChampAttack_54
+  - first:
+      213: -8585435369993845842
+    second: ChampAttack_55
+  - first:
+      213: -3269315327435131162
+    second: ChampAttack_56
+  - first:
+      213: 1767564629953327383
+    second: ChampAttack_57
+  - first:
+      213: -2556595587565362803
+    second: ChampAttack_58
+  - first:
+      213: 148747400395578878
+    second: ChampAttack_59
+  - first:
+      213: -8377371205745625975
+    second: ChampAttack_60
+  - first:
+      213: -6635684021019246907
+    second: ChampAttack_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ChampAttack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 617
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ffc79b2a4ea94690800000000000000
+      internalID: -7617365661138300944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampAttack_1
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 0
+        width: 617
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ce35b4c179e9a10800000000000000
+      internalID: 1918136639085079648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampAttack_2
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 0
+        width: 617
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b97300313c9ef40800000000000000
+      internalID: 5758348084945328969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampAttack_3
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 0
+        width: 617
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651bdcbb4c46c5f90800000000000000
+      internalID: -6963580127694442154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampAttack_4
+      rect:
+        serializedVersion: 2
+        x: 2468
+        y: 0
+        width: 617
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44cf81d1cf35b190800000000000000
+      internalID: -7947375865748274097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChampAttack_5
+      rect:
+        serializedVersion: 2
+        x: 3085
+        y: 0
+        width: 617
+        height: 580
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14008aabeac7175c0800000000000000
+      internalID: -4219454285971718079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2aeb144184c7dd64c97973ee33719e20
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":617.0,"y":580.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ChampAttack_0: -7617365661138300944
+      ChampAttack_1: 1918136639085079648
+      ChampAttack_2: 5758348084945328969
+      ChampAttack_3: -6963580127694442154
+      ChampAttack_4: -7947375865748274097
+      ChampAttack_5: -4219454285971718079
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

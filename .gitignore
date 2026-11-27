@@ -120,3 +120,16 @@ Library_backup_*/
 Library.backup-*/
 
 /RecoveryBackups/
+
+# Local project copies, validation workspaces and credentials
+/.codex-*-verify/
+/.codex-*-verify-*/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json

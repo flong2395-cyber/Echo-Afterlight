@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 733004}
   - component: {fileID: 733005}
   m_Layer: 0
-  m_Name: Enemy Projectile Template
+  m_Name: EnemyProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -123,6 +123,10 @@ MonoBehaviour:
   speed: 6
   damage: 1
   lifetime: 3
+  visualAnimator: {fileID: 0}
+  damageCollider: {fileID: 0}
+  successfulHitDuration: 0.2
+  orientToTravelDirection: 0
 --- !u!212 &733005
 SpriteRenderer:
   serializedVersion: 3
@@ -183,4 +187,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
-

@@ -76,6 +76,8 @@ namespace EchoAfterlight.Gameplay
         [SerializeField, Min(1)] private int projectilesPerBurst = 1;
         [SerializeField, Min(0f)] private float burstShotInterval = 0.35f;
         [SerializeField, Min(0f)] private float burstCooldown = 3f;
+        [SerializeField] private bool synchronizeBurstAnimationToShots;
+        [SerializeField, Min(0f)] private float burstProjectileAnimationTime = 0.5f;
 
         [Header("Patrol Idle")]
         [SerializeField] private bool enablePatrolIdle;
@@ -84,10 +86,15 @@ namespace EchoAfterlight.Gameplay
         [SerializeField, Min(0f)] private float patrolIdleDurationMin = 2f;
         [SerializeField, Min(0f)] private float patrolIdleDurationMax = 4f;
         [SerializeField, Range(0f, 1f)] private float patrolIdle2Chance = 0.35f;
+        [SerializeField] private bool enablePatrolIdleSequence;
+        [SerializeField, Range(0f, 1f)] private float patrolIdleSequenceAChance = 0.35f;
+        [SerializeField, Min(0f)] private float patrolResumeAccelerationDuration;
 
         [Header("Visual Animation")]
         [SerializeField] private Animator visualAnimator;
         [SerializeField] private SpriteRenderer visualRenderer;
+        [SerializeField, Min(0f)] private float patrolAnimationTransitionDuration = 0.08f;
+        [SerializeField, Min(0f)] private float combatAnimationTransitionDuration = 0.08f;
 
         [Header("Death")]
         [SerializeField] private Transform enemyVisual;
@@ -121,6 +128,9 @@ namespace EchoAfterlight.Gameplay
         private float telegraphEndTime;
         private float nextAttackTime;
         private float nextBurstShotTime = float.PositiveInfinity;
+        private float burstAnimationStartedAt = float.NegativeInfinity;
+        private float nextBurstAnimationRestartTime = float.PositiveInfinity;
+        private float burstAnimationFinishTime = float.PositiveInfinity;
         private int burstShotsFired;
         private bool isBurstActive;
         private float hitRecoveryEndsAt = float.NegativeInfinity;
@@ -143,6 +153,11 @@ namespace EchoAfterlight.Gameplay
         private float patrolActiveElapsed;
         private float patrolIdleInterval;
         private bool useSecondaryPatrolIdle;
+        private bool usePatrolIdleSequenceA;
+        private int patrolIdleSequenceCycle;
+        private bool isWaitingForPatrolIdleCycleStart;
+        private bool isResumingPatrolFromIdle;
+        private float patrolResumeAccelerationElapsed;
         private bool movedThisFixedStep;
         private VisualState currentVisualState;
         private Vector2 lastKnownPlayerPosition;
@@ -668,6 +683,11 @@ namespace EchoAfterlight.Gameplay
             isTelegraphing = true;
             telegraphEndTime = Time.time + telegraphTime;
 
+            if (synchronizeBurstAnimationToShots)
+            {
+                StartSynchronizedBurstAnimationCycle();
+            }
+
             if (telegraphVisual == null)
             {
                 return;
@@ -691,6 +711,16 @@ namespace EchoAfterlight.Gameplay
             isTelegraphing = false;
             isBurstActive = true;
             burstShotsFired = 0;
+            if (synchronizeBurstAnimationToShots)
+            {
+                if (Time.time >= nextBurstAnimationRestartTime)
+                {
+                    StartSynchronizedBurstAnimationCycle();
+                }
+
+                return;
+            }
+
             nextBurstShotTime = Time.time;
             FireNextBurstProjectile();
         }
@@ -701,6 +731,25 @@ namespace EchoAfterlight.Gameplay
             {
                 CancelAttackSequence(true);
                 return;
+            }
+
+            if (synchronizeBurstAnimationToShots)
+            {
+                int requiredShots = Mathf.Max(1, projectilesPerBurst);
+                if (burstShotsFired >= requiredShots)
+                {
+                    if (Time.time >= burstAnimationFinishTime)
+                    {
+                        FinishBurst();
+                    }
+
+                    return;
+                }
+
+                if (Time.time >= nextBurstAnimationRestartTime)
+                {
+                    StartSynchronizedBurstAnimationCycle();
+                }
             }
 
             if (Time.time >= nextBurstShotTime)
@@ -741,11 +790,37 @@ namespace EchoAfterlight.Gameplay
             burstShotsFired++;
             if (burstShotsFired >= Mathf.Max(1, projectilesPerBurst))
             {
+                if (synchronizeBurstAnimationToShots)
+                {
+                    nextBurstShotTime = float.PositiveInfinity;
+                    nextBurstAnimationRestartTime = float.PositiveInfinity;
+                    burstAnimationFinishTime = burstAnimationStartedAt
+                        + GetSynchronizedBurstCycleDuration();
+                    return;
+                }
+
                 FinishBurst();
                 return;
             }
 
-            nextBurstShotTime = Time.time + burstShotInterval;
+            nextBurstShotTime = synchronizeBurstAnimationToShots
+                ? float.PositiveInfinity
+                : Time.time + burstShotInterval;
+        }
+
+        private void StartSynchronizedBurstAnimationCycle()
+        {
+            burstAnimationStartedAt = Time.time;
+            nextBurstShotTime = burstAnimationStartedAt + burstProjectileAnimationTime;
+            nextBurstAnimationRestartTime = burstAnimationStartedAt
+                + GetSynchronizedBurstCycleDuration();
+            burstAnimationFinishTime = float.PositiveInfinity;
+            RestartAttackVisual();
+        }
+
+        private float GetSynchronizedBurstCycleDuration()
+        {
+            return Mathf.Max(burstShotInterval, burstProjectileAnimationTime);
         }
 
         private void FinishBurst()
@@ -753,6 +828,9 @@ namespace EchoAfterlight.Gameplay
             isBurstActive = false;
             burstShotsFired = 0;
             nextBurstShotTime = float.PositiveInfinity;
+            burstAnimationStartedAt = float.NegativeInfinity;
+            nextBurstAnimationRestartTime = float.PositiveInfinity;
+            burstAnimationFinishTime = float.PositiveInfinity;
             HideTelegraph();
             nextAttackTime = Time.time + GetAttackCooldown();
         }
@@ -774,6 +852,9 @@ namespace EchoAfterlight.Gameplay
             isBurstActive = false;
             burstShotsFired = 0;
             nextBurstShotTime = float.PositiveInfinity;
+            burstAnimationStartedAt = float.NegativeInfinity;
+            nextBurstAnimationRestartTime = float.PositiveInfinity;
+            burstAnimationFinishTime = float.PositiveInfinity;
             HideTelegraph();
 
             if (applyBurstCooldown && wasBursting)
@@ -1209,12 +1290,23 @@ namespace EchoAfterlight.Gameplay
         {
             if (isPatrolIdling)
             {
-                if (Time.unscaledTime < patrolIdleEndsAt)
+                StopPatrolHorizontalMotion();
+                if (enablePatrolIdleSequence)
                 {
-                    return;
+                    if (!UpdatePatrolIdleSequence())
+                    {
+                        return;
+                    }
                 }
+                else
+                {
+                    if (Time.unscaledTime < patrolIdleEndsAt)
+                    {
+                        return;
+                    }
 
-                FinishPatrolIdle();
+                    FinishPatrolIdle();
+                }
             }
 
             if (isWaitingAtPatrolEnd)
@@ -1251,7 +1343,8 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            MoveHorizontally(patrolDirection, patrolSpeed * Time.fixedDeltaTime);
+            float currentPatrolSpeed = GetCurrentPatrolSpeed();
+            MoveHorizontally(patrolDirection, currentPatrolSpeed * Time.fixedDeltaTime);
             if (enablePatrolIdle)
             {
                 patrolActiveElapsed += Time.fixedDeltaTime;
@@ -1266,11 +1359,99 @@ namespace EchoAfterlight.Gameplay
             }
 
             CancelTurnDelay();
+            CancelPatrolResumeAcceleration();
+            StopPatrolHorizontalMotion();
+            isPatrolIdling = true;
+            if (enablePatrolIdleSequence)
+            {
+                usePatrolIdleSequenceA = Random.value < patrolIdleSequenceAChance;
+                patrolIdleSequenceCycle = 0;
+                StartPatrolIdleSequenceCycle();
+                return;
+            }
+
             patrolIdleEndsAt = Time.unscaledTime + Random.Range(
                 patrolIdleDurationMin,
                 patrolIdleDurationMax);
             useSecondaryPatrolIdle = Random.value < patrolIdle2Chance;
-            isPatrolIdling = true;
+        }
+
+        private bool UpdatePatrolIdleSequence()
+        {
+            if (visualAnimator == null || !visualAnimator.isActiveAndEnabled)
+            {
+                FinishPatrolIdle();
+                return true;
+            }
+
+            if (visualAnimator.IsInTransition(0))
+            {
+                return false;
+            }
+
+            VisualState expectedState = GetPatrolIdleSequenceState();
+            AnimatorStateInfo stateInfo = visualAnimator.GetCurrentAnimatorStateInfo(0);
+            if (stateInfo.fullPathHash != GetVisualStateHash(expectedState))
+            {
+                return false;
+            }
+
+            if (isWaitingForPatrolIdleCycleStart)
+            {
+                if (stateInfo.normalizedTime >= 1f)
+                {
+                    return false;
+                }
+
+                isWaitingForPatrolIdleCycleStart = false;
+            }
+
+            // One normalized unit is exactly one clip cycle and already accounts
+            // for the clip length plus Animator/state playback speed.
+            if (stateInfo.normalizedTime < 1f)
+            {
+                return false;
+            }
+
+            patrolIdleSequenceCycle++;
+            if (patrolIdleSequenceCycle >= 3)
+            {
+                FinishPatrolIdle();
+                return true;
+            }
+
+            StartPatrolIdleSequenceCycle();
+            return false;
+        }
+
+        private void StartPatrolIdleSequenceCycle()
+        {
+            VisualState state = GetPatrolIdleSequenceState();
+            useSecondaryPatrolIdle = state == VisualState.Idle2;
+            isWaitingForPatrolIdleCycleStart = true;
+
+            int stateHash = GetVisualStateHash(state);
+            if (currentVisualState == state)
+            {
+                visualAnimator.Play(stateHash, 0, 0f);
+            }
+            else
+            {
+                visualAnimator.CrossFadeInFixedTime(
+                    stateHash,
+                    patrolAnimationTransitionDuration,
+                    0,
+                    0f);
+            }
+
+            currentVisualState = state;
+        }
+
+        private VisualState GetPatrolIdleSequenceState()
+        {
+            return patrolIdleSequenceCycle == 2 && usePatrolIdleSequenceA
+                ? VisualState.Idle2
+                : VisualState.Idle1;
         }
 
         private void FinishPatrolIdle()
@@ -1278,7 +1459,9 @@ namespace EchoAfterlight.Gameplay
             isPatrolIdling = false;
             patrolIdleEndsAt = float.NegativeInfinity;
             useSecondaryPatrolIdle = false;
+            ResetPatrolIdleSequenceState();
             ResetPatrolIdleCycle();
+            StartPatrolResumeAcceleration();
         }
 
         private void CancelPatrolIdle(bool restartCycle)
@@ -1287,10 +1470,19 @@ namespace EchoAfterlight.Gameplay
             isPatrolIdling = false;
             patrolIdleEndsAt = float.NegativeInfinity;
             useSecondaryPatrolIdle = false;
+            ResetPatrolIdleSequenceState();
+            CancelPatrolResumeAcceleration();
             if (restartCycle && wasPatrolIdling)
             {
                 ResetPatrolIdleCycle();
             }
+        }
+
+        private void ResetPatrolIdleSequenceState()
+        {
+            usePatrolIdleSequenceA = false;
+            patrolIdleSequenceCycle = 0;
+            isWaitingForPatrolIdleCycleStart = false;
         }
 
         private void ResetPatrolIdleCycle()
@@ -1309,8 +1501,48 @@ namespace EchoAfterlight.Gameplay
             }
 
             CancelTurnDelay();
+            CancelPatrolResumeAcceleration();
             patrolWaitEndsAt = Time.unscaledTime + patrolWaitTime;
             isWaitingAtPatrolEnd = true;
+        }
+
+        private float GetCurrentPatrolSpeed()
+        {
+            if (!isResumingPatrolFromIdle || patrolResumeAccelerationDuration <= 0f)
+            {
+                return patrolSpeed;
+            }
+
+            patrolResumeAccelerationElapsed += Time.fixedDeltaTime;
+            float accelerationProgress = Mathf.Clamp01(
+                patrolResumeAccelerationElapsed / patrolResumeAccelerationDuration);
+            if (accelerationProgress >= 1f)
+            {
+                CancelPatrolResumeAcceleration();
+            }
+
+            return patrolSpeed * accelerationProgress;
+        }
+
+        private void StartPatrolResumeAcceleration()
+        {
+            isResumingPatrolFromIdle = patrolResumeAccelerationDuration > 0f;
+            patrolResumeAccelerationElapsed = 0f;
+        }
+
+        private void CancelPatrolResumeAcceleration()
+        {
+            isResumingPatrolFromIdle = false;
+            patrolResumeAccelerationElapsed = 0f;
+        }
+
+        private void StopPatrolHorizontalMotion()
+        {
+            Vector2 currentVelocity = body.linearVelocity;
+            if (!Mathf.Approximately(currentVelocity.x, 0f))
+            {
+                body.linearVelocity = new Vector2(0f, currentVelocity.y);
+            }
         }
 
         private void FinishPatrolWait()
@@ -1438,8 +1670,36 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            float transitionDuration = requestedState == VisualState.Attack
+                || currentVisualState == VisualState.Attack
+                ? combatAnimationTransitionDuration
+                : patrolAnimationTransitionDuration;
             currentVisualState = requestedState;
-            visualAnimator.CrossFadeInFixedTime(GetVisualStateHash(requestedState), 0.08f);
+            visualAnimator.CrossFadeInFixedTime(
+                GetVisualStateHash(requestedState),
+                transitionDuration);
+        }
+
+        private void RestartAttackVisual()
+        {
+            if (visualAnimator == null || !visualAnimator.isActiveAndEnabled)
+            {
+                return;
+            }
+
+            bool wasAlreadyAttacking = currentVisualState == VisualState.Attack;
+            currentVisualState = VisualState.Attack;
+            if (wasAlreadyAttacking)
+            {
+                visualAnimator.Play(AttackState, 0, 0f);
+                return;
+            }
+
+            visualAnimator.CrossFadeInFixedTime(
+                AttackState,
+                combatAnimationTransitionDuration,
+                0,
+                0f);
         }
 
         private static int GetVisualStateHash(VisualState state)
@@ -1666,11 +1926,19 @@ namespace EchoAfterlight.Gameplay
             projectilesPerBurst = Mathf.Max(1, projectilesPerBurst);
             burstShotInterval = Mathf.Max(0f, burstShotInterval);
             burstCooldown = Mathf.Max(0f, burstCooldown);
+            burstProjectileAnimationTime = Mathf.Clamp(
+                burstProjectileAnimationTime,
+                0f,
+                burstShotInterval);
             patrolIdleIntervalMin = Mathf.Max(0f, patrolIdleIntervalMin);
             patrolIdleIntervalMax = Mathf.Max(patrolIdleIntervalMin, patrolIdleIntervalMax);
             patrolIdleDurationMin = Mathf.Max(0f, patrolIdleDurationMin);
             patrolIdleDurationMax = Mathf.Max(patrolIdleDurationMin, patrolIdleDurationMax);
             patrolIdle2Chance = Mathf.Clamp01(patrolIdle2Chance);
+            patrolIdleSequenceAChance = Mathf.Clamp01(patrolIdleSequenceAChance);
+            patrolResumeAccelerationDuration = Mathf.Max(0f, patrolResumeAccelerationDuration);
+            patrolAnimationTransitionDuration = Mathf.Max(0f, patrolAnimationTransitionDuration);
+            combatAnimationTransitionDuration = Mathf.Max(0f, combatAnimationTransitionDuration);
         }
     }
 }
