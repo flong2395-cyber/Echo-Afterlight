@@ -1,0 +1,35 @@
+TARGET MEMORY DYNAMIC | Unity 6000.5.10f1
+PASS | Basic | fuera de rango | t=0,508, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Basic | ruido | t=0,508, posición=(3.75, 0.00), memoria=True, alerta=False, pérdida=-Infinito
+PASS | Basic | adquisición visual | t=2,535, posición=(0.12, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | actualización visible | t=2,791, posición=(0.62, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | memoria y recuperación antes de gracia | t=2,937, posición=(0.62, 0.00), memoria=True, alerta=True, pérdida=3,362
+PASS | Basic | recuperación antes | t=3,243, posición=(0.62, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | fin de alerta tras oclusión | transcurrido=0,373s; t=3,626, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Basic | recuperación después | transcurrido=0,015s; t=3,642, posición=(-0.65, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | objetivo destruido | t=4,001, posición=(-0.65, 0.00), memoria=True, alerta=True, pérdida=4,222, targetNulo=True
+PASS | Basic | reemplazo observado | t=5,010, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito, targetNuevo=False
+PASS | Basic | aislamiento y limpieza | raíces=0; sin persistentes nuevos
+PASS | Ranged | fuera de rango | t=5,530, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Ranged | ruido | t=5,530, posición=(3.52, 0.00), memoria=True, alerta=False, pérdida=-Infinito
+PASS | Ranged | adquisición visual | t=8,102, posición=(5.82, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Ranged | actualización visible | t=8,358, posición=(6.32, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Ranged | memoria y recuperación antes de gracia | t=8,501, posición=(6.32, 0.00), memoria=True, alerta=True, pérdida=8,922
+PASS | Ranged | recuperación antes | t=8,814, posición=(6.32, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Ranged | fin de alerta tras oclusión | transcurrido=0,367s; t=9,184, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Ranged | recuperación después | transcurrido=0,020s; t=9,204, posición=(1.67, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Ranged | objetivo destruido | t=9,563, posición=(1.67, 0.00), memoria=True, alerta=True, pérdida=9,922, targetNulo=True
+PASS | Ranged | reemplazo observado | t=10,562, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito, targetNuevo=False
+PASS | Ranged | aislamiento y limpieza | raíces=0; sin persistentes nuevos
+PASS | RangedTriple | fuera de rango | t=11,105, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | RangedTriple | ruido | t=11,105, posición=(4.03, 0.74), memoria=True, alerta=False, pérdida=-Infinito
+PASS | RangedTriple | adquisición visual | t=13,681, posición=(1.33, 0.74), memoria=True, alerta=True, pérdida=-Infinito
+PASS | RangedTriple | actualización visible | t=13,936, posición=(1.83, 0.74), memoria=True, alerta=True, pérdida=-Infinito
+PASS | RangedTriple | memoria y recuperación antes de gracia | t=14,093, posición=(1.83, 0.74), memoria=True, alerta=True, pérdida=14,502
+PASS | RangedTriple | recuperación antes | t=14,397, posición=(1.83, 0.74), memoria=True, alerta=True, pérdida=-Infinito
+PASS | RangedTriple | fin de alerta tras oclusión | transcurrido=0,365s; t=14,763, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | RangedTriple | recuperación después | transcurrido=0,024s; t=14,787, posición=(0.81, 0.74), memoria=True, alerta=True, pérdida=-Infinito
+PASS | RangedTriple | objetivo destruido | t=15,152, posición=(0.81, 0.74), memoria=True, alerta=True, pérdida=15,362, targetNulo=True
+PASS | RangedTriple | reemplazo observado | t=16,160, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito, targetNuevo=False
+PASS | RangedTriple | aislamiento y limpieza | raíces=0; sin persistentes nuevos
+PASS | RangedTriple | restauración | escenas, activa y background=False

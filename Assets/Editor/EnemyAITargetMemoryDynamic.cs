@@ -30,13 +30,13 @@ namespace EchoAfterlight.EditorTools
             if(s==PlayModeStateChange.ExitingPlayMode) Application.runInBackground=SessionState.GetBool(K+"background",false);
             if(s==PlayModeStateChange.EnteredEditMode) Finish();
         }
-        static void Log(string status,string what,string detail) { string v=SessionState.GetString(K+"report","")+"\n"+status+" | "+(variant==0?"Basic":"Ranged")+" | "+what+" | "+detail; SessionState.SetString(K+"report",v); Directory.CreateDirectory("Logs"); File.WriteAllText(Report+".partial",v); }
+        static void Log(string status,string what,string detail) { string v=SessionState.GetString(K+"report","")+"\n"+status+" | "+(variant==0?"Basic":variant==1?"Ranged":"RangedTriple")+" | "+what+" | "+detail; SessionState.SetString(K+"report",v); Directory.CreateDirectory("Logs"); File.WriteAllText(Report+".partial",v); }
         static T F<T>(string name) { return (T)TargetMemoryValidationAccess.Read(ai, name); }
         static string Snapshot() => $"t={Time.time:F3}, posición={F<Vector2>("lastKnownPlayerPosition")}, memoria={F<bool>("hasLastKnownPlayerPosition")}, alerta={F<bool>("isVisuallyAlerted")}, pérdida={F<float>("lostSightStartedAt"):F3}";
         static void P(int p) { phase=p; started=EditorApplication.timeSinceStartup; }
         static void Setup() {
             player=new GameObject("Memory Player"); player.tag="Player"; player.transform.position=new Vector3(30,0,0); var rb=player.AddComponent<Rigidbody2D>(); rb.bodyType=RigidbodyType2D.Kinematic; rb.constraints=RigidbodyConstraints2D.FreezeAll; player.AddComponent<BoxCollider2D>().size=new Vector2(.4f,.9f); player.AddComponent<PlayerHealth>();
-            string path=variant==0?"Assets/Prefabs/Enemies/Melee/BasicEnemy.prefab":"Assets/Prefabs/Enemies/Ranged/RangedEnemy.prefab"; var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(path); if(prefab==null) throw new Exception("Prefab ausente "+path); enemy=UnityEngine.Object.Instantiate(prefab); ai=variant==0?(Component)enemy.GetComponent<BasicEnemyAI>():enemy.GetComponent<RangedEnemyAI>();
+            string path=variant==0?"Assets/Prefabs/Enemies/Melee/BasicEnemy.prefab":variant==1?"Assets/Prefabs/Enemies/Ranged/RangedEnemy.prefab":"Assets/Prefabs/Enemies/Ranged/RangedEnemy_Triple.prefab"; var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(path); if(prefab==null) throw new Exception("Prefab ausente "+path); enemy=UnityEngine.Object.Instantiate(prefab); ai=variant==0?(Component)enemy.GetComponent<BasicEnemyAI>():enemy.GetComponent<RangedEnemyAI>();
             var floor=new GameObject("Memory Floor"); floor.transform.position=new Vector3(0,enemy.GetComponent<Collider2D>().bounds.min.y-.52f,0); floor.AddComponent<BoxCollider2D>().size=new Vector2(100,1); Physics2D.SyncTransforms(); P(0);
         }
         static void Tick() {
@@ -44,7 +44,7 @@ namespace EchoAfterlight.EditorTools
             if(!EditorApplication.isPlaying) return; EditorApplication.QueuePlayerLoopUpdate();
             try {
                 if(SceneManager.sceneCount!=1) throw new Exception("Escena adicional detectada");
-                if(cleaning) { if(Time.frameCount<=frame || SceneManager.GetActiveScene().rootCount!=0) { if(EditorApplication.timeSinceStartup-started>5) throw new Exception("Limpieza timeout"); return; } if(EnemyAIValidationCoordinator.HasNewPersistent(baseline,EnemyAIValidationCoordinator.PersistentObjects())) throw new Exception("Objeto persistente nuevo"); Log("PASS","aislamiento y limpieza","raíces=0; sin persistentes nuevos"); cleaning=false; if(++variant==2) { SessionState.SetBool(K+"done",true); EditorApplication.isPlaying=false; } else Setup(); return; }
+                if(cleaning) { if(Time.frameCount<=frame || SceneManager.GetActiveScene().rootCount!=0) { if(EditorApplication.timeSinceStartup-started>5) throw new Exception("Limpieza timeout"); return; } if(EnemyAIValidationCoordinator.HasNewPersistent(baseline,EnemyAIValidationCoordinator.PersistentObjects())) throw new Exception("Objeto persistente nuevo"); Log("PASS","aislamiento y limpieza","raíces=0; sin persistentes nuevos"); cleaning=false; if(++variant==3) { SessionState.SetBool(K+"done",true); EditorApplication.isPlaying=false; } else Setup(); return; }
                 double elapsed=EditorApplication.timeSinceStartup-started;
                 if(phase==0 && elapsed>.5) { Log("PASS","fuera de rango",Snapshot()); var pos=(Vector2)enemy.transform.position+Vector2.right*3; NoiseEmitter.Emit(pos,6,NoisePriority.Attack); Log(F<bool>("isInvestigatingNoise")||F<bool>("isHearingReaction")?"PASS":"INCONCLUSIVE","ruido",Snapshot()); P(1); return; }
                 if(phase==1 && elapsed>2) { player.transform.position=enemy.transform.position+Vector3.right*(2.5f*Mathf.Sign(F<float>("facingDirection"))); Physics2D.SyncTransforms(); P(2); return; }

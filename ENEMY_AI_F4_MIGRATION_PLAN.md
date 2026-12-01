@@ -49,3 +49,7 @@ El NO-GO y las condiciones de la preparación original son históricos: el punto
 ## Actualización F4.1-D — TargetMemory
 
 La extracción e integración en Basic y Ranged tienen regresión conjunta dirigida y dictamen `GO_F4_1_TARGET_MEMORY_READY_TO_COMMIT`, limitado a la cobertura de `ENEMY_AI_F4_TARGET_MEMORY_REPORT.md`. El commit propuesto aún requiere autorización; no se inicia F4.2. Preservar políticas, fallback, serialización, estados y fuentes temporales; completar regresiones adicionales según el alcance de cada fase posterior. EA-01 y correcciones EA-09/EA-13 permanecen independientes.
+
+## Actualización F4.2-D — Perception
+
+La regresión conjunta de Basic y las dos variantes Ranged y la ráfaga Triple posterior a reaparición se documentan en `ENEMY_AI_F4_PERCEPTION_REPORT.md`; dictamen `GO_F4_2_PERCEPTION_READY_TO_COMMIT` limitado a los escenarios ejecutados. El commit propuesto aún requiere autorización; no se inicia F4.3. Preservar capacidades y filtros, políticas de los controladores y el comportamiento actual de EA-13; correcciones funcionales independientes.

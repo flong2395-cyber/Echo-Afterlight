@@ -719,10 +719,7 @@ namespace EchoAfterlight.Gameplay
 
         private bool IsWithinInitialDetectionRange(float targetDeltaX, float horizontalDistance)
         {
-            float multiplier = targetDeltaX * facingDirection >= 0f
-                ? frontDetectionMultiplier
-                : rearDetectionMultiplier;
-            return horizontalDistance <= detectionRange * multiplier;
+            return Perception.IsWithinInitialDetectionRange(targetDeltaX, horizontalDistance, facingDirection, detectionRange, frontDetectionMultiplier, rearDetectionMultiplier);
         }
 
         private void HandleNoise(NoiseEvent noise)
@@ -785,36 +782,7 @@ namespace EchoAfterlight.Gameplay
 
         private bool IsNoiseOccluded(Vector2 noisePosition)
         {
-            Vector2 origin = bodyCollider.bounds.center;
-            Vector2 offset = noisePosition - origin;
-            float distance = offset.magnitude;
-            if (Mathf.Approximately(distance, 0f))
-            {
-                return false;
-            }
-
-            int hitCount = Physics2D.Raycast(
-                origin,
-                offset / distance,
-                CreateWorldFilter(),
-                noiseOcclusionHits,
-                distance);
-
-            for (int i = 0; i < hitCount; i++)
-            {
-                Collider2D collider = noiseOcclusionHits[i].collider;
-                if (collider == bodyCollider
-                    || collider.transform == transform
-                    || collider.transform.IsChildOf(transform)
-                    || IsTargetCollider(collider))
-                {
-                    continue;
-                }
-
-                return true;
-            }
-
-            return false;
+            return Perception.IsNoiseOccluded(bodyCollider, transform, target, noisePosition, worldLayerMask, noiseOcclusionHits);
         }
 
         private void CancelHearingInvestigation()
@@ -883,57 +851,7 @@ namespace EchoAfterlight.Gameplay
 
         private bool HasLineOfSightToTarget()
         {
-            Vector2 origin = bodyCollider.bounds.center;
-            Collider2D targetCollider = target.GetComponentInChildren<Collider2D>();
-            Vector2 targetPoint = targetCollider != null
-                ? (Vector2)targetCollider.bounds.center
-                : (Vector2)target.position;
-            Vector2 offset = targetPoint - origin;
-            float distance = offset.magnitude;
-            if (distance <= Mathf.Epsilon)
-            {
-                return true;
-            }
-
-            int hitCount = Physics2D.Raycast(
-                origin,
-                offset / distance,
-                CreateWorldFilter(),
-                lineOfSightHits,
-                distance);
-
-            Collider2D nearestCollider = null;
-            float nearestDistance = float.PositiveInfinity;
-            for (int i = 0; i < hitCount; i++)
-            {
-                RaycastHit2D hit = lineOfSightHits[i];
-                if (ShouldIgnoreLineOfSightHit(hit.collider))
-                {
-                    continue;
-                }
-
-                if (hit.distance < nearestDistance)
-                {
-                    nearestDistance = hit.distance;
-                    nearestCollider = hit.collider;
-                }
-            }
-
-            return nearestCollider != null && IsTargetCollider(nearestCollider);
-        }
-
-        private bool ShouldIgnoreLineOfSightHit(Collider2D collider)
-        {
-            if (collider == null
-                || collider == bodyCollider
-                || collider.transform == transform
-                || collider.transform.IsChildOf(transform))
-            {
-                return true;
-            }
-
-            return collider.GetComponentInParent<DamageableDummy>() != null
-                && !IsTargetCollider(collider);
+            return Perception.HasLineOfSight(bodyCollider, transform, target, worldLayerMask, lineOfSightHits);
         }
 
         private bool ShouldTurnAround(float direction)

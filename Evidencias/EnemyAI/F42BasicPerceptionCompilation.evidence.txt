@@ -1,0 +1,7 @@
+F4.2-B.1 | compilación Unity 6000.5.10f1
+Proyecto: Echo Afterlight; assembly: EchoAfterlight.Gameplay.dll
+BasicEnemyAI.cs modificación: 2026-12-01 19:48:25; SHA-256: 32A7D5BE5EF3C701FB17C64C4647C51FE6E7C0043BEF659D3DD0A6A72FA5A299
+Assembly compilado: 2026-12-01 19:54:36; SHA-256: 19E043E1A7BF0B68899F905BBA5EF8C19C63C4DCDDFE83FB56811E038D8FDF60
+Editor.log: Csc EchoAfterlight.Gameplay.dll, ILPostProcess, CopyFiles Library/ScriptAssemblies/EchoAfterlight.Gameplay.dll; Tundra build success 11,24 s; sin error CS registrado en compilación.
+El SHA del código se comprobó antes y después de las pruebas; el assembly se generó después de modificar el código y se recargó antes de solicitarlas. No se modificó código durante la ejecución.
+La ejecución de percepción anterior a esta compilación se excluye expresamente.

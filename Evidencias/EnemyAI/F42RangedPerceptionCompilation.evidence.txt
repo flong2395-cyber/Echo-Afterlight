@@ -1,0 +1,6 @@
+F4.2-C | compilación Unity 6000.5.10f1
+Proyecto: Echo Afterlight; assembly: EchoAfterlight.Gameplay.dll
+RangedEnemyAI.cs modificación: 2026-12-01 19:59:11; SHA-256: 613BCB2BFB340E0246FDD558E071371CC12C5554C25D273DCD6A6EF3D0CC55BF
+Assembly compilado: 2026-12-01 20:00:15; SHA-256: F18A6522079A255AAC07EFE5CCE113FE7CD7615F5546A1EDA03DA2CB50DC9043
+Editor.log: Csc EchoAfterlight.Gameplay.dll, Tundra build success 17,22 s, 13 elementos; sin error CS registrado. Unity recargó assemblies antes de las pruebas.
+Posteriormente se recompilaron los validadores de Editor para agregar Triple: Tundra build success 11,27 s; hash del assembly Gameplay y fuente Ranged sin cambios. No se realizó comparación formal de IL.
