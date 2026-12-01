@@ -251,8 +251,17 @@ namespace EchoAfterlight.Gameplay
         {
             Bounds b = bodyCollider.bounds;
             Vector2 size = (Vector2)b.size - Vector2.one * jumpClearance;
-            Collider2D[] hits = Physics2D.OverlapBoxAll(point + bodyCollider.offset, size, 0f, obstructionMask);
-            foreach (Collider2D hit in hits) if (!hit.isTrigger && !hit.transform.IsChildOf(transform)) return false;
+            Vector2 center = point + ((Vector2)b.center - body.position);
+            float bottom = center.y - size.y * .5f;
+            Collider2D[] hits = Physics2D.OverlapBoxAll(center, size, 0f, obstructionMask);
+            foreach (Collider2D hit in hits)
+            {
+                if (hit.isTrigger || hit.transform.IsChildOf(transform)) continue;
+                // Physics queries can return touching support even with a small bounds gap.
+                // Only disregard it when its entire AABB is below the destination box.
+                if (hit.bounds.max.y <= bottom) continue;
+                return false;
+            }
             return true;
         }
 

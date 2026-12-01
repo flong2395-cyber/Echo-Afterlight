@@ -1,0 +1,33 @@
+FOREST_ARCHER_PLAYMODE_VALIDATION_PASSED
+PASS 2u BackJump — disparos=1; intervalos=[]
+PASS 5u Cadencia — disparos=6; intervalos=[0,576, 0,580, 0,589, 0,591, 0,567]
+PASS 10u Cadencia — disparos=6; intervalos=[0,569, 0,570, 0,590, 0,570, 0,592]
+PASS 15u Cadencia — disparos=6; intervalos=[0,578, 0,579, 0,576, 0,587, 0,573]
+PASS 21u Idle
+PASS Post Recovery — disparos=2; intervalos=[0,582]
+PASS disparo derecho spawn=(0.43, 0.22, 0.00) archer=(0.00, 0.00, 0.00) facing=1 flipX=False scale=(1.00, 1.00, 1.00) muzzleLocal=(0.43, 0.22, 0.00) muzzleGlobal=(0.43, 0.22, 0.00) direction=(1.00, -0.02)
+PASS disparo izquierdo spawn=(-0.43, 0.22, 0.00) archer=(0.00, 0.00, 0.00) facing=-1 flipX=True scale=(1.00, 1.00, 1.00) muzzleLocal=(0.43, 0.22, 0.00) muzzleGlobal=(0.43, 0.22, 0.00) direction=(-1.00, -0.02)
+PASS Dos lados — disparos=1; intervalos=[]
+TRACE Cancelación mínima
+transición t=0,023 Idle→Attack animator=1080829965 normalized=0,000 disparos=0
+entrada rango t=0,023 distancia=2,000 clip=ForestArcher_Attack tiempoClip=0,000 eventoFire=0,250 disparos=0
+transición t=0,044 Attack→Idle animator=2081823275 normalized=0,000 disparos=0
+cancelación observada t=0,044 trasEntrada=0,021 estado=Idle
+transición t=0,053 Idle→BackJump animator=1696337972 normalized=0,000 disparos=0
+transición t=0,640 BackJump→Recovery animator=171307423 normalized=0,000 disparos=0
+transición t=0,797 Recovery→Attack animator=1080829965 normalized=0,000 disparos=0
+evento creación proyectil t=1,054 estado=Attack posición=(-2.95, 0.22, 0.00) recoveryObservado=True
+PASS Cancelación mínima — disparos=1; intervalos=[]
+PASS 10 segundos — disparos=18; intervalos=[0,581, 0,573, 0,580, 0,588, 0,576, 0,583, 0,580, 0,574, 0,582, 0,581, 0,575, 0,590, 0,572, 0,584, 0,583, 0,578, 0,581]
+PASS configuración de escenas antes/después: rutas, carga y activa coinciden
+
+ARCHER_BACKJUMP_REGRESSIONS
+PASS suelo plano: esperadoSalto=True, observadoSalto=True, estado=Attack, posición=(-3.38, 0.00)
+PASS pared detrás: esperadoSalto=False, observadoSalto=False, estado=Idle, posición=(0.00, 0.00)
+PASS precipicio: esperadoSalto=False, observadoSalto=False, estado=Idle, posición=(0.00, 0.00)
+PASS techo bajo: esperadoSalto=False, observadoSalto=False, estado=Idle, posición=(0.00, 0.00)
+PASS obstáculo en arco: esperadoSalto=False, observadoSalto=False, estado=Idle, posición=(0.00, 0.00)
+PASS plataforma inferior: esperadoSalto=False, observadoSalto=False, estado=Idle, posición=(0.00, 0.00)
+PASS plataforma superior: esperadoSalto=False, observadoSalto=False, estado=Idle, posición=(0.00, 0.00)
+PASS sin destino seguro: esperadoSalto=False, observadoSalto=False, estado=Idle, posición=(0.00, 0.00)
+PASS daño en BackJump: daño aplicado, Hurt observado y control recuperado

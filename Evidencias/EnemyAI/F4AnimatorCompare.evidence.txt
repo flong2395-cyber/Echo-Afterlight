@@ -1,0 +1,22 @@
+Unity 6000.5.10f1
+EQUAL=True
+PREFAB_REFERENCE=True
+HEAD
+layer Base Layer 0 Override False -1 False mask=
+machine Base Layer default=Idle behaviours=0 any=0 entry=0 children=0
+state Idle speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Idle.anim motionType=AnimationClip behaviours=0 transitions=0
+state Attack speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Attack.anim motionType=AnimationClip behaviours=0 transitions=0
+state BackJump speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_BackJump.anim motionType=AnimationClip behaviours=0 transitions=0
+state Recovery speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Recovery.anim motionType=AnimationClip behaviours=0 transitions=0
+state Hurt speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Hurt.anim motionType=AnimationClip behaviours=0 transitions=0
+state Death speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Death.anim motionType=AnimationClip behaviours=0 transitions=0
+
+CURRENT
+layer Base Layer 0 Override False -1 False mask=
+machine Base Layer default=Idle behaviours=0 any=0 entry=0 children=0
+state Idle speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Idle.anim motionType=AnimationClip behaviours=0 transitions=0
+state Attack speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Attack.anim motionType=AnimationClip behaviours=0 transitions=0
+state BackJump speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_BackJump.anim motionType=AnimationClip behaviours=0 transitions=0
+state Recovery speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Recovery.anim motionType=AnimationClip behaviours=0 transitions=0
+state Hurt speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Hurt.anim motionType=AnimationClip behaviours=0 transitions=0
+state Death speed=1 cycle=0 mirror=False ik=False write=True motion=Assets/Art/EnemyAnimations/Forest/ForestArcher/Animations/ForestArcher_Death.anim motionType=AnimationClip behaviours=0 transitions=0
