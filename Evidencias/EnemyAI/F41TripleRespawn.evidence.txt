@@ -1,0 +1,8 @@
+TRIPLE RESPAWN | Unity 6000.5.10f1
+PASS | inicial y fallback | memoria=False/(0.00, 0.00); fallback=(30.00, 0.00); objetivo=(30.00, 0.00, 0.00)
+PASS | ataque antes de muerte | memoria=True/(5.49, 0.74); proyectilesActivos=1; real=1,112s
+PASS | daño y muerte | aceptado=True; muerto=True; memoria=False/(0.00, 0.00)
+PASS | reaparición | real=2,350s; muerto=False; memoria=False/(0.00, 0.00); collider=True
+PASS | ataque tras reaparición | memoria=True/(5.49, 0.74); proyectilesActivos=1; real=2,031s
+PASS | aislamiento | raíces=0; persistentes nuevos=False
+PASS | restauración | escenas, activa y background=False

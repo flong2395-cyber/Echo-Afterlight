@@ -1,0 +1,11 @@
+RANGED MEMORY ISOLATION | Unity 6000.5.10f1
+PASS | inicial tres instancias | A=False; B=False; Basic=False
+PASS | Ranged aislado | A=True/(1.50, 0.00); B=False; Basic=False
+PASS | dos Ranged y Basic independientes | A=(1.50, 0.00); B=(31.50, 0.00); Basic=(61.50, 0.00)
+PASS | desactivar/reactivar | memoria=True/(1.50, 0.00)
+PASS | daño recibido | aceptado=True; memoria=True/(1.50, 0.00)
+PASS | recuperación del daño | real=0,801s; knockback=False; stagger=False
+PASS | muerte limpia memoria | dañoAceptado=True; memoria=False/(0.00, 0.00); otra=True; Basic=True
+PASS | reaparición limpia | real=2,365s; muerto=False; memoria=False/(0.00, 0.00)
+PASS | aislamiento | raíces=0; persistentes nuevos=False
+PASS | restauración | escenas, activa y background=False

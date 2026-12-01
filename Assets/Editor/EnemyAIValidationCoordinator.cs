@@ -547,6 +547,7 @@ namespace EchoAfterlight.EditorTools
 
         private static T RangedField<T>(RangedEnemyAI ai, string name)
         {
+            if (name == "lastKnownPlayerPosition" || name == "hasLastKnownPlayerPosition") return (T)TargetMemoryValidationAccess.Read(ai, name);
             FieldInfo field = typeof(RangedEnemyAI).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
             if (field == null) throw new MissingFieldException(typeof(RangedEnemyAI).Name, name);
             return (T)field.GetValue(ai);

@@ -45,3 +45,7 @@ GO limitado a proteger `EnemyLocalClock` existente mediante regresión, sin crea
 ## Vigencia F4.0-D.1
 
 El NO-GO y las condiciones de la preparación original son históricos: el punto `9cb6c775c1f2f2e8154ee177dbff2258f533b06b` ya consolidó aquella línea base y los cuatro contratos cuentan con GO limitado en `ENEMY_AI_F4_CHARACTERIZATION.md`. Esto no autoriza F4.1: el segundo punto de recuperación, la revisión de campos y overrides y los criterios de regresión aplicables siguen siendo puertas previas. El manifiesto actual figura en `ENEMY_AI_F4_READINESS_REPORT.md`.
+
+## Actualización F4.1-D — TargetMemory
+
+La extracción e integración en Basic y Ranged tienen regresión conjunta dirigida y dictamen `GO_F4_1_TARGET_MEMORY_READY_TO_COMMIT`, limitado a la cobertura de `ENEMY_AI_F4_TARGET_MEMORY_REPORT.md`. El commit propuesto aún requiere autorización; no se inicia F4.2. Preservar políticas, fallback, serialización, estados y fuentes temporales; completar regresiones adicionales según el alcance de cada fase posterior. EA-01 y correcciones EA-09/EA-13 permanecen independientes.

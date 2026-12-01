@@ -1,0 +1,45 @@
+ENEMY_AI_COORDINATOR_STARTUP
+PASS | RangedEnemyAI / RangedEnemy | patrulla | desplazamiento dentro del rango observado=True | t=1,24s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | audición y búsqueda | reacción=True, investigación hacia ruido=True | t=1,24s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | detección visual | reacción=True, alerta=True | t=4,25s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | origen, orientación y velocidad del proyectil | origen=True, dirección=True, velocidad=True, muestras=2 | t=4,25s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | cantidad y cadencia | por ráfaga=1, capturados=2, intervalos y cooldown=True | t=4,25s | duración caso=7,70s
+NOT_RUN | RangedEnemyAI / RangedEnemy | sincronización de animación | el prefab no sincroniza animación de ráfaga | t=4,25s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | distancia de combate | acercamiento=True, retirada=True | t=4,50s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | línea de visión y cancelación | cancelación=True, disparos tras bloqueo=0, bloqueo t=5,08 | t=6,08s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | memoria y recuperación | memoria durante pérdida=True, retirada=True, patrulla reanudada=true | t=6,08s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | muerte | muerto, oculto y collider desactivado=True | t=7,70s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | arranque | 7,70s | casos RangedEnemy finalizados; consultar escenarios individuales
+PASS | RangedEnemyAI / RangedEnemy | movimiento observado | 7,70s | desplazamiento=(1.20, 0.00, 0.00); ausencia no demuestra fallo
+PASS | RangedEnemyAI / RangedEnemy | recepción de daño | 7,70s | DamageableDummy.TakeDamage(1)=True
+PASS | RangedEnemyAI / Triple | patrulla | desplazamiento dentro del rango observado=True | t=1,24s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | audición y búsqueda | reacción=True, investigación hacia ruido=True | t=1,24s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | detección visual | reacción=True, alerta=True | t=9,48s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | origen, orientación y velocidad del proyectil | origen=True, dirección=True, velocidad=True, muestras=6 | t=9,48s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | cantidad y cadencia | por ráfaga=3, capturados=6, intervalos y cooldown=True | t=9,48s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | sincronización de animación | temporizador y estado Attack observados=True | t=9,49s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | distancia de combate | acercamiento=True, retirada=True | t=9,94s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | línea de visión y cancelación | cancelación=True, disparos tras bloqueo=0, bloqueo t=18,24 | t=11,50s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | memoria y recuperación | memoria durante pérdida=True, retirada=True, patrulla reanudada=true | t=11,50s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | muerte | muerto, oculto y collider desactivado=True | t=13,13s | duración caso=13,13s
+PASS | RangedEnemyAI / Triple | arranque | 13,13s | casos RangedEnemy finalizados; consultar escenarios individuales
+PASS | RangedEnemyAI / Triple | movimiento observado | 13,13s | desplazamiento=(1.22, 0.00, 0.00); ausencia no demuestra fallo
+PASS | RangedEnemyAI / Triple | recepción de daño | 13,13s | DamageableDummy.TakeDamage(1)=True
+NOT_RUN | BasicEnemyAI / BasicEnemy | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+NOT_RUN | Forest Archer | validador funcional no seleccionado
+NOT_RUN | Forest Assassin | validador funcional no seleccionado
+NOT_RUN | Champes | validador funcional no seleccionado
+NOT_RUN | Plant | validador funcional no seleccionado
+PASS | restauración final de escenas

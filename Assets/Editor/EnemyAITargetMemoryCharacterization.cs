@@ -41,10 +41,10 @@ namespace EchoAfterlight.EditorTools
             FieldInfo Field(string n) => type.GetField(n, flags) ?? throw new Exception(type.Name + "." + n);
             void Call(string n) => (type.GetMethod(n, flags) ?? throw new Exception(type.Name + "." + n)).Invoke(ai, null);
             Field("target").SetValue(ai, target.transform); target.transform.position = new Vector3(3.25f, 1.5f, 0);
-            Call("UpdateLastKnownPlayerPosition"); var first=(Vector2)Field("lastKnownPlayerPosition").GetValue(ai); bool set=(bool)Field("hasLastKnownPlayerPosition").GetValue(ai);
-            target.transform.position = new Vector3(8, 2, 0); var persisted=(Vector2)Field("lastKnownPlayerPosition").GetValue(ai);
-            Call("UpdateLastKnownPlayerPosition"); var second=(Vector2)Field("lastKnownPlayerPosition").GetValue(ai);
-            Call("ClearLastKnownPlayerPosition"); bool cleared=!(bool)Field("hasLastKnownPlayerPosition").GetValue(ai) && (Vector2)Field("lastKnownPlayerPosition").GetValue(ai)==Vector2.zero;
+            Call("UpdateLastKnownPlayerPosition"); var first=(Vector2)TargetMemoryValidationAccess.Read(ai, "lastKnownPlayerPosition"); bool set=(bool)TargetMemoryValidationAccess.Read(ai, "hasLastKnownPlayerPosition");
+            target.transform.position = new Vector3(8, 2, 0); var persisted=(Vector2)TargetMemoryValidationAccess.Read(ai, "lastKnownPlayerPosition");
+            Call("UpdateLastKnownPlayerPosition"); var second=(Vector2)TargetMemoryValidationAccess.Read(ai, "lastKnownPlayerPosition");
+            Call("ClearLastKnownPlayerPosition"); bool cleared=!(bool)TargetMemoryValidationAccess.Read(ai, "hasLastKnownPlayerPosition") && (Vector2)TargetMemoryValidationAccess.Read(ai, "lastKnownPlayerPosition")==Vector2.zero;
             bool ok=set && first==new Vector2(3.25f,1.5f) && persisted==first && second==new Vector2(8,2) && cleared;
             log += (ok ? "PASS" : "FAIL") + $" | {type.Name} copia/persistencia/actualización/limpieza | primera={first}, retenida={persisted}, segunda={second}, invalidada={cleared}\n";
             UnityEngine.Object.DestroyImmediate(owner); UnityEngine.Object.DestroyImmediate(target);

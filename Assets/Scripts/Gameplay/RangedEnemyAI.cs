@@ -160,8 +160,7 @@ namespace EchoAfterlight.Gameplay
         private float patrolResumeAccelerationElapsed;
         private bool movedThisFixedStep;
         private VisualState currentVisualState;
-        private Vector2 lastKnownPlayerPosition;
-        private bool hasLastKnownPlayerPosition;
+        private readonly TargetMemory targetMemory = new TargetMemory();
         private bool isDead;
         private Coroutine respawnRoutine;
         private bool isVisuallyAlerted;
@@ -534,7 +533,7 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            float moveDirection = !hasLineOfSight && hasLastKnownPlayerPosition
+            float moveDirection = !hasLineOfSight && targetMemory.HasPosition
                 ? directionToTarget
                 : GetMoveDirection(horizontalDistance, directionToTarget);
             if (!Mathf.Approximately(moveDirection, 0f)
@@ -598,21 +597,19 @@ namespace EchoAfterlight.Gameplay
 
         private void UpdateLastKnownPlayerPosition()
         {
-            lastKnownPlayerPosition = target.position;
-            hasLastKnownPlayerPosition = true;
+            targetMemory.Remember(target.position);
         }
 
         private Vector2 GetTargetReferencePosition()
         {
-            return hasLastKnownPlayerPosition
-                ? lastKnownPlayerPosition
+            return targetMemory.HasPosition
+                ? targetMemory.Position
                 : (Vector2)target.position;
         }
 
         private void ClearLastKnownPlayerPosition()
         {
-            hasLastKnownPlayerPosition = false;
-            lastKnownPlayerPosition = Vector2.zero;
+            targetMemory.Clear();
             ClearNoiseDebugData();
         }
 
@@ -992,8 +989,7 @@ namespace EchoAfterlight.Gameplay
                 || higherPriority
                 || (!samePriority && now >= hearingRetargetAllowedAt);
 
-            lastKnownPlayerPosition = noise.Position;
-            hasLastKnownPlayerPosition = true;
+            targetMemory.Remember(noise.Position);
             ClearSuspicion();
             hasDebugNoise = true;
             debugNoisePosition = noise.Position;
@@ -1120,11 +1116,11 @@ namespace EchoAfterlight.Gameplay
                 Gizmos.DrawWireSphere(debugNoisePosition, 0.12f);
             }
 
-            if (hasLastKnownPlayerPosition)
+            if (targetMemory.HasPosition)
             {
                 Gizmos.color = new Color(0.25f, 0.75f, 1f, 1f);
-                Gizmos.DrawWireSphere(lastKnownPlayerPosition, 0.12f);
-                Gizmos.DrawLine(enemyPosition, lastKnownPlayerPosition);
+                Gizmos.DrawWireSphere(targetMemory.Position, 0.12f);
+                Gizmos.DrawLine(enemyPosition, targetMemory.Position);
             }
 
             if (target != null)

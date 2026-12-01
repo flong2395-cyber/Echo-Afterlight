@@ -31,7 +31,7 @@ namespace EchoAfterlight.EditorTools
             if(s==PlayModeStateChange.EnteredEditMode) Finish();
         }
         static void Log(string status,string what,string detail) { string v=SessionState.GetString(K+"report","")+"\n"+status+" | "+(variant==0?"Basic":"Ranged")+" | "+what+" | "+detail; SessionState.SetString(K+"report",v); Directory.CreateDirectory("Logs"); File.WriteAllText(Report+".partial",v); }
-        static T F<T>(string name) { var f=ai.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Instance); if(f==null) throw new MissingFieldException(name); return (T)f.GetValue(ai); }
+        static T F<T>(string name) { return (T)TargetMemoryValidationAccess.Read(ai, name); }
         static string Snapshot() => $"t={Time.time:F3}, posición={F<Vector2>("lastKnownPlayerPosition")}, memoria={F<bool>("hasLastKnownPlayerPosition")}, alerta={F<bool>("isVisuallyAlerted")}, pérdida={F<float>("lostSightStartedAt"):F3}";
         static void P(int p) { phase=p; started=EditorApplication.timeSinceStartup; }
         static void Setup() {
