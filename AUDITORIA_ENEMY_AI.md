@@ -1,5 +1,22 @@
 # Auditoría técnica de Enemy AI — Echo: Afterlight
 
+## Registro posterior — F4.0-C.2.2
+
+### Actualización F4.0-C.3.1 — EA-09 y EA-13
+
+- **EA-09 P2 provisional mantenida; limitación reproducida en prueba sintética.** Assassin/Blink: `OverlapBox` y raycasts de suelo usan arrays de 16 por instancia. Con 17 solapes y obstáculo omitido, `IsPlacementClear` aceptó caja ocupada; con 24/32 también se observó. Sin obstáculo, el suelo quedó fuera del raycast diagnóstico del controlador a partir del montaje de 16 solapes más suelo y el candidato se rechazó pese a que la consulta completa sí lo detectó. El teletransporte inseguro completo no se ha demostrado y el orden/las posiciones son artificiales. Ver `Evidencias/EnemyAI/F4SpatialClosure.evidence.txt`; frecuencia e impacto en gameplay desconocidos. Corrección independiente, no ampliar buffers en F4.3 implícitamente.
+- **EA-13 P2 provisional mantenida.** La inspección resuelta de escenas encontró un solo Archer en Prologue y ningún Basic/Ranged/Assassin/Blink en las escenas vistas individualmente; alrededor de Archer se hallaron tres candidatos sólidos por AABB de 8 u, incluido el propio, y dos triggers, no hits físicos. No se observó saturación de EA-13 en gameplay; cargas aditivas o generación dinámica no se descartan. Ver `Evidencias/EnemyAI/F4SpatialSceneInventory.evidence.txt` y la reproducción artificial previa. Reevaluar prioridad con medición real; cualquier corrección será independiente.
+
+### Actualización F4.0-C.3 — riesgos espaciales
+
+- **EA-13 P2 provisional mantenida:** prueba adicional en Unity con colliders de prefabs Basic/Ranged alineados artificialmente y objetivo a 4 u: con seis aliados, 8 hits y objetivo incluido; con siete, 9 hits y objetivo omitido del buffer visual de 8 en ambos. Es una reproducción con recursos reales, no evidencia de densidad de una escena real. El caso acústico sigue demostrado con hijos sintéticos, no con escena representativa. Ver `Evidencias/EnemyAI/F4SpatialRepresentative.evidence.txt` y `F4SpatialStaticInventory.evidence.md`. Orden/capas pueden cambiar el resultado; impacto real desconocido. Eventual corrección requiere intervención independiente.
+- **EA-02 P2:** Archer efectivamente usa `BoxCastAll` por segmentos, `RaycastAll`, `OverlapBoxAll` y array de pies; se confirma potencial de asignación, no impacto de rendimiento. Mantener perfilado previo a optimización.
+- **EA-04 P3:** Basic mantiene `OverlapBoxAll` para ataque con máscara de jugador; crea array de resultados. No se ha medido GC ni se justifica sustituirlo aquí.
+- **EA-09 P2:** Assassin y Blink tienen `OverlapBox` con buffer de 16 resultados por instancia; Blink comparte el suyo entre destino y ataque. No se ha ejecutado prueba >16 ni demostrado saturación en juego. Conservar como riesgo potencial y añadir prueba específica antes de extraer o cambiar política.
+- **EA-12 P2:** Archer omite triggers y propios y retorna según el primer collider válido de `RaycastAll`; si no encuentra ninguno devuelve true. El orden, máscara y mezcla de colliders son parte del contrato observado; sigue pendiente cubrir aliados/capas/combinaciones, sin afirmar defecto.
+
+**EA-13 · P2 provisional · saturación de percepción en BasicEnemyAI y RangedEnemyAI.** `Physics2D.Raycast` usa `RaycastHit2D[8]` para línea de visión (`BasicEnemyAI.cs:888–925`, `RangedEnemyAI.cs:619–656`) y `[16]` para oclusión acústica (`BasicEnemyAI.cs:788–818`, `RangedEnemyAI.cs:1020–1050`); filtra los resultados después de la consulta. En Play Mode, con múltiples colliders hijos propios interpuestos y un muro válido, el buffer visual omitió hits de objetivo/muro y produjo ausencia de visibilidad incluso sin muro; el acústico omitió el muro y devolvió ausencia de oclusión. Evidencia por número de hits y controladores: `Evidencias/EnemyAI/F4PerceptionClosure.evidence.txt` y `F4PerceptionClosureFirst.evidence.txt`. La geometría es sintética: distribución, orden y capas condicionan el resultado, y alcanzar capacidad no prueba por sí solo pérdida. Impacto y frecuencia en escenas reales desconocidos; no se confirma defecto de producción real. Investigar representatividad y límites en **F4.0-C.3**; decidir y validar cualquier corrección en una intervención independiente, nunca como optimización implícita de F4.2. Prioridad P2 revisable según impacto.
+
 Fecha: 27 de noviembre de 2026. Alcance: inspección estática del árbol de trabajo en `01b995f60043751ce30f4598a84036311565d8b4`. Las valoraciones son juicios provisionales de código, no resultados de juego. No se modificaron scripts, escenas ni prefabs. La validación funcional completa de Forest Archer sigue pendiente.
 
 ## 1. Resumen ejecutivo
@@ -152,3 +169,11 @@ Auditoría estática parcial de dependencias directas, sin ejecutar Unity ni rec
 ## 18. Conclusión técnica
 
 La base actual admite variantes configurables y dispone de piezas compartidas útiles. La principal limitación para escalar es la duplicación de percepción y la mezcla de responsabilidades, junto con contratos de habilidades no uniformes. La ruta de menor riesgo es instrumentar y probar primero, conservar comportamientos específicos y extraer capacidades incrementales; ninguna sustitución completa queda justificada sin evidencia funcional y perfiles.
+
+## Seguimiento F4.0-C.4 — contrato temporal
+
+EA-01 permanece pendiente de aprobación; la ausencia de interfaz en ForestArcherAI y BurstTurretAI no se clasifica por sí sola como defecto. Riesgo de regresión temporal: siete controladores tienen reloj local, pero hay esperas globales y Flying usa tiempo global no escalado para buscar objetivo. El proyectil limita escala a 0,01 y `DamageableDummy` aplica el mismo mínimo por separado; el reloj local permite 0. No se modifica ninguno. Evidencia y cobertura limitada en `ENEMY_AI_F4_CHARACTERIZATION.md` y `Evidencias/EnemyAI/F4EnemyLocalClock*.evidence.txt`. EA-09 y EA-13 conservan sus dictámenes anteriores.
+
+## Vigencia F4.0-D.1
+
+Las actualizaciones F4.0-C posteriores reemplazan las afirmaciones históricas de cobertura pendiente cuando expresamente las resuelven: EA-09 fue reproducido con geometría sintética y conserva P2 provisional; su incidencia en gameplay sigue sin demostrarse. Las observaciones y prioridades anteriores se mantienen como registro de su fecha. EA-01 sigue pendiente de decisión; EA-09 y EA-13 requieren correcciones independientes. Ver `ENEMY_AI_F4_READINESS_REPORT.md`.

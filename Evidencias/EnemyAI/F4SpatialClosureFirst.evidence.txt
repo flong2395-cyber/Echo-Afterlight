@@ -1,0 +1,100 @@
+SPATIAL CLOSURE | Unity 6000.5.10f1
+INFO | Assassin | escena vista previa | Assets/Scenes/Boot.unity; enemigos=0; colliders=0; activos=0; triggersActivos=0; capasActivas=
+INFO | Assassin | escena vista previa | Assets/Scenes/GameplayPersistent.unity; enemigos=0; colliders=1; activos=1; triggersActivos=0; capasActivas=0:1
+INFO | Assassin | escena vista previa | Assets/Scenes/Prologue.unity; enemigos=1; colliders=10; activos=10; triggersActivos=4; capasActivas=0:8,6:2
+INFO | Assassin | enemigo escena | tipo=ForestArcherAI; activo=True; posición=(-14.17, -16.39, 0.00); collidersPropios=1; candidatosAABB8u=3; candidatos no equivalen a hits
+INFO | Assassin | escena vista previa | Assets/Scenes/Zone01_ImpactSite.unity; enemigos=0; colliders=3; activos=2; triggersActivos=0; capasActivas=0:2
+INFO | Assassin | escena vista previa | Assets/Settings/Scenes/URP2DSceneTemplate.unity; enemigos=0; colliders=0; activos=0; triggersActivos=0; capasActivas=
+INFO | Assassin | capacidad efectiva | overlapHits=16
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=15; totales=15; buffer=16; obstáculo=False; creadoPrimero=False; propios=8/8; aliados=7/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=0
+OBSERVED | Assassin | EA-09 selección | solapes=15; obstáculo=False; creadoPrimero=False; seleccionado=True; posición=(5.00, -0.54); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=15; totales=15; buffer=16; obstáculo=True; creadoPrimero=False; propios=7/7; aliados=7/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=0
+OBSERVED | Assassin | EA-09 selección | solapes=15; obstáculo=True; creadoPrimero=False; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=15; totales=15; buffer=16; obstáculo=False; creadoPrimero=True; propios=8/8; aliados=7/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=0
+OBSERVED | Assassin | EA-09 selección | solapes=15; obstáculo=False; creadoPrimero=True; seleccionado=True; posición=(5.00, -0.54); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=15; totales=15; buffer=16; obstáculo=True; creadoPrimero=True; propios=7/7; aliados=7/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=0
+OBSERVED | Assassin | EA-09 selección | solapes=15; obstáculo=True; creadoPrimero=True; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=16; totales=16; buffer=16; obstáculo=False; creadoPrimero=False; propios=8/8; aliados=8/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=0
+OBSERVED | Assassin | EA-09 selección | solapes=16; obstáculo=False; creadoPrimero=False; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=16; totales=16; buffer=16; obstáculo=True; creadoPrimero=False; propios=8/8; aliados=7/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=0
+OBSERVED | Assassin | EA-09 selección | solapes=16; obstáculo=True; creadoPrimero=False; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=16; totales=16; buffer=16; obstáculo=False; creadoPrimero=True; propios=8/8; aliados=8/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=0
+OBSERVED | Assassin | EA-09 selección | solapes=16; obstáculo=False; creadoPrimero=True; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=16; totales=16; buffer=16; obstáculo=True; creadoPrimero=True; propios=8/8; aliados=7/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=0
+OBSERVED | Assassin | EA-09 selección | solapes=16; obstáculo=True; creadoPrimero=True; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=17; totales=17; buffer=16; obstáculo=False; creadoPrimero=False; propios=9/9; aliados=8/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=1
+OBSERVED | Assassin | EA-09 selección | solapes=17; obstáculo=False; creadoPrimero=False; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=17; totales=17; buffer=16; obstáculo=True; creadoPrimero=False; propios=8/8; aliados=8/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=1
+OBSERVED | Assassin | EA-09 selección | solapes=17; obstáculo=True; creadoPrimero=False; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=17; totales=17; buffer=16; obstáculo=False; creadoPrimero=True; propios=9/9; aliados=8/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=1
+OBSERVED | Assassin | EA-09 selección | solapes=17; obstáculo=False; creadoPrimero=True; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=17; totales=17; buffer=16; obstáculo=True; creadoPrimero=True; propios=8/8; aliados=8/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=1
+OBSERVED | Assassin | EA-09 selección | solapes=17; obstáculo=True; creadoPrimero=True; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=24; totales=24; buffer=16; obstáculo=False; creadoPrimero=False; propios=12/8; aliados=12/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=8
+OBSERVED | Assassin | EA-09 selección | solapes=24; obstáculo=False; creadoPrimero=False; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=24; totales=24; buffer=16; obstáculo=True; creadoPrimero=False; propios=12/9; aliados=11/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=8
+OBSERVED | Assassin | EA-09 selección | solapes=24; obstáculo=True; creadoPrimero=False; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=24; totales=24; buffer=16; obstáculo=False; creadoPrimero=True; propios=12/8; aliados=12/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=8
+OBSERVED | Assassin | EA-09 selección | solapes=24; obstáculo=False; creadoPrimero=True; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=24; totales=24; buffer=16; obstáculo=True; creadoPrimero=True; propios=12/8; aliados=11/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=8
+OBSERVED | Assassin | EA-09 selección | solapes=24; obstáculo=True; creadoPrimero=True; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=32; totales=32; buffer=16; obstáculo=False; creadoPrimero=False; propios=16/8; aliados=16/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=16
+OBSERVED | Assassin | EA-09 selección | solapes=32; obstáculo=False; creadoPrimero=False; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=32; totales=32; buffer=16; obstáculo=True; creadoPrimero=False; propios=16/9; aliados=15/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=16
+OBSERVED | Assassin | EA-09 selección | solapes=32; obstáculo=True; creadoPrimero=False; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=32; totales=32; buffer=16; obstáculo=False; creadoPrimero=True; propios=16/8; aliados=16/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=16
+OBSERVED | Assassin | EA-09 selección | solapes=32; obstáculo=False; creadoPrimero=True; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Assassin | EA-09 overlap | solapesEsperados=32; totales=32; buffer=16; obstáculo=True; creadoPrimero=True; propios=16/8; aliados=15/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=16
+OBSERVED | Assassin | EA-09 selección | solapes=32; obstáculo=True; creadoPrimero=True; seleccionado=False; posición=(5.00, 0.65); suelo añadido después del overlap
+OBSERVED | Assassin | Assassin geometría | caso=suelo; candidatoX=5; referenciaY=0; aceptado=True; posición=(5.00, -0.04); suelo/obstáculos sintéticos
+OBSERVED | Assassin | Assassin geometría | caso=pared; candidatoX=5; referenciaY=0; aceptado=False; posición=(5.00, 1.96); suelo/obstáculos sintéticos
+OBSERVED | Assassin | Assassin geometría | caso=estrecho; candidatoX=5; referenciaY=0; aceptado=False; posición=(5.00, -0.04); suelo/obstáculos sintéticos
+OBSERVED | Assassin | Assassin geometría | caso=solapados; candidatoX=5; referenciaY=0; aceptado=False; posición=(5.00, 1.96); suelo/obstáculos sintéticos
+OBSERVED | Assassin | Assassin geometría | caso=altura; candidatoX=5; referenciaY=0; aceptado=True; posición=(5.00, 0.96); suelo/obstáculos sintéticos
+OBSERVED | Assassin | Assassin geometría | caso=borde; candidatoX=5; referenciaY=0; aceptado=False; posición=(5.00, -0.04); suelo/obstáculos sintéticos
+OBSERVED | Assassin | Assassin geometría | caso=aliado; candidatoX=5; referenciaY=0; aceptado=True; posición=(5.00, -0.04); suelo/obstáculos sintéticos
+OBSERVED | Assassin | Assassin geometría | caso=sin suelo; candidatoX=5; referenciaY=0; aceptado=False; posición=(0.00, 0.00); suelo/obstáculos sintéticos
+PASS | Assassin | aislamiento | raíces=0; persistentes nuevos=0
+INFO | Blink | capacidad efectiva | overlapHits=16
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=15; totales=15; buffer=16; obstáculo=False; creadoPrimero=False; propios=8/8; aliados=7/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=0
+OBSERVED | Blink | EA-09 selección | solapes=15; obstáculo=False; creadoPrimero=False; seleccionado=True; posición=(5.00, -0.41); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=15; totales=15; buffer=16; obstáculo=True; creadoPrimero=False; propios=7/7; aliados=7/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=0
+OBSERVED | Blink | EA-09 selección | solapes=15; obstáculo=True; creadoPrimero=False; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=15; totales=15; buffer=16; obstáculo=False; creadoPrimero=True; propios=8/8; aliados=7/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=0
+OBSERVED | Blink | EA-09 selección | solapes=15; obstáculo=False; creadoPrimero=True; seleccionado=True; posición=(5.00, -0.41); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=15; totales=15; buffer=16; obstáculo=True; creadoPrimero=True; propios=7/7; aliados=7/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=0
+OBSERVED | Blink | EA-09 selección | solapes=15; obstáculo=True; creadoPrimero=True; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=16; totales=16; buffer=16; obstáculo=False; creadoPrimero=False; propios=8/8; aliados=8/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=0
+OBSERVED | Blink | EA-09 selección | solapes=16; obstáculo=False; creadoPrimero=False; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=16; totales=16; buffer=16; obstáculo=True; creadoPrimero=False; propios=8/8; aliados=7/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=0
+OBSERVED | Blink | EA-09 selección | solapes=16; obstáculo=True; creadoPrimero=False; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=16; totales=16; buffer=16; obstáculo=False; creadoPrimero=True; propios=8/8; aliados=8/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=0
+OBSERVED | Blink | EA-09 selección | solapes=16; obstáculo=False; creadoPrimero=True; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=16; totales=16; buffer=16; obstáculo=True; creadoPrimero=True; propios=8/8; aliados=7/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=0
+OBSERVED | Blink | EA-09 selección | solapes=16; obstáculo=True; creadoPrimero=True; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=17; totales=17; buffer=16; obstáculo=False; creadoPrimero=False; propios=9/9; aliados=8/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=1
+OBSERVED | Blink | EA-09 selección | solapes=17; obstáculo=False; creadoPrimero=False; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=17; totales=17; buffer=16; obstáculo=True; creadoPrimero=False; propios=8/8; aliados=8/7; obstáculoEnBuffer=True; destinoAceptado=False; omitted=1
+OBSERVED | Blink | EA-09 selección | solapes=17; obstáculo=True; creadoPrimero=False; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=17; totales=17; buffer=16; obstáculo=False; creadoPrimero=True; propios=9/9; aliados=8/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=1
+OBSERVED | Blink | EA-09 selección | solapes=17; obstáculo=False; creadoPrimero=True; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=17; totales=17; buffer=16; obstáculo=True; creadoPrimero=True; propios=8/8; aliados=8/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=1
+OBSERVED | Blink | EA-09 selección | solapes=17; obstáculo=True; creadoPrimero=True; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=24; totales=24; buffer=16; obstáculo=False; creadoPrimero=False; propios=12/8; aliados=12/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=8
+OBSERVED | Blink | EA-09 selección | solapes=24; obstáculo=False; creadoPrimero=False; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=24; totales=24; buffer=16; obstáculo=True; creadoPrimero=False; propios=12/9; aliados=11/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=8
+OBSERVED | Blink | EA-09 selección | solapes=24; obstáculo=True; creadoPrimero=False; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=24; totales=24; buffer=16; obstáculo=False; creadoPrimero=True; propios=12/8; aliados=12/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=8
+OBSERVED | Blink | EA-09 selección | solapes=24; obstáculo=False; creadoPrimero=True; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=24; totales=24; buffer=16; obstáculo=True; creadoPrimero=True; propios=12/8; aliados=11/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=8
+OBSERVED | Blink | EA-09 selección | solapes=24; obstáculo=True; creadoPrimero=True; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=32; totales=32; buffer=16; obstáculo=False; creadoPrimero=False; propios=16/8; aliados=16/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=16
+OBSERVED | Blink | EA-09 selección | solapes=32; obstáculo=False; creadoPrimero=False; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=32; totales=32; buffer=16; obstáculo=True; creadoPrimero=False; propios=16/9; aliados=15/7; obstáculoEnBuffer=False; destinoAceptado=True; omitted=16
+OBSERVED | Blink | EA-09 selección | solapes=32; obstáculo=True; creadoPrimero=False; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=32; totales=32; buffer=16; obstáculo=False; creadoPrimero=True; propios=16/8; aliados=16/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=16
+OBSERVED | Blink | EA-09 selección | solapes=32; obstáculo=False; creadoPrimero=True; seleccionado=False; posición=(0.00, 0.00); suelo añadido después del overlap
+OBSERVED | Blink | EA-09 overlap | solapesEsperados=32; totales=32; buffer=16; obstáculo=True; creadoPrimero=True; propios=16/8; aliados=15/8; obstáculoEnBuffer=False; destinoAceptado=True; omitted=16
+OBSERVED | Blink | EA-09 selección | solapes=32; obstáculo=True; creadoPrimero=True; seleccionado=True; posición=(5.00, 0.85); suelo añadido después del overlap
+PASS | Blink | aislamiento | raíces=0; persistentes nuevos=0
+PASS | Blink | restauración | escenas, activa y background=False

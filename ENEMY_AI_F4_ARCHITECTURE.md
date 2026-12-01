@@ -27,3 +27,7 @@ La serialización es contrato: conservar GUID y tipo del MonoBehaviour, nombres 
 ## EA-01 — decisión pendiente de aprobación
 
 Archer no declara `ITimePulseTarget` ni `IMagneticPullTarget` y usa `UnityEngine.Time.time`. No se ha establecido que deba responder a Time Pulse o Magnetic Pull ni probado su interacción real. Diseño debe decidir por separado si cada habilidad lo afecta y, en caso afirmativo, especificar escala temporal, movimiento/knockback, animación, ataque, salto, muerte y restauración. Alternativas: conservar la exclusión actual o definir una integración explícita con pruebas. Ninguna está aprobada; no implementar cambios relacionados ni presentar EA-01 como defecto confirmado. La decisión bloquea sólo una posible integración de Archer, no obliga a modificar el reloj existente.
+
+## Vigencia F4.0-D.1
+
+Preparación e inventario originales de F4.0: sus referencias a validaciones pendientes describen ese momento. Las caracterizaciones posteriores y sus límites constan en `ENEMY_AI_F4_CHARACTERIZATION.md`; el estado y manifiesto actuales en `ENEMY_AI_F4_READINESS_REPORT.md`. No se amplía con ello la frontera de extracción.

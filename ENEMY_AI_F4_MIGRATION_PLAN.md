@@ -1,5 +1,11 @@
 # Enemy AI 2.0 — F4.0 Plan de migración
 
+**Actualización F4.0-C.3.1:** `GO_SPATIAL_QUERIES_CHARACTERIZED` limitado a envoltorios de llamadas con buffers y políticas conservados, conforme a `ENEMY_AI_F4_CHARACTERIZATION.md`. EA-09 se reprodujo en montajes sintéticos; EA-09 y EA-13 permanecen P2 provisionales, con correcciones independientes. El GO caracteriza la frontera y no autoriza comenzar F4.1, F4.3 ni modificar producción.
+
+**Actualización F4.0-C.3:** Spatial Queries queda `PARTIAL_SPATIAL_QUERIES_CHARACTERIZED`; EA-13 se reproduce con prefabs alineados artificialmente y mantiene P2 provisional, sin demostrar incidencia en escenas reales. Antes de F4.3 completar los casos pendientes de geometría y EA-09 y aplicar los criterios de `ENEMY_AI_F4_CHARACTERIZATION.md`. Cualquier corrección de EA-13 va en intervención separada; no se autoriza iniciar una extracción.
+
+**Actualización F4.0-C.2.2:** Perception cuenta con `GO_PERCEPTION_CHARACTERIZED` limitado a las primitivas y condiciones de `ENEMY_AI_F4_CHARACTERIZATION.md`; no autoriza ejecutar F4.1 ni F4.2. El NO-GO siguiente es el dictamen histórico de F4.0, anterior al commit de línea base y a las caracterizaciones. EA-13 P2 se investigará en F4.0-C.3; cualquier corrección se tramitará por separado. F4.2 debe preservar el comportamiento actual, incluida saturación, y superar las regresiones específicas de la caracterización.
+
 ## Dictamen: NO-GO para iniciar F4.1 de extracción
 
 La línea base observada existe, pero todavía depende de cambios sin consolidar, incluidos dos archivos de producción y evidencias `.log` ignoradas. Además faltan caracterizaciones dirigidas para contratos que se extraerían. GO condicionado a: revisar y preservar el conjunto exacto del manifiesto, incluidas las evidencias ignoradas; fijar una referencia recuperable identificada sin incorporar cambios ajenos; inventariar campos y overrides del primer controlador; y ejecutar una línea base reproducible con resultados, restauración y limitaciones registrados. La consolidación mediante commit requiere autorización independiente. EA-01 sigue pendiente, pero no bloquea una extracción que conserve exactamente la exclusión de Archer.
@@ -31,3 +37,11 @@ En cada etapa: compilar, verificar referencias/serialización y overrides antes/
 | States y Capabilities | Comparar secuencia y prioridad de estados, entradas/salidas, interrupción/reanudación, muerte y respawn; Time Pulse/Magnetic Pull sólo para receptores existentes y aislamiento entre instancias. EA-01 requiere aprobación separada. |
 
 Los escenarios EA-03/07/09/10/12 aún no están completamente cubiertos: implementar primero las pruebas relevantes a cada extracción y conservar las incertidumbres no afectadas. No se afirma que la cobertura propuesta ya exista. Perfilar antes de optimizar asignaciones, pooling o frecuencia.
+
+## Actualización F4.0-C.4 — conservación del reloj
+
+GO limitado a proteger `EnemyLocalClock` existente mediante regresión, sin crear otro reloj ni requerir refactorización. Antes de cualquier cambio temporal, comparar escalas e independencia, ciclo de vida, temporizadores locales frente a esperas globales, Animator, recuperación melee, telégrafo Blink y mínimo 0,01 del proyectil. La integración completa de habilidades y todas las combinaciones no se han probado en esta intervención; EA-01 sigue pendiente. Detalle y evidencia: `ENEMY_AI_F4_CHARACTERIZATION.md`, sección F4.0-C.4. No se inicia F4.1.
+
+## Vigencia F4.0-D.1
+
+El NO-GO y las condiciones de la preparación original son históricos: el punto `9cb6c775c1f2f2e8154ee177dbff2258f533b06b` ya consolidó aquella línea base y los cuatro contratos cuentan con GO limitado en `ENEMY_AI_F4_CHARACTERIZATION.md`. Esto no autoriza F4.1: el segundo punto de recuperación, la revisión de campos y overrides y los criterios de regresión aplicables siguen siendo puertas previas. El manifiesto actual figura en `ENEMY_AI_F4_READINESS_REPORT.md`.

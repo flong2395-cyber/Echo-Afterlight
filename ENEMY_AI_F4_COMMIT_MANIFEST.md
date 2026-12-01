@@ -25,3 +25,7 @@ Instantánea previa a los tres documentos F4, 2026-12-01: rama `main`, HEAD `01b
 Salidas regenerables bajo `Logs/`, informes parciales `*.partial`/`*.partial.log`, archivos de solicitud y estado de ejecución transitorios, `Library/`, `Temp/`, cachés y proyectos de verificación temporales. No excluir las tres evidencias persistentes identificadas arriba por su extensión. No se ha eliminado ningún archivo.
 
 No se identifican cambios ajenos a Enemy AI 2.0 en la salida de Git no ignorada; esto es clasificación por rutas y contenido revisado, no prueba de autoría. Los archivos ignorados no se han inventariado exhaustivamente y pueden contener trabajo ajeno; no incorporarlos masivamente. No hay prefabs ni escenas modificados en el estado observado. Antes de consolidar, revisar diff completo, GUID `.meta`, evidencia y procedencia del Animator y del cambio de producción; preparar un índice explícito y verificar `git diff --cached`. No se ha realizado commit ni push.
+
+## Vigencia F4.0-D.1
+
+Este manifiesto describe el commit anterior `9cb6c775c1f2f2e8154ee177dbff2258f533b06b`; sus inventarios, bloqueos y dictámenes son históricos. El manifiesto individual para el segundo punto de recuperación y sus exclusiones está en `ENEMY_AI_F4_READINESS_REPORT.md`. Las evidencias `.evidence.txt` ya versionadas sustituyen las copias `.log` ignoradas; no se propone `git add -f`.
