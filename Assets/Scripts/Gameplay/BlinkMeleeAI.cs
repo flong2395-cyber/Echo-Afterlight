@@ -544,7 +544,7 @@ namespace EchoAfterlight.Gameplay
         private bool TryFindGroundedPlacement(float candidateX, float referenceY, out Vector2 placement)
         {
             Vector2 origin = new Vector2(candidateX, referenceY + groundSearchUp);
-            int hitCount = Physics2D.Raycast(
+            int hitCount = SpatialQueries.Raycast(
                 origin,
                 Vector2.down,
                 CreateWorldFilter(),
@@ -581,7 +581,7 @@ namespace EchoAfterlight.Gameplay
         private bool IsPlacementClear(Vector2 placement)
         {
             Vector2 testSize = bodyCollider.bounds.size * 0.9f;
-            int hitCount = Physics2D.OverlapBox(
+            int hitCount = SpatialQueries.OverlapBox(
                 placement,
                 testSize,
                 0f,
@@ -755,7 +755,7 @@ namespace EchoAfterlight.Gameplay
             Vector2 center = new Vector2(
                 bounds.center.x + facingDirection * (bounds.extents.x + attackRange * 0.5f),
                 bounds.center.y);
-            int hitCount = Physics2D.OverlapBox(
+            int hitCount = SpatialQueries.OverlapBox(
                 center,
                 new Vector2(attackRange, attackHeight),
                 0f,
@@ -864,7 +864,7 @@ namespace EchoAfterlight.Gameplay
             Vector2 origin = new Vector2(
                 bounds.center.x + direction * (bounds.extents.x + edgeLookAhead),
                 bounds.min.y + 0.05f);
-            int hitCount = Physics2D.Raycast(
+            int hitCount = SpatialQueries.Raycast(
                 origin,
                 Vector2.down,
                 CreateWorldFilter(),

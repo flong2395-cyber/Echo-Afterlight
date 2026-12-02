@@ -471,7 +471,7 @@ namespace EchoAfterlight.Gameplay
         {
             Bounds bounds = bodyCollider.bounds;
             Vector2 origin = new Vector2(bounds.center.x + direction * (bounds.extents.x + edgeLookAhead), bounds.min.y + 0.03f);
-            int count = Physics2D.Raycast(origin, Vector2.down, CreateWorldFilter(), castHits, groundCheckDistance);
+            int count = SpatialQueries.Raycast(origin, Vector2.down, CreateWorldFilter(), castHits, groundCheckDistance);
             for (int i = 0; i < count; i++) if (IsSolidWorldCollider(castHits[i].collider)) return true;
             return false;
         }
@@ -524,7 +524,7 @@ namespace EchoAfterlight.Gameplay
         private bool TryFindGroundedPlacement(float candidateX, float referenceY, out Vector2 placement)
         {
             Vector2 origin = new Vector2(candidateX, referenceY + groundSearchUp);
-            int count = Physics2D.Raycast(origin, Vector2.down, CreateWorldFilter(), castHits, groundSearchUp + groundSearchDown);
+            int count = SpatialQueries.Raycast(origin, Vector2.down, CreateWorldFilter(), castHits, groundSearchUp + groundSearchDown);
             RaycastHit2D ground = default;
             float nearest = float.PositiveInfinity;
             for (int i = 0; i < count; i++)
@@ -558,7 +558,7 @@ namespace EchoAfterlight.Gameplay
             for (int side = -1; side <= 1; side += 2)
             {
                 Vector2 origin = new Vector2(center.x + side * halfWidth, bottomY);
-                int count = Physics2D.Raycast(origin, Vector2.down, CreateWorldFilter(), castHits, supportDistance);
+                int count = SpatialQueries.Raycast(origin, Vector2.down, CreateWorldFilter(), castHits, supportDistance);
                 bool supported = false;
                 for (int i = 0; i < count; i++)
                 {
@@ -580,7 +580,7 @@ namespace EchoAfterlight.Gameplay
             Vector2 size = bodyCollider.bounds.size * 0.9f;
             Vector2 centerOffset = (Vector2)bodyCollider.bounds.center - body.position;
             Vector2 center = placement + centerOffset;
-            int count = Physics2D.OverlapBox(center, size, 0f, CreateWorldFilter(), overlapHits);
+            int count = SpatialQueries.OverlapBox(center, size, 0f, CreateWorldFilter(), overlapHits);
             for (int i = 0; i < count; i++)
             {
                 Collider2D hit = overlapHits[i];

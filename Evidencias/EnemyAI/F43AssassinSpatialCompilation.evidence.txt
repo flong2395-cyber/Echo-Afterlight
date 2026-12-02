@@ -1,0 +1,7 @@
+Unity 6000.5.10f1
+ForestAssassinAI.cs 20:55:05 SHA256
+037A45A1372823C5E56F40AF61EC5DD296546C4C9ECB2D89F13C389817B88070
+EchoAfterlight.Gameplay.dll 20:55:19 SHA256
+DA4C3C8F9E50F4600209C6A4133FB4D19F43585104DAC3152401D74DFC123B9A
+Editor.log 10476 Csc Gameplay; 10503 Tundra build success 6.15s; 10721 Editor build success 9.67s
+Assembly recargado antes de las pruebas; sin errores CS observados; sin comparación formal de IL.

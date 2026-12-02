@@ -1,0 +1,47 @@
+F4.3-A SPATIAL QUERIES | Unity 6000.5.10f1
+PASS | Blink overlap libre | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=0; módulo=0; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink raycast sin soporte | origen=(5.00, 2.00); dirección=(0.00, -1.00); distancia=4; original=0; módulo=0; capacidad=16
+PASS | Blink raycast suelo y plataforma | origen=(5.00, 2.00); dirección=(0.00, -1.00); distancia=4; original=1; módulo=1; capacidad=16
+PASS | Blink overlap ocupado pared | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=1; módulo=1; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink raycast obstáculo lateral | origen=(3.00, 0.00); dirección=(1.00, 0.00); distancia=4; original=1; módulo=1; capacidad=16
+PASS | Blink overlap trigger excluido | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=0; módulo=0; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink overlap máscara excluida | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=0; módulo=0; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink overlap collider propio | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=1; módulo=1; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink overlap propio y aliado | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=2; módulo=2; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink overlap múltiples obstáculos | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=3; módulo=3; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink overlap límite geométrico | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=1; módulo=1; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink overlap densidad 15 | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=15; módulo=15; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink overlap densidad 16 | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=16; módulo=16; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink overlap densidad 17 | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Blink overlap densidad 24 | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Blink overlap densidad 32 | centro=(5.00, 0.00); tamaño=(0.65, 1.04); ángulo=0; original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Blink raycast densidad 15 | original=15; módulo=15; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink raycast densidad 16 | original=16; módulo=16; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Blink raycast densidad 17 | original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Blink raycast densidad 24 | original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Blink raycast densidad 32 | original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Blink buffers independientes y reutilizados | overlap=16/16; raycast=16/16
+PASS | Assassin overlap libre | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=0; módulo=0; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin raycast sin soporte | origen=(5.00, 2.00); dirección=(0.00, -1.00); distancia=4; original=0; módulo=0; capacidad=16
+PASS | Assassin raycast suelo y plataforma | origen=(5.00, 2.00); dirección=(0.00, -1.00); distancia=4; original=1; módulo=1; capacidad=16
+PASS | Assassin overlap ocupado pared | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=1; módulo=1; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin raycast obstáculo lateral | origen=(3.00, 0.00); dirección=(1.00, 0.00); distancia=4; original=1; módulo=1; capacidad=16
+PASS | Assassin overlap trigger excluido | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=0; módulo=0; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin overlap máscara excluida | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=0; módulo=0; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin overlap collider propio | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=1; módulo=1; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin overlap propio y aliado | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=2; módulo=2; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin overlap múltiples obstáculos | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=3; módulo=3; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin overlap límite geométrico | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=1; módulo=1; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin overlap densidad 15 | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=15; módulo=15; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin overlap densidad 16 | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=16; módulo=16; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin overlap densidad 17 | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Assassin overlap densidad 24 | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Assassin overlap densidad 32 | centro=(5.00, -0.01); tamaño=(0.36, 0.78); ángulo=0; original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Assassin raycast densidad 15 | original=15; módulo=15; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin raycast densidad 16 | original=16; módulo=16; capacidad=16; saturación=False; ordenNoGarantizado=False
+PASS | Assassin raycast densidad 17 | original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Assassin raycast densidad 24 | original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Assassin raycast densidad 32 | original=16; módulo=16; capacidad=16; saturación=True; ordenNoGarantizado=True
+PASS | Assassin buffers independientes y reutilizados | overlap=16/16; raycast=16/16
+PASS | aislamiento | raíces=0; persistentes nuevos=False
+PASS | restauración | escenas, activa y background=False

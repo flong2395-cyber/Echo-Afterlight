@@ -53,3 +53,7 @@ La extracción e integración en Basic y Ranged tienen regresión conjunta dirig
 ## Actualización F4.2-D — Perception
 
 La regresión conjunta de Basic y las dos variantes Ranged y la ráfaga Triple posterior a reaparición se documentan en `ENEMY_AI_F4_PERCEPTION_REPORT.md`; dictamen `GO_F4_2_PERCEPTION_READY_TO_COMMIT` limitado a los escenarios ejecutados. El commit propuesto aún requiere autorización; no se inicia F4.3. Preservar capacidades y filtros, políticas de los controladores y el comportamiento actual de EA-13; correcciones funcionales independientes.
+
+## Actualización F4.3-E — SpatialQueries
+
+Cierre aprobado con BlinkMeleeAI y ForestAssassinAI como consumidores. La regresión dirigida y sus limitaciones constan en `ENEMY_AI_F4_SPATIAL_QUERIES_REPORT.md`; EA-09/EA-13 continúan P2 provisionales y sus correcciones son independientes. BasicEnemyAI, RangedEnemyAI y BugCrawlerAI se posponen a evaluaciones e integraciones independientes. Prologue queda fuera de la consolidación. El manifiesto propuesto requiere autorización; no se inicia F4.3-F ni F4.4.

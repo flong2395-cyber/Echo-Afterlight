@@ -1,0 +1,31 @@
+F4.3-E INDEPENDENT AUDIT | Unity 6000.5.10f1
+ANTES | escena=Assets/Scenes/Boot.unity activa=True cargada=True
+ANTES | raíz=Main Camera[568105584918851976]
+ANTES | raíz=Global Light 2D[568105584918851986]
+ANTES | raíz=Game Bootstrap[568105584918851970]
+ANTES_PLAY | raíces=0
+MONTAJE | enemigo=BasicEnemy_ForestAssassin(Clone)[568105589213640164]; suelo=F43E suelo temporal[568105589213640134]; velocidad inicial=(0.00, 0.00); sin jugador ni daño
+MUESTRA | real=0,010; estado=Idle; posición=(0.00, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,0000
+MUESTRA | real=0,256; estado=Idle; posición=(0.00, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,0000
+MUESTRA | real=0,507; estado=Idle; posición=(0.00, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,0000
+MUESTRA | real=0,776; estado=Idle; posición=(0.00, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,0000
+MUESTRA | real=1,014; estado=Idle; posición=(0.00, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,0000
+MUESTRA | real=1,268; estado=Idle; posición=(0.00, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,0000
+MUESTRA | real=1,509; estado=Patrol; posición=(0.06, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,0600
+MUESTRA | real=1,766; estado=Patrol; posición=(0.45, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,4500
+MUESTRA | real=2,019; estado=Patrol; posición=(0.84, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=0,8400
+MUESTRA | real=2,254; estado=Patrol; posición=(1.20, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=1,2000
+MUESTRA | real=2,517; estado=Patrol; posición=(1.56, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=1,5600
+MUESTRA | real=2,769; estado=Patrol; posición=(1.95, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=1,9500
+MUESTRA | real=3,007; estado=Patrol; posición=(2.31, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=2,3100
+MUESTRA | real=3,254; estado=Patrol; posición=(2.67, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=2,6700
+MUESTRA | real=3,523; estado=Patrol; posición=(2.97, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=2,9700
+MUESTRA | real=3,755; estado=Patrol; posición=(2.64, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=2,6400
+MUESTRA | real=4,003; estado=Patrol; posición=(2.28, 0.00); velocidad=(0.00, 0.00); objetivo=null; deltaX=2,2800
+PASS | causa desplazamiento | movimiento horizontal durante Patrol=True; sin objetivo, daño ni impulso; piso fijo; Δx=2,2800
+PASS | limpieza independiente | raíces=0; persistentesAntes=0; persistentesDespués=0; conjuntosIguales=True; enemigosTemporales=0; proyectilesTemporales=0; coordinadoresTemporales=0
+DESPUÉS | escena=Assets/Scenes/Boot.unity activa=True cargada=True
+DESPUÉS | raíz=Main Camera[568105584918852016]
+DESPUÉS | raíz=Global Light 2D[568105584918852026]
+DESPUÉS | raíz=Game Bootstrap[568105584918852010]
+PASS | restauración de escenas

@@ -1,0 +1,31 @@
+ENEMY_AI_COORDINATOR_STARTUP
+PASS | BlinkMeleeAI / BlinkMelee | detección | Patrol fuera de rango=True, Combat=True | duración caso=5,13s
+PASS | BlinkMeleeAI / BlinkMelee | activación de teletransporte | telégrafo inicial=True, segundo=True | duración caso=5,13s
+PASS | BlinkMeleeAI / BlinkMelee | destino seguro | primer y segundo destino despejados y con suelo=True, llegada al segundo=True | duración caso=5,13s
+PASS | BlinkMeleeAI / BlinkMelee | rechazo de destinos inválidos | suelo válido=True, sin suelo=True, obstáculo=True, jugador=True, alternativa segura=True, cancelación por obstáculo tardío=True | duración caso=5,13s
+PASS | BlinkMeleeAI / BlinkMelee | cooldown de teletransporte | cancelación=True, duración configurada observada=True, segundo intento=True, intento prematuro=False | duración caso=5,13s
+PASS | BlinkMeleeAI / BlinkMelee | transición al ataque melee | llegada=True, telégrafo=True, fase activa=True, impacto=True | duración caso=5,13s
+PASS | BlinkMeleeAI / BlinkMelee | ventana de ataque | consulta activa=True, visual activo=True, visual oculto después=True; no existe hitbox física conmutable | duración caso=5,13s
+PASS | BlinkMeleeAI / BlinkMelee | recuperación tras ataque | visual oculto=True, duración configurada observada=True, ataque prematuro=False, ataque posterior=True, fin del cooldown=5,10 | duración caso=5,13s
+PASS | BlinkMeleeAI / BlinkMelee | arranque | 5,13s | Secuencia finalizada.
+PASS | BlinkMeleeAI / BlinkMelee | movimiento observado | 5,13s | desplazamiento=(14.56, 0.00, 0.00); ausencia no demuestra fallo
+NOT_RUN | BlinkMeleeAI / BlinkMelee | recepción de daño | 5,13s | no ejecutada en este caso
+NOT_RUN | BasicEnemyAI / BasicEnemy | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+NOT_RUN | Forest Archer | validador funcional no seleccionado
+NOT_RUN | Forest Assassin | validador funcional no seleccionado
+NOT_RUN | Champes | validador funcional no seleccionado
+NOT_RUN | Plant | validador funcional no seleccionado
+PASS | restauración final de escenas

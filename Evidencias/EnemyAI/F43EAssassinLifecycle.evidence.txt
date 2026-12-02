@@ -1,0 +1,9 @@
+ASSASSIN SPATIAL INTEGRATION | Unity 6000.5.10f1
+PASS | independencia y ocupación | Aocupado=True; Blibre=True; overlapDistinto=True; castDistinto=True; capacidades=16/16
+PASS | filtros y collider propio | triggerExcluido=True; capa8Excluida=True; propioExcluido=True
+PASS | daño recibido | aceptado=True
+PASS | recuperación del daño | real=0,806s; knockback=False; stagger=False
+PASS | muerte | aceptado=True; muerto=True
+PASS | reaparición | real=2,409s; muerto=False; collider=True
+PASS | aislamiento | raíces=0; persistentes nuevos=False
+PASS | restauración | escenas, activa y background=False
