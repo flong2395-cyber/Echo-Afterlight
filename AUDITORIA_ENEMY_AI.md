@@ -177,3 +177,7 @@ EA-01 permanece pendiente de aprobación; la ausencia de interfaz en ForestArche
 ## Vigencia F4.0-D.1
 
 Las actualizaciones F4.0-C posteriores reemplazan las afirmaciones históricas de cobertura pendiente cuando expresamente las resuelven: EA-09 fue reproducido con geometría sintética y conserva P2 provisional; su incidencia en gameplay sigue sin demostrarse. Las observaciones y prioridades anteriores se mantienen como registro de su fecha. EA-01 sigue pendiente de decisión; EA-09 y EA-13 requieren correcciones independientes. Ver `ENEMY_AI_F4_READINESS_REPORT.md`.
+
+### Seguimiento F4.4-C
+
+EA-01: decisión de diseño pendiente. EA-02: optimización pendiente de perfilado. EA-03: dependencia del evento de apertura e incertidumbre causal residual de Recovery; aceptación arquitectónica condicionada GO_F4_4_B_CONDITIONAL_CLOSEOUT, sin resolver la incidencia. EA-09 y EA-13: P2 provisional, sin cambio. Detalle y límites: ENEMY_AI_F4_LOCAL_CLOCK_REPORT.md.

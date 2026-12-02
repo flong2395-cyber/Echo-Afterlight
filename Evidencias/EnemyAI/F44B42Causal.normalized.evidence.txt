@@ -1,0 +1,22 @@
+F4.4-B.4.2 | Unity=6000.5.10f1; assembly=./Library\ScriptAssemblies\Assembly-CSharp-Editor.dll; fecha=2026-12-02T18:57:31.5472621Z; fuenteSHA256=A94017B4777EEE74A9DFDA9EDBCC2ADFEF0027F785E99DCA7DECD72F108BAA05
+INICIO | modo=0; EnterAttack reflexion; duracion=0,6; windup=0,15; activo=0,35; modo=0; frame=7; local=0,00000; ref=0,00000; estado=Attack; armado=False; animHash=1748754976; anim=0,1272; cierreHabilitado=False; finHabilitado=False; opened=False
+CALLBACK open | modo=0; frame=23; local=0,17052; ref=0,17052; estado=Attack; armado=True; animHash=1080829965; anim=0,2501; cierreHabilitado=False; finHabilitado=False; opened=True
+TRANSICION hitbox | antes=False; despues=True; modo=0; frame=23; local=0,17052; ref=0,17052; estado=Attack; armado=True; animHash=1080829965; anim=0,2501; cierreHabilitado=False; finHabilitado=False; opened=True
+TRANSICION hitbox | antes=True; despues=False; modo=0; frame=55; local=0,50399; ref=0,50399; estado=Attack; armado=False; animHash=1080829965; anim=0,8059; cierreHabilitado=True; finHabilitado=False; opened=True
+CALLBACK close | modo=0; frame=57; local=0,52606; ref=0,52606; estado=Attack; armado=False; animHash=1080829965; anim=0,8427; cierreHabilitado=True; finHabilitado=False; opened=True
+TRANSICION Recovery | modo=0; frame=63; local=0,60270; ref=0,60270; estado=Recovery; armado=False; animHash=1080829965; anim=0,9704; cierreHabilitado=True; finHabilitado=True; opened=False
+INICIO | modo=1; EnterAttack reflexion; duracion=10; windup=0,15; activo=10; modo=1; frame=66; local=0,00000; ref=0,00000; estado=Attack; armado=False; animHash=2081823275; anim=0,0273; cierreHabilitado=False; finHabilitado=False; opened=False
+CALLBACK open | modo=1; frame=81; local=0,16151; ref=0,16151; estado=Attack; armado=True; animHash=1080829965; anim=0,2505; cierreHabilitado=False; finHabilitado=False; opened=True
+TRANSICION hitbox | antes=False; despues=True; modo=1; frame=81; local=0,16151; ref=0,16151; estado=Attack; armado=True; animHash=1080829965; anim=0,2505; cierreHabilitado=False; finHabilitado=False; opened=True
+CALLBACK close | modo=1; frame=114; local=0,51159; ref=0,51159; estado=Attack; armado=False; animHash=1080829965; anim=0,8340; cierreHabilitado=False; finHabilitado=False; opened=True
+TRANSICION hitbox | antes=True; despues=False; modo=1; frame=114; local=0,51159; ref=0,51159; estado=Attack; armado=False; animHash=1080829965; anim=0,8340; cierreHabilitado=False; finHabilitado=False; opened=True
+CALLBACK complete | modo=1; frame=124; local=0,61303; ref=0,61303; estado=Recovery; armado=False; animHash=1080829965; anim=1,0030; cierreHabilitado=False; finHabilitado=False; opened=False
+TRANSICION Recovery | modo=1; frame=124; local=0,61303; ref=0,61303; estado=Recovery; armado=False; animHash=1080829965; anim=1,0030; cierreHabilitado=False; finHabilitado=False; opened=False
+MONTAJE C | copia temporal de clip; eliminados solo close y complete; open preservado; resto parametros originales
+INICIO | modo=2; EnterAttack reflexion; duracion=0,6; windup=0,15; activo=0,35; modo=2; frame=127; local=0,00000; ref=0,00000; estado=Attack; armado=False; animHash=1748754976; anim=0,0313; cierreHabilitado=False; finHabilitado=False; opened=False
+CALLBACK open | modo=2; frame=141; local=0,17533; ref=0,17533; estado=Attack; armado=True; animHash=1080829965; anim=0,2610; cierreHabilitado=False; finHabilitado=False; opened=True
+TRANSICION hitbox | antes=False; despues=True; modo=2; frame=141; local=0,17533; ref=0,17533; estado=Attack; armado=True; animHash=1080829965; anim=0,2610; cierreHabilitado=False; finHabilitado=False; opened=True
+TRANSICION hitbox | antes=True; despues=False; modo=2; frame=172; local=0,50621; ref=0,50621; estado=Attack; armado=False; animHash=1080829965; anim=0,8125; cierreHabilitado=True; finHabilitado=False; opened=True
+TRANSICION Recovery | modo=2; frame=182; local=0,60312; ref=0,60312; estado=Recovery; armado=False; animHash=1080829965; anim=0,9740; cierreHabilitado=True; finHabilitado=True; opened=False
+LIMPIEZA | raices=0; hitboxes=0; persistentesNuevos=False
+RESTAURACION | escenas=True; activa=Assets/Scenes/Boot.unity; hitboxes=0; timeScale=1

@@ -1,0 +1,7 @@
+F4.4-B.1 | Unity 6000.5.10f1
+PASS | independencia simultanea | Basic=0:0,000; Ranged=0.5:0,334; Assassin=1:0,667; sim=0,667; global=1; tolerancia=.08; rigidbodies inmovilizados
+PASS | restauracion individual | Basic=0,312; Ranged=0,156; Assassin=0,312; sim=0,312
+PASS | proyectil fisico | solicitada=1; efectiva=1,00; velocidad=6,00; pasos=21; fijo=0,020; simulacion=0,420; dx=2,520; velocidadEfectiva=6,000; tolerancia=0,250
+PASS | proyectil fisico | solicitada=0,5; efectiva=0,50; velocidad=6,00; pasos=20; fijo=0,020; simulacion=0,400; dx=1,200; velocidadEfectiva=3,000; tolerancia=0,250
+PASS | limpieza | raices=0; persistentes nuevos=False
+PASS | restauracion | escenas=True; timeScale=1

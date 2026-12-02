@@ -57,3 +57,7 @@ La regresión conjunta de Basic y las dos variantes Ranged y la ráfaga Triple p
 ## Actualización F4.3-E — SpatialQueries
 
 Cierre aprobado con BlinkMeleeAI y ForestAssassinAI como consumidores. La regresión dirigida y sus limitaciones constan en `ENEMY_AI_F4_SPATIAL_QUERIES_REPORT.md`; EA-09/EA-13 continúan P2 provisionales y sus correcciones son independientes. BasicEnemyAI, RangedEnemyAI y BugCrawlerAI se posponen a evaluaciones e integraciones independientes. Prologue queda fuera de la consolidación. El manifiesto propuesto requiere autorización; no se inicia F4.3-F ni F4.4.
+
+## F4.4-C — decisión contractual
+
+GO_F4_4_B_CONDITIONAL_CLOSEOUT acepta la cobertura funcional Assassin y su incertidumbre causal residual documentada, sin alterar su dictamen histórico PARTIAL. EnemyLocalClock KEEP_AS_IS; EA-01, EA-02, EA-03, EA-09 y EA-13 siguen pendientes. Ataques/ráfagas Ranged bajo escala y activación integrada de habilidades NOT_RUN. Esta consolidación no inicia F4.4-D ni F4.5.
