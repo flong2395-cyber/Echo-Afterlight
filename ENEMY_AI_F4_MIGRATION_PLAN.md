@@ -61,3 +61,44 @@ Cierre aprobado con BlinkMeleeAI y ForestAssassinAI como consumidores. La regres
 ## F4.4-C — decisión contractual
 
 GO_F4_4_B_CONDITIONAL_CLOSEOUT acepta la cobertura funcional Assassin y su incertidumbre causal residual documentada, sin alterar su dictamen histórico PARTIAL. EnemyLocalClock KEEP_AS_IS; EA-01, EA-02, EA-03, EA-09 y EA-13 siguen pendientes. Ataques/ráfagas Ranged bajo escala y activación integrada de habilidades NOT_RUN. Esta consolidación no inicia F4.4-D ni F4.5.
+
+## F4.5-A.3 — referencia operativa y caracterización futura
+
+**GO_PROLOGUE_RETENTION_APPROVED_WITH_LIMITATIONS**: conservar Forest Assassin y Basic Melee (Deku), origen UNKNOWN_ORIGIN; referencia protegida de Prologue para próximas intervenciones Enemy AI 2.0 `E1C6AF4C9401C3C3D3C5CEF4594EDF42E98F5D0A35B8A17A437B1124EE13A2FA`. El hash histórico `20C7C3B6C94AD38B8F86B567B7FC057DE098D406C06A5A2774F2C921A12CA3DB` y la incertidumbre causal se preservan; Prologue sigue EXCLUDE. **GO_LOCOMOTION_ARCHITECTURE_READY** habilita únicamente preparar caracterización incremental de Basic/Ranged y Melee/Assassin según `ENEMY_AI_F4_LOCOMOTION_REPORT.md`, sin extracción ni inicio de F4.5-B. BurstTurret locomoción N/A; incidencias pendientes sin cambios.
+
+## F4.5-B.1.6 — decisión del Grupo 1 y preparación acotada de B.2
+
+**GO_LOCOMOTION_GROUP1_CONSOLIDATED_NO_EXTRACTION / NO_EXTRACTION_RECOMMENDED.** Se acepta `GO_LOCOMOTION_GROUP1_STATE_INTERACTIONS_CONDITIONAL_CLOSEOUT` sin alterar su REVIEW histórico ni los INCONCLUSIVE. BasicEnemyAI y RangedEnemyAI mantienen movimiento, consultas geométricas, orientación, combate, recuperación y retorno en sus controladores. La coincidencia textual de `MoveHorizontally` y casts no compensa dependencias, filtros parcialmente caracterizados y coste de regresión; no se autoriza Locomotion ni producción. Las limitaciones, hashes y la matriz contractual constan en `ENEMY_AI_F4_LOCOMOTION_REPORT.md` F4.5-B.1.6.
+
+B.2 queda **preparada, no iniciada**: primero comparar estáticamente Melee (Deku, Champes, Plant) y ForestAssassin, sus máscaras, exclusiones, buffers, separación, epsilon y políticas de estado, reutilizando F4.1/F4.2/F4.4. Proponer pruebas dirigidas solo si una extracción concreta tiene beneficio demostrado y una incertidumbre puede cambiar la decisión; si no, KEEP_AS_IS. Preservar el cierre condicionado Assassin, EA-03, EA-09, EA-13 y demás incidencias. No repetir la batería del Grupo 1.
+
+## F4.5-B.2 — decisión selectiva del Grupo 2
+
+**GO_LOCOMOTION_GROUP2_CONSOLIDATED_NO_EXTRACTION / NO_EXTRACTION_RECOMMENDED.** El análisis de BasicEnemyMeleeAI (Deku, Champes, Plant) y ForestAssassinAI identifica diferencias en filtros, jerarquías, buffers, suelo, epsilon, estados y efectos de orientación. El coste de parametrizar y validar una abstracción supera la deduplicación demostrada; movimiento, decisiones y blink permanecen en sus controladores. Se reutilizan las evidencias existentes sin ejecutar Unity ni pruebas. La matriz y hashes están en `ENEMY_AI_F4_LOCOMOTION_REPORT.md` F4.5-B.2. La decisión del Grupo 1 permanece sin cambios.
+
+F4.5-B.3 queda propuesta, **no iniciada**: revisión estática selectiva de los controladores restantes y de beneficios concretos antes de definir pruebas; no presupone una extracción. Se mantienen los cierres condicionados, limitaciones e incidencias existentes.
+
+## F4.5-B.3 — decisión arquitectónica aprobada
+
+**F4.5_LOCOMOTION_NO_EXTRACTION_APPROVED / GO_F4_5_LOCOMOTION_NO_EXTRACTION_APPROVED.** Los grupos 1 y 2 conservan NO_EXTRACTION_RECOMMENDED: la parametrización de filtros, buffers, exclusiones, umbrales, estado y efectos físicos no justifica la deduplicación. Los otros controladores mantienen contratos específicos de vuelo, superficie, BackJump y blink o locomoción N/A para BurstTurret; no se atribuyen nuevas pruebas F4.5 a los 14 prefabs. Los módulos consolidados y todas las limitaciones/incidencias se preservan. Detalle y matrices en `ENEMY_AI_F4_LOCOMOTION_REPORT.md` F4.5-B.3.
+
+| Etapa | Estado |
+|---|---|
+| F4.5-A | CLOSED |
+| F4.5-B.1 | CLOSED_WITH_ACCEPTED_LIMITATIONS |
+| F4.5-B.2 | CLOSED_NO_EXTRACTION |
+| F4.5-B.3 | ARCHITECTURE_DECISION_APPROVED |
+| F4.5-C | N/A_NO_EXTRACTION |
+| F4.5-D | N/A_NO_INTEGRATION |
+| F4.5-E | PENDING_CONSOLIDATION |
+| F4.5-F | PENDING_COMMIT_AND_SYNC |
+
+C/D son N/A, no PASS ni implementación. F4.5-E se propone sin iniciarla: integridad y hashes, inventario de validadores/documentos/evidencias originales y derivadas, privacidad/secretos/whitespace, manifiesto INCLUDE/EXCLUDE/REVIEW y verificación de compilación/frescura cuando proceda. Una prueba de infraestructura solo si aparece una discrepancia o cambio que la justifique; no repetir una batería funcional por cierre administrativo.
+
+## F4.5-E — consolidación con revisión pendiente
+
+**REVIEW_F4_5_LOCOMOTION_COMMIT_MANIFEST.** F4.5-C/D siguen N/A y la decisión NO_EXTRACTION_RECOMMENDED permanece vigente. `ENEMY_AI_F4_LOCOMOTION_COMMIT_MANIFEST.md` inventaría y clasifica documentación, validadores, `.meta` y evidencias; la evidencia original F45B1Initial contiene ruta personal y queda REVIEW hasta resolver su inclusión mediante una decisión independiente. Original F45B11Slope EXCLUDE con derivada existente verificada; Prologue y 11 originales F4.4 siguen EXCLUDE. No se ejecutó Unity ni se preparó el índice. F4.5-F permanece pendiente.
+
+## F4.5-E.1 — manifiesto resuelto
+
+**GO_F4_5_LOCOMOTION_READY_TO_COMMIT_WITH_ACCEPTED_LIMITATIONS.** La evidencia F45B1Initial original permanece EXCLUDE; su copia derivada portable, verificada por reconstrucción byte a byte, pasa a INCLUDE. Se acepta sin convertir en PASS la limitación histórica de ocho salidas de auditoría sin hash de fuente incorporado. Manifiesto: 88 INCLUDE, 14 EXCLUDE, 0 REVIEW; trazabilidad y hashes en `ENEMY_AI_F4_LOCOMOTION_COMMIT_MANIFEST.md`. F4.5-F sigue pendiente; no se ha preparado el índice ni realizado commit.

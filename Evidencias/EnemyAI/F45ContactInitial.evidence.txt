@@ -1,0 +1,7 @@
+F4.5-B.1.4.1 | Unity=6000.5.10f1; assembly=Library/ScriptAssemblies/Assembly-CSharp-Editor.dll; UTC=2026-12-03T05:05:20.1382061Z; fuenteSHA256=C70B2774EF7A2FBA71BE01C8A3CC75BA51D3EF03D2132BE8C8B7DA31DD56E8D4
+CALIBRACION | FAIL; centro=1,200; esperado=0,200; observado=0,180000; valido=True; solapa=False; normal=(-1.00, 0.00); puntoA=(0.51, 0.00); puntoB=(0.69, 0.00); tolerancia=.001
+CALIBRACION | FAIL; centro=1,000; esperado=0,000; observado=-0,020000; valido=True; solapa=True; normal=(1.00, 0.00); puntoA=(0.51, 0.00); puntoB=(0.49, 0.00); tolerancia=.001
+CALIBRACION | FAIL; centro=0,800; esperado=-0,200; observado=-0,220000; valido=True; solapa=True; normal=(1.00, 0.00); puntoA=(0.51, 0.00); puntoB=(0.29, 0.00); tolerancia=.001
+INCONCLUSIVE | instrumento no validado; pruebas no ejecutadas
+PASS | limpieza | raices=0; persistentesNuevos=False
+PASS | restauracion | escenas=True; activa=Assets/Scenes/Boot.unity; timeScale=1

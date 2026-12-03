@@ -31,3 +31,7 @@ Archer no declara `ITimePulseTarget` ni `IMagneticPullTarget` y usa `UnityEngine
 ## Vigencia F4.0-D.1
 
 Preparación e inventario originales de F4.0: sus referencias a validaciones pendientes describen ese momento. Las caracterizaciones posteriores y sus límites constan en `ENEMY_AI_F4_CHARACTERIZATION.md`; el estado y manifiesto actuales en `ENEMY_AI_F4_READINESS_REPORT.md`. No se amplía con ello la frontera de extracción.
+
+## Vigencia F4.5-B.3 — Locomotion
+
+La propuesta general de composición de F4.0 es histórica y no implica extraer cada límite. `F4.5_LOCOMOTION_NO_EXTRACTION_APPROVED` conserva las políticas y operaciones de locomoción en sus controladores; F4.5-C y F4.5-D son N/A, sin implementación ni integración. Los módulos consolidados y las limitaciones funcionales no cambian. Alcance, matrices y justificación: `ENEMY_AI_F4_LOCOMOTION_REPORT.md`, sección F4.5-B.3.
