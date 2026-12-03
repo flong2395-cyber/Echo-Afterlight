@@ -35,3 +35,7 @@ Preparación e inventario originales de F4.0: sus referencias a validaciones pen
 ## Vigencia F4.5-B.3 — Locomotion
 
 La propuesta general de composición de F4.0 es histórica y no implica extraer cada límite. `F4.5_LOCOMOTION_NO_EXTRACTION_APPROVED` conserva las políticas y operaciones de locomoción en sus controladores; F4.5-C y F4.5-D son N/A, sin implementación ni integración. Los módulos consolidados y las limitaciones funcionales no cambian. Alcance, matrices y justificación: `ENEMY_AI_F4_LOCOMOTION_REPORT.md`, sección F4.5-B.3.
+
+## Vigencia F4.6-B — Combat
+
+La composición propuesta en F4.0 no exige extraer cada responsabilidad. `F4.6_COMBAT_NO_EXTRACTION_APPROVED` conserva las políticas ofensivas en sus controladores y los componentes especializados existentes; F4.6-C/D son N/A, sin extracción ni integración. La matriz, las evidencias y limitaciones se encuentran en `ENEMY_AI_F4_COMBAT_REPORT.md`, sección F4.6-B.

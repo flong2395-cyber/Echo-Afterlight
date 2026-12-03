@@ -102,3 +102,26 @@ C/D son N/A, no PASS ni implementación. F4.5-E se propone sin iniciarla: integr
 ## F4.5-E.1 — manifiesto resuelto
 
 **GO_F4_5_LOCOMOTION_READY_TO_COMMIT_WITH_ACCEPTED_LIMITATIONS.** La evidencia F45B1Initial original permanece EXCLUDE; su copia derivada portable, verificada por reconstrucción byte a byte, pasa a INCLUDE. Se acepta sin convertir en PASS la limitación histórica de ocho salidas de auditoría sin hash de fuente incorporado. Manifiesto: 88 INCLUDE, 14 EXCLUDE, 0 REVIEW; trazabilidad y hashes en `ENEMY_AI_F4_LOCOMOTION_COMMIT_MANIFEST.md`. F4.5-F sigue pendiente; no se ha preparado el índice ni realizado commit.
+
+## F4.6-A — auditoría arquitectónica de Combat
+
+**GO_COMBAT_ARCHITECTURE_NO_EXTRACTION_RECOMMENDED / NO_EXTRACTION_RECOMMENDED.** El análisis de nueve controladores y 14 prefabs conserva `DamageableDummy`, `MeleeWeaponHitbox`, `EnemyProjectile`, `EnemyContactDamage`, relays y contratos temporales existentes. Las diferencias de ventanas, consultas, daño, dirección, interrupciones y reloj no justifican `Combat.cs` ni clase base universal. Matriz, evidencias, incidencias y límites en `ENEMY_AI_F4_COMBAT_REPORT.md`. F4.6-B queda sin iniciar: solo diseñar caracterización diferencial mínima si aparece una extracción concreta con beneficio acreditado; no repetir una batería general. No se modificó producción.
+
+## F4.6-B — decisión arquitectónica aprobada de Combat
+
+**F4.6_COMBAT_NO_EXTRACTION_APPROVED / GO_F4_6_COMBAT_NO_EXTRACTION_APPROVED.** Componentes especializados y políticas de los controladores conservan sus contratos; no se recomienda módulo común ni se autorizan cambios de producción. La matriz, justificación, evidencia e incertidumbres constan en `ENEMY_AI_F4_COMBAT_REPORT.md` F4.6-B.
+
+| Etapa | Estado |
+|---|---|
+| F4.6-A | CLOSED |
+| F4.6-B | CLOSED_NO_EXTRACTION |
+| F4.6-C | N/A_NO_EXTRACTION |
+| F4.6-D | N/A_NO_INTEGRATION |
+| F4.6-E | PENDING_CONSOLIDATION |
+| F4.6-F | PENDING_COMMIT_AND_SYNC |
+
+C y D son N/A, no PASS ni implementación. F4.6-E queda preparada, no iniciada: integridad frente a HEAD y exclusiones, documentos, referencias a evidencias, privacidad/secretos, whitespace y manifiesto INCLUDE/EXCLUDE/REVIEW. Sin cambios de producción o validadores no se propone una regresión funcional completa.
+
+## F4.6-E — consolidación documental en curso
+
+F4.6-A CLOSED; B CLOSED_NO_EXTRACTION; C N/A_NO_EXTRACTION; D N/A_NO_INTEGRATION; E consolidación en curso; F PENDING_COMMIT_AND_SYNC. No se ejecutan pruebas en este cierre documental; la regresión integral permanece prevista en F4.8. El manifiesto de consolidación y sus hashes figuran en `ENEMY_AI_F4_COMBAT_COMMIT_MANIFEST.md`.
