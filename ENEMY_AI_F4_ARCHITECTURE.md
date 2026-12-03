@@ -39,3 +39,7 @@ La propuesta general de composición de F4.0 es histórica y no implica extraer 
 ## Vigencia F4.6-B — Combat
 
 La composición propuesta en F4.0 no exige extraer cada responsabilidad. `F4.6_COMBAT_NO_EXTRACTION_APPROVED` conserva las políticas ofensivas en sus controladores y los componentes especializados existentes; F4.6-C/D son N/A, sin extracción ni integración. La matriz, las evidencias y limitaciones se encuentran en `ENEMY_AI_F4_COMBAT_REPORT.md`, sección F4.6-B.
+
+## Vigencia F4.7-B — States & Capabilities
+
+La propuesta de composición F4.0 no exige un gestor para cada límite: `F4.7_STATES_CAPABILITIES_NO_EXTRACTION_APPROVED` conserva estados, lifecycle y políticas en sus controladores e interfaces/componentes existentes. F4.7-C/D son N/A, sin extracción ni integración. EA-01 continúa DESIGN_DECISION_REQUIRED, independientemente de modularización. Matrices y límites: `ENEMY_AI_F4_STATES_CAPABILITIES_REPORT.md`, sección F4.7-B.

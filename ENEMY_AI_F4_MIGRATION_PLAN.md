@@ -125,3 +125,27 @@ C y D son N/A, no PASS ni implementación. F4.6-E queda preparada, no iniciada: 
 ## F4.6-E — consolidación documental en curso
 
 F4.6-A CLOSED; B CLOSED_NO_EXTRACTION; C N/A_NO_EXTRACTION; D N/A_NO_INTEGRATION; E consolidación en curso; F PENDING_COMMIT_AND_SYNC. No se ejecutan pruebas en este cierre documental; la regresión integral permanece prevista en F4.8. El manifiesto de consolidación y sus hashes figuran en `ENEMY_AI_F4_COMBAT_COMMIT_MANIFEST.md`.
+
+## F4.7-A — auditoría de States & Capabilities
+
+**GO_STATES_CAPABILITIES_ARCHITECTURE_NO_EXTRACTION_RECOMMENDED / NO_EXTRACTION_RECOMMENDED.** Nueve controladores y 14 prefabs revisados estáticamente; las diferencias de FSM, interrupción, lifecycle, relojes, Animator y pull no justifican máquina, gestor o interfaz universal. EnemyLocalClock y capacidades existentes se preservan. EA-01 sigue como decisión independiente no aprobada; Archer y Turret no declaran las interfaces de los controladores compatibles, sin inferir inmunidad deliberada. Inventarios, evidencias y límites en `ENEMY_AI_F4_STATES_CAPABILITIES_REPORT.md`. F4.7-B queda propuesto como consolidación documental reducida, no iniciado; sin candidato concreto no se propone batería funcional.
+
+## F4.7-B — decisión arquitectónica aprobada
+
+**F4.7_STATES_CAPABILITIES_NO_EXTRACTION_APPROVED / GO_F4_7_STATES_CAPABILITIES_NO_EXTRACTION_APPROVED.** Se conservan estados, lifecycle y políticas de capacidades en los controladores y las abstracciones existentes; no se recomienda módulo o interfaz universal. **EA-01: DESIGN_DECISION_REQUIRED**, independiente de modularización y sin políticas de gameplay aprobadas. Matrices, evidencia y límites en `ENEMY_AI_F4_STATES_CAPABILITIES_REPORT.md` F4.7-B.
+
+| Etapa | Estado |
+|---|---|
+| F4.7-A | CLOSED |
+| F4.7-B | CLOSED_NO_EXTRACTION |
+| F4.7-C | N/A_NO_EXTRACTION |
+| F4.7-D | N/A_NO_INTEGRATION |
+| F4.7-E | PENDING_CONSOLIDATION |
+| F4.7-F | PENDING_COMMIT_AND_SYNC |
+| F4.8 | PENDING_FULL_REGRESSION |
+
+C/D son N/A, no PASS ni implementación. F4.7-E se propone sin iniciarla: integridad y exclusiones, documentos y evidencia reutilizada, privacidad/secretos, whitespace de rastreados y nuevos y manifiesto INCLUDE/EXCLUDE/REVIEW. La regresión integral se reserva para F4.8.
+
+## F4.7-E — consolidación documental en curso
+
+F4.7-A CLOSED; B CLOSED_NO_EXTRACTION; C N/A_NO_EXTRACTION; D N/A_NO_INTEGRATION; E consolidación en curso; F PENDING_COMMIT_AND_SYNC; F4.8 PENDING_FULL_REGRESSION. EA-01 permanece DESIGN_DECISION_REQUIRED. No se ejecutan pruebas en este cierre documental; manifiesto y hashes en `ENEMY_AI_F4_STATES_CAPABILITIES_COMMIT_MANIFEST.md`.
