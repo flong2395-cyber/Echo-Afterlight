@@ -149,3 +149,70 @@ C/D son N/A, no PASS ni implementación. F4.7-E se propone sin iniciarla: integr
 ## F4.7-E — consolidación documental en curso
 
 F4.7-A CLOSED; B CLOSED_NO_EXTRACTION; C N/A_NO_EXTRACTION; D N/A_NO_INTEGRATION; E consolidación en curso; F PENDING_COMMIT_AND_SYNC; F4.8 PENDING_FULL_REGRESSION. EA-01 permanece DESIGN_DECISION_REQUIRED. No se ejecutan pruebas en este cierre documental; manifiesto y hashes en `ENEMY_AI_F4_STATES_CAPABILITIES_COMMIT_MANIFEST.md`.
+
+## F4.8-A — preparación estática de regresión integral
+
+**REVIEW_F4_8_VALIDATOR_ADAPTATION_REQUIRED.** Matriz de 14 prefabs, nueve controladores, línea base F2 y plan de B/C en `ENEMY_AI_F4_FULL_REGRESSION_PLAN.md`. Antes de ejecutar, adaptar y verificar el aislamiento de escenas y limpieza, con Prologue protegida; preservar evidencias y no guardar escenas automáticamente. F4.8-B/C no iniciadas; no se ejecutaron Unity ni pruebas. D consolidará evidencias y E requerirá autorización de sincronización. EA-01 y las demás incidencias continúan pendientes.
+
+## F4.8-A.1 — adaptación de aislamiento parcial
+
+**PARTIAL_F4_8_ISOLATION_ADAPTATION.** Preflight de hashes y escenas incorporado al coordinador; una barrera cerrada impide ejecutar incluso su autoprueba mientras faltan propiedad de objetos, limpieza y auditoría independiente, protección de restauración y verificación de especializados. No se ha compilado ni ejecutado. Alcance y pasos pendientes en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`; A.2, A.3, B y C no iniciadas.
+
+## F4.8-A.1.1 — registro de propiedad
+
+**PARTIAL_F4_8_OBJECT_OWNERSHIP_REGISTRY.** Registro Editor e integración inicial del coordinador documentados en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`. La barrera continúa cerrada; no se ha compilado ni ejecutado. Faltan descubrimiento de indirectos, continuidad tras recarga, integración de especializados y protección de limpieza/restauración antes de cualquier batería. F4.8-A.1.2 no iniciada.
+
+## F4.8-A.1.1.1 — contrato conservador de propiedad
+
+**GO_F4_8_OBJECT_OWNERSHIP_REGISTRY_READY_WITH_CONSERVATIVE_LIMITATIONS.** Descubrimiento periódico conservador y bloqueo ante pérdida de continuidad implementados sin ejecución ni compilación; la barrera general sigue cerrada. A.1.2 queda por iniciar; especializados reservados para A.1.4. Detalles y límites en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`.
+
+## F4.8-A.1.2 — limpieza selectiva parcial
+
+**PARTIAL_F4_8_SELECTIVE_CLEANUP.** Implementados elegibilidad, bloqueo de jerarquías mixtas y seguimiento de Destroy diferido; siguen pendientes garantías ante cambios de jerarquía, errores parciales e interrupciones. La barrera permanece cerrada; A.1.3 y A.1.4 no iniciadas. No se compiló ni ejecutó.
+
+## F4.8-A.1.2.1 — cierre conservador de limpieza
+
+**GO_F4_8_SELECTIVE_CLEANUP_READY_WITH_CONSERVATIVE_LIMITATIONS.** Las solicitudes sobre objetos vivos se bloquean sin Destroy; interrupciones exigen revisión. No se acredita limpieza efectiva. La barrera general permanece cerrada; A.1.3 no iniciada, sin compilación ni pruebas.
+
+## F4.8-A.1.2.2 — estrategia operativa de limpieza
+
+**GO_F4_8_OPERATIONAL_CLEANUP_STRATEGY_READY.** Se propone combinar escena temporal exclusiva, salida controlada de Play Mode y auditoría independiente, con bloqueo de objetos ambiguos y verificación de Prologue. La limpieza actual no es operativa para objetos vivos. Plan reducido y riesgos en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`; no se implementa ni ejecuta la estrategia.
+
+## F4.8-A.1.3 — implementación híbrida parcial
+
+**PARTIAL_F4_8_HYBRID_ISOLATION.** Auditoría independiente y comprobaciones de frontera/final añadidas estáticamente; falta limpieza operativa, atribución de jerarquías y continuidad verificable. La barrera general continúa cerrada. Sin compilación ni pruebas; especializados pendientes de A.1.4.
+
+## F4.8-A.1.3.1 — piloto sintético validado
+
+**GO_F4_8_HYBRID_ISOLATION_PILOT_VALIDATED** únicamente para el piloto: compilación, limpieza de objetos sintéticos, A/B/C y repetición D/E con auditoría independiente. Evidencias, hashes y limitaciones en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`; resultados iniciales INCONCLUSIVE y la interrupción por límite de uso se conservan. Implementación híbrida general parcial y barreras cerradas; no se ejecutaron validadores funcionales de enemigos.
+
+## F4.8-A.1.3.2 — coordinador híbrido parcial
+
+**PARTIAL_F4_8_HYBRID_COORDINATOR_INTEGRATION.** Cinco casos sintéticos pasaron por el coordinador; la interrupción es simulada. La limpieza de objetos vivos del flujo general y los especializados siguen bloqueados. Compilación, repeticiones, hashes y límites en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`.
+
+## F4.8-A.1.3.3 — limpieza y reinicios parciales
+
+**PARTIAL_F4_8_HYBRID_COORDINATOR_INTEGRATION.** Uno, dos y tres ciclos sintéticos sin scripts y bloqueo ambiguo verificados. Interrupción real observada; restauración automática INCONCLUSIVE, recuperación manual auditada. Reinicios con scripts siguen bloqueados; barrera general cerrada. Evidencias y limitaciones en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`.
+
+## F4.8-A.1.3.4 — frontera Play Mode parcial
+
+**PARTIAL_F4_8_HYBRID_COORDINATOR_INTEGRATION.** Pasaron escenarios delimitados A/B/C/E y repetición de interrupción real; se conserva D inicial INCONCLUSIVE con recuperación manual. `RequestScene` aún bloquea MonoBehaviour y no hay checkpoint/reentrada de los reinicios generales. Barrera funcional cerrada; evidencias y límites en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`.
+
+## F4.8-A.1.3.5 — checkpoint parcial
+
+**PARTIAL_F4_8_HYBRID_COORDINATOR_INTEGRATION.** Checkpoint compartido conectado a los cinco consumidores, con auditoría y reentrada sintética. Cuatro recorridos pasaron; `Add` conserva INCONCLUSIVE inicial y timeout de repetición, seguido de informe tardío satisfactorio. Persisten pruebas pendientes sobre interrupciones, fallo de auditoría, duplicación de notificación y continuidad real de reconstrucción. La barrera funcional sigue cerrada; detalles y hashes en `ENEMY_AI_F4_REGRESSION_INFRASTRUCTURE_REPORT.md`.
+
+## F4.8-A.1.3.6 — validación dirigida pendiente
+
+Reanudación: preflight superado, BugCrawler inició y su primera medición pasó; la frontera posterior bloqueó por propiedad ambigua. Recuperación segura, continuación real, pruebas negativas y auditoría final pendientes. No se abrió la barrera general.
+
+La infraestructura compiló con acumuladores serializados. El preflight bloqueó el intento exclusivo de BugCrawler por una escena sin ruta o sucia; no se descartó ni guardó trabajo. La validación real, las tres pruebas negativas y la auditoría posterior siguen pendientes. Barrera general cerrada; consultar evidencia y hash en el informe de infraestructura.
+
+## F4.8-A.4 — propuesta pendiente de aprobación
+
+Se propone cierre condicionado de la modularización, con F4.8 PENDING_FULL_REGRESSION aplazada a F7 y coordinador SUSPENDED_PENDING_VALIDATION. No constituye aprobación ni altera resultados históricos. F5 podría comenzar con auditoría y planificación estáticas tras aprobación; cambios de producción requieren validaciones dirigidas. Referencias: ENEMY_AI_F4_CONDITIONAL_CLOSEOUT_REPORT.md, ENEMY_AI_F4_DEFERRED_VALIDATION_REGISTER.md y ENEMY_AI_F4_PRESERVATION_MANIFEST.md.
+
+
+## F4.9 — cierre condicionado
+
+F4_CONDITIONALLY_CLOSED. F4.0–F4.7 quedan cerradas dentro de su alcance acreditado; F4.8 continúa PENDING_FULL_REGRESSION y se traslada a F7. La infraestructura híbrida experimental permanece SUSPENDED_PENDING_VALIDATION en el commit local 553e31fda652c8b7c3dd249d2c89e8920e656d0d; su recuperación requiere las dependencias protegidas, control de acceso, integridad y validación de aislamiento. La excepción WHITESPACE_EXCEPTION_ACCEPTED_FOR_ARCHIVAL_PRESERVATION se limita al commit de archivo. El respaldo conserva 75/75 archivos con referencias históricas verificadas y un manifiesto histórico sin SHA256 externo retrospectivo; su referencia actual no acredita el pasado. Las incidencias EA y resultados INCONCLUSIVE/NOT_RUN permanecen abiertos; no se afirma cobertura funcional total. F5 puede autorizarse inicialmente como auditoría estática, sin iniciarse aquí; cualquier modificación futura de producción requiere validación dirigida. La regresión integral se realizará en F7.
