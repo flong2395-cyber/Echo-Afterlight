@@ -161,6 +161,7 @@ MonoBehaviour:
   chaseSpeed: 3.5
   returnSpeed: 1.5
   blockedReturnDelay: 0.6
+  requireVisibleTargetToStartAttack: 1
   attackRange: 1.15
   attackCooldown: 1.5
   attackDamage: 1

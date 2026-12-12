@@ -1,0 +1,25 @@
+F4.1-A TARGET MEMORY | Unity 6000.5.10f1
+PASS | estado inicial | presente=False; posición=(0.00, 0.00)
+PASS | escritura | presente=True
+PASS | lectura | posición=(3.25, 1.50)
+PASS | retención | posición=(3.25, 1.50)
+PASS | actualización consecutiva | posición=(8.00, 2.00)
+PASS | instancias independientes | segunda=(0.00, 0.00); presente=False
+PASS | limpieza | presente=False; posición=(0.00, 0.00)
+PASS | aislamiento al limpiar | segunda=(3.25, 1.50); presente=True
+PASS | nueva escritura tras limpieza | cero es valor válido; presente=True
+PASS | BasicEnemyAI inicial | bandera y posición
+PASS | BasicEnemyAI primera escritura | posición=(3.25, 1.50)
+PASS | BasicEnemyAI retención | posición=(3.25, 1.50)
+PASS | BasicEnemyAI actualización | posición=(8.00, 2.00)
+PASS | BasicEnemyAI limpieza | posición=(0.00, 0.00); presente=False
+PASS | BasicEnemyAI escritura posterior | posición=(8.00, 2.00)
+PASS | RangedEnemyAI inicial | bandera y posición
+PASS | RangedEnemyAI primera escritura | posición=(3.25, 1.50)
+PASS | RangedEnemyAI retención | posición=(3.25, 1.50)
+PASS | RangedEnemyAI actualización | posición=(8.00, 2.00)
+PASS | RangedEnemyAI limpieza | posición=(0.00, 0.00); presente=False
+PASS | RangedEnemyAI escritura posterior | posición=(8.00, 2.00)
+PASS | limpieza de escena temporal | raíces=0
+PASS | restauración de escenas | rutas, carga y escena activa
+PASS | resultado global | prueba aislada Editor; sin integración ni Play Mode

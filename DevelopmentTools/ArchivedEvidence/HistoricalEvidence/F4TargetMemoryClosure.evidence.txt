@@ -1,0 +1,22 @@
+TARGET MEMORY CLOSURE | Unity 6000.5.10f1
+PASS | Basic | inicio sin objetivo | real=3,768, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=True, percepción=None
+PASS | Basic | aparición posterior | observación=4,00s; real=7,781, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=True, percepción=None
+PASS | Basic | limpieza | raíces=0 y sin persistentes nuevos
+PASS | Basic | ruido inicial | real=8,323, posición=(2.28, 0.00), memoria=True, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=DetectionReaction
+PASS | Basic | fin memoria ruido | transcurrido=0,977s; anterior=real=9,285, posición=(2.28, 0.00), memoria=True, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=SearchPause; después=real=9,302, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=None
+PASS | Basic | limpieza | raíces=0 y sin persistentes nuevos
+PASS | Basic | salida alerta | muro=0,375s; última muestra antes=real=10,748, posición=(3.25, 0.00), memoria=True, alerta=True, pérdidaLocal=10,385, objetivoNulo=False, percepción=AlertedLastKnownPosition; después=real=10,760, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=None
+PASS | Basic | contacto original tras salida | transcurrido=0,018s; real=10,780, posición=(4.14, 0.00), memoria=True, alerta=True, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=AlertedWithLineOfSight
+PASS | Basic | reemplazo válido | observación=4,00s, tag=Player, layer=0, collider=True, targetNuevo=False; real=15,196, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=True, percepción=None
+PASS | Basic | limpieza | raíces=0 y sin persistentes nuevos
+PASS | Ranged | inicio sin objetivo | real=15,727, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=True, percepción=None
+PASS | Ranged | aparición posterior | observación=4,01s; real=19,736, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=True, percepción=None
+PASS | Ranged | limpieza | raíces=0 y sin persistentes nuevos
+PASS | Ranged | ruido inicial | real=20,261, posición=(2.02, 0.00), memoria=True, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=DetectionReaction
+PASS | Ranged | fin memoria ruido | transcurrido=1,332s; anterior=real=21,589, posición=(2.02, 0.00), memoria=True, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=SearchPause; después=real=21,594, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=None
+PASS | Ranged | limpieza | raíces=0 y sin persistentes nuevos
+PASS | Ranged | salida alerta | muro=0,380s; última muestra antes=real=23,067, posición=(3.02, 0.00), memoria=True, alerta=True, pérdidaLocal=22,705, objetivoNulo=False, percepción=AlertedLastKnownPosition; después=real=23,074, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=None
+PASS | Ranged | contacto original tras salida | transcurrido=0,021s; real=23,096, posición=(3.65, 0.00), memoria=True, alerta=True, pérdidaLocal=-Infinito, objetivoNulo=False, percepción=AlertedWithLineOfSight
+PASS | Ranged | reemplazo válido | observación=4,00s, tag=Player, layer=0, collider=True, targetNuevo=False; real=27,507, posición=(0.00, 0.00), memoria=False, alerta=False, pérdidaLocal=-Infinito, objetivoNulo=True, percepción=None
+PASS | Ranged | limpieza | raíces=0 y sin persistentes nuevos
+PASS | Ranged | restauración | escenas, activa y background=False

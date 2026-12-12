@@ -1,0 +1,78 @@
+ENEMY_AI_PENDING_CLOSEOUT
+TRACE | inicio BurstTurret | frame=1, time=0,000, timeScale=1,000, paused=False, focused=True, background=True
+TRACE | disparo 1 | t=0,3782 fixed=0,3600 pos=(0.0000, 0.9500) dir=(0.9921, -0.1257) speed=6,000 localScale=1,000 body=Kinematic simulated=True interpolation=None gravity=0,000 velocity=(0.0000, 0.0000) fixedDelta=0,0200
+TRACE | disparo 1 paso 1 | fixed=0,3800 dt=0,0200 pos=(0.0000, 0.9500) delta=(0.0000, 0.0000) vPos=0,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 1 paso 2 | fixed=0,4000 dt=0,0200 pos=(0.1190, 0.9349) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 1 paso 3 | fixed=0,4200 dt=0,0200 pos=(0.2381, 0.9198) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 1 paso 4 | fixed=0,4400 dt=0,0200 pos=(0.3571, 0.9048) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 1 paso 5 | fixed=0,4600 dt=0,0200 pos=(0.4762, 0.8897) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 1 paso 6 | fixed=0,4800 dt=0,0200 pos=(0.5952, 0.8746) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 1 muestra original | dt=0,1030 pos=(0.7143, 0.8595, 0.0000) distancia=0,7200 v=6,988 criterio=True
+TRACE | disparo 1 paso 7 | fixed=0,5000 dt=0,0200 pos=(0.7143, 0.8595) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 1 paso 8 | fixed=0,5200 dt=0,0200 pos=(0.8333, 0.8444) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 2 | t=0,5625 fixed=0,5600 pos=(0.0000, 0.9500) dir=(0.9921, -0.1257) speed=6,000 localScale=1,000 body=Kinematic simulated=True interpolation=None gravity=0,000 velocity=(0.0000, 0.0000) fixedDelta=0,0200
+TRACE | disparo 2 paso 1 | fixed=0,5800 dt=0,0200 pos=(0.0000, 0.9500) delta=(0.0000, 0.0000) vPos=0,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 2 paso 2 | fixed=0,6000 dt=0,0200 pos=(0.1190, 0.9349) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 2 paso 3 | fixed=0,6200 dt=0,0200 pos=(0.2381, 0.9198) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 2 paso 4 | fixed=0,6400 dt=0,0200 pos=(0.3571, 0.9048) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 2 paso 5 | fixed=0,6600 dt=0,0200 pos=(0.4762, 0.8897) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 2 muestra original | dt=0,1067 pos=(0.5952, 0.8746, 0.0000) distancia=0,6000 v=5,623 criterio=True
+TRACE | disparo 2 paso 6 | fixed=0,6800 dt=0,0200 pos=(0.5952, 0.8746) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 2 paso 7 | fixed=0,7000 dt=0,0200 pos=(0.7143, 0.8595) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 2 paso 8 | fixed=0,7200 dt=0,0200 pos=(0.8333, 0.8444) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 3 | t=0,7447 fixed=0,7400 pos=(0.0000, 0.9500) dir=(0.9921, -0.1257) speed=6,000 localScale=1,000 body=Kinematic simulated=True interpolation=None gravity=0,000 velocity=(0.0000, 0.0000) fixedDelta=0,0200
+TRACE | disparo 3 paso 1 | fixed=0,7600 dt=0,0200 pos=(0.0000, 0.9500) delta=(0.0000, 0.0000) vPos=0,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 3 paso 2 | fixed=0,7800 dt=0,0200 pos=(0.1190, 0.9349) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 3 paso 3 | fixed=0,8000 dt=0,0200 pos=(0.2381, 0.9198) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 3 paso 4 | fixed=0,8200 dt=0,0200 pos=(0.3571, 0.9048) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 3 paso 5 | fixed=0,8400 dt=0,0200 pos=(0.4762, 0.8897) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 3 muestra original | dt=0,1089 pos=(0.5952, 0.8746, 0.0000) distancia=0,6000 v=5,508 criterio=True
+TRACE | disparo 3 paso 6 | fixed=0,8600 dt=0,0200 pos=(0.5952, 0.8746) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 3 paso 7 | fixed=0,8800 dt=0,0200 pos=(0.7143, 0.8595) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 3 paso 8 | fixed=0,9000 dt=0,0200 pos=(0.8333, 0.8444) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 4 | t=2,7630 fixed=2,7600 pos=(0.0000, 0.9500) dir=(0.9921, -0.1257) speed=6,000 localScale=1,000 body=Kinematic simulated=True interpolation=None gravity=0,000 velocity=(0.0000, 0.0000) fixedDelta=0,0200
+TRACE | disparo 4 paso 1 | fixed=2,7800 dt=0,0200 pos=(0.0000, 0.9500) delta=(0.0000, 0.0000) vPos=0,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 4 paso 2 | fixed=2,8000 dt=0,0200 pos=(0.1190, 0.9349) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 4 paso 3 | fixed=2,8200 dt=0,0200 pos=(0.2381, 0.9198) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 4 paso 4 | fixed=2,8400 dt=0,0200 pos=(0.3571, 0.9048) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 4 paso 5 | fixed=2,8600 dt=0,0200 pos=(0.4762, 0.8897) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 4 muestra original | dt=0,1021 pos=(0.5952, 0.8746, 0.0000) distancia=0,6000 v=5,874 criterio=True
+TRACE | disparo 4 paso 6 | fixed=2,8800 dt=0,0200 pos=(0.5952, 0.8746) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 4 paso 7 | fixed=2,9000 dt=0,0200 pos=(0.7143, 0.8595) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 4 paso 8 | fixed=2,9200 dt=0,0200 pos=(0.8333, 0.8444) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 5 | t=2,9439 fixed=2,9400 pos=(0.0000, 0.9500) dir=(0.9921, -0.1257) speed=6,000 localScale=1,000 body=Kinematic simulated=True interpolation=None gravity=0,000 velocity=(0.0000, 0.0000) fixedDelta=0,0200
+TRACE | disparo 5 paso 1 | fixed=2,9600 dt=0,0200 pos=(0.0000, 0.9500) delta=(0.0000, 0.0000) vPos=0,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 5 paso 2 | fixed=2,9800 dt=0,0200 pos=(0.1190, 0.9349) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 5 paso 3 | fixed=3,0000 dt=0,0200 pos=(0.2381, 0.9198) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 5 paso 4 | fixed=3,0200 dt=0,0200 pos=(0.3571, 0.9048) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 5 paso 5 | fixed=3,0400 dt=0,0200 pos=(0.4762, 0.8897) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 5 paso 6 | fixed=3,0600 dt=0,0200 pos=(0.5952, 0.8746) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 5 muestra original | dt=0,1183 pos=(0.7143, 0.8595, 0.0000) distancia=0,7200 v=6,089 criterio=True
+TRACE | disparo 5 paso 7 | fixed=3,0800 dt=0,0200 pos=(0.7143, 0.8595) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 5 paso 8 | fixed=3,1000 dt=0,0200 pos=(0.8333, 0.8444) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 6 | t=3,1294 fixed=3,1200 pos=(0.0000, 0.9500) dir=(0.9921, -0.1257) speed=6,000 localScale=1,000 body=Kinematic simulated=True interpolation=None gravity=0,000 velocity=(0.0000, 0.0000) fixedDelta=0,0200
+TRACE | disparo 6 paso 1 | fixed=3,1400 dt=0,0200 pos=(0.0000, 0.9500) delta=(0.0000, 0.0000) vPos=0,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 6 paso 2 | fixed=3,1600 dt=0,0200 pos=(0.1190, 0.9349) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 6 paso 3 | fixed=3,1800 dt=0,0200 pos=(0.2381, 0.9198) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 6 paso 4 | fixed=3,2000 dt=0,0200 pos=(0.3571, 0.9048) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 6 paso 5 | fixed=3,2200 dt=0,0200 pos=(0.4762, 0.8897) delta=(0.1190, -0.0151) vPos=6,000 rbVelocity=(0.0000, 0.0000) speedField=6,000 localScale=1,000
+TRACE | disparo 6 muestra original | dt=0,1078 pos=(0.5952, 0.8746, 0.0000) distancia=0,6000 v=5,567 criterio=True
+TRACE | resumen disparo 1 | pasos=8 primero=0,000 último=6,000 late=6,988 latePass=True fixedPass=True disabled=True
+TRACE | resumen disparo 2 | pasos=8 primero=0,000 último=6,000 late=5,623 latePass=True fixedPass=True disabled=True
+TRACE | resumen disparo 3 | pasos=8 primero=0,000 último=6,000 late=5,508 latePass=True fixedPass=True disabled=True
+TRACE | resumen disparo 4 | pasos=8 primero=0,000 último=6,000 late=5,874 latePass=True fixedPass=True disabled=False
+TRACE | resumen disparo 5 | pasos=8 primero=0,000 último=6,000 late=6,089 latePass=True fixedPass=True disabled=False
+TRACE | resumen disparo 6 | pasos=5 primero=0,000 último=6,000 late=5,567 latePass=True fixedPass=True disabled=False
+PASS | BurstTurret velocidad | esperada=6,000 u/s; muestras=6; criterio previo=True; pasos físicos=True; duración=3,29s; frame=451; paused=False; focused=True; timeScale=1,000
+PASS | limpieza | raíces temporales destruidas; sin persistentes nuevos
+TRACE | inicio BasicEnemy | frame=452, time=3,296, timeScale=1,000, paused=False, focused=True, background=True
+PASS | BasicEnemy recepción de daño | antes=30, después=29, aceptado=True, eventos=1, knockback+yStagger=True, Hurt(si aplica)=True, recuperación=True, espera=0,60s
+PASS | limpieza | raíces temporales destruidas; sin persistentes nuevos
+TRACE | inicio Deku | frame=647, time=4,325, timeScale=1,000, paused=False, focused=True, background=True
+PASS | Deku recepción de daño | antes=30, después=29, aceptado=True, eventos=1, knockback+yStagger=True, Hurt(si aplica)=True, recuperación=True, espera=0,60s
+PASS | limpieza | raíces temporales destruidas; sin persistentes nuevos
+TRACE | inicio BlinkMelee | frame=804, time=5,347, timeScale=1,000, paused=False, focused=True, background=True
+PASS | BlinkMelee recepción de daño | antes=4, después=3, aceptado=True, eventos=1, knockback+yStagger=True, Hurt(si aplica)=True, recuperación=True, espera=0,60s
+PASS | limpieza | raíces temporales destruidas; sin persistentes nuevos
+PASS | restauración ejecución en segundo plano | valor=False
+PASS | restauración | configuración de escenas y activa

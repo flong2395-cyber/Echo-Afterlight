@@ -1,0 +1,50 @@
+diff --git a/Assets/Scripts/Gameplay/BasicEnemyMeleeAI.cs b/Assets/Scripts/Gameplay/BasicEnemyMeleeAI.cs
+index 311f0042..bee963eb 100644
+--- a/Assets/Scripts/Gameplay/BasicEnemyMeleeAI.cs
++++ b/Assets/Scripts/Gameplay/BasicEnemyMeleeAI.cs
+@@ -43,10 +43,6 @@ public enum MeleeState
+         [Header("Optional tactical attack check")]
+         [SerializeField] private bool requireVisibleTargetToStartAttack = false;
+ 
+-        [Header("Optional encounter coordination")]
+-        [SerializeField] private bool useAttackSlots = false;
+-        [SerializeField] private EnemyCombatCoordinator combatCoordinator;
+-
+         [Header("Combat Settings")]
+         [SerializeField, Min(0f)] private float attackRange = 1.1f;
+         [SerializeField, Min(0f)] private float attackCooldown = 1.5f;
+@@ -143,7 +139,6 @@ private void OnEnable()
+ 
+         private void OnDisable()
+         {
+-            combatCoordinator?.Release(this);
+             if (damageable != null)
+             {
+                 damageable.Died -= HandleDeath;
+@@ -597,8 +592,6 @@ private void EnterAttack()
+                 return;
+             }
+ 
+-            if (useAttackSlots && combatCoordinator != null && !combatCoordinator.Request(this)) return;
+-
+             SetFacing(target.position.x >= body.position.x ? 1 : -1);
+             attackWindowOpened = false;
+             weaponHitbox?.Disarm();
+@@ -622,8 +615,7 @@ private void EnterState(MeleeState nextState)
+ 
+             if (state == MeleeState.Attack && nextState != MeleeState.Attack)
+             {
+-                combatCoordinator?.Release(this);
+-                weaponHitbox?.Disarm();
++                    weaponHitbox?.Disarm();
+             }
+ 
+             if (nextState != MeleeState.Idle)
+@@ -657,7 +649,6 @@ private void ResumeAfterInterruption()
+ 
+         private void CancelAttack()
+         {
+-            combatCoordinator?.Release(this);
+             attackWindowOpened = false;
+             weaponHitbox?.Disarm();
+         }

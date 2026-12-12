@@ -1,0 +1,13 @@
+# FT-02 — parches experimentales, pendientes de validación
+
+No aplicados al laboratorio ni a producción. `FT02_combined.patch` parte de `original/` y agrupa los tres controladores; los parches por controlador permiten aplicación y rollback independientes. `Archer_buffers_after_FT01.patch` es incremental y requiere primero el parche previo de Archer FT-01; no aplicarlo sobre el combinado. `SHA256.txt` es una referencia prospectiva de originales y candidatos.
+
+- Archer: elimina el array de pies e introduce buffers por instancia para BoxCast del arco/movimiento, rayos de suelo y overlap de destino; con `count == capacidad` descarta el resultado parcial y usa la consulta `All` original. La línea de disparo conserva `RaycastAll` porque depende del primer hit válido. El filtro reproduce la máscara y consulta `queriesHitTriggers` en cada llamada; la equivalencia de sobrecargas, profundidad, triggers y física sigue pendiente de prueba dinámica.
+- Blink y Assassin: eliminan los arrays de cinco distancias, manteniendo cálculo inicial, orden, selección y consultas. Sus buffers existentes y EA-09 quedan intactos; cambiar el resultado ante saturación requiere validación y decisión funcional. EA-13 es independiente y no se modifica.
+- No se ha identificado una consulta que pueda eliminarse con equivalencia demostrada; no se cambia la predicción ni la revalidación.
+
+Cada parche es solo código candidato fuera del proyecto; ninguna optimización está compilada, validada funcionalmente o en rendimiento. Los buffers pueden reservar memoria por instancia y el fallback puede asignar; no se promete cero GC ni ahorro medido. No se modifican valores de gameplay ni se cierra ninguna incidencia. `baselineValid=false`.
+
+En una copia aislada autorizada, comprobar hashes y aplicabilidad, compilar y comparar contra el original: regresiones de BackJump, apoyos y obstáculos; Blink/Assassin con destinos, orientación, telegraph, cambios de mundo y daño; Archer con 0, 15, 16, 17 y más resultados, triggers, propios, máscaras, normales y colisionadores móviles; comprobar mismo resultado de los overloads y fallback, sin truncamiento. Medir con Profiler nativo en condiciones equivalentes solo cuando sea posible; conservar datos originales. Ante diferencia no explicada o pruebas inconclusas, no promover.
+
+Rollback: revertir individualmente cada parche sobre su versión exacta, verificando antes que no se pierda trabajo posterior. Para deshacer solo los buffers de Archer y conservar FT-01, revertir `Archer_buffers_after_FT01.patch`; para deshacer todo Archer, revertir `ForestArcherAI.patch`. No transferir a producción sin autorización expresa.

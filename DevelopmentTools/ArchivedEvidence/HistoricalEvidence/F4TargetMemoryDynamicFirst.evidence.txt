@@ -1,0 +1,15 @@
+TARGET MEMORY DYNAMIC | Unity 6000.5.10f1
+PASS | Basic | fuera de rango | t=0,489, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Basic | ruido | t=0,489, posición=(3.72, 0.00), memoria=True, alerta=False, pérdida=-Infinito
+PASS | Basic | adquisición visual | t=9,384, posición=(6.51, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | actualización visible | t=9,637, posición=(7.01, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | memoria y recuperación antes de gracia | t=9,797, posición=(7.01, 0.00), memoria=True, alerta=True, pérdida=12,062
+PASS | Basic | recuperación antes | t=10,102, posición=(7.01, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | fin de alerta tras oclusión | transcurrido=0,376s; t=10,483, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+INCONCLUSIVE | Basic | recuperación después | t=18,486, posición=(7.01, 0.00), memoria=True, alerta=False, pérdida=-Infinito
+PASS | Basic | aislamiento y limpieza | raíces=0; sin persistentes nuevos
+PASS | Ranged | fuera de rango | t=19,057, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Ranged | ruido | t=19,057, posición=(3.54, 0.00), memoria=True, alerta=False, pérdida=-Infinito
+INCONCLUSIVE | Ranged | adquisición visual | t=29,062, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Ranged | aislamiento y limpieza | raíces=0; sin persistentes nuevos
+PASS | Ranged | restauración | escenas, activa y background=False

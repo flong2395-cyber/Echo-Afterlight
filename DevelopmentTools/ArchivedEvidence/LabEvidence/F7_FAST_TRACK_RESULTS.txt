@@ -1,0 +1,76 @@
+Compiled; entering Play Mode
+Play Mode started t=0,01999999
+Champes pilot=True slots=False initial health=5
+Champes detection/chase=True moved=1,47 state=Chase
+Champes hidden within attack range attack=False state=Chase
+Champes visible attack=True hitbox=True health=5->4 state=Attack
+Deku pilot=False slots=False initial health=5
+Deku detection/chase=True moved=1,47 state=Chase
+Deku hidden within attack range attack=True state=Attack
+Deku visible attack=True hitbox=True health=5->4 state=Attack
+Plant pilot=False slots=False initial health=5
+Plant detection/chase=True moved=0,00 state=Chase
+Plant hidden within attack range attack=True state=Attack
+Plant visible attack=True hitbox=True health=5->4 state=Attack
+Archer trial=rearm pilot=true cooldown=0,8
+Archer initial state=Idle armed=True
+Archer t=0,03 state=BackJump armed=False distance=4,63 nextJump=4,399999
+Archer t=0,59 state=Recovery armed=False distance=4,38 nextJump=4,399999
+Archer t=0,76 state=Attack armed=False distance=4,38 nextJump=4,399999
+Archer shot t=1,01
+Archer t=1,18 state=Idle armed=False distance=4,38 nextJump=4,399999
+Archer t=1,34 state=Attack armed=False distance=4,38 nextJump=4,399999
+Archer shot t=1,59
+Archer t=1,75 state=Idle armed=False distance=4,38 nextJump=4,399999
+Archer t=1,91 state=Attack armed=False distance=4,38 nextJump=4,399999
+Archer shot t=2,17
+Archer t=2,33 state=Idle armed=False distance=4,38 nextJump=4,399999
+Archer t=2,50 state=Attack armed=False distance=4,38 nextJump=4,399999
+Archer shot t=2,76
+Archer t=2,91 state=Idle armed=False distance=4,38 nextJump=4,399999
+Archer t=3,07 state=Attack armed=False distance=4,38 nextJump=4,399999
+Archer shot t=3,33
+Archer t=3,49 state=Idle armed=False distance=4,38 nextJump=4,399999
+Archer t=3,65 state=Attack armed=False distance=4,38 nextJump=4,399999
+Archer shot t=3,92
+Archer t=4,08 state=Idle armed=False distance=7,38 nextJump=4,399999
+Archer t=4,09 state=Idle armed=True distance=7,38 nextJump=4,399999
+Archer t=4,24 state=Attack armed=True distance=7,38 nextJump=4,399999
+Archer shot t=4,50
+Archer t=4,66 state=Idle armed=True distance=7,38 nextJump=4,399999
+Archer t=4,81 state=Attack armed=True distance=7,38 nextJump=4,399999
+Archer shot t=5,07
+Archer t=5,23 state=Idle armed=True distance=7,38 nextJump=4,399999
+Archer t=5,39 state=Attack armed=True distance=7,38 nextJump=4,399999
+Archer shot t=5,65
+Archer t=5,81 state=Idle armed=True distance=4,38 nextJump=4,399999
+Archer t=5,83 state=BackJump armed=False distance=4,50 nextJump=10,22
+Archer t=6,41 state=Recovery armed=False distance=7,77 nextJump=10,22
+Archer t=6,57 state=Attack armed=True distance=7,77 nextJump=10,22
+Archer shot t=6,83
+Archer t=6,99 state=Idle armed=True distance=7,77 nextJump=10,22
+Archer t=7,15 state=Attack armed=True distance=10,77 nextJump=10,22
+Archer shot t=7,41
+Archer t=7,57 state=Idle armed=True distance=10,77 nextJump=10,22
+Archer t=7,74 state=Attack armed=True distance=10,77 nextJump=10,22
+Archer shot t=7,99
+Archer t=8,15 state=Idle armed=True distance=10,77 nextJump=10,22
+Archer t=8,31 state=Attack armed=True distance=10,77 nextJump=10,22
+Archer shot t=8,57
+Archer t=8,73 state=Idle armed=True distance=10,77 nextJump=10,22
+Archer t=8,89 state=Attack armed=True distance=10,77 nextJump=10,22
+Archer shots=13 end state=Attack
+Archer trial=cooldown pilot=true cooldown=0,8
+Archer initial state=Idle armed=True
+Archer t=0,02 state=BackJump armed=False distance=4,52 nextJump=13,42
+Archer t=0,59 state=Recovery armed=False distance=3,48 nextJump=13,42
+Archer t=0,75 state=Idle armed=False distance=3,48 nextJump=13,42
+Archer t=0,81 state=BackJump armed=False distance=3,60 nextJump=14,22
+Archer t=1,39 state=Recovery armed=False distance=6,87 nextJump=14,22
+Archer t=1,55 state=Attack armed=True distance=6,87 nextJump=14,22
+Archer shot t=1,81
+Archer t=1,98 state=Idle armed=True distance=6,87 nextJump=14,22
+Archer t=2,13 state=Attack armed=True distance=6,87 nextJump=14,22
+Archer shot t=2,39
+Archer shots=2 end state=Attack
+END

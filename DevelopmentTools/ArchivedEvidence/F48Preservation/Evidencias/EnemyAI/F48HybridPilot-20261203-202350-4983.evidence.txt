@@ -1,0 +1,11 @@
+F4.8-A.1.3.1 | piloto exclusivamente sintético | UTC 2026-12-03T20:23:50.5232593Z
+assembly-sha256=5790F3B4DDC8E48280C1AC7D1CAF4A72314A160583C25E3860360451048C78C7
+INFO | inicio | barrera general cerrada; escenarios originales sin guardar
+PASS | propiedad | clon sintético activo/inactivo y componente deshabilitado
+PASS | A | objeto ambiguo bloqueado
+PASS | B | descendiente preexistente sintético bloqueado
+PASS | C | residual inactivo detectado
+INCONCLUSIVE | D | interrupción simulada conserva pendiente; no se interrumpió finalización real
+INCONCLUSIVE | E | inventario ausente simulado bloqueado; identidad real no verificable tras restauración no inducida
+INFO | finalización | objetos sintéticos vivos=9; salida controlada de Play Mode solicitada
+PASS | positivo | objetos vivos eliminados por salida controlada; identidades GlobalObjectId y escenas restauradas; sin persistentes; hashes protegidos conformes

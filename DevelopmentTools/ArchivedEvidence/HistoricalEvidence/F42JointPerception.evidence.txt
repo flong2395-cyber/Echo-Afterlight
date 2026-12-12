@@ -1,0 +1,29 @@
+PERCEPTION | Unity 6000.5.10f1
+INFO | Basic | parámetros | rango=5,000; frente=1,000; atrás=0,550; facing=1; máscara=0xFFFFFFFF; fixedDelta=0,020; build=0,350; reacción=0,180; audición=0,150
+PASS | Basic | límites frontal/trasero | distancias=4,950/5,050, 2,700/2,800; visibles=True/False/True/False
+PASS | Basic | visión y filtros | libre=True; sólido=False; trigger=True; retirado=True; layer=0; máscara=0xFFFFFFFF
+PASS | Basic | máscara y aliado | instancia: capa 2 excluida=True, incluida=False; DamageableDummy ignorado en visión=True; máscara original restaurada=0xFFFFFFFF
+PASS | Basic | ruido con visión | ignorado=True; memoria=False
+PASS | Basic | ruido fuera de radio | distancia=6.1; radio=6; memoria=False
+PASS | Basic | ruido ocluido | distancia=2; radio=6; memoria=False
+PASS | Basic | ruido libre | distancia=2; radio=6; memoria=(2.00, 0.00); investigación=True
+PASS | Basic | aislamiento y limpieza | raíces=0; persistentes nuevos=0
+INFO | Ranged | parámetros | rango=7,000; frente=1,000; atrás=0,550; facing=1; máscara=0xFFFFFFFF; fixedDelta=0,020; build=0,350; reacción=0,220; audición=0,150
+PASS | Ranged | límites frontal/trasero | distancias=6,950/7,050, 3,800/3,900; visibles=True/False/True/False
+PASS | Ranged | visión y filtros | libre=True; sólido=False; trigger=True; retirado=True; layer=0; máscara=0xFFFFFFFF
+PASS | Ranged | máscara y aliado | instancia: capa 2 excluida=True, incluida=False; DamageableDummy ignorado en visión=True; máscara original restaurada=0xFFFFFFFF
+PASS | Ranged | ruido con visión | ignorado=True; memoria=False
+PASS | Ranged | ruido fuera de radio | distancia=6.1; radio=6; memoria=False
+PASS | Ranged | ruido ocluido | distancia=2; radio=6; memoria=False
+PASS | Ranged | ruido libre | distancia=2; radio=6; memoria=(2.00, 0.00); investigación=True
+PASS | Ranged | aislamiento y limpieza | raíces=0; persistentes nuevos=0
+INFO | RangedTriple | parámetros | rango=7,000; frente=1,000; atrás=0,550; facing=1; máscara=0xFFFFFFFF; fixedDelta=0,020; build=0,350; reacción=0,220; audición=0,150
+PASS | RangedTriple | límites frontal/trasero | distancias=6,950/7,050, 3,800/3,900; visibles=True/False/True/False
+PASS | RangedTriple | visión y filtros | libre=True; sólido=False; trigger=True; retirado=True; layer=0; máscara=0xFFFFFFFF
+PASS | RangedTriple | máscara y aliado | instancia: capa 2 excluida=True, incluida=False; DamageableDummy ignorado en visión=True; máscara original restaurada=0xFFFFFFFF
+PASS | RangedTriple | ruido con visión | ignorado=True; memoria=False
+PASS | RangedTriple | ruido fuera de radio | distancia=6.1; radio=6; memoria=False
+PASS | RangedTriple | ruido ocluido | distancia=2; radio=6; memoria=False
+PASS | RangedTriple | ruido libre | distancia=2; radio=6; memoria=(2.49, 0.50); investigación=True
+PASS | RangedTriple | aislamiento y limpieza | raíces=0; persistentes nuevos=0
+PASS | RangedTriple | restauración | escenas, activa y background=False

@@ -1,0 +1,110 @@
+diff --git a/Assets/Scripts/Gameplay/ForestArcherAI.cs b/Assets/Scripts/Gameplay/ForestArcherAI.cs
+index 511f29a..8efb2b2 100644
+--- a/Assets/Scripts/Gameplay/ForestArcherAI.cs
++++ b/Assets/Scripts/Gameplay/ForestArcherAI.cs
+@@ -58,6 +58,8 @@ public enum ArcherState { Idle, Attack, BackJump, Recovery, Hurt, Death }
+         private Vector2 plannedJumpDestination;
+         private bool airborneHurt;
+         private float jumpStartedAt;
++        private readonly RaycastHit2D[] queryHits = new RaycastHit2D[16];
++        private readonly Collider2D[] overlapHits = new Collider2D[16];
+ 
+         public ArcherState State => state;
+         public float FacingDirection => facing;
+@@ -227,21 +229,60 @@ private bool IsClearSegment(Vector2 from, Vector2 to)
+             Vector2 delta = to - from;
+             if (delta.sqrMagnitude < .000001f) return true;
+             Vector2 size = (Vector2)bounds.size - Vector2.one * jumpClearance;
+-            foreach (RaycastHit2D hit in Physics2D.BoxCastAll(center, size, 0f, delta.normalized, delta.magnitude, obstructionMask))
++            Vector2 direction = delta.normalized;
++            float distance = delta.magnitude;
++            int count = Physics2D.BoxCast(center, size, 0f, direction, CreateQueryFilter(), queryHits, distance);
++            RaycastHit2D[] hits = queryHits;
++            if (count == queryHits.Length)
++            {
++                hits = Physics2D.BoxCastAll(center, size, 0f, direction, distance, obstructionMask);
++                count = hits.Length;
++            }
++            for (int i = 0; i < count; i++)
++            {
++                RaycastHit2D hit = hits[i];
+                 if (hit.collider != null && !hit.collider.isTrigger && !hit.collider.transform.IsChildOf(transform) && Vector2.Dot(hit.normal, delta) < -.001f) return false;
++            }
+             return true;
+         }
+ 
++        private ContactFilter2D CreateQueryFilter()
++        {
++            return new ContactFilter2D
++            {
++                useLayerMask = true,
++                layerMask = obstructionMask,
++                useTriggers = Physics2D.queriesHitTriggers
++            };
++        }
++
++        private int QueryRay(Vector2 origin, float distance, out RaycastHit2D[] hits)
++        {
++            int count = Physics2D.Raycast(origin, Vector2.down, CreateQueryFilter(), queryHits, distance);
++            hits = queryHits;
++            if (count == queryHits.Length)
++            {
++                hits = Physics2D.RaycastAll(origin, Vector2.down, distance, obstructionMask);
++                count = hits.Length;
++            }
++            return count;
++        }
++
+         private bool HasGroundAt(Vector2 point)
+         {
+             Bounds b = bodyCollider.bounds;
+             float foot = point.y + b.min.y - body.position.y;
+-            foreach (float side in new[] { -1f, 1f })
++            for (int footIndex = 0; footIndex < 2; footIndex++)
+             {
++                float side = footIndex == 0 ? -1f : 1f;
+                 Vector2 origin = new Vector2(point.x + b.center.x - body.position.x + side * (b.extents.x - jumpClearance), foot + .08f);
+                 bool supported = false;
+-                foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, Vector2.down, Mathf.Min(groundProbeDistance, .18f), obstructionMask))
++                int count = QueryRay(origin, Mathf.Min(groundProbeDistance, .18f), out RaycastHit2D[] hits);
++                for (int i = 0; i < count; i++)
++                {
++                    RaycastHit2D hit = hits[i];
+                     if (hit.collider != null && !hit.collider.isTrigger && !hit.collider.transform.IsChildOf(transform) && hit.normal.y > .5f) { supported = true; break; }
++                }
+                 if (!supported) return false;
+             }
+             return true;
+@@ -253,9 +294,16 @@ private bool IsDestinationFree(Vector2 point)
+             Vector2 size = (Vector2)b.size - Vector2.one * jumpClearance;
+             Vector2 center = point + ((Vector2)b.center - body.position);
+             float bottom = center.y - size.y * .5f;
+-            Collider2D[] hits = Physics2D.OverlapBoxAll(center, size, 0f, obstructionMask);
+-            foreach (Collider2D hit in hits)
++            int count = Physics2D.OverlapBox(center, size, 0f, CreateQueryFilter(), overlapHits);
++            Collider2D[] hits = overlapHits;
++            if (count == overlapHits.Length)
+             {
++                hits = Physics2D.OverlapBoxAll(center, size, 0f, obstructionMask);
++                count = hits.Length;
++            }
++            for (int i = 0; i < count; i++)
++            {
++                Collider2D hit = hits[i];
+                 if (hit.isTrigger || hit.transform.IsChildOf(transform)) continue;
+                 // Physics queries can return touching support even with a small bounds gap.
+                 // Only disregard it when its entire AABB is below the destination box.
+@@ -269,8 +317,12 @@ private bool IsGrounded()
+         {
+             if (body.linearVelocity.y > .05f || Time.time < jumpStartedAt + .12f) return false;
+             Bounds b = bodyCollider.bounds;
+-            foreach (RaycastHit2D hit in Physics2D.RaycastAll(b.center, Vector2.down, b.extents.y + .08f, obstructionMask))
++            int count = QueryRay(b.center, b.extents.y + .08f, out RaycastHit2D[] hits);
++            for (int i = 0; i < count; i++)
++            {
++                RaycastHit2D hit = hits[i];
+                 if (hit.collider != null && !hit.collider.isTrigger && !hit.collider.transform.IsChildOf(transform) && hit.normal.y > .5f) return true;
++            }
+             return false;
+         }
+ 

@@ -1,0 +1,9 @@
+F4.4-B LIMITES | Unity 6000.5.10f1
+PASS | DamageableDummy via interfaz | entrada=1; aplicada=1; segunda=1
+PASS | DamageableDummy via interfaz | entrada=0,5; aplicada=0,5; segunda=1
+PASS | DamageableDummy via interfaz | entrada=0,25; aplicada=0,25; segunda=1
+PASS | DamageableDummy via interfaz | entrada=0; aplicada=0,01; segunda=1
+PASS | DamageableDummy via interfaz | entrada=1; aplicada=1; segunda=1
+PASS | DamageableDummy negativo | aplicada=0,01
+PASS | limpieza | raices=0; persistentes nuevos=False
+PASS | restauracion | escenas=True; timeScale=1; inicial=1

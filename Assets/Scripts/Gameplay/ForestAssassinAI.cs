@@ -487,18 +487,16 @@ namespace EchoAfterlight.Gameplay
             if (!HasValidTarget()) return false;
             LastBlinkTargetFacing = GetTargetFacingDirection();
             float behindDirection = -LastBlinkTargetFacing;
-            float[] distances =
-            {
-                blinkBehindOffset,
-                blinkBehindOffset + blinkAlternativeSpacing,
-                Mathf.Max(0.2f, blinkBehindOffset - blinkAlternativeSpacing),
-                blinkBehindOffset + blinkAlternativeSpacing * 2f,
-                Mathf.Max(0.2f, blinkBehindOffset - blinkAlternativeSpacing * 2f)
-            };
+            float distance0 = blinkBehindOffset;
+            float distance1 = blinkBehindOffset + blinkAlternativeSpacing;
+            float distance2 = Mathf.Max(0.2f, blinkBehindOffset - blinkAlternativeSpacing);
+            float distance3 = blinkBehindOffset + blinkAlternativeSpacing * 2f;
+            float distance4 = Mathf.Max(0.2f, blinkBehindOffset - blinkAlternativeSpacing * 2f);
 
-            for (int i = 0; i < distances.Length; i++)
+            for (int i = 0; i < 5; i++)
             {
-                float candidateX = target.position.x + behindDirection * distances[i];
+                float distance = i == 0 ? distance0 : i == 1 ? distance1 : i == 2 ? distance2 : i == 3 ? distance3 : distance4;
+                float candidateX = target.position.x + behindDirection * distance;
                 if (TryFindGroundedPlacement(candidateX, target.position.y, out destination))
                 {
                     LastBlinkDestination = destination;

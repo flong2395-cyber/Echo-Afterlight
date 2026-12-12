@@ -1,0 +1,7 @@
+F4.8-A.1.3.1 | Unity 6000.5.10f1 | compilación previa del piloto
+Primera compilación: FAIL, ocho errores CS0619 en infraestructura Editor de F4.8: conversiones implícitas SceneHandle/int y Object.GetInstanceID obsoletos con error.
+Corrección Editor: SceneHandle.GetRawData y Object.GetEntityId; producción no modificada.
+Repetición: Tundra build success 23.59 s, 5 items updated; errores CS en esta repetición: 0.
+Assembly-CSharp-Editor.dll UTC 2026-12-03 20:18:49 SHA256 0731AA404F39B39F476381C50F466CF9F3A1033719893A08D000A02098E7B627; posterior a los tres archivos corregidos.
+Advertencias repetición: CS0618 en TripleRespawnValidation.cs y CS0162 en F45B11Slope.cs, no modificados.
+El hash corresponde a esta compilación previa, no acredita el piloto posterior.

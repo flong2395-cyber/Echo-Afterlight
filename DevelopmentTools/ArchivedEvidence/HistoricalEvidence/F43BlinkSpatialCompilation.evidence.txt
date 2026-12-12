@@ -1,0 +1,5 @@
+F4.3-B | compilación Unity 6000.5.10f1
+Proyecto Echo Afterlight. BlinkMeleeAI.cs modificado 2026-12-01 20:43:55; SHA-256 94B50A84A6D74269CF89A168EAB6B10142AAC05ED2980E3FAA06B.
+EchoAfterlight.Gameplay.dll generado 20:46:03; SHA-256 1A90A054CBAAA60042E0B7907B5149AD9BBCDAD6FC47942A09C25A74872E7A6B.
+Editor.log registra Csc Gameplay y Tundra build success 13,87 s, sin errores CS; se recargaron assemblies antes de las pruebas. Fuente y assembly mantuvieron sus hashes durante la validación. No se comparó IL formalmente.
+El validador adicional de filtros se compiló después, con Tundra 10,20 s; Gameplay permaneció sin cambios. No se modificó producción durante la validación.

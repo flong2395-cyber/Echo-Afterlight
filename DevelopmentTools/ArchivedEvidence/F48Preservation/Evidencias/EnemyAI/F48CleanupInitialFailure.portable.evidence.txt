@@ -1,0 +1,17 @@
+INFO | limpieza | run=a507b65eac07420b8eae33e62c60cc81 | escenario=P01 | candidatos=2
+  propiedad=VALIDATOR_OWNED | registro=d8d14f5cb1c648e2b00b9380206cd3d7 | estado=REQUESTED | 
+  propiedad=VALIDATOR_OWNED | registro=7c8b47294ec146678c363e0f7970a49f | estado=REQUESTED | 
+PASS | auditoría independiente de frontera | inventario y valores globales coinciden
+INFO | limpieza confirmada | run=a507b65eac07420b8eae33e62c60cc81 | escenario=P01 | objetos=2
+INFO | limpieza objeto | registro=d8d14f5cb1c648e2b00b9380206cd3d7 | propiedad=VALIDATOR_OWNED | estado=CONFIRMED
+INFO | limpieza objeto | registro=7c8b47294ec146678c363e0f7970a49f | propiedad=VALIDATOR_OWNED | estado=CONFIRMED
+INCONCLUSIVE | aislamiento | excepción del coordinador: System.ArgumentException: Scene with name "F48 temporary support" already exists
+  at (wrapper managed-to-native) UnityEngine.SceneManagement.SceneManager.CreateScene_Injected(UnityEngine.Bindings.ManagedSpanWrapper&,UnityEngine.SceneManagement.CreateSceneParameters&,UnityEngine.SceneManagement.Scene&)
+  at UnityEngine.SceneManagement.SceneManager.CreateScene (System.String sceneName, UnityEngine.SceneManagement.CreateSceneParameters parameters) [0x00039] in <2f52b751ded44e96b74c2c8a24c6c65b>:0 
+  at UnityEngine.SceneManagement.SceneManager.CreateScene (System.String sceneName) [0x00008] in <2f52b751ded44e96b74c2c8a24c6c65b>:0 
+  at EchoAfterlight.EditorTools.EnemyAIValidationSelectiveCleanup.Request (System.Collections.Generic.IEnumerable`1[T] candidates, System.Nullable`1[T] targetScene) [0x00380] in <PROJECT_ROOT>\Assets\Editor\EnemyAIValidationSelectiveCleanup.cs:130 
+  at EchoAfterlight.EditorTools.EnemyAIValidationSelectiveCleanup.RequestScene (UnityEngine.SceneManagement.Scene scene) [0x000af] in <PROJECT_ROOT>\Assets\Editor\EnemyAIValidationSelectiveCleanup.cs:66 
+  at EchoAfterlight.EditorTools.EnemyAIValidationCoordinator.QueueSceneCleanup () [0x00000] in <PROJECT_ROOT>\Assets\Editor\EnemyAIValidationCoordinator.cs:249 
+  at EchoAfterlight.EditorTools.EnemyAIValidationCoordinator.StartSyntheticCleanupCycle () [0x00049] in <PROJECT_ROOT>\Assets\Editor\EnemyAIValidationCoordinator.cs:1780 
+  at EchoAfterlight.EditorTools.EnemyAIValidationCoordinator.Tick () [0x003da] in <PROJECT_ROOT>\Assets\Editor\EnemyAIValidationCoordinator.cs:450 ; coordinador no solicita más destrucciones ni restauración
+NOT_RUN | escenarios pendientes | limpieza o aislamiento no demostrado

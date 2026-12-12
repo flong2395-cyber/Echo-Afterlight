@@ -1,0 +1,60 @@
+diff --git a/Assets/Scripts/Gameplay/ForestArcherAI.cs b/Assets/Scripts/Gameplay/ForestArcherAI.cs
+index 511f29a9..fa2c7d82 100644
+--- a/Assets/Scripts/Gameplay/ForestArcherAI.cs
++++ b/Assets/Scripts/Gameplay/ForestArcherAI.cs
+@@ -29,6 +29,13 @@ public enum ArcherState { Idle, Attack, BackJump, Recovery, Hurt, Death }
+         [SerializeField] private float groundProbeDistance = 2f;
+         [SerializeField] private float jumpClearance = .04f;
+ 
++        [Header("Tactical pilot (optional)")]
++        [SerializeField] private bool tacticalPilotEnabled = false;
++        [SerializeField, Min(0f)] private float tacticalRetreatMargin = 1.5f;
++        [SerializeField, Range(0f, 1f)] private float tacticalAttackPreference = .5f;
++        [SerializeField, Min(0f)] private float tacticalRearmDistance = .5f;
++        private bool tacticalRetreatArmed = true;
++
+         [Header("Visuals")]
+         [SerializeField] private Animator animator;
+         [SerializeField] private SpriteRenderer visualRenderer;
+@@ -137,6 +144,11 @@ private void FixedUpdate()
+         private void EvaluateIdle()
+         {
+             if (target == null || TargetDistance() > detectionRange) return;
++            if (tacticalPilotEnabled)
++            {
++                EvaluateTacticalIdle();
++                return;
++            }
+             UpdateFacing(Mathf.Sign(target.position.x - body.position.x));
+             float distance = TargetDistance();
+             if (distance < minAttackRange)
+@@ -147,6 +159,29 @@ private void EvaluateIdle()
+             if (distance <= maxAttackRange && Time.time >= nextAttack && HasShotLine()) StartAttack();
+         }
+ 
++        private void EvaluateTacticalIdle()
++        {
++            // No tactical decision uses a target hidden by terrain.
++            if (!HasShotLine()) return;
++            float distance = TargetDistance();
++            UpdateFacing(Mathf.Sign(target.position.x - body.position.x));
++            if (distance >= minAttackRange + Mathf.Max(0f, tacticalRetreatMargin) + Mathf.Max(0f, tacticalRearmDistance))
++                tacticalRetreatArmed = true;
++            bool canJump = Time.time >= nextJump;
++            bool canAttack = distance >= minAttackRange && distance <= maxAttackRange && Time.time >= nextAttack;
++            bool preferJump = ForestArcherTactics.PreferBackJump(distance, minAttackRange,
++                tacticalRetreatMargin, tacticalAttackPreference, tacticalRetreatArmed, canJump, canAttack);
++            if (preferJump)
++            {
++                TryStartBackJump();
++                if (state == ArcherState.BackJump)
++                {
++                    tacticalRetreatArmed = false;
++                    return;
++                }
++            }
++            if (canAttack) StartAttack();
++        }
+         private void StartAttack()
+         {
+             state = ArcherState.Attack; shotFired = false; stateEndsAt = Time.time + attackDuration;

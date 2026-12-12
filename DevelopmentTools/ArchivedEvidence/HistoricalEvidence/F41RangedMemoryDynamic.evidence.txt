@@ -1,0 +1,24 @@
+TARGET MEMORY DYNAMIC | Unity 6000.5.10f1
+PASS | Basic | fuera de rango | t=0,489, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Basic | ruido | t=0,489, posición=(3.72, 0.00), memoria=True, alerta=False, pérdida=-Infinito
+PASS | Basic | adquisición visual | t=2,523, posición=(0.05, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | actualización visible | t=2,777, posición=(0.55, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | memoria y recuperación antes de gracia | t=2,930, posición=(0.55, 0.00), memoria=True, alerta=True, pérdida=4,507
+PASS | Basic | recuperación antes | t=3,241, posición=(0.55, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | fin de alerta tras oclusión | transcurrido=0,377s; t=3,622, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Basic | recuperación después | transcurrido=0,019s; t=3,643, posición=(-0.72, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Basic | objetivo destruido | t=3,999, posición=(-0.72, 0.00), memoria=True, alerta=True, pérdida=5,387, targetNulo=True
+PASS | Basic | reemplazo observado | t=5,002, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito, targetNuevo=False
+PASS | Basic | aislamiento y limpieza | raíces=0; sin persistentes nuevos
+PASS | Ranged | fuera de rango | t=5,529, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Ranged | ruido | t=5,529, posición=(3.52, 0.00), memoria=True, alerta=False, pérdida=-Infinito
+PASS | Ranged | adquisición visual | t=8,125, posición=(0.82, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Ranged | actualización visible | t=8,378, posición=(1.32, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Ranged | memoria y recuperación antes de gracia | t=8,533, posición=(1.32, 0.00), memoria=True, alerta=True, pérdida=10,107
+PASS | Ranged | recuperación antes | t=8,839, posición=(1.32, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Ranged | fin de alerta tras oclusión | transcurrido=0,360s; t=9,200, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito
+PASS | Ranged | recuperación después | transcurrido=0,019s; t=9,220, posición=(0.47, 0.00), memoria=True, alerta=True, pérdida=-Infinito
+PASS | Ranged | objetivo destruido | t=9,578, posición=(0.47, 0.00), memoria=True, alerta=True, pérdida=10,967, targetNulo=True
+PASS | Ranged | reemplazo observado | t=10,584, posición=(0.00, 0.00), memoria=False, alerta=False, pérdida=-Infinito, targetNuevo=False
+PASS | Ranged | aislamiento y limpieza | raíces=0; sin persistentes nuevos
+PASS | Ranged | restauración | escenas, activa y background=False

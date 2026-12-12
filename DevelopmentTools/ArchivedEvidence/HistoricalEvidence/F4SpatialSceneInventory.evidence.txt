@@ -1,0 +1,13 @@
+SPATIAL SCENES | Unity 6000.5.10f1
+SCENE | Assets/Scenes/Boot.unity | enemigos=0; collidersActivos=0; triggers=0
+SCENE | Assets/Scenes/GameplayPersistent.unity | enemigos=0; collidersActivos=1; triggers=0
+SCENE | Assets/Scenes/Prologue.unity | enemigos=1; collidersActivos=10; triggers=4
+ENEMY | ForestArcherAI; pos=(-14.17, -16.39, 0.00); activos=True; propios=1
+CANDIDATE | CameraBounds_Prologue; tipo=BoxCollider2D; capa=0; trigger=True; propio=False; centro=(-14.91, -11.37, 0.00); tamaño=(49.45, 22.66, 0.00); distanciaAABB≤8, no hit
+CANDIDATE | StaticFloor; tipo=BoxCollider2D; capa=0; trigger=False; propio=False; centro=(-21.52, -16.98, 0.00); tamaño=(39.75, 0.19, 0.00); distanciaAABB≤8, no hit
+CANDIDATE | StaticFloor (2); tipo=BoxCollider2D; capa=0; trigger=False; propio=False; centro=(-14.36, -23.28, 0.00); tamaño=(54.51, 0.49, 0.00); distanciaAABB≤8, no hit
+CANDIDATE | BottomKillZone; tipo=BoxCollider2D; capa=0; trigger=True; propio=False; centro=(-14.91, -24.23, 0.00); tamaño=(51.45, 6.00, 0.00); distanciaAABB≤8, no hit
+CANDIDATE | BasicEnemy_ForestArcher; tipo=BoxCollider2D; capa=0; trigger=False; propio=True; centro=(-14.17, -16.40, 0.00); tamaño=(0.42, 0.87, 0.00); distanciaAABB≤8, no hit
+SCENE | Assets/Scenes/Zone01_ImpactSite.unity | enemigos=0; collidersActivos=2; triggers=0
+SCENE | Assets/Settings/Scenes/URP2DSceneTemplate.unity | enemigos=0; collidersActivos=0; triggers=0
+PASS | restauración de escenas abiertas y activa

@@ -1,0 +1,6 @@
+F4.8-A.1.3.2 | coordinador sintético | UTC 2026-12-04T00:39:43.9897546Z
+assembly-sha256=F5291AD1958252600F2E6DB16998689C78B9509826398A07C6327A56575E3965
+INFO | opciones Play Mode | enabled=True | flags=DisableDomainReload
+INCONCLUSIVE | caso 16 | revisión: System.InvalidOperationException: Escena temporal no verificable; restauración bloqueada: dirty=False; roots=1; path=; handle=568105589213726966; expected=568105589213726966
+  at EchoAfterlight.EditorTools.EnemyAIHybridCoordinatorSynthetic.FinishExpectedHold (System.Int32 mode) [0x00090] in <PROJECT_ROOT>\Assets\Editor\EnemyAIHybridCoordinatorSynthetic.cs:94 
+  at EchoAfterlight.EditorTools.EnemyAIHybridCoordinatorSynthetic.Tick () [0x00219] in <PROJECT_ROOT>\Assets\Editor\EnemyAIHybridCoordinatorSynthetic.cs:62 

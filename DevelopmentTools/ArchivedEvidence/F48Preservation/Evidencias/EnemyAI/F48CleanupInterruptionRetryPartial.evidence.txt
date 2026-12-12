@@ -1,0 +1,8 @@
+INFO | limpieza | run=2277762048ce49cabbef2b2a916068a2 | escenario=P01 | candidatos=2
+  propiedad=VALIDATOR_OWNED | registro=04b62c7339d445a7b14435ee534cf569 | estado=REQUESTED | 
+  propiedad=VALIDATOR_OWNED | registro=52eee21f0ddd4fc89a5f2c862ae29fa3 | estado=REQUESTED | 
+INFO | interrupción real sintética | descarga pendiente=True
+INCONCLUSIVE | interrupción limpieza | registro=04b62c7339d445a7b14435ee534cf569 | estado=REQUESTED
+INCONCLUSIVE | interrupción limpieza | registro=52eee21f0ddd4fc89a5f2c862ae29fa3 | estado=REQUESTED
+INCONCLUSIVE | aislamiento | salida inesperada de Play Mode; revisión independiente requerida; coordinador no solicita más destrucciones ni restauración
+NOT_RUN | escenarios pendientes | limpieza o aislamiento no demostrado

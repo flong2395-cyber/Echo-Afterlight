@@ -1,0 +1,19 @@
+FT03C START
+ECHO complete components=13 persistent=C:/Users/INDEX/AppData/LocalLow/DefaultCompany/Echo Afterlight Profiling Lab
+COMBAT | Deku | states=Idle,Chase,Attack,Recovery | movement=2,33 | echo=5->4 | projectiles=0 | fired=False | teleports=0 at= | teleportOverlap=False | errors=0
+DEATH | Deku | hit=True | lethal=True | dead=True | exists=True | revived=True | errors=0
+COMBAT | Champes | states=Idle,Chase,Attack,Recovery | movement=2,59 | echo=5->3 | projectiles=0 | fired=False | teleports=0 at= | teleportOverlap=False | errors=0
+DEATH | Champes | hit=True | lethal=True | dead=True | exists=True | revived=True | errors=0
+COMBAT | Plant | states=Idle,Chase,Attack,Recovery | movement=3,19 | echo=5->2 | projectiles=0 | fired=False | teleports=0 at= | teleportOverlap=False | errors=0
+DEATH | Plant | hit=True | lethal=True | dead=True | exists=True | revived=True | errors=0
+COMBAT | ForestAssassin | states=Idle,Chase,Blink,Attack,Recovery | movement=6,07 | echo=5->1 | projectiles=0 | fired=False | teleports=0 at= | teleportOverlap=False | errors=0
+DEATH | ForestAssassin | hit=True | lethal=True | dead=True | exists=True | revived=True | errors=0
+COMBAT | BlinkMelee | states=Patrol,Combat | movement=4,42 | echo=5->1 | projectiles=0 | fired=False | teleports=1 at=3,08 | teleportOverlap=False | errors=0
+DEATH | BlinkMelee | hit=True | lethal=True | dead=True | exists=True | revived=True | errors=0
+COMBAT | ForestArcher | states=Idle,Attack,BackJump,Recovery | movement=6,77 | echo=5->1 | projectiles=1 | fired=True | teleports=0 at= | teleportOverlap=False | errors=0
+DEATH | ForestArcher | hit=True | lethal=True | dead=True | exists=False | revived=False | errors=0
+CONTACT | FlyingEnemy | playerLayer=0 | enemyLayer=0 | ignored=False | playerEnabled=True | enemyEnabled=True | playerTrigger=False | enemyTrigger=False | component=True | invulnerableUntil=-Infinito | start=58,56981 | minDistance=-0,095 | touching=True | enter=3 | stay=47 | health=5->2 | errors=0
+CONTACT | FlyingEnemy02 | playerLayer=0 | enemyLayer=0 | ignored=False | playerEnabled=True | enemyEnabled=True | playerTrigger=False | enemyTrigger=False | component=True | invulnerableUntil=-Infinito | start=62,65146 | minDistance=-0,106 | touching=True | enter=3 | stay=47 | health=5->2 | errors=0
+CONTACT | FlyingEnemy03 | playerLayer=0 | enemyLayer=0 | ignored=False | playerEnabled=True | enemyEnabled=True | playerTrigger=False | enemyTrigger=False | component=True | invulnerableUntil=-Infinito | start=66,75684 | minDistance=-0,101 | touching=True | enter=3 | stay=48 | health=5->2 | errors=0
+END
+EDIT MODE RESTORED

@@ -1,0 +1,76 @@
+--- a/Assets/Scripts/Gameplay/ForestArcherAI.cs
++++ b/Assets/Scripts/Gameplay/ForestArcherAI.cs
+@@ -236,8 +236,9 @@
+         {
+             Bounds b = bodyCollider.bounds;
+             float foot = point.y + b.min.y - body.position.y;
+-            foreach (float side in new[] { -1f, 1f })
+-            {
++            for (int footIndex = 0; footIndex < 2; footIndex++)
++            {
++                float side = footIndex == 0 ? -1f : 1f;
+                 Vector2 origin = new Vector2(point.x + b.center.x - body.position.x + side * (b.extents.x - jumpClearance), foot + .08f);
+                 bool supported = false;
+                 foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, Vector2.down, Mathf.Min(groundProbeDistance, .18f), obstructionMask))
+--- a/Assets/Scripts/Gameplay/BlinkMeleeAI.cs
++++ b/Assets/Scripts/Gameplay/BlinkMeleeAI.cs
+@@ -504,18 +504,16 @@
+         private bool TryFindCombatTeleport(out Vector2 destination)
+         {
+             float facing = GetTargetFacingDirection();
+-            float[] offsets =
+-            {
+-                teleportFrontDistance,
+-                teleportFrontDistance + teleportAlternativeSpacing,
+-                Mathf.Max(0.25f, teleportFrontDistance - teleportAlternativeSpacing),
+-                teleportFrontDistance + teleportAlternativeSpacing * 2f,
+-                Mathf.Max(0.25f, teleportFrontDistance - teleportAlternativeSpacing * 2f)
+-            };
+-
+-            for (int i = 0; i < offsets.Length; i++)
+-            {
+-                float candidateX = target.position.x + facing * offsets[i];
++            float offset0 = teleportFrontDistance;
++            float offset1 = teleportFrontDistance + teleportAlternativeSpacing;
++            float offset2 = Mathf.Max(0.25f, teleportFrontDistance - teleportAlternativeSpacing);
++            float offset3 = teleportFrontDistance + teleportAlternativeSpacing * 2f;
++            float offset4 = Mathf.Max(0.25f, teleportFrontDistance - teleportAlternativeSpacing * 2f);
++
++            for (int i = 0; i < 5; i++)
++            {
++                float offset = i == 0 ? offset0 : i == 1 ? offset1 : i == 2 ? offset2 : i == 3 ? offset3 : offset4;
++                float candidateX = target.position.x + facing * offset;
+                 if (TryFindGroundedPlacement(candidateX, target.position.y, out destination))
+                 {
+                     return true;
+--- a/Assets/Scripts/Gameplay/ForestAssassinAI.cs
++++ b/Assets/Scripts/Gameplay/ForestAssassinAI.cs
+@@ -487,18 +487,16 @@
+             if (!HasValidTarget()) return false;
+             LastBlinkTargetFacing = GetTargetFacingDirection();
+             float behindDirection = -LastBlinkTargetFacing;
+-            float[] distances =
+-            {
+-                blinkBehindOffset,
+-                blinkBehindOffset + blinkAlternativeSpacing,
+-                Mathf.Max(0.2f, blinkBehindOffset - blinkAlternativeSpacing),
+-                blinkBehindOffset + blinkAlternativeSpacing * 2f,
+-                Mathf.Max(0.2f, blinkBehindOffset - blinkAlternativeSpacing * 2f)
+-            };
+-
+-            for (int i = 0; i < distances.Length; i++)
+-            {
+-                float candidateX = target.position.x + behindDirection * distances[i];
++            float distance0 = blinkBehindOffset;
++            float distance1 = blinkBehindOffset + blinkAlternativeSpacing;
++            float distance2 = Mathf.Max(0.2f, blinkBehindOffset - blinkAlternativeSpacing);
++            float distance3 = blinkBehindOffset + blinkAlternativeSpacing * 2f;
++            float distance4 = Mathf.Max(0.2f, blinkBehindOffset - blinkAlternativeSpacing * 2f);
++
++            for (int i = 0; i < 5; i++)
++            {
++                float distance = i == 0 ? distance0 : i == 1 ? distance1 : i == 2 ? distance2 : i == 3 ? distance3 : distance4;
++                float candidateX = target.position.x + behindDirection * distance;
+                 if (TryFindGroundedPlacement(candidateX, target.position.y, out destination))
+                 {
+                     LastBlinkDestination = destination;

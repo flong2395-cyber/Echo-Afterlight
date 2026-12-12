@@ -1,0 +1,6 @@
+FT03C START
+ECHO complete components=13 persistent=C:/Users/INDEX/AppData/LocalLow/DefaultCompany/Echo Afterlight Profiling Lab
+COMBAT | BlinkMelee | states=Patrol,Combat | movement=4,28 | echo=5->2 | projectiles=0 | fired=False | teleports=3 at=3,08/next=39,54778/cooldown=3,6,21/next=42,66778/cooldown=3,9,20/next=45,66778/cooldown=3 | teleportOverlap=False | errors=0
+DEATH | BlinkMelee | hit=True | lethal=True | dead=True | exists=True | revived=True | errors=0
+END
+EDIT MODE RESTORED

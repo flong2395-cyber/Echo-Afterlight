@@ -1,0 +1,57 @@
+F4.8-A.1.3.2 | coordinador sintético | UTC 2026-12-04T00:38:41.0914546Z
+assembly-sha256=DEE558DD983BD99369966B2AF011E693850CD03A57EC7C2B1C12BA4056C59E21
+INFO | opciones Play Mode | enabled=True | flags=DisableDomainReload
+PASS | caso 18 | informe completo:
+ENEMY_AI_COORDINATOR_STARTUP
+PASS | coordinador playmode 18 | MonoBehaviour sintético; descendiente inactivo
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+PASS | auditoría independiente final | inventario y valores globales coinciden
+PASS | caso 19 | informe completo:
+ENEMY_AI_COORDINATOR_STARTUP
+PASS | coordinador playmode 19 | MonoBehaviour sintético; descendiente inactivo
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+PASS | auditoría independiente final | inventario y valores globales coinciden
+PASS | caso 20 | informe completo:
+ENEMY_AI_COORDINATOR_STARTUP
+PASS | coordinador playmode 20 | MonoBehaviour sintético; descendiente inactivo; auxiliar ambiguo detectado y bloqueado
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+PASS | auditoría independiente final | inventario y valores globales coinciden

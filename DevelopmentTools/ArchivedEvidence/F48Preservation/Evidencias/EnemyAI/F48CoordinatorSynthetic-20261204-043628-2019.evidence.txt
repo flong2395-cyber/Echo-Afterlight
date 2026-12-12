@@ -1,0 +1,111 @@
+F4.8-A.1.3.2 | coordinador sintético | UTC 2026-12-04T04:36:28.3333048Z
+assembly-sha256=C620D2D64F54A3CCABBD7D6E351153D7F723A31D9D79A9C2432E37E851CFB8C4
+INFO | opciones Play Mode | enabled=True | flags=DisableDomainReload
+PASS | caso 21 | informe completo:
+ENEMY_AI_COORDINATOR_STARTUP
+INFO | escenario sintético previo al checkpoint | 21
+INFO | checkpoint | run=3f2e392d7af84739b54a5560d4ab7fc5 | consumidor=BUG | etapa=1
+PASS | auditoría independiente del checkpoint | escenas y valores restaurados
+PASS | checkpoint consumidor BUG | etapa=1 | entorno recreado
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+PASS | auditoría independiente final | inventario y valores globales coinciden
+PASS | caso 22 | informe completo:
+ENEMY_AI_COORDINATOR_STARTUP
+INFO | escenario sintético previo al checkpoint | 22
+INFO | checkpoint | run=dae0733e6a51446cb46d108c5d95f246 | consumidor=FLY | etapa=1
+PASS | auditoría independiente del checkpoint | escenas y valores restaurados
+PASS | checkpoint consumidor FLY | etapa=1 | entorno recreado
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+PASS | auditoría independiente final | inventario y valores globales coinciden
+PASS | caso 23 | informe completo:
+ENEMY_AI_COORDINATOR_STARTUP
+INFO | escenario sintético previo al checkpoint | 23
+INFO | checkpoint | run=cbf90456df514dc886526f498fb5e44c | consumidor=RANGED | etapa=1
+PASS | auditoría independiente del checkpoint | escenas y valores restaurados
+PASS | checkpoint consumidor RANGED | etapa=1 | entorno recreado
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+PASS | auditoría independiente final | inventario y valores globales coinciden
+PASS | caso 24 | informe completo:
+ENEMY_AI_COORDINATOR_STARTUP
+INFO | escenario sintético previo al checkpoint | 24
+INFO | checkpoint | run=8a5af5bc03294ffe9ea2e51ccb8bece9 | consumidor=TURRET | etapa=1
+PASS | auditoría independiente del checkpoint | escenas y valores restaurados
+PASS | checkpoint consumidor TURRET | etapa=1 | entorno recreado
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+PASS | auditoría independiente final | inventario y valores globales coinciden
+INCONCLUSIVE | caso 25 | informe completo:
+ENEMY_AI_COORDINATOR_STARTUP
+INFO | escenario sintético previo al checkpoint | 25 | duración caso=0,14s
+PASS | BasicEnemyAI / BasicEnemy | arranque | 0,14s | finalización sintética
+INCONCLUSIVE | BasicEnemyAI / BasicEnemy | movimiento observado | 0,14s | desplazamiento=(0.00, 0.00, 0.00); ausencia no demuestra fallo
+NOT_RUN | BasicEnemyAI / BasicEnemy | recepción de daño | 0,14s | no ejecutada en este caso
+INFO | checkpoint | run=b68436fde4954585b979b9a747ebfee0 | consumidor=NEXT | etapa=0
+PASS | auditoría independiente del checkpoint | escenas y valores restaurados
+PASS | checkpoint consumidor NEXT | etapa=0 | entorno recreado
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Champes | no seleccionado
+NOT_RUN | BasicEnemyMeleeAI / Plant | no seleccionado
+NOT_RUN | BugCrawlerAI / BugCrawler | no seleccionado
+NOT_RUN | RangedEnemyAI / RangedEnemy | no seleccionado
+NOT_RUN | RangedEnemyAI / Triple | no seleccionado
+NOT_RUN | BurstTurretAI / BurstTurret | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy02 | no seleccionado
+NOT_RUN | FlyingEnemyAI / FlyingEnemy03 | no seleccionado
+NOT_RUN | ForestAssassinAI / ForestAssassin | no seleccionado
+NOT_RUN | BlinkMeleeAI / BlinkMelee | no seleccionado
+NOT_RUN | ForestArcherAI / ForestArcher | no seleccionado
+PASS | restauración de escenas
+PASS | auditoría independiente final | inventario y valores globales coinciden

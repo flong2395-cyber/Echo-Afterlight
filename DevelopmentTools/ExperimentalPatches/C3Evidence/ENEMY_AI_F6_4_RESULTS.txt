@@ -1,0 +1,11 @@
+F64_RESULTS
+PASS uncoordinated
+PASS one slot
+PASS queue prevents monopoly
+PASS release and next waiter
+PASS combat continues
+PASS cancellation release
+PASS two slots
+PASS disable release
+PASS destroy release
+PASS death release

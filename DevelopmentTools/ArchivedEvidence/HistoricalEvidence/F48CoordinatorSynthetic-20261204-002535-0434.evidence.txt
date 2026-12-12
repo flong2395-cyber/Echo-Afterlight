@@ -1,0 +1,13 @@
+F4.8-A.1.3.2 | coordinador sintético | UTC 2026-12-04T00:25:35.0604220Z
+assembly-sha256=C5040474DB7E5DD04791E79DD525918EE47D8B068CEA3F7AB1634AA262BEF9A0
+PASS | caso 15 | bloqueo e interrupción verificados; auditoría independiente posterior PASS
+INCONCLUSIVE | limpieza | run=38bf51c4ff4444ff8cee88bd7228a01e | escenario=P01 | candidatos=2
+  propiedad=VALIDATOR_OWNED | registro=11b062873e1c416a9b2c2024241a1c5f | estado=ELIGIBLE | 
+  propiedad=AMBIGUOUS_ORIGIN | registro=48ab6daa58054037bc1301bd9fd3285c | estado=BLOCKED | propiedad protegida o ambigua: AMBIGUOUS_ORIGIN
+INCONCLUSIVE | aislamiento | jerarquía mixta o identidad no demostrada: propiedad protegida o ambigua: AMBIGUOUS_ORIGIN; coordinador no solicita más destrucciones ni restauración
+NOT_RUN | escenarios pendientes | limpieza o aislamiento no demostrado
+INCONCLUSIVE | aislamiento | jerarquía mixta o identidad no demostrada: propiedad protegida o ambigua: AMBIGUOUS_ORIGIN; coordinador no solicita más destrucciones ni restauración
+NOT_RUN | escenarios pendientes | limpieza o aislamiento no demostrado
+INCONCLUSIVE | caso 16 | revisión: System.InvalidOperationException: Escena temporal no vacía o con cambios; restauración bloqueada.
+  at EchoAfterlight.EditorTools.EnemyAIHybridCoordinatorSynthetic.FinishExpectedHold (System.Int32 mode) [0x001bd] in C:\Users\INDEX\Desktop\Echo Afterlight\Assets\Editor\EnemyAIHybridCoordinatorSynthetic.cs:108 
+  at EchoAfterlight.EditorTools.EnemyAIHybridCoordinatorSynthetic.Tick () [0x001a3] in C:\Users\INDEX\Desktop\Echo Afterlight\Assets\Editor\EnemyAIHybridCoordinatorSynthetic.cs:60 

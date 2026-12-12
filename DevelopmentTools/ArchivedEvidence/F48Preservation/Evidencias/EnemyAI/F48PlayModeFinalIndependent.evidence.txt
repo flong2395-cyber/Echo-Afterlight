@@ -1,0 +1,6 @@
+F4.4-B.3 INDEPENDIENTE | Unity=6000.5.10f1
+escena=Assets/Scenes/Boot.unity; cargada=True; raices=3; timeScale=1
+raiz=Main Camera
+raiz=Global Light 2D
+raiz=Game Bootstrap
+PASS | restauracion independiente; persistentes=0; proyectilesEscena=0

@@ -1,0 +1,17 @@
+F4.4-B.4.1 | Unity=6000.5.10f1; assembly=C:\Users\INDEX\Desktop\Echo Afterlight\Library\ScriptAssemblies\Assembly-CSharp-Editor.dll; fecha=2026-12-02T18:50:11.0813937Z; fuenteSHA256=6058A3286E84213B59DDF623ADF1B6A423A1B1DB4763B3E2B70E3E5E178EB744
+ANTES | hitboxes=0; colliders=0; temporales=0; persistentes=0; escena=Assets/Scenes/Boot.unity; timeScale=1
+INICIO cooldown | escala=1; configurado=0,8; recovery=0,18; maximo=0,8; inicioLocal=2,0407; vencimiento=2,8407; estado=Recovery; transicion=EnterRecovery por reflexion
+PASS | cooldown | escala=1; local=0,8014; referencia=0,8014; configurado=0,8000; tolerancia=.10; estado=Chase; disponiblePorRecovery=True; siguienteAtaqueNoSolicitado=True
+INICIO cooldown | escala=0,5; configurado=0,8; recovery=0,18; maximo=0,8; inicioLocal=2,8421; vencimiento=3,6421; estado=Recovery; transicion=EnterRecovery por reflexion
+PASS | cooldown | escala=0,5; local=0,8016; referencia=1,6033; configurado=0,8000; tolerancia=.10; estado=Chase; disponiblePorRecovery=True; siguienteAtaqueNoSolicitado=True
+INICIO cooldown | escala=0,25; configurado=0,8; recovery=0,18; maximo=0,8; inicioLocal=3,6437; vencimiento=4,4437; estado=Recovery; transicion=EnterRecovery por reflexion
+PASS | cooldown | escala=0,25; local=0,8015; referencia=3,2062; configurado=0,8000; tolerancia=.10; estado=Chase; disponiblePorRecovery=True; siguienteAtaqueNoSolicitado=True
+INICIO cooldown | escala=0; configurado=0,8; recovery=0,18; maximo=0,8; inicioLocal=4,4453; vencimiento=5,2453; estado=Recovery; transicion=EnterRecovery por reflexion
+PASS | cooldown congelado | escala=0; local=0,0000; referencia=0,5550; estado=Recovery; pendiente=0,8000
+PASS | cooldown restaurado | local=0,8004; referenciaTrasRestaurar=0,8004; configurado=0,8000; tolerancia=.10; estado=Chase; siguienteAtaqueNoSolicitado=True
+INICIO | escala=0 antes de EnterAttack; estado=Attack; animatorSpeed=0; hp=5
+PASS | inicio escala cero | estado=Attack; local=0,0000; referencia=0,5520; anim=0,0000; speed=0; hitbox=False; salud=5; danos=0; inicio=EnterAttack por reflexion
+PASS | restauracion ataque | estado=Recovery; local=0,6057; referencia=0,6057; hitbox=False; salud=4; danos=1
+INCONCLUSIVE | origen cierre y finalizacion | observacion indirecta sin trazado de callbacks; no distingue evento natural de fallback
+PASS | limpieza play | hitboxes=0; colliders=0; temporales=0; persistentes=0; escena=; timeScale=1; persistentesNuevos=False
+PASS | auditoria independiente antes/despues | antes=hitboxes=0; colliders=0; temporales=0; persistentes=0; escena=Assets/Scenes/Boot.unity; timeScale=1; despues=hitboxes=0; colliders=0; temporales=0; persistentes=0; escena=Assets/Scenes/Boot.unity; timeScale=1; escenas=True

@@ -1,0 +1,4 @@
+F4.8-A.1.3.2 | coordinador sintético | UTC 2026-12-04T04:50:12.7305317Z
+assembly-sha256=02EF5314515C67EBEF43304C81DD74A8294A04BC6EF1ADFEF5CEE221F5705B00
+INFO | opciones Play Mode | enabled=True | flags=DisableDomainReload
+INCONCLUSIVE | caso 25 | timeout; no se fuerza salida ni restauración

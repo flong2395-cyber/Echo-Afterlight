@@ -1,0 +1,31 @@
+--- a/Assets/Scripts/Gameplay/BlinkMeleeAI.cs
++++ b/Assets/Scripts/Gameplay/BlinkMeleeAI.cs
+@@ -504,18 +504,16 @@
+         private bool TryFindCombatTeleport(out Vector2 destination)
+         {
+             float facing = GetTargetFacingDirection();
+-            float[] offsets =
+-            {
+-                teleportFrontDistance,
+-                teleportFrontDistance + teleportAlternativeSpacing,
+-                Mathf.Max(0.25f, teleportFrontDistance - teleportAlternativeSpacing),
+-                teleportFrontDistance + teleportAlternativeSpacing * 2f,
+-                Mathf.Max(0.25f, teleportFrontDistance - teleportAlternativeSpacing * 2f)
+-            };
+-
+-            for (int i = 0; i < offsets.Length; i++)
+-            {
+-                float candidateX = target.position.x + facing * offsets[i];
++            float offset0 = teleportFrontDistance;
++            float offset1 = teleportFrontDistance + teleportAlternativeSpacing;
++            float offset2 = Mathf.Max(0.25f, teleportFrontDistance - teleportAlternativeSpacing);
++            float offset3 = teleportFrontDistance + teleportAlternativeSpacing * 2f;
++            float offset4 = Mathf.Max(0.25f, teleportFrontDistance - teleportAlternativeSpacing * 2f);
++
++            for (int i = 0; i < 5; i++)
++            {
++                float offset = i == 0 ? offset0 : i == 1 ? offset1 : i == 2 ? offset2 : i == 3 ? offset3 : offset4;
++                float candidateX = target.position.x + facing * offset;
+                 if (TryFindGroundedPlacement(candidateX, target.position.y, out destination))
+                 {
+                     return true;

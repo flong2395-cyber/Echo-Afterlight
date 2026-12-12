@@ -1,0 +1,24 @@
+ENEMY LOCAL CLOCK | Unity 6000.5.10f1
+PASS | inicialización | global=0,0000, noEscalado=0,3595, local=0,0000, localNoEscalado=0,3595
+PASS | avance e independencia | escalaA=1,00; escalaB=1; real=0,305; sim=0,301; globalNoEscalado=0,351; localA=0,301/0,351; localB=0,301/0,351; tolerancia=0,04; globalScale=1,00
+PASS | avance e independencia | escalaA=0,50; escalaB=1; real=0,310; sim=0,308; globalNoEscalado=0,308; localA=0,154/0,154; localB=0,308/0,308; tolerancia=0,04; globalScale=1,00
+PASS | avance e independencia | escalaA=0,25; escalaB=1; real=0,302; sim=0,309; globalNoEscalado=0,309; localA=0,077/0,077; localB=0,309/0,309; tolerancia=0,04; globalScale=1,00
+PASS | avance e independencia | escalaA=0,00; escalaB=1; real=0,322; sim=0,326; globalNoEscalado=0,326; localA=0,000/0,000; localB=0,326/0,326; tolerancia=0,04; globalScale=1,00
+PASS | avance e independencia | escalaA=1,00; escalaB=1; real=0,300; sim=0,305; globalNoEscalado=0,305; localA=0,305/0,305; localB=0,305/0,305; tolerancia=0,04; globalScale=1,00
+PASS | cambios consecutivos | antes=1,2470; después=1,2470; fixedLocal=0,00500; fixedGlobal=0,02000
+PASS | reinicialización | local=1,5489; sim=1,5489; escalaPersistenteFixed=0,00500
+PASS | Animator | Assets/Prefabs/Enemies/Melee/BasicEnemy_Melee.prefab; velocidades=0,50/0,00/1,00
+PASS | Animator | Assets/Prefabs/Enemies/Melee/BasicEnemy_ForestAssassin.prefab; velocidades=0,50/0,00/1,00
+OBSERVED | Basic antes de desactivar | local=1,9583, fixedLocal=0,0100
+OBSERVED | desactivar/reactivar Basic | real=0,253; globalNoEscalado=0,331; ΔsinRefresh=0,000; ΔtrasReactiva=0,331; fixedLocal=0,0200; fixedGlobal=0,0200
+OBSERVED | proyectil 0,25 | real=0,308; sim=0,317; dx=0,480; vidaConsumida=0,080; escala=0,250
+PASS | mínimo proyectil | entrada=0; escalaAplicada=0,010
+OBSERVED | proyectil con entrada 0 | real=0,264; dx=0,0168; vidaConsumida=0,0028; escala=0,010
+PASS | reactivación proyectil | escala=1,00; vida=3,00
+PASS | Blink telégrafo detenido | real=0,314; simNoEscalada=0,321; activo=True; inicio por método existente
+PASS | Blink telégrafo ralentizado | real=0,113; activo=True; duraciónLocalConfigurada=0,150
+PASS | Blink tras restaurar | real=0,110; activo=False; posición=(2.00, 0.00)
+PASS | Melee cooldown detenido | real=0,322; simNoEscalada=0,321; estado=Recovery; cooldown=1,500; entrada por método existente
+PASS | Melee recuperación restaurada | real=1,478; estado=Return; cooldown=1,500
+PASS | aislamiento | raíces=0; persistentes nuevos=0
+PASS | restauración | escenas, activa y background=False

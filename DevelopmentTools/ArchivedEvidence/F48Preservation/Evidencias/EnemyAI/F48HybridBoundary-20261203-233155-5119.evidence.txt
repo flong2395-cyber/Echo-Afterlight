@@ -1,0 +1,7 @@
+F4.8-A.1.3.1 | D/E sintéticos dirigidos | UTC 2026-12-03T23:31:55.5275101Z
+assembly-sha256=27CF80720960D9D854CB977BE454E0F1AD2CED6E5D7D9AA24A857B5CED0E6903
+INFO | D | descarga asíncrona de escena exclusivamente sintética solicitada; pendiente=True
+PASS | D | descarga asíncrona real pendiente al solicitar salida; isDone al callback=False; resultado bloqueado sin confirmación falsa
+PASS | E | identidad no verificable inyectada en objeto de escena realmente restaurada rechazada; comparación real sin inyección coincide
+PASS | limpieza | sin objetos sintéticos; escenas e identidades originales restauradas
+PASS | auditoría independiente | escenas=1; objetos activos/inactivos=3; sin DDOL ni marcadores sintéticos; tiempos verificados

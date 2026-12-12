@@ -1,0 +1,19 @@
+ENEMY LOCAL CLOCK | Unity 6000.5.10f1
+PASS | inicialización | global=0,0000, noEscalado=3,3494, local=0,0000, localNoEscalado=3,3494
+PASS | avance e independencia | escalaA=1,00; escalaB=1; real=0,302; sim=0,080; globalNoEscalado=0,442; localA=0,080/0,442; localB=0,080/0,442; tolerancia=0,04; globalScale=1,00
+PASS | avance e independencia | escalaA=0,50; escalaB=1; real=0,305; sim=0,320; globalNoEscalado=0,320; localA=0,160/0,160; localB=0,320/0,320; tolerancia=0,04; globalScale=1,00
+PASS | avance e independencia | escalaA=0,25; escalaB=1; real=0,308; sim=0,306; globalNoEscalado=0,306; localA=0,076/0,076; localB=0,306/0,306; tolerancia=0,04; globalScale=1,00
+PASS | avance e independencia | escalaA=0,00; escalaB=1; real=0,302; sim=0,318; globalNoEscalado=0,318; localA=0,000/0,000; localB=0,318/0,318; tolerancia=0,04; globalScale=1,00
+PASS | avance e independencia | escalaA=1,00; escalaB=1; real=0,303; sim=0,306; globalNoEscalado=0,306; localA=0,306/0,306; localB=0,306/0,306; tolerancia=0,04; globalScale=1,00
+PASS | cambios consecutivos | antes=4,3340; después=4,3340; fixedLocal=0,00500; fixedGlobal=0,02000
+PASS | reinicialización | local=1,3299; sim=1,3299; escalaPersistenteFixed=0,00500
+PASS | Animator | Assets/Prefabs/Enemies/Melee/BasicEnemy_Melee.prefab; velocidades=0,50/0,00/1,00
+PASS | Animator | Assets/Prefabs/Enemies/Melee/BasicEnemy_ForestAssassin.prefab; velocidades=0,50/0,00/1,00
+OBSERVED | Basic antes de desactivar | local=5,0413, fixedLocal=0,0100
+OBSERVED | desactivar/reactivar Basic | real=0,253; globalNoEscalado=0,453; ΔsinRefresh=0,000; ΔtrasReactiva=0,453; fixedLocal=0,0200; fixedGlobal=0,0200
+OBSERVED | proyectil 0,25 | real=0,318; sim=0,285; dx=0,000; vidaConsumida=0,000; escala=0,250
+PASS | mínimo proyectil | entrada=0; escalaAplicada=0,010
+OBSERVED | proyectil con entrada 0 | real=0,256; dx=0,0000; vidaConsumida=0,0000; escala=0,010
+PASS | reactivación proyectil | escala=1,00; vida=3,00
+PASS | aislamiento | raíces=0; persistentes nuevos=0
+PASS | restauración | escenas, activa y background=False

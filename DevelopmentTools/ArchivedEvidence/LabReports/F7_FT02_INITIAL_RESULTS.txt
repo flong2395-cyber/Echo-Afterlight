@@ -1,0 +1,60 @@
+FT02 entering play
+Play Mode started; loading actual GameplayPersistent Player, no player prefab exists
+Echo actual scene root: controller=True combat=True health=True components=13 persistentPath=C:/Users/INDEX/AppData/LocalLow/DefaultCompany/Echo Afterlight Profiling Lab
+Champes chase=True moved=1,89 distance=1,11 state=Attack
+Champes sight blocked distance=1,11 attack=True state=Attack
+Champes visible attack=True hitbox=True health=5->3 recovery=True attackEntries=2 end=Attack Echo=(3.71, 0.60, 0.00)
+Archer initial Echo=(4.40, 0.60, 0.00) cooldown=0,8
+Archer t=0,12 state=BackJump armed=False dx=5,10 EchoX=4,40 enemy=(-0.70, 0.93, 0.00) nextJump=6,899998
+Archer t=0,60 state=Recovery armed=False dx=6,45 EchoX=3,06 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=0,75 state=Attack armed=False dx=5,49 EchoX=2,10 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=1,02
+Archer t=1,18 state=Idle armed=False dx=4,98 EchoX=1,59 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=1,33 state=Attack armed=False dx=5,10 EchoX=1,71 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=1,60
+Archer t=1,76 state=Idle armed=False dx=5,33 EchoX=1,95 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=1,92 state=Attack armed=False dx=5,33 EchoX=1,95 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=2,18
+Archer t=2,33 state=Idle armed=False dx=5,33 EchoX=1,95 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=2,50 state=Attack armed=False dx=5,33 EchoX=1,95 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=2,76
+Archer t=2,92 state=Idle armed=False dx=5,68 EchoX=2,30 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=3,07 state=Attack armed=False dx=5,68 EchoX=2,30 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=3,33
+Archer t=3,50 state=Idle armed=False dx=5,68 EchoX=2,30 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=3,66 state=Attack armed=False dx=5,74 EchoX=2,35 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=3,93
+Archer t=4,07 state=Idle armed=False dx=7,82 EchoX=4,44 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=4,09 state=Idle armed=True dx=7,94 EchoX=4,56 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=4,23 state=Attack armed=True dx=8,76 EchoX=5,37 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=4,50
+Archer t=4,66 state=Idle armed=True dx=9,28 EchoX=5,90 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=4,82 state=Attack armed=True dx=9,28 EchoX=5,90 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=5,09
+Archer t=5,24 state=Idle armed=True dx=9,28 EchoX=5,90 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=5,39 state=Attack armed=True dx=9,10 EchoX=5,72 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=5,66
+Archer t=5,82 state=Idle armed=True dx=8,34 EchoX=4,95 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=5,98 state=Attack armed=True dx=7,69 EchoX=4,30 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=6,24
+Archer t=6,39 state=Idle armed=True dx=7,65 EchoX=4,26 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=6,55 state=Attack armed=True dx=7,65 EchoX=4,26 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=6,81
+Archer t=6,97 state=Idle armed=True dx=8,00 EchoX=4,62 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=7,13 state=Attack armed=True dx=8,00 EchoX=4,62 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=7,40
+Archer t=7,56 state=Idle armed=True dx=8,00 EchoX=4,62 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=7,71 state=Attack armed=True dx=8,00 EchoX=4,62 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=7,98
+Archer t=8,14 state=Idle armed=True dx=8,41 EchoX=5,03 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=8,30 state=Attack armed=True dx=8,41 EchoX=5,03 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=8,56
+Archer t=8,71 state=Idle armed=True dx=8,41 EchoX=5,03 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=8,88 state=Attack armed=True dx=8,41 EchoX=5,03 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=9,15
+Archer t=9,29 state=Idle armed=True dx=8,77 EchoX=5,38 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer t=9,46 state=Attack armed=True dx=8,77 EchoX=5,38 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shot t=9,73
+Archer t=9,87 state=Idle armed=True dx=8,77 EchoX=5,38 enemy=(-3.38, 0.44, 0.00) nextJump=6,899998
+Archer shots=16 Echo displacement=0,98 health=5 final=Idle
+END

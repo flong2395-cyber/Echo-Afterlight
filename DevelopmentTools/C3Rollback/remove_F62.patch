@@ -1,0 +1,33 @@
+diff --git a/Assets/Scripts/Gameplay/BasicEnemyMeleeAI.cs b/Assets/Scripts/Gameplay/BasicEnemyMeleeAI.cs
+index 311f0042..f46bc83c 100644
+--- a/Assets/Scripts/Gameplay/BasicEnemyMeleeAI.cs
++++ b/Assets/Scripts/Gameplay/BasicEnemyMeleeAI.cs
+@@ -40,9 +40,6 @@ public enum MeleeState
+         [SerializeField, Min(0f)] private float returnSpeed = 1.5f;
+         [SerializeField, Min(0f)] private float blockedReturnDelay = 0.6f;
+ 
+-        [Header("Optional tactical attack check")]
+-        [SerializeField] private bool requireVisibleTargetToStartAttack = false;
+-
+         [Header("Optional encounter coordination")]
+         [SerializeField] private bool useAttackSlots = false;
+         [SerializeField] private EnemyCombatCoordinator combatCoordinator;
+@@ -373,8 +370,7 @@ private void UpdateChaseDecision()
+                 return;
+             }
+ 
+-            bool targetVisible = HasLineOfSight();
+-            if (targetVisible)
++            if (HasLineOfSight())
+             {
+                 lastSightTime = localClock.unscaledTime;
+             }
+@@ -384,7 +380,7 @@ private void UpdateChaseDecision()
+                 return;
+             }
+ 
+-            if (Vector2.Distance(body.position, target.position) <= attackRange && (!requireVisibleTargetToStartAttack || targetVisible))
++            if (Vector2.Distance(body.position, target.position) <= attackRange)
+             {
+                 EnterAttack();
+             }

@@ -1,0 +1,2 @@
+PASS | patrulla sin objetivo | real=1,483s; patrol=True; desplazamientoX=0,090; sin daño; suelo ancho
+PASS | restauración de escenas

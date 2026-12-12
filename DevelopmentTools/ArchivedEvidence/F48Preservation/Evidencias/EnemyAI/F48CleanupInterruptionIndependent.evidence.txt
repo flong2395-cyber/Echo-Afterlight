@@ -1,0 +1,3 @@
+F4.4-B.3 INDEPENDIENTE | Unity=6000.5.10f1
+escena=; cargada=True; raices=0; timeScale=1
+INCONCLUSIVE | restauracion independiente; persistentes=0; proyectilesEscena=0

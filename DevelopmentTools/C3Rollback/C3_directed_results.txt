@@ -1,0 +1,10 @@
+C3 DIRECTED START
+Champes serializedEnabled=True slots=False
+Champes chase=True moved=1,61
+Champes blocked=True state=Chase
+Champes visibleAttack=True hitbox=True health=5->4
+BasicEnemy_Melee visibleOption=False slots=False chase=True moved=1,96
+BasicEnemy_Plant visibleOption=False slots=False chase=True moved=0,00
+Assassin blink=True attack=True recovery=True destination=(2.15, 0.46) initial=(0.00, 0.50, 0.00) final=(2.15, 0.46, 0.00)
+Archer pilot=False attack=True
+END

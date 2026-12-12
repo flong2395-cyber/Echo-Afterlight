@@ -1,0 +1,7 @@
+INFO | escenario sintético previo al checkpoint | 25 | duración caso=0,52s
+PASS | checkpoint inválido y duplicado | bloqueo=True; duplicado=True | duración caso=0,52s
+PASS | BasicEnemyAI / BasicEnemy | arranque | 0,52s | finalización sintética con desplazamiento controlado
+PASS | BasicEnemyAI / BasicEnemy | movimiento observado | 0,52s | desplazamiento=(1.00, 0.00, 0.00); ausencia no demuestra fallo
+NOT_RUN | BasicEnemyAI / BasicEnemy | recepción de daño | 0,52s | no ejecutada en este caso
+INFO | checkpoint | run=ffbb0678c06444f98d2b811c3f14d5f9 | consumidor=NEXT | etapa=0
+PASS | auditoría independiente del checkpoint | escenas y valores restaurados

@@ -1,0 +1,8 @@
+ENEMY_AI_PHASE3_COVERAGE
+PASS | Assassin detección, pérdida y patrulla | Idle=True, Patrol=True, Chase=True, retornoIdle=True, movimientoPosterior=True
+PASS | Assassin daño y recuperación | dañoAceptado=True, Hurt=True, recuperación=True, estado=Idle
+PASS | limpieza | raíces destruidas y sin persistentes nuevos
+PASS | Archer detección y bloqueo visual | reposoFueraRango=True, Attack=True, IdleConMuro=True, sinProyectil=True
+PASS | Archer recuperación tras bloqueo | Attack con proyectil tras retirar obstáculo=True
+PASS | limpieza | raíces destruidas y sin persistentes nuevos
+PASS | restauración | escenas y activa; background=False

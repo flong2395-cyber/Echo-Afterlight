@@ -1,0 +1,6 @@
+F4.4-B.2.1 AUDITORIA INDEPENDIENTE | Unity 6000.5.10f1
+escena=Assets/Scenes/Boot.unity; activa=True; raices=3
+raiz=Main Camera
+raiz=Global Light 2D
+raiz=Game Bootstrap
+PASS | escena restaurada; sin objetos temporales identificados; persistentes=0

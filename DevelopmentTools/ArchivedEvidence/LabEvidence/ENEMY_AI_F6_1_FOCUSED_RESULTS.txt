@@ -1,0 +1,51 @@
+F61_FOCUSED_RESULTS
+PHASE 0
+TRACE p=0 t=0,00 d=5,00 state=Idle armed=True nextAttack=0,00 nextJump=0,00
+TRACE p=0 t=0,02 d=5,00 state=Attack armed=True nextAttack=-0,02 nextJump=-0,02
+SHOT t=0,27 interval=0,00
+TRACE p=0 t=0,44 d=5,00 state=Idle armed=True nextAttack=0,15 nextJump=-0,44
+TRACE p=0 t=0,47 d=5,12 state=BackJump armed=False nextAttack=0,12 nextJump=0,79
+TRACE p=0 t=1,05 d=8,38 state=Recovery armed=False nextAttack=-0,46 nextJump=0,21
+TRACE p=0 t=1,20 d=8,38 state=Attack armed=True nextAttack=-0,61 nextJump=0,06
+SHOT t=1,45 interval=1,18
+TRACE p=0 t=1,62 d=8,38 state=Idle armed=True nextAttack=0,15 nextJump=-0,36
+TRACE p=0 t=1,78 d=8,38 state=Attack armed=True nextAttack=-0,01 nextJump=-0,52
+SHOT t=2,03 interval=0,58
+TRACE p=0 t=2,20 d=8,38 state=Idle armed=True nextAttack=0,15 nextJump=-0,94
+TRACE p=0 t=2,37 d=8,38 state=Attack armed=True nextAttack=-0,02 nextJump=-1,11
+SHOT t=2,62 interval=0,59
+TRACE p=0 t=2,78 d=8,38 state=Idle armed=True nextAttack=0,15 nextJump=-1,52
+TRACE p=0 t=2,94 d=8,38 state=Attack armed=True nextAttack=-0,01 nextJump=-1,68
+SHOT t=3,20 interval=0,58
+TRACE p=0 t=3,37 d=8,38 state=Idle armed=True nextAttack=0,14 nextJump=-2,11
+RESULT phase=0 jumps=1 attacks=5 recovery=1 shots=5 preventive=True disarm=True rearm=True minJumpInterval=100,47 end=Idle
+PHASE 1
+TRACE p=1 t=0,01 d=7,00 state=Idle armed=True nextAttack=-3,51 nextJump=-3,51
+TRACE p=1 t=0,02 d=6,98 state=Attack armed=True nextAttack=-3,52 nextJump=-3,52
+TRACE p=1 t=0,44 d=6,57 state=Idle armed=True nextAttack=0,15 nextJump=-3,94
+TRACE p=1 t=0,60 d=6,41 state=Attack armed=True nextAttack=-0,01 nextJump=-4,10
+TRACE p=1 t=1,02 d=5,98 state=Idle armed=True nextAttack=0,15 nextJump=-4,52
+TRACE p=1 t=1,18 d=5,83 state=Attack armed=True nextAttack=-0,01 nextJump=-4,68
+TRACE p=1 t=1,61 d=5,40 state=Idle armed=True nextAttack=0,14 nextJump=-5,11
+TRACE p=1 t=1,62 d=5,50 state=BackJump armed=False nextAttack=0,12 nextJump=0,79
+TRACE p=1 t=2,20 d=8,19 state=Recovery armed=False nextAttack=-0,45 nextJump=0,22
+TRACE p=1 t=2,36 d=8,03 state=Attack armed=True nextAttack=-0,61 nextJump=0,06
+TRACE p=1 t=2,78 d=7,60 state=Idle armed=True nextAttack=0,14 nextJump=-0,37
+TRACE p=1 t=2,95 d=7,58 state=Attack armed=True nextAttack=-0,02 nextJump=-0,53
+TRACE p=1 t=3,36 d=7,58 state=Idle armed=True nextAttack=0,15 nextJump=-0,94
+TRACE p=1 t=3,52 d=7,58 state=Attack armed=True nextAttack=-0,02 nextJump=-1,11
+TRACE p=1 t=3,95 d=7,58 state=Idle armed=True nextAttack=0,14 nextJump=-1,53
+TRACE p=1 t=4,10 d=7,58 state=Attack armed=True nextAttack=-0,01 nextJump=-1,68
+TRACE p=1 t=4,53 d=7,58 state=Idle armed=True nextAttack=0,14 nextJump=-2,11
+TRACE p=1 t=4,69 d=7,58 state=Attack armed=True nextAttack=-0,02 nextJump=-2,27
+TRACE p=1 t=5,11 d=7,58 state=Idle armed=True nextAttack=0,14 nextJump=-2,69
+TRACE p=1 t=5,26 d=7,58 state=Attack armed=True nextAttack=-0,01 nextJump=-2,84
+TRACE p=1 t=5,68 d=7,58 state=Idle armed=True nextAttack=0,15 nextJump=-3,26
+TRACE p=1 t=5,84 d=7,58 state=Attack armed=True nextAttack=-0,01 nextJump=-3,42
+RESULT phase=1 jumps=1 attacks=10 recovery=1 shots=9 preventive=True disarm=True rearm=True minJumpInterval=105,13 end=Attack
+PHASE 2
+RESULT phase=2 jumps=0 attacks=4 recovery=0 shots=3 preventive=False disarm=False rearm=False minJumpInterval=999,00 end=Attack
+PHASE 3
+RESULT phase=3 jumps=0 attacks=4 recovery=0 shots=4 preventive=False disarm=False rearm=False minJumpInterval=999,00 end=Attack
+PHASE 4
+RESULT phase=4 jumps=12 attacks=33 recovery=12 shots=33 preventive=True disarm=True rearm=True minJumpInterval=0,79 end=Idle

@@ -1,0 +1,1 @@
+INDEPENDIENTE | escena=Assets/Scenes/Boot.unity; raices=3; temporales=0; collidersTemporales=0; proyectilesEscena=0; persistentes=0; timeScale=1

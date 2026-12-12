@@ -1,0 +1,20 @@
+FT02 entering play
+Play Mode started; loading actual GameplayPersistent Player, no player prefab exists
+Echo actual scene root: controller=True combat=True health=True components=13 persistentPath=C:/Users/INDEX/AppData/LocalLow/DefaultCompany/Echo Afterlight Profiling Lab
+Archer trial=cooldown initial Echo=(4.10, 0.60, 0.00) cooldown=0,8
+Archer t=0,33 state=BackJump armed=False dx=6,08 EchoX=4,10 enemy=(-1.98, 1.17, 0.00) nextJump=1,8
+Archer t=0,59 state=Recovery armed=False dx=5,47 EchoX=2,08 enemy=(-3.38, 0.44, 0.00) nextJump=1,8
+COOLDOWN_PRESSURE t=0,766 distance=2,765 state=Idle now=1,762 nextJump=1,8
+Archer t=0,77 state=Idle armed=False dx=2,77 EchoX=-0,62 enemy=(-3.38, 0.44, 0.00) nextJump=1,8
+Archer t=0,83 state=BackJump armed=False dx=2,25 EchoX=-1,25 enemy=(-3.50, 0.54, 0.00) nextJump=2,619999
+Archer t=1,40 state=Recovery armed=False dx=2,85 EchoX=-3,92 enemy=(-6.77, 0.44, 0.00) nextJump=2,619999
+Archer t=1,57 state=Idle armed=False dx=2,85 EchoX=-3,92 enemy=(-6.77, 0.44, 0.00) nextJump=2,619999
+Archer t=1,65 state=BackJump armed=False dx=2,96 EchoX=-3,92 enemy=(-6.88, 0.54, 0.00) nextJump=3,439999
+Archer t=2,22 state=Recovery armed=False dx=6,23 EchoX=-3,92 enemy=(-10.15, 0.44, 0.00) nextJump=3,439999
+Archer t=2,38 state=Attack armed=True dx=6,23 EchoX=-3,92 enemy=(-10.15, 0.44, 0.00) nextJump=3,439999
+Archer shot t=2,70
+Archer t=2,81 state=Idle armed=True dx=6,23 EchoX=-3,92 enemy=(-10.15, 0.44, 0.00) nextJump=3,439999
+Archer t=2,97 state=Attack armed=True dx=6,23 EchoX=-3,92 enemy=(-10.15, 0.44, 0.00) nextJump=3,439999
+Pressure observed=True
+Archer shots=1 Echo displacement=-8,02 health=4 final=Attack
+END

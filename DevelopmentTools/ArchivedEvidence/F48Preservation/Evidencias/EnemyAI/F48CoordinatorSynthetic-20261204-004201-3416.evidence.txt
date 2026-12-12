@@ -1,0 +1,12 @@
+F4.8-A.1.3.2 | coordinador sintético | UTC 2026-12-04T00:42:01.3640376Z
+assembly-sha256=4402F5188D7552EF7332FDEE3DC612E6D14ED493325354A6B0E804037E761132
+INFO | opciones Play Mode | enabled=True | flags=DisableDomainReload
+PASS | caso 16 | bloqueo e interrupción verificados; auditoría independiente posterior PASS
+INFO | limpieza | run=99186dfb61bf4026b7ee4f6c56ac3e09 | escenario=P01 | candidatos=2
+  propiedad=VALIDATOR_OWNED | registro=3acf4cb3002148a295faaad4f66f5a54 | estado=REQUESTED | 
+  propiedad=VALIDATOR_OWNED | registro=3dca8ed93b6e435bb0aa628f60fe2030 | estado=REQUESTED | 
+INFO | interrupción real sintética | descarga pendiente=True
+INCONCLUSIVE | interrupción limpieza | registro=3acf4cb3002148a295faaad4f66f5a54 | estado=REQUESTED
+INCONCLUSIVE | interrupción limpieza | registro=3dca8ed93b6e435bb0aa628f60fe2030 | estado=REQUESTED
+INCONCLUSIVE | aislamiento | salida inesperada de Play Mode; revisión independiente requerida; coordinador no solicita más destrucciones ni restauración
+NOT_RUN | escenarios pendientes | limpieza o aislamiento no demostrado

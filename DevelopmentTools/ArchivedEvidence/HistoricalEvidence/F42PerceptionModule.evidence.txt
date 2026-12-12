@@ -1,0 +1,69 @@
+F4.2-A PERCEPTION MODULE | Unity 6000.5.10f1
+PASS | Basic rango | delta=-2,760; facing=1; rango=5; frente=1; atrás=0,55; original=False; módulo=False
+PASS | Basic rango | delta=-2,750; facing=1; rango=5; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Basic rango | delta=-2,740; facing=1; rango=5; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Basic rango | delta=0,000; facing=1; rango=5; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Basic rango | delta=4,990; facing=1; rango=5; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Basic rango | delta=5,000; facing=1; rango=5; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Basic rango | delta=5,010; facing=1; rango=5; frente=1; atrás=0,55; original=False; módulo=False
+PASS | Basic rango orientación inversa | delta=-5,010; facing=-1; original=False; módulo=False
+PASS | Basic rango orientación inversa | delta=-5,000; facing=-1; original=True; módulo=True
+PASS | Basic rango orientación inversa | delta=-4,990; facing=-1; original=True; módulo=True
+PASS | Basic rango orientación inversa | delta=2,740; facing=-1; original=True; módulo=True
+PASS | Basic rango orientación inversa | delta=2,750; facing=-1; original=True; módulo=True
+PASS | Basic rango orientación inversa | delta=2,760; facing=-1; original=False; módulo=False
+PASS | Basic línea libre y ruido | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=2; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Basic obstáculo visual/acústico | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=3; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Basic trigger excluido | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=3; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Basic máscara excluye capa 8 | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=2; buffers=8/16; máscara=0xFFFFFEFF; saturación=False
+PASS | Basic aliado excluido visión y obstáculo acústico | originalVisión=True; móduloVisión=True; originalRuido=True; móduloRuido=True; hitsDiagnóstico=3; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Basic autocolliders 3 | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=5; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Basic autocolliders y muro 3 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=6; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Basic autocolliders 5 | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=7; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Basic autocolliders y muro 5 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=8; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Basic autocolliders 6 | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=8; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders y muro 6 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=9; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders 8 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=10; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders y muro 8 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=11; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders 14 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=16; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders y muro 14 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=17; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders 16 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=18; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders y muro 16 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=19; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders 18 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=20; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic autocolliders y muro 18 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=21; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Basic buffers independientes | visión=8; acústica=16; segundaVisión=8
+PASS | Ranged rango | delta=-3,860; facing=1; rango=7; frente=1; atrás=0,55; original=False; módulo=False
+PASS | Ranged rango | delta=-3,850; facing=1; rango=7; frente=1; atrás=0,55; original=False; módulo=False
+PASS | Ranged rango | delta=-3,840; facing=1; rango=7; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Ranged rango | delta=0,000; facing=1; rango=7; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Ranged rango | delta=6,990; facing=1; rango=7; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Ranged rango | delta=7,000; facing=1; rango=7; frente=1; atrás=0,55; original=True; módulo=True
+PASS | Ranged rango | delta=7,010; facing=1; rango=7; frente=1; atrás=0,55; original=False; módulo=False
+PASS | Ranged rango orientación inversa | delta=-7,010; facing=-1; original=False; módulo=False
+PASS | Ranged rango orientación inversa | delta=-7,000; facing=-1; original=True; módulo=True
+PASS | Ranged rango orientación inversa | delta=-6,990; facing=-1; original=True; módulo=True
+PASS | Ranged rango orientación inversa | delta=3,840; facing=-1; original=True; módulo=True
+PASS | Ranged rango orientación inversa | delta=3,850; facing=-1; original=False; módulo=False
+PASS | Ranged rango orientación inversa | delta=3,860; facing=-1; original=False; módulo=False
+PASS | Ranged línea libre y ruido | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=2; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Ranged obstáculo visual/acústico | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=3; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Ranged trigger excluido | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=3; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Ranged máscara excluye capa 8 | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=2; buffers=8/16; máscara=0xFFFFFEFF; saturación=False
+PASS | Ranged aliado excluido visión y obstáculo acústico | originalVisión=True; móduloVisión=True; originalRuido=True; móduloRuido=True; hitsDiagnóstico=3; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Ranged autocolliders 3 | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=5; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Ranged autocolliders y muro 3 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=6; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Ranged autocolliders 5 | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=7; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Ranged autocolliders y muro 5 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=8; buffers=8/16; máscara=0xFFFFFFFF; saturación=False
+PASS | Ranged autocolliders 6 | originalVisión=True; móduloVisión=True; originalRuido=False; móduloRuido=False; hitsDiagnóstico=8; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders y muro 6 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=9; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders 8 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=10; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders y muro 8 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=11; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders 14 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=16; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders y muro 14 | originalVisión=False; móduloVisión=False; originalRuido=True; móduloRuido=True; hitsDiagnóstico=17; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders 16 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=18; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders y muro 16 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=19; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders 18 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=20; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged autocolliders y muro 18 | originalVisión=False; móduloVisión=False; originalRuido=False; móduloRuido=False; hitsDiagnóstico=21; buffers=8/16; máscara=0xFFFFFFFF; saturación=True
+PASS | Ranged buffers independientes | visión=8; acústica=16; segundaVisión=8
+PASS | aislamiento | raíces=0; persistentes nuevos=False
+PASS | restauración | escenas, activa y background=False

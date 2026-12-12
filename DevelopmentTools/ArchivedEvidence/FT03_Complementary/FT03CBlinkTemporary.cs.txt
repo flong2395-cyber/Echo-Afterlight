@@ -1,0 +1,57 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using EchoAfterlight.Gameplay;
+using EchoAfterlight.Player;
+
+[InitializeOnLoad] public static class FT03CStart {
+ public static bool running;static double deadline;
+ static FT03CStart(){EditorApplication.playModeStateChanged+=Changed;EditorApplication.delayCall+=MaybeRun;EditorApplication.update+=Watch;}
+ static void MaybeRun(){if(!File.Exists("FT03C_BLINK.flag")||EditorApplication.isPlayingOrWillChangePlaymode)return;File.Delete("FT03C_BLINK.flag");File.WriteAllText("Evidencias/FT03_Complementary/BLINK_COOLDOWN.txt","FT03C START\n");running=true;deadline=EditorApplication.timeSinceStartup+240;EditorApplication.isPlaying=true;}
+ static void Watch(){if(running&&EditorApplication.isPlaying&&EditorApplication.timeSinceStartup>deadline){File.AppendAllText("Evidencias/FT03_Complementary/BLINK_COOLDOWN.txt","TIMEOUT\n");EditorApplication.isPlaying=false;}}
+ static void Changed(PlayModeStateChange s){if(!running)return;if(s==PlayModeStateChange.EnteredPlayMode){var old=SceneManager.GetActiveScene();var tmp=SceneManager.CreateScene("FT03C runtime");SceneManager.SetActiveScene(tmp);SceneManager.UnloadSceneAsync(old);new GameObject("FT03C tests").AddComponent<FT03CTests>();}else if(s==PlayModeStateChange.EnteredEditMode){File.AppendAllText("Evidencias/FT03_Complementary/BLINK_COOLDOWN.txt","EDIT MODE RESTORED\n");running=false;}}
+}
+public class FT03CContact:MonoBehaviour {public Collider2D target;public int enters,stays;void OnCollisionEnter2D(Collision2D c){if(c.collider==target)enters++;}void OnCollisionStay2D(Collision2D c){if(c.collider==target)stays++;}}
+public class FT03CTests:MonoBehaviour {
+ const string output="Evidencias/FT03_Complementary/BLINK_COOLDOWN.txt";GameObject player;PlayerHealth health;Gamepad pad;int errors;string label="setup";
+ void Log(string s){File.AppendAllText(output,s+"\n");Debug.Log("FT03C "+s);}
+ void OnLog(string s,string trace,LogType t){if(t==LogType.Exception||t==LogType.Error||t==LogType.Assert){errors++;Log("ERROR | "+label+" | "+t+" | "+s);}}
+ object Field(object o,string n){var f=o.GetType().GetField(n,BindingFlags.NonPublic|BindingFlags.Instance);return f==null?null:f.GetValue(o);}
+ string State(Component c){var t=c.GetType();var p=t.GetProperty("CurrentState")??t.GetProperty("State")??t.GetProperty("PerceptionState");return p!=null?Convert.ToString(p.GetValue(c)):Convert.ToString(Field(c,"state"));}
+ void Input(float x){InputSystem.QueueStateEvent(pad,new GamepadState{leftStick=new Vector2(x,0)});}
+ IEnumerator Start(){bool oldBg=Application.runInBackground;Application.runInBackground=true;Application.logMessageReceived+=OnLog;
+  var req=SceneManager.LoadSceneAsync("GameplayPersistent",LoadSceneMode.Additive);while(req!=null&&!req.isDone)yield return null;var src=SceneManager.GetSceneByName("GameplayPersistent");if(!src.IsValid()){Log("BLOCK no GameplayPersistent");EditorApplication.isPlaying=false;yield break;}
+  foreach(var go in src.GetRootGameObjects())if(go.CompareTag("Player"))player=go;health=player?player.GetComponent<PlayerHealth>():null;if(!health||!player.GetComponent<PlayerController>()||!player.GetComponent<PlayerCombat>()){Log("BLOCK incomplete Echo");EditorApplication.isPlaying=false;yield break;}
+  pad=InputSystem.AddDevice<Gamepad>();Input(0);Log("ECHO complete components="+player.GetComponents<MonoBehaviour>().Length+" persistent="+Application.persistentDataPath);
+  var floor=new GameObject("FT03C floor");floor.transform.position=new Vector3(0,-.5f);floor.AddComponent<BoxCollider2D>().size=new Vector2(100,1);
+
+
+
+
+  yield return Enemy("BlinkMelee","Melee/BlinkMelee","BlinkMeleeAI");
+
+
+  Input(0);InputSystem.RemoveDevice(pad);Application.logMessageReceived-=OnLog;Application.runInBackground=oldBg;Log("END");EditorApplication.isPlaying=false;
+ }
+ void ResetPlayer(float x){Input(0);health.RestoreFullHealth();health.RestoreFullAttempts();var rb=player.GetComponent<Rigidbody2D>();rb.linearVelocity=Vector2.zero;player.transform.position=new Vector3(x,.62f);Physics2D.SyncTransforms();}
+ IEnumerator Enemy(string name,string path,string type){label=name;int e0=errors;ResetPlayer(name=="ForestArcher"?5:3.2f);var pre=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/"+path+".prefab");if(!pre){Log(name+" NOT_RUN prefab missing");yield break;}var go=Instantiate(pre,new Vector3(0,.5f),Quaternion.identity);var ai=go.GetComponent(type);if(!ai){Log(name+" NOT_RUN controller missing");Destroy(go);yield break;}
+  var col=go.GetComponent<Collider2D>();var rb=go.GetComponent<Rigidbody2D>();Physics2D.SyncTransforms();rb.position+=Vector2.up*(.02f-col.bounds.min.y);Physics2D.SyncTransforms();var origin=go.transform.position;int hp=health.CurrentHealth,maxshots=0;float maxmove=0;var seen=new HashSet<string>();bool blink=false,wasBlink=false,overlap=false,shot=false;int blinks=0;var blinkTimes=new List<string>();float start=Time.time;
+  while(Time.time-start<12f&&go){if(health.CurrentHealth<=1)health.RestoreFullHealth();float t=Time.time-start;if(name=="ForestArcher")Input(t>=2&&t<3.2f?-1:0);seen.Add(State(ai));maxmove=Mathf.Max(maxmove,Vector3.Distance(origin,go.transform.position));maxshots=Mathf.Max(maxshots,FindObjectsByType<EnemyProjectile>(FindObjectsSortMode.None).Length);if(name=="BlinkMelee"){blink=(bool)Field(ai,"isTeleporting");if(blink&&!wasBlink){blinks++;blinkTimes.Add(t.ToString("F2")+"/next="+Field(ai,"nextCombatTeleportTime")+"/cooldown="+Field(ai,"combatTeleportCooldown"));}if(!blink&&wasBlink)overlap|=Physics2D.Distance(col,player.GetComponent<Collider2D>()).isOverlapped;wasBlink=blink;}if(name=="ForestArcher")shot|=(bool)Field(ai,"shotFired");yield return null;}
+  Input(0);Log("COMBAT | "+name+" | states="+string.Join(",",seen)+" | movement="+maxmove.ToString("F2")+" | echo="+hp+"->"+health.CurrentHealth+" | projectiles="+maxshots+" | fired="+shot+" | teleports="+blinks+" at="+string.Join(",",blinkTimes)+" | teleportOverlap="+overlap+" | errors="+(errors-e0));
+  if(go){var damage=go.GetComponent<DamageableDummy>();if(damage){bool hit=damage.TakeDamage(new DamageInfo(1,Vector2.right,0f,0f,player.transform));yield return new WaitForSeconds(.3f);bool kill=damage.TakeDamage(new DamageInfo(1000,Vector2.right,0f,0f,player.transform));bool dead=damage.IsDead;yield return new WaitForSeconds(3f);Log("DEATH | "+name+" | hit="+hit+" | lethal="+kill+" | dead="+dead+" | exists="+(go!=null)+" | revived="+(go&&damage&&!damage.IsDead)+" | errors="+(errors-e0));}if(go)Destroy(go);}
+  foreach(var x in FindObjectsByType<EnemyProjectile>(FindObjectsSortMode.None))if(x)Destroy(x.gameObject);yield return null;
+ }
+ IEnumerator Flying(string name){label=name;int e0=errors;ResetPlayer(3);var pre=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Flying/"+name+".prefab");if(!pre){Log(name+" NOT_RUN prefab missing");yield break;}var go=Instantiate(pre,new Vector3(0,.65f),Quaternion.identity);var col=go.GetComponent<Collider2D>();var pc=player.GetComponent<Collider2D>();var probe=player.AddComponent<FT03CContact>();probe.target=col;Physics2D.SyncTransforms();int hp=health.CurrentHealth;float start=Time.time,min=float.MaxValue;bool touching=false;int playerLayer=player.layer,enemyLayer=go.layer;float until=(float)Field(health,"invulnerableUntil");bool ignored=Physics2D.GetIgnoreLayerCollision(playerLayer,enemyLayer);bool component=go.GetComponent<EnemyContactDamage>()!=null;
+  while(Time.time-start<4f && go){float t=Time.time-start;Input(t>=1&&t<2.8f?-1:0);var d=Physics2D.Distance(pc,col);min=Mathf.Min(min,d.distance);touching|=pc.IsTouching(col);yield return null;}
+  Input(0);Log("CONTACT | "+name+" | playerLayer="+playerLayer+" | enemyLayer="+enemyLayer+" | ignored="+ignored+" | playerEnabled="+pc.enabled+" | enemyEnabled="+col.enabled+" | playerTrigger="+pc.isTrigger+" | enemyTrigger="+col.isTrigger+" | component="+component+" | invulnerableUntil="+until+" | start="+start+" | minDistance="+min.ToString("F3")+" | touching="+touching+" | enter="+probe.enters+" | stay="+probe.stays+" | health="+hp+"->"+health.CurrentHealth+" | errors="+(errors-e0));Destroy(probe);if(go)Destroy(go);yield return null;
+ }
+}
+
+

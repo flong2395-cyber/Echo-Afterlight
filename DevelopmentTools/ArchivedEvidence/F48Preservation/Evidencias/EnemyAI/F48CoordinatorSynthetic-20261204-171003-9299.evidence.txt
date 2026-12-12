@@ -1,0 +1,7 @@
+F4.8-A.1.3.2 | coordinador sintético | UTC 2026-12-04T17:10:03.9416533Z
+assembly-sha256=98A4DCD7C2693DFCCF8391C87A9DEDA3E4FAB88E952FBBB7280C6BD6D2A221A0
+INFO | opciones Play Mode | enabled=True | flags=DisableDomainReload
+INCONCLUSIVE | caso 26 | inicio: System.InvalidOperationException: Escena sucia o sin ruta: ejecución bloqueada; no se guardan ni descartan cambios automáticamente.
+  at EchoAfterlight.EditorTools.EnemyAIValidationCoordinator.Run (System.Boolean[] selected) [0x00297] in C:\Users\INDEX\Desktop\Echo Afterlight\Assets\Editor\EnemyAIValidationCoordinator.cs:495 
+  at EchoAfterlight.EditorTools.EnemyAIValidationCoordinator.RunDirectedBugCase () [0x00050] in C:\Users\INDEX\Desktop\Echo Afterlight\Assets\Editor\EnemyAIValidationCoordinator.cs:543 
+  at EchoAfterlight.EditorTools.EnemyAIHybridCoordinatorSynthetic.Tick () [0x001d3] in C:\Users\INDEX\Desktop\Echo Afterlight\Assets\Editor\EnemyAIHybridCoordinatorSynthetic.cs:52 

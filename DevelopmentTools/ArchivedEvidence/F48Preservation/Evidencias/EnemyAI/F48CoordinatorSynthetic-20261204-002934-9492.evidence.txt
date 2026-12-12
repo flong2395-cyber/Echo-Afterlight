@@ -1,0 +1,3 @@
+F4.8-A.1.3.2 | coordinador sintético | UTC 2026-12-04T00:29:34.9492436Z
+assembly-sha256=72F034C9C757D86E47212D328A8C49FC39D0E32DCCDFEE913CCE6D1D388CB4A3
+PASS | revisión independiente posterior | Boot activa sin cambios, tres raíces esperadas, sin DDOL ni sintéticos, identidades y hashes protegidos verificados; bloqueo sintético liberado

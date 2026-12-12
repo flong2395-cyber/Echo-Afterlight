@@ -1,0 +1,14 @@
+F4.8-A.1.3.6.5 | RECUPERACIÓN OPERATIVA MÍNIMA
+Dictamen: BLOCKED_F4_8_OPERATIONAL_RECOVERY
+
+Compilación: Logs/Editor.log registra compilación Csc, copia de Assembly-CSharp-Editor.dll y recarga satisfactoria de ensamblados; no se encontraron errores CS en dicho registro. Contiene advertencias CS preexistentes. SHA256 del ensamblado Editor actual: FCBFBD04589E446EA7FD31C0825598D76938F63AC62EB410E8F89C13435E6640.
+
+Observación visual actual: Unity muestra Boot, sin asterisco, tres raíces visibles y botón Play sin activar. Esto no acredita inventario completo, escena activa mediante API, objetos inactivos, persistentes ni valores temporales. No se trató el recuento de raíces como prueba suficiente.
+
+Protección: manifiesto ENEMY_AI_F4_STATES_CAPABILITIES_COMMIT_MANIFEST.md SHA256 91C28114EC284EDE56C428B20B5A1E2D6B40F123F89EFAA9B162DE04C8F721EA; las 16 exclusiones presentes coinciden con los hashes del manifiesto, incluido Prologue. No hay archivos *.request en Logs en la comprobación realizada. La integridad global de producción no se ha acreditado exhaustivamente.
+
+Comprobación que impide la recuperación: la auditoría independiente Capture/Compare requiere una referencia accesible y no tiene entrada de revisión autónoma; ReviewSyntheticInterruption rechaza antes de auditar si selftestMode no está entre 12 y 16, mientras la ejecución dirigida de BugCrawler es modo 26. Además ReleaseReviewedSyntheticRun exige registro current no nulo, runId coincidente y referencias no preexistentes desaparecidas. La recarga de ensamblados ocurrió después de la ejecución; no se dispone de una auditoría actual independiente ni de prueba de que sobrevivan las referencias administradas. El estado SessionState del checkpoint y del registro no se ha inspeccionado. No se ha eliminado ni invalidado ningún checkpoint, ni liberado el bloqueo. Relajar únicamente la condición de origen sintético no acredita estas comprobaciones restantes. No se han fabricado registros de propiedad.
+
+Histórico: la ejecución BugCrawler permanece BLOCKED; auditorías históricas no reconstruibles siguen INCONCLUSIVE. Evidencia previa: F48CoordinatorSynthetic-20261204-171449-3160.evidence.txt SHA256 D2DFD288F6F45B12C9C16E626212713426809EC96EE968A5E9EBE6CFB3CD40D9. La evidencia registra locomoción PASS y bloqueo por objeto ambiguo o protegido sin identificarlo. No se ha ejecutado reproducción nueva y el objeto rechazado sigue sin identificar.
+
+No se ha abierto la barrera general, ejecutado otros enemigos, modificado producción, escenas, prefabs o configuración, ni hecho staging, commit o push. Estado actual y restauración integral: INCONCLUSIVE, no verificados por inventario independiente.

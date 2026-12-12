@@ -1,0 +1,8 @@
+F4.4-B.4.1 | Unity=6000.5.10f1; assembly=./Library\ScriptAssemblies\Assembly-CSharp-Editor.dll; fecha=2026-12-02T18:51:55.8641013Z; fuenteSHA256=8A754C83E78FB72FD8C873F7D934CD2B30F00502160754930D9A7BCF90FFF0EC
+ANTES | hitboxes=0; colliders=0; temporales=0; persistentes=0; escena=Assets/Scenes/Boot.unity; timeScale=1
+CALLBACK natural | open; local=0,4665; referencia=0,4665; estado=Attack; armado=True; frame=47
+CALLBACK natural | close; local=0,8165; referencia=0,8165; estado=Attack; armado=False; frame=85
+CALLBACK natural | complete; local=0,9203; referencia=0,9203; estado=Recovery; armado=False; frame=96
+OBSERVADO Recovery | local=0,9203; hitbox=False; salud=4; callbacks=open,close,complete,
+PASS | limpieza play | hitboxes=0; colliders=0; temporales=0; persistentes=0; escena=; timeScale=1; persistentesNuevos=False
+PASS | auditoria independiente antes/despues | antes=hitboxes=0; colliders=0; temporales=0; persistentes=0; escena=Assets/Scenes/Boot.unity; timeScale=1; despues=hitboxes=0; colliders=0; temporales=0; persistentes=0; escena=Assets/Scenes/Boot.unity; timeScale=1; escenas=True

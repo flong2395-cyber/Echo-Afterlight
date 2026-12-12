@@ -40,6 +40,13 @@ namespace EchoAfterlight.Gameplay
         [SerializeField, Min(0f)] private float returnSpeed = 1.5f;
         [SerializeField, Min(0f)] private float blockedReturnDelay = 0.6f;
 
+        [Header("Optional tactical attack check")]
+        [SerializeField] private bool requireVisibleTargetToStartAttack = false;
+
+        [Header("Optional encounter coordination")]
+        [SerializeField] private bool useAttackSlots = false;
+        [SerializeField] private EnemyCombatCoordinator combatCoordinator;
+
         [Header("Combat Settings")]
         [SerializeField, Min(0f)] private float attackRange = 1.1f;
         [SerializeField, Min(0f)] private float attackCooldown = 1.5f;
@@ -136,6 +143,7 @@ namespace EchoAfterlight.Gameplay
 
         private void OnDisable()
         {
+            combatCoordinator?.Release(this);
             if (damageable != null)
             {
                 damageable.Died -= HandleDeath;
@@ -365,7 +373,8 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            if (HasLineOfSight())
+            bool targetVisible = HasLineOfSight();
+            if (targetVisible)
             {
                 lastSightTime = localClock.unscaledTime;
             }
@@ -375,7 +384,7 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
-            if (Vector2.Distance(body.position, target.position) <= attackRange)
+            if (Vector2.Distance(body.position, target.position) <= attackRange && (!requireVisibleTargetToStartAttack || targetVisible))
             {
                 EnterAttack();
             }
@@ -588,6 +597,8 @@ namespace EchoAfterlight.Gameplay
                 return;
             }
 
+            if (useAttackSlots && combatCoordinator != null && !combatCoordinator.Request(this)) return;
+
             SetFacing(target.position.x >= body.position.x ? 1 : -1);
             attackWindowOpened = false;
             weaponHitbox?.Disarm();
@@ -611,6 +622,7 @@ namespace EchoAfterlight.Gameplay
 
             if (state == MeleeState.Attack && nextState != MeleeState.Attack)
             {
+                combatCoordinator?.Release(this);
                 weaponHitbox?.Disarm();
             }
 
@@ -645,6 +657,7 @@ namespace EchoAfterlight.Gameplay
 
         private void CancelAttack()
         {
+            combatCoordinator?.Release(this);
             attackWindowOpened = false;
             weaponHitbox?.Disarm();
         }

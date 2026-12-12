@@ -1,0 +1,39 @@
+F4.4-B.4 | Unity=6000.5.10f1; assembly=C:\Users\INDEX\Desktop\Echo Afterlight\Library\ScriptAssemblies\Assembly-CSharp-Editor.dll; fecha=2026-12-02T18:44:56.9429092Z
+PASS | inicial escenario=0; hp=5; hitbox=False; invulnerabilidad=0
+INICIO | escenario=0; escala=1; ataque=EnterAttack por reflexion; animatorSpeed=1; hp=5; posicionObjetivo=(0.59, 0.01, 0.00); estado=Idle
+OBSERVADO apertura | escenario=0; local=0,466; real=0,428; anim=0,256; hp=5
+OBSERVADO cierre | escenario=0; local=0,818; real=0,782; anim=0,843; hp=4
+PASS | ataque completo escenario=0; estado=Chase; apertura=1; cierre=1; impactos=1; hp=5->4; local=1,717; real=1,677; animatorSpeed=1; anim=0,601
+PASS | inicial escenario=1; hp=5; hitbox=False; invulnerabilidad=0
+INICIO | escenario=1; escala=0,5; ataque=EnterAttack por reflexion; animatorSpeed=0,5; hp=5; posicionObjetivo=(0.59, 0.01, 0.00); estado=Attack
+OBSERVADO apertura | escenario=1; local=0,162; real=0,317; anim=0,255; hp=5
+OBSERVADO cierre | escenario=1; local=0,502; real=0,996; anim=0,821; hp=4
+PASS | ataque completo escenario=1; estado=Chase; apertura=1; cierre=1; impactos=1; hp=5->4; local=1,403; real=2,797; animatorSpeed=0,5; anim=0,600
+PASS | inicial escenario=2; hp=5; hitbox=False; invulnerabilidad=0
+INICIO | escenario=2; escala=0,25; ataque=EnterAttack por reflexion; animatorSpeed=0,25; hp=5; posicionObjetivo=(0.59, 0.01, 0.00); estado=Attack
+OBSERVADO apertura | escenario=2; local=0,158; real=0,614; anim=0,252; hp=5
+OBSERVADO cierre | escenario=2; local=0,502; real=1,988; anim=0,825; hp=4
+PASS | ataque completo escenario=2; estado=Chase; apertura=1; cierre=1; impactos=1; hp=5->4; local=1,403; real=5,595; animatorSpeed=0,25; anim=0,601
+PASS | inicial escenario=3; hp=5; hitbox=False; invulnerabilidad=0
+INICIO | escenario=3; escala=1; ataque=EnterAttack por reflexion; animatorSpeed=1; hp=5; posicionObjetivo=(0.59, 0.01, 0.00); estado=Attack
+CONGELAR | escenario=3; estado=Attack; armado=False; local=0,027; anim=0,000; hits=0
+PASS | congelacion escenario=3; estado=Attack; armado=False; localDelta=0,0000; animDelta=0,0000; hits=0; speed=0
+OBSERVADO apertura | escenario=3; local=0,180; real=0,618; anim=0,254; hp=5
+OBSERVADO cierre | escenario=3; local=0,501; real=0,937; anim=0,790; hp=4
+PASS | ataque completo escenario=3; estado=Chase; apertura=1; cierre=1; impactos=1; hp=5->4; local=1,406; real=1,843; animatorSpeed=1; anim=0,601
+PASS | inicial escenario=4; hp=5; hitbox=False; invulnerabilidad=0
+INICIO | escenario=4; escala=1; ataque=EnterAttack por reflexion; animatorSpeed=1; hp=5; posicionObjetivo=(0.59, 0.01, 0.00); estado=Attack
+OBSERVADO apertura | escenario=4; local=0,181; real=0,161; anim=0,256; hp=5
+CONGELAR | escenario=4; estado=Attack; armado=True; local=0,181; anim=0,256; hits=0
+PASS | congelacion escenario=4; estado=Attack; armado=True; localDelta=0,0000; animDelta=0,0000; hits=1; speed=0
+OBSERVADO cierre | escenario=4; local=0,509; real=0,943; anim=0,801; hp=4
+PASS | ataque completo escenario=4; estado=Chase; apertura=1; cierre=1; impactos=1; hp=5->4; local=1,408; real=1,842; animatorSpeed=1; anim=0,602
+PASS | inicial escenario=5; hp=5; hitbox=False; invulnerabilidad=0
+INICIO | escenario=5; escala=1; ataque=EnterAttack por reflexion; animatorSpeed=1; hp=5; posicionObjetivo=(0.59, 0.01, 0.00); estado=Attack
+OBSERVADO apertura | escenario=5; local=0,181; real=0,166; anim=0,262; hp=5
+OBSERVADO cierre | escenario=5; local=0,504; real=0,490; anim=0,801; hp=4
+CONGELAR | escenario=5; estado=Recovery; armado=False; local=0,604; anim=0,968; hits=1
+PASS | congelacion escenario=5; estado=Recovery; armado=False; localDelta=0,0000; animDelta=0,0000; hits=1; speed=0
+PASS | ataque completo escenario=5; estado=Chase; apertura=1; cierre=1; impactos=1; hp=5->4; local=1,411; real=1,848; animatorSpeed=1; anim=0,605
+PASS | limpieza raices=0; persistentesNuevos=False
+PASS | restauracion escenas=True; activa=Assets/Scenes/Boot.unity; timeScale=1

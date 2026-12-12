@@ -1,0 +1,5 @@
+# C3: experimentos preservados
+
+F5_FT_02 conserva parches individuales, fuente original y candidata, hashes y la variante incremental de Archer con sus dependencias. Se copió del respaldo independiente verificado. No aplicar automáticamente: los hashes del archivo base y las precondiciones del parche deben coincidir; en particular, Archer F5 no se debe combinar con F6.1 sin comprobar compatibilidad y las pruebas de saturación, fallback y geometría. Blink requiere comprobar detección, teletransporte, seguridad del destino, ataque y cooldown. Para revertir, aplicar inverso del parche individual únicamente sobre la versión exacta correspondiente y verificar los cambios posteriores. El README original describe el estado histórico del experimento, no autoriza su aplicación actual. `baselineValid=false`; no hay mejora de rendimiento medida.
+
+ForestAssassin_C3.patch es la variante original, con hash de candidato 061D9BAB437CE804C6A65D5F025A8DABDDC4AE731DB1CF322F573827509786AB. C3Evidence conserva los resultados históricos de F6.1, F6.2, Attack Slots y FT02, incluyendo la diferencia de cadencia a 5u, cooldown y rearme; no son pruebas nuevas del proyecto principal.

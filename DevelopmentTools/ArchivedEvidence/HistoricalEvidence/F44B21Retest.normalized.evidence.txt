@@ -1,0 +1,5 @@
+F4.4-B.2.1 REPETICION DIRIGIDA | Unity 6000.5.10f1 | assembly=./Library\ScriptAssemblies\Assembly-CSharp-Editor.dll | build=2026-12-02T00:35:54.8032246Z
+PASS | movimiento patrulla | escala=1; dx=0,4800; velocidad=1,5000; configurada=1,500; local=0,5704; real=0,427; pasos=16; fijo=0,020; estado=Patrol; constraints=FreezeRotation; gravedad=0
+PASS | movimiento persecucion | escala=1; dx=1,1550; velocidad=2,7500; configurada=2,750; local=0,4233; real=0,423; pasos=21; fijo=0,020; estado=Chase; constraints=FreezeRotation; gravedad=0
+PASS | limpieza | raices=0; persistentes nuevos=False
+PASS | restauracion | escenas=True; timeScale=1; inicial=1

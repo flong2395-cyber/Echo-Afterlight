@@ -1,0 +1,11 @@
+BASIC MEMORY INTEGRATION | Unity 6000.5.10f1
+PASS | inicial dos instancias | A=False/(0.00, 0.00); B=False/(0.00, 0.00)
+PASS | ruido e independencia | A=True/(1.50, 0.00); B=False/(0.00, 0.00)
+PASS | desactivar/reactivar | memoria=True; posición=(1.50, 0.00)
+PASS | dos memorias separadas | A=(1.50, 0.00); B=(31.50, 0.00)
+PASS | daño recibido | aceptado=True; memoria=True/(1.50, 0.00)
+PASS | recuperación del daño | real=0,501s; knockback=False
+PASS | muerte limpia memoria | dañoAceptado=True; memoria=False/(0.00, 0.00); otra=True
+PASS | reaparición limpia | real=2,366s; muerto=False; memoria=False/(0.00, 0.00)
+PASS | aislamiento | raíces=0; persistentes nuevos=False
+PASS | restauración | escenas, activa y background=False

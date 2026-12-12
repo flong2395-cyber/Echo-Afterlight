@@ -1,0 +1,6 @@
+F4.8-A.1.3.1 | D/E sintéticos dirigidos | UTC 2026-12-03T20:26:46.0433941Z
+assembly-sha256=86054DB16ADCDE1F88F3E987D258C16D89B257A7CF03CF320704989C3EBB768F
+INFO | D | finalización sintética iniciada; cancelación inyectada antes de confirmar limpieza
+PASS | D | salida de Play Mode inyectada durante finalización; pendiente bloqueado y no confirmado
+PASS | E | identidad de objeto en escena temporal sin GUID rechazada tras restauración; escena sintética cerrada
+PASS | limpieza | sin objetos sintéticos; escenas e identidades originales restauradas

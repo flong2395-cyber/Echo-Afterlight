@@ -1,0 +1,155 @@
+ENEMY_AI_COORDINATOR_STARTUP
+PASS | BasicEnemyAI / BasicEnemy | fuera de detección | estado=Patrol; percepción=None | t=0,90s | duración caso=3,72s
+PASS | BasicEnemyAI / BasicEnemy | percepción y detección | sospecha=True, reacción=True, alerta con visión=True | t=2,66s | duración caso=3,72s
+PASS | BasicEnemyAI / BasicEnemy | persecución | Chase=True, desplazamiento hacia objetivo=2,77 | t=2,66s | duración caso=3,72s
+PASS | BasicEnemyAI / BasicEnemy | ataque y recuperación | telégrafo=True, activo=True, daño=True, recuperación=True | t=2,67s | duración caso=3,72s
+PASS | BasicEnemyAI / BasicEnemy | pérdida de visión | oclusor entre enemigo y jugador; Disengage observado | t=3,05s | duración caso=3,72s
+PASS | BasicEnemyAI / BasicEnemy | retorno a patrulla | Patrol observado y desplazamiento=-0,12 | t=3,72s | duración caso=3,72s
+PASS | BasicEnemyAI / BasicEnemy | arranque | 3,72s | escenario BasicEnemyAI finalizado; consultar resultados individuales
+PASS | BasicEnemyAI / BasicEnemy | movimiento observado | 3,72s | desplazamiento=(2.35, 0.00, 0.00); ausencia no demuestra fallo
+NOT_RUN | BasicEnemyAI / BasicEnemy | recepción de daño | 3,72s | no ejecutada en este caso
+PASS | BasicEnemyMeleeAI / BasicEnemy_Melee | patrulla | Idle=True, Patrol=True, intervalo=[-2,52, 2,52] | t=8,17s | duración caso=9,15s
+PASS | BasicEnemyMeleeAI / BasicEnemy_Melee | límites y cambios de dirección | centro=0,00, distancia=2,50, intervalo=[-2,52, 2,52], giro izquierdo=True, giro derecho=True, movimiento posterior=True, dentro del margen=True | t=8,17s | duración caso=9,15s
+PASS | BasicEnemyMeleeAI / BasicEnemy_Melee | patrulla a persecución | Patrol→Chase=True, Chase=True, avance=1,96 | t=9,14s | duración caso=9,15s
+PASS | BasicEnemyMeleeAI / BasicEnemy_Melee | persecución a combate | Chase→Attack=True, Attack=True, persecución con avance=True | t=9,14s | duración caso=9,15s
+PASS | BasicEnemyMeleeAI / BasicEnemy_Melee | ventana de hitbox y Recovery | Attack=True, activada durante Attack=True, desactivada en Recovery=True, activa fuera de Attack=False | t=9,14s | duración caso=9,15s
+PASS | BasicEnemyMeleeAI / BasicEnemy_Melee | arranque | 9,15s | secuencia melee finalizada; consultar escenarios individuales
+PASS | BasicEnemyMeleeAI / BasicEnemy_Melee | movimiento observado | 9,15s | desplazamiento=(4.36, 0.00, 0.00); ausencia no demuestra fallo
+NOT_RUN | BasicEnemyMeleeAI / BasicEnemy_Melee | recepción de daño | 9,15s | no ejecutada en este caso
+PASS | BasicEnemyMeleeAI / Champes | patrulla | Idle=True, Patrol=True, intervalo=[-2,52, 2,52] | t=15,80s | duración caso=16,89s
+PASS | BasicEnemyMeleeAI / Champes | límites y cambios de dirección | centro=0,00, distancia=2,50, intervalo=[-2,52, 2,52], giro izquierdo=True, giro derecho=True, movimiento posterior=True, dentro del margen=True | t=15,81s | duración caso=16,89s
+PASS | BasicEnemyMeleeAI / Champes | patrulla a persecución | Patrol→Chase=True, Chase=True, avance=1,96 | t=16,87s | duración caso=16,89s
+PASS | BasicEnemyMeleeAI / Champes | persecución a combate | Chase→Attack=True, Attack=True, persecución con avance=True | t=16,87s | duración caso=16,89s
+PASS | BasicEnemyMeleeAI / Champes | ventana de hitbox y Recovery | Attack=True, activada durante Attack=True, desactivada en Recovery=True, activa fuera de Attack=False | t=16,87s | duración caso=16,89s
+PASS | BasicEnemyMeleeAI / Champes | arranque | 16,89s | secuencia melee finalizada; consultar escenarios individuales
+PASS | BasicEnemyMeleeAI / Champes | movimiento observado | 16,89s | desplazamiento=(4.36, 0.00, 0.00); ausencia no demuestra fallo
+NOT_RUN | BasicEnemyMeleeAI / Champes | recepción de daño | 16,89s | no ejecutada en este caso
+PASS | BasicEnemyMeleeAI / Plant | patrulla | Idle=True, Patrol=True, intervalo=[-2,52, 2,52] | t=41,20s | duración caso=42,44s
+PASS | BasicEnemyMeleeAI / Plant | límites y cambios de dirección | centro=0,00, distancia=2,50, intervalo=[-2,52, 2,52], giro izquierdo=True, giro derecho=True, movimiento posterior=True, dentro del margen=True | t=41,21s | duración caso=42,44s
+PASS | BasicEnemyMeleeAI / Plant | patrulla a persecución | Patrol→Chase=True, Chase=True, avance=1,96 | t=42,43s | duración caso=42,44s
+PASS | BasicEnemyMeleeAI / Plant | persecución a combate | Chase→Attack=True, Attack=True, persecución con avance=True | t=42,44s | duración caso=42,44s
+PASS | BasicEnemyMeleeAI / Plant | ventana de hitbox y Recovery | Attack=True, activada durante Attack=True, desactivada en Recovery=True, activa fuera de Attack=False | t=42,44s | duración caso=42,44s
+PASS | BasicEnemyMeleeAI / Plant | arranque | 42,44s | secuencia melee finalizada; consultar escenarios individuales
+PASS | BasicEnemyMeleeAI / Plant | movimiento observado | 42,44s | desplazamiento=(4.36, 0.00, 0.00); ausencia no demuestra fallo
+NOT_RUN | BasicEnemyMeleeAI / Plant | recepción de daño | 42,44s | no ejecutada en este caso
+PASS | BugCrawlerAI / BugCrawler | movimiento terrestre, dirección y velocidad | velocidad horizontal=1,34, base=1,50, variación=0,12, muestra=0,41s, normal=(0.00, 1.00) | t=0,44s | duración caso=3,70s
+PASS | BugCrawlerAI / BugCrawler | obstáculo móvil y cambio de dirección | giro junto al obstáculo y retroceso=0,12 | t=0,76s | duración caso=3,70s
+PASS | BugCrawlerAI / BugCrawler | límite del terreno | cara exterior alcanzada; esquina observada=True, posición=(1.24, -0.11), normal=(0.76, 0.65) | t=1,59s | duración caso=3,70s
+PASS | BugCrawlerAI / BugCrawler | daño por contacto e intervalo | impactos=2, intervalo=0,76s, invulnerabilidad del jugador=0,75s; el enemigo no tiene cooldown propio | t=2,39s | duración caso=3,70s
+PASS | BugCrawlerAI / BugCrawler | reacción al daño | aceptado=True, pérdida de adhesión=True, reenganche=True, movimiento posterior=True | t=2,99s | duración caso=3,70s
+PASS | BugCrawlerAI / BugCrawler | muerte y detención | muerto y separado=True, detenido tras knockback=True, collider y visual desactivados=True | t=3,70s | duración caso=3,70s
+PASS | BugCrawlerAI / BugCrawler | arranque | 3,70s | casos BugCrawler finalizados; consultar resultados individuales
+PASS | BugCrawlerAI / BugCrawler | movimiento observado | 3,70s | desplazamiento=(0.61, 0.00, 0.00); ausencia no demuestra fallo
+PASS | BugCrawlerAI / BugCrawler | recepción de daño | 3,70s | DamageableDummy.TakeDamage(1)=True
+PASS | RangedEnemyAI / RangedEnemy | patrulla | desplazamiento dentro del rango observado=True | t=1,27s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | audición y búsqueda | reacción=True, investigación hacia ruido=True | t=1,27s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | detección visual | reacción=True, alerta=True | t=4,25s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | origen, orientación y velocidad del proyectil | origen=True, dirección=True, velocidad=True, muestras=2 | t=4,25s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | cantidad y cadencia | por ráfaga=1, capturados=2, intervalos y cooldown=True | t=4,25s | duración caso=7,70s
+NOT_RUN | RangedEnemyAI / RangedEnemy | sincronización de animación | el prefab no sincroniza animación de ráfaga | t=4,27s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | distancia de combate | acercamiento=True, retirada=True | t=4,51s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | línea de visión y cancelación | cancelación=True, disparos tras bloqueo=0, bloqueo t=80,88 | t=6,07s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | memoria y recuperación | memoria durante pérdida=True, retirada=True, patrulla reanudada=true | t=6,07s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | muerte | muerto, oculto y collider desactivado=True | t=7,70s | duración caso=7,70s
+PASS | RangedEnemyAI / RangedEnemy | arranque | 7,70s | casos RangedEnemy finalizados; consultar escenarios individuales
+PASS | RangedEnemyAI / RangedEnemy | movimiento observado | 7,70s | desplazamiento=(1.22, 0.00, 0.00); ausencia no demuestra fallo
+PASS | RangedEnemyAI / RangedEnemy | recepción de daño | 7,70s | DamageableDummy.TakeDamage(1)=True
+PASS | RangedEnemyAI / Triple | patrulla | desplazamiento dentro del rango observado=True | t=1,36s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | audición y búsqueda | reacción=True, investigación hacia ruido=True | t=1,36s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | detección visual | reacción=True, alerta=True | t=9,64s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | origen, orientación y velocidad del proyectil | origen=True, dirección=True, velocidad=True, muestras=6 | t=9,64s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | cantidad y cadencia | por ráfaga=3, capturados=6, intervalos y cooldown=True | t=9,64s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | sincronización de animación | temporizador y estado Attack observados=True | t=9,66s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | distancia de combate | acercamiento=True, retirada=True | t=10,11s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | línea de visión y cancelación | cancelación=True, disparos tras bloqueo=0, bloqueo t=94,20 | t=11,67s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | memoria y recuperación | memoria durante pérdida=True, retirada=True, patrulla reanudada=true | t=11,68s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | muerte | muerto, oculto y collider desactivado=True | t=13,31s | duración caso=13,31s
+PASS | RangedEnemyAI / Triple | arranque | 13,31s | casos RangedEnemy finalizados; consultar escenarios individuales
+PASS | RangedEnemyAI / Triple | movimiento observado | 13,31s | desplazamiento=(1.22, 0.00, 0.00); ausencia no demuestra fallo
+PASS | RangedEnemyAI / Triple | recepción de daño | 13,31s | DamageableDummy.TakeDamage(1)=True
+PASS | BurstTurretAI / BurstTurret | reposo fuera de rango | retraída, sin detección ni disparos=True | t=4,03s | duración caso=5,93s
+PASS | BurstTurretAI / BurstTurret | detección y despliegue | despliegue parcial=True, Burst desplegada=True | t=4,04s | duración caso=5,93s
+INCONCLUSIVE | BurstTurretAI / BurstTurret | proyectil: origen, dirección y velocidad | origen=True, dirección al objetivo=True, velocidad=False, capturados=6 | t=4,04s | duración caso=5,93s
+PASS | BurstTurretAI / BurstTurret | ráfaga y cooldown | proyectiles por ráfaga=3, capturados=6, índices e intervalos=True | t=4,04s | duración caso=5,93s
+PASS | BurstTurretAI / BurstTurret | rango de pérdida y reposo | mantenida entre rangos=True, retraída tras pérdida=True | t=4,87s | duración caso=5,93s
+PASS | BurstTurretAI / BurstTurret | obstáculo e interrupción de ráfaga | disparos antes=1, después=1, replegada=True, detectado=False | t=5,68s | duración caso=5,93s
+PASS | BurstTurretAI / BurstTurret | interrupción del despliegue | despliegue=True, repliegue=True, disparos=0 | t=5,91s | duración caso=5,93s
+NOT_RUN | BurstTurretAI / BurstTurret | recepción de daño y muerte | el prefab no tiene DamageableDummy ni implementación de daño o muerte | t=5,91s | duración caso=5,93s
+PASS | BurstTurretAI / BurstTurret | arranque | 5,93s | casos BurstTurret finalizados; consultar escenarios individuales
+NOT_RUN | BurstTurretAI / BurstTurret | movimiento observado | 5,93s | no aplicable: torreta fija
+NOT_RUN | BurstTurretAI / BurstTurret | recepción de daño | 5,93s | no aplicable: prefab sin DamageableDummy
+PASS | FlyingEnemyAI / FlyingEnemy | vuelo de patrulla y velocidad | velocidad observada dentro de tolerancia=True, rango=[-2,31,2,43] | t=4,79s | duración caso=11,39s
+PASS | FlyingEnemyAI / FlyingEnemy | límites y orientación | extremos=True/True, dentro de límites=True, orientación izquierda=True | t=4,80s | duración caso=11,39s
+PASS | FlyingEnemyAI / FlyingEnemy | obstáculo y giro | giro junto a pared=True, desplazamiento de vuelta=0,12, separación=0,14 | t=5,67s | duración caso=11,39s
+PASS | FlyingEnemyAI / FlyingEnemy | detección, persecución aérea y orientación | Chase=True, velocidad y desplazamiento diagonal=True, giro a izquierda=True | t=7,21s | duración caso=11,39s
+PASS | FlyingEnemyAI / FlyingEnemy | pérdida del objetivo y retorno | ReturnToPatrol, regreso al origen y movimiento en Patrol observados | t=7,21s | duración caso=11,39s
+PASS | FlyingEnemyAI / FlyingEnemy | contacto e intervalo | impactos=2, intervalo=0,76s, invulnerabilidad del jugador=0,75s; sin cooldown propio de contacto | t=8,06s | duración caso=11,39s
+PASS | FlyingEnemyAI / FlyingEnemy | muerte y reaparición | detenido=True, oculto y collider inactivo=True, salud restaurada y reaparición en origen observadas, patrulla reanudada=True | t=11,39s | duración caso=11,39s
+PASS | FlyingEnemyAI / FlyingEnemy | arranque | 11,39s | casos FlyingEnemy finalizados; consultar escenarios individuales
+PASS | FlyingEnemyAI / FlyingEnemy | movimiento observado | 11,39s | desplazamiento=(0.09, 0.00, 0.00); ausencia no demuestra fallo
+PASS | FlyingEnemyAI / FlyingEnemy | recepción de daño | 11,39s | DamageableDummy.TakeDamage(1)=True
+PASS | FlyingEnemyAI / FlyingEnemy02 | vuelo de patrulla y velocidad | velocidad observada dentro de tolerancia=True, rango=[-2,31,2,43] | t=4,78s | duración caso=11,33s
+PASS | FlyingEnemyAI / FlyingEnemy02 | límites y orientación | extremos=True/True, dentro de límites=True, orientación izquierda=True | t=4,79s | duración caso=11,33s
+PASS | FlyingEnemyAI / FlyingEnemy02 | obstáculo y giro | giro junto a pared=True, desplazamiento de vuelta=0,12, separación=0,14 | t=5,64s | duración caso=11,33s
+PASS | FlyingEnemyAI / FlyingEnemy02 | detección, persecución aérea y orientación | Chase=True, velocidad y desplazamiento diagonal=True, giro a izquierda=True | t=7,19s | duración caso=11,33s
+PASS | FlyingEnemyAI / FlyingEnemy02 | pérdida del objetivo y retorno | ReturnToPatrol, regreso al origen y movimiento en Patrol observados | t=7,19s | duración caso=11,33s
+PASS | FlyingEnemyAI / FlyingEnemy02 | contacto e intervalo | impactos=2, intervalo=0,76s, invulnerabilidad del jugador=0,75s; sin cooldown propio de contacto | t=7,98s | duración caso=11,33s
+PASS | FlyingEnemyAI / FlyingEnemy02 | muerte y reaparición | detenido=True, oculto y collider inactivo=True, salud restaurada y reaparición en origen observadas, patrulla reanudada=True | t=11,33s | duración caso=11,33s
+PASS | FlyingEnemyAI / FlyingEnemy02 | arranque | 11,33s | casos FlyingEnemy finalizados; consultar escenarios individuales
+PASS | FlyingEnemyAI / FlyingEnemy02 | movimiento observado | 11,33s | desplazamiento=(0.09, 0.00, 0.00); ausencia no demuestra fallo
+PASS | FlyingEnemyAI / FlyingEnemy02 | recepción de daño | 11,33s | DamageableDummy.TakeDamage(1)=True
+PASS | FlyingEnemyAI / FlyingEnemy03 | vuelo de patrulla y velocidad | velocidad observada dentro de tolerancia=True, rango=[-2,31,2,43] | t=4,79s | duración caso=11,46s
+PASS | FlyingEnemyAI / FlyingEnemy03 | límites y orientación | extremos=True/True, dentro de límites=True, orientación izquierda=True | t=4,79s | duración caso=11,46s
+PASS | FlyingEnemyAI / FlyingEnemy03 | obstáculo y giro | giro junto a pared=True, desplazamiento de vuelta=0,12, separación=0,14 | t=5,63s | duración caso=11,46s
+PASS | FlyingEnemyAI / FlyingEnemy03 | detección, persecución aérea y orientación | Chase=True, velocidad y desplazamiento diagonal=True, giro a izquierda=True | t=7,22s | duración caso=11,46s
+PASS | FlyingEnemyAI / FlyingEnemy03 | pérdida del objetivo y retorno | ReturnToPatrol, regreso al origen y movimiento en Patrol observados | t=7,22s | duración caso=11,46s
+PASS | FlyingEnemyAI / FlyingEnemy03 | contacto e intervalo | impactos=2, intervalo=0,76s, invulnerabilidad del jugador=0,75s; sin cooldown propio de contacto | t=8,03s | duración caso=11,46s
+PASS | FlyingEnemyAI / FlyingEnemy03 | muerte y reaparición | detenido=True, oculto y collider inactivo=True, salud restaurada y reaparición en origen observadas, patrulla reanudada=True | t=11,46s | duración caso=11,46s
+PASS | FlyingEnemyAI / FlyingEnemy03 | arranque | 11,46s | casos FlyingEnemy finalizados; consultar escenarios individuales
+PASS | FlyingEnemyAI / FlyingEnemy03 | movimiento observado | 11,46s | desplazamiento=(0.12, 0.00, 0.00); ausencia no demuestra fallo
+PASS | FlyingEnemyAI / FlyingEnemy03 | recepción de daño | 11,46s | DamageableDummy.TakeDamage(1)=True
+PASS | ForestAssassinAI / ForestAssassin | arranque | 2,51s | prefab y controlador activos; posición=(4.13, -0.04, 0.00)
+PASS | ForestAssassinAI / ForestAssassin | movimiento observado | 2,51s | desplazamiento=(4.13, -0.04, 0.00); ausencia no demuestra fallo
+PASS | ForestAssassinAI / ForestAssassin | recepción de daño | 2,51s | DamageableDummy.TakeDamage(1)=True
+NOT_RUN | ForestAssassinAI / ForestAssassin | percepción, combate, recuperación y mecánicas específicas | sin prueba implementada
+PASS | BlinkMeleeAI / BlinkMelee | detección | Patrol fuera de rango=True, Combat=True | duración caso=5,12s
+PASS | BlinkMeleeAI / BlinkMelee | activación de teletransporte | telégrafo inicial=True, segundo=True | duración caso=5,12s
+PASS | BlinkMeleeAI / BlinkMelee | destino seguro | primer y segundo destino despejados y con suelo=True, llegada al segundo=True | duración caso=5,12s
+PASS | BlinkMeleeAI / BlinkMelee | rechazo de destinos inválidos | suelo válido=True, sin suelo=True, obstáculo=True, jugador=True, alternativa segura=True, cancelación por obstáculo tardío=True | duración caso=5,12s
+PASS | BlinkMeleeAI / BlinkMelee | cooldown de teletransporte | cancelación=True, duración configurada observada=True, segundo intento=True, intento prematuro=False | duración caso=5,12s
+PASS | BlinkMeleeAI / BlinkMelee | transición al ataque melee | llegada=True, telégrafo=True, fase activa=True, impacto=True | duración caso=5,12s
+PASS | BlinkMeleeAI / BlinkMelee | ventana de ataque | consulta activa=True, visual activo=True, visual oculto después=True; no existe hitbox física conmutable | duración caso=5,12s
+PASS | BlinkMeleeAI / BlinkMelee | recuperación tras ataque | visual oculto=True, duración configurada observada=True, ataque prematuro=False, ataque posterior=True, fin del cooldown=144,66 | duración caso=5,12s
+PASS | BlinkMeleeAI / BlinkMelee | arranque | 5,12s | Secuencia finalizada.
+PASS | BlinkMeleeAI / BlinkMelee | movimiento observado | 5,12s | desplazamiento=(14.53, 0.00, 0.00); ausencia no demuestra fallo
+NOT_RUN | BlinkMeleeAI / BlinkMelee | recepción de daño | 5,12s | no ejecutada en este caso
+PASS | ForestArcherAI / ForestArcher | arranque | 2,50s | prefab y controlador activos; posición=(-2.88, 0.00, 0.00)
+PASS | ForestArcherAI / ForestArcher | movimiento observado | 2,50s | desplazamiento=(-2.88, 0.00, 0.00); ausencia no demuestra fallo
+PASS | ForestArcherAI / ForestArcher | recepción de daño | 2,50s | DamageableDummy.TakeDamage(1)=True
+NOT_RUN | ForestArcherAI / ForestArcher | percepción, combate, recuperación y mecánicas específicas | sin prueba implementada
+PASS | restauración de escenas
+PASS | Forest Archer | validador existente | 28,77s | FOREST_ARCHER_PLAYMODE_VALIDATION_PASSED
+PASS 2u BackJump — disparos=1; intervalos=[]
+PASS 5u Cadencia — disparos=6; intervalos=[0,588, 0,569, 0,597, 0,570, 0,595]
+PASS 10u Cadencia — disparos=6; intervalos=[0,592, 0,574, 0,582, 0,566, 0,585]
+PASS 15u Cadencia — disparos=6; intervalos=[0,581, 0,589, 0,569, 0,586, 0,582]
+PASS 21u Idle
+PASS Post Recovery — disparos=2; intervalos=[0,574]
+PASS disparo derecho spawn=(0.43, 0.22, 0.00) archer=(0.00, 0.00, 0.00) facing=1 flipX=False scale=(1.00, 1.00, 1.00) muzzleLocal=(0.43, 0.22, 0.00) muzzleGlobal=(0.43, 0.22, 0.00) direction=(1.00, -0.02)
+PASS disparo izquierdo spawn=(-0.43, 0.22, 0.00) archer=(0.00, 0.00, 0.00) facing=-1 flipX=True scale=(1.00, 1.00, 1.00) muzzleLocal=(0.43, 0.22, 0.00) muzzleGlobal=(0.43, 0.22, 0.00) direction=(-1.00, -0.02)
+PASS Dos lados — disparos=1; intervalos=[]
+TRACE Cancelación mínima
+transición t=0,012 Idle→Attack animator=1080829965 normalized=0,000 disparos=0
+entrada rango t=0,012 distancia=2,000 clip=ForestArcher_Attack tiempoClip=0,000 eventoFire=0,250 disparos=0
+transición t=0,037 Attack→Idle animator=2081823275 normalized=0,000 disparos=0
+cancelación observada t=0,037 trasEntrada=0,025 estado=Idle
+transición t=0,052 Idle→BackJump animator=1696337972 normalized=0,000 disparos=0
+transición t=0,633 BackJump→Recovery animator=171307423 normalized=0,000 disparos=0
+transición t=0,791 Recovery→Attack animator=1080829965 normalized=0,000 disparos=0
+evento creación proyectil t=1,041 estado=Attack posición=(-2.95, 0.22, 0.00) recoveryObservado=True
+PASS Cancelación mínima — disparos=1; intervalos=[]
+PASS 10 segundos — disparos=18; intervalos=[0,574, 0,582, 0,597, 0,565, 0,578, 0,580, 0,576, 0,582, 0,583, 0,570, 0,589, 0,576, 0,580, 0,589, 0,573, 0,575, 0,607]
+PASS | Forest Assassin | validador existente | 12,84s | FOREST_ASSASSIN_PLAYMODE_VALIDATION_PASSED: stable Idle/Patrol, Run chase before Blink, updated-facing behind teleport, one-hit attack window, cooldown edge rejection, death cancellation and respawn verified. Idle anatomy on shared floor: RangedEnemy_Triple=0,929897, ForestAssassin=0,929897, footDelta=0,000000.
+PASS | Champes | validador existente | 18,90s | CHAMPES_PLAYMODE_VALIDATION_PASSED: 5 consecutive attacks each produced one damage event, entered Recovery with Idle1, preserved >=1.9s attack-start intervals, and retained hurt/death/respawn behavior.
+PASS | Plant | validador existente | 31,94s | PASS Plant Play Mode: Idle1/Idle2 exact cycle, damage interruption, patrol/chase Run, centered one-hit attack, stationary attack, damage, death and respawn verified.
+PASS | restauración final de escenas

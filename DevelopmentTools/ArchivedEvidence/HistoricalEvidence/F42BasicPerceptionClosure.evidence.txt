@@ -1,0 +1,42 @@
+PERCEPTION CLOSURE | Unity 6000.5.10f1
+OBSERVED | Basic | daño visible | aceptado=True; alertaAntes=False; alertaDespués=True; memoria=True; t=0,448
+OBSERVED | Basic | daño oculto | aceptado=True; alertaAntes=False; alertaDespués=False; memoria=False; t=0,454
+OBSERVED | Basic | daño sin objetivo | aceptado=True; alertaAntes=False; alertaDespués=False; memoria=False; t=0,467
+OBSERVED | Basic | prioridad mismo frame | t=0,477; Dash=(1.00, 0.00); AttackPosterior=(1.00, 0.00); HardLandingPosterior=(3.00, 0.00); prioridad=HardLanding
+OBSERVED | Basic | buffers | hijos=3; raycastAll=6; capacidadVisual=8; ocupadosVisual=6; muroVisual=True; visibleConMuro=False; visibleSinMuro=True; capacidadRuido=16; ocupadosRuido=6; muroRuido=True; ocluido=True
+OBSERVED | Basic | buffers | hijos=5; raycastAll=8; capacidadVisual=8; ocupadosVisual=8; muroVisual=True; visibleConMuro=False; visibleSinMuro=True; capacidadRuido=16; ocupadosRuido=8; muroRuido=True; ocluido=True
+OBSERVED | Basic | buffers | hijos=6; raycastAll=9; capacidadVisual=8; ocupadosVisual=8; muroVisual=True; visibleConMuro=False; visibleSinMuro=True; capacidadRuido=16; ocupadosRuido=9; muroRuido=True; ocluido=True
+OBSERVED | Basic | buffers | hijos=8; raycastAll=11; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=11; muroRuido=True; ocluido=True
+OBSERVED | Basic | buffers | hijos=13; raycastAll=16; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=True; ocluido=True
+OBSERVED | Basic | buffers | hijos=14; raycastAll=17; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=True; ocluido=True
+OBSERVED | Basic | buffers | hijos=15; raycastAll=18; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=False; ocluido=False
+OBSERVED | Basic | buffers | hijos=16; raycastAll=19; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=False; ocluido=False
+OBSERVED | Basic | buffers | hijos=18; raycastAll=21; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=False; ocluido=False
+OBSERVED | Basic | prioridad tras espera | real=0,660s; investigandoAntes=True; antes=(1.00, 0.00); después=(2.00, 0.00); prioridad=Attack
+OBSERVED | Basic | escala 1 | real=0,221s; simulaciónFixed=11 muestras; ΔfixedMin=0,020; ΔfixedMax=0,040; cambiosSospecha=11; sospecha=0,000→0,686; localΔ=0,245; fixedDelta=0,020; percepción=Suspicious
+OBSERVED | Basic | escala 0,5 | real=0,236s; simulaciónFixed=11 muestras; ΔfixedMin=0,020; ΔfixedMax=0,040; cambiosSospecha=10; sospecha=0,686→1,000; localΔ=0,114; fixedDelta=0,020; percepción=DetectionReaction
+OBSERVED | Basic | escala 0,25 | real=0,231s; simulaciónFixed=12 muestras; ΔfixedMin=0,020; ΔfixedMax=0,020; cambiosSospecha=12; sospecha=1,000→0,900; localΔ=0,058; fixedDelta=0,020; percepción=DetectionReaction
+OBSERVED | Basic | escala 0 | real=0,223s; simulaciónFixed=11 muestras; ΔfixedMin=0,020; ΔfixedMax=0,040; cambiosSospecha=0; sospecha=0,900→0,900; localΔ=0,000; fixedDelta=0,020; percepción=DetectionReaction
+OBSERVED | Basic | escala 1 | real=0,230s; simulaciónFixed=11 muestras; ΔfixedMin=0,020; ΔfixedMax=0,020; cambiosSospecha=6; sospecha=0,900→0,000; localΔ=0,227; fixedDelta=0,020; percepción=AlertedWithLineOfSight
+PASS | Basic | aislamiento | raíces=0; persistentes nuevos=0
+OBSERVED | Ranged | daño visible | aceptado=True; alertaAntes=False; alertaDespués=True; memoria=True; t=2,443
+OBSERVED | Ranged | daño oculto | aceptado=True; alertaAntes=False; alertaDespués=False; memoria=False; t=2,446
+OBSERVED | Ranged | daño sin objetivo | aceptado=True; alertaAntes=False; alertaDespués=False; memoria=False; t=2,449
+OBSERVED | Ranged | prioridad mismo frame | t=2,453; Dash=(1.00, 0.00); AttackPosterior=(1.00, 0.00); HardLandingPosterior=(3.00, 0.00); prioridad=HardLanding
+OBSERVED | Ranged | buffers | hijos=3; raycastAll=6; capacidadVisual=8; ocupadosVisual=6; muroVisual=True; visibleConMuro=False; visibleSinMuro=True; capacidadRuido=16; ocupadosRuido=6; muroRuido=True; ocluido=True
+OBSERVED | Ranged | buffers | hijos=5; raycastAll=8; capacidadVisual=8; ocupadosVisual=8; muroVisual=True; visibleConMuro=False; visibleSinMuro=True; capacidadRuido=16; ocupadosRuido=8; muroRuido=True; ocluido=True
+OBSERVED | Ranged | buffers | hijos=6; raycastAll=9; capacidadVisual=8; ocupadosVisual=8; muroVisual=True; visibleConMuro=False; visibleSinMuro=True; capacidadRuido=16; ocupadosRuido=9; muroRuido=True; ocluido=True
+OBSERVED | Ranged | buffers | hijos=8; raycastAll=11; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=11; muroRuido=True; ocluido=True
+OBSERVED | Ranged | buffers | hijos=13; raycastAll=16; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=True; ocluido=True
+OBSERVED | Ranged | buffers | hijos=14; raycastAll=17; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=True; ocluido=True
+OBSERVED | Ranged | buffers | hijos=15; raycastAll=18; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=False; ocluido=False
+OBSERVED | Ranged | buffers | hijos=16; raycastAll=19; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=False; ocluido=False
+OBSERVED | Ranged | buffers | hijos=18; raycastAll=21; capacidadVisual=8; ocupadosVisual=8; muroVisual=False; visibleConMuro=False; visibleSinMuro=False; capacidadRuido=16; ocupadosRuido=16; muroRuido=False; ocluido=False
+OBSERVED | Ranged | prioridad tras espera | real=0,656s; investigandoAntes=False; antes=(0.00, 0.00); después=(2.00, 0.00); prioridad=Attack
+OBSERVED | Ranged | escala 1 | real=0,222s; simulaciónFixed=10 muestras; ΔfixedMin=0,020; ΔfixedMax=0,040; cambiosSospecha=10; sospecha=0,000→0,629; localΔ=0,218; fixedDelta=0,020; percepción=Suspicious
+OBSERVED | Ranged | escala 0,5 | real=0,228s; simulaciónFixed=11 muestras; ΔfixedMin=0,020; ΔfixedMax=0,020; cambiosSospecha=11; sospecha=0,629→0,943; localΔ=0,107; fixedDelta=0,020; percepción=Suspicious
+OBSERVED | Ranged | escala 0,25 | real=0,234s; simulaciónFixed=11 muestras; ΔfixedMin=0,020; ΔfixedMax=0,040; cambiosSospecha=10; sospecha=0,943→0,942; localΔ=0,057; fixedDelta=0,020; percepción=DetectionReaction
+OBSERVED | Ranged | escala 0 | real=0,222s; simulaciónFixed=10 muestras; ΔfixedMin=0,020; ΔfixedMax=0,040; cambiosSospecha=0; sospecha=0,942→0,942; localΔ=0,000; fixedDelta=0,020; percepción=DetectionReaction
+OBSERVED | Ranged | escala 1 | real=0,225s; simulaciónFixed=12 muestras; ΔfixedMin=0,020; ΔfixedMax=0,040; cambiosSospecha=9; sospecha=0,942→0,000; localΔ=0,253; fixedDelta=0,020; percepción=AlertedWithLineOfSight
+PASS | Ranged | aislamiento | raíces=0; persistentes nuevos=0
+PASS | Ranged | restauración | escenas, activa y background=False

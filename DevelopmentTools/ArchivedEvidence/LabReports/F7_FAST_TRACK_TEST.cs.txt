@@ -1,0 +1,66 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using EchoAfterlight.Gameplay;
+
+[InitializeOnLoad]
+public static class F7FastTrackStart {
+ const string Marker = "F7_FAST_TRACK_RUN.flag";
+ static F7FastTrackStart(){ EditorApplication.delayCall += Start; EditorApplication.playModeStateChanged += Changed; }
+ static void Start(){ if (EditorApplication.isPlaying && File.Exists("F7_FAST_TRACK_RESULTS.txt") && File.ReadAllText("F7_FAST_TRACK_RESULTS.txt").Contains("entering Play Mode")) { Changed(PlayModeStateChange.EnteredPlayMode); return; } if (!File.Exists(Marker) || EditorApplication.isPlayingOrWillChangePlaymode) return; File.Delete(Marker); File.WriteAllText("F7_FAST_TRACK_RESULTS.txt", "Compiled; entering Play Mode\n"); EditorApplication.isPlaying=true; }
+ static void Changed(PlayModeStateChange s){ if(s==PlayModeStateChange.EnteredPlayMode && File.Exists("F7_FAST_TRACK_RESULTS.txt") && File.ReadAllText("F7_FAST_TRACK_RESULTS.txt").Contains("entering Play Mode")) { var old=UnityEngine.SceneManagement.SceneManager.GetActiveScene(); var scene=UnityEngine.SceneManagement.SceneManager.CreateScene("F7 isolated"); UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene); UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(old); new GameObject("F7 temporary runner").AddComponent<F7FastTrackRunner>(); } }
+}
+public class F7FastTrackRunner : MonoBehaviour {
+ const string Output="F7_FAST_TRACK_RESULTS.txt";
+ static BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+ static object Get(object o,string n)=>o.GetType().GetField(n,flags).GetValue(o);
+ static void Set(object o,string n,object v)=>o.GetType().GetField(n,flags).SetValue(o,v);
+ static void Log(string s){ File.AppendAllText(Output,s+"\n"); Debug.Log("F7: "+s); }
+ GameObject floor,player; PlayerHealth health;
+ IEnumerator Start(){
+  Log("Play Mode started t="+Time.time);
+  floor=new GameObject("ground"); floor.transform.position=new Vector3(0,-.5f,0); var f=floor.AddComponent<BoxCollider2D>(); f.size=new Vector2(100,1);
+  player=new GameObject("test target"); player.tag="Player"; player.transform.position=new Vector3(3,.5f,0); var rb=player.AddComponent<Rigidbody2D>(); rb.bodyType=RigidbodyType2D.Kinematic; player.AddComponent<BoxCollider2D>().size=new Vector2(.5f,.9f); health=player.AddComponent<PlayerHealth>();
+  yield return Melee("Champes","Assets/Prefabs/Enemies/Melee/BasicEnemy_Melee_Champes.prefab",true);
+  yield return Melee("Deku","Assets/Prefabs/Enemies/Melee/BasicEnemy_Melee.prefab",false);
+  yield return Melee("Plant","Assets/Prefabs/Enemies/Melee/BasicEnemy_Plant.prefab",false);
+  yield return Archer(false);
+  yield return Archer(true);
+  Log("END"); EditorApplication.isPlaying=false;
+ }
+ IEnumerator Melee(string name,string path,bool pilot){
+  Destroy(player); player=new GameObject("test target"); player.tag="Player"; player.transform.position=new Vector3(3,.5f,0); var body=player.AddComponent<Rigidbody2D>(); body.bodyType=RigidbodyType2D.Kinematic; player.AddComponent<BoxCollider2D>().size=new Vector2(.5f,.9f); health=player.AddComponent<PlayerHealth>(); var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(path); if(prefab==null){Log(name+" prefab missing");yield break;}
+  var go=Instantiate(prefab,new Vector3(0,.5f,0),Quaternion.identity); var ai=go.GetComponent<BasicEnemyMeleeAI>(); if(ai==null){Log(name+" missing BasicEnemyMeleeAI");Destroy(go);yield break;}
+  Set(ai,"requireVisibleTargetToStartAttack",pilot); Set(ai,"useAttackSlots",false);
+  Log(name+" pilot="+pilot+" slots="+Get(ai,"useAttackSlots")+" initial health="+health.CurrentHealth);
+  float start=Time.time; bool chase=false; float initial=go.transform.position.x;
+  while(Time.time-start<1.5f && ai.CurrentState!=BasicEnemyMeleeAI.MeleeState.Attack){ if(ai.CurrentState==BasicEnemyMeleeAI.MeleeState.Chase)chase=true; if(Mathf.Abs(player.transform.position.x-go.transform.position.x)<1.55f)break; yield return null; }
+  Log(name+" detection/chase="+chase+" moved="+(go.transform.position.x-initial).ToString("F2")+" state="+ai.CurrentState);
+  var wall=new GameObject("temporary sight wall"); wall.transform.position=(go.transform.position+player.transform.position)*.5f; wall.transform.position=new Vector3(wall.transform.position.x,.5f,0); wall.AddComponent<BoxCollider2D>().size=new Vector2(.12f,1.3f);
+  player.transform.position=new Vector3(go.transform.position.x+.95f,.5f,0); wall.transform.position=new Vector3(go.transform.position.x+.48f,.5f,0); Physics2D.SyncTransforms();
+  bool attackedHidden=false; start=Time.time; while(Time.time-start<.22f){if(ai.CurrentState==BasicEnemyMeleeAI.MeleeState.Attack)attackedHidden=true;yield return null;}
+  Log(name+" hidden within attack range attack="+attackedHidden+" state="+ai.CurrentState);
+  Destroy(wall); Physics2D.SyncTransforms(); int before=health.CurrentHealth; bool attacked=false,armed=false; start=Time.time;
+  while(Time.time-start<2f){ if(ai.CurrentState==BasicEnemyMeleeAI.MeleeState.Attack) attacked=true; if(ai.IsSwordHitboxActive)armed=true; if(health.CurrentHealth<before)break; yield return null; }
+  Log(name+" visible attack="+attacked+" hitbox="+armed+" health="+before+"->"+health.CurrentHealth+" state="+ai.CurrentState);
+  Destroy(go); yield return null;
+ }
+ IEnumerator Archer(bool cooldownTrial){
+  player.transform.position=new Vector3(4.4f,.5f,0); var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Ranged/BasicEnemy_ForestArcher.prefab"); var go=Instantiate(prefab,new Vector3(0,.44f,0),Quaternion.identity); var ai=go.GetComponent<ForestArcherAI>(); Set(ai,"tacticalPilotEnabled",true); Set(ai,"target",player.transform);
+  Log("Archer trial="+(cooldownTrial?"cooldown":"rearm")+" pilot=true cooldown="+Get(ai,"backJumpCooldown"));
+  float start=Time.time; var last=ai.State; bool armed=(bool)Get(ai,"tacticalRetreatArmed"); Log("Archer initial state="+last+" armed="+armed); int shots=0; bool oldShot=false;
+  while(Time.time-start<(cooldownTrial?2.5f:9f)){ float t=Time.time-start; float x=cooldownTrial ? (t<.4f?4.4f:.1f) : (t<.4f?4.4f:t<4f?1f:t<5.5f?4f:t<7f?1f:4f); player.transform.position=new Vector3(x,.5f,0); Physics2D.SyncTransforms();
+   bool a=(bool)Get(ai,"tacticalRetreatArmed"); bool shot=(bool)Get(ai,"shotFired"); if(shot&&!oldShot) {shots++;Log("Archer shot t="+t.ToString("F2"));} oldShot=shot;
+   if(ai.State!=last||a!=armed){Log("Archer t="+t.ToString("F2")+" state="+ai.State+" armed="+a+" distance="+Mathf.Abs(x-go.transform.position.x).ToString("F2")+" nextJump="+Get(ai,"nextJump")); last=ai.State;armed=a;}
+   yield return null;
+  }
+  Log("Archer shots="+shots+" end state="+ai.State); Destroy(go); yield return null;
+ }
+}
+
+ 
+

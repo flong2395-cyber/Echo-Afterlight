@@ -1,0 +1,14 @@
+--- a/Assets/Scripts/Gameplay/ForestArcherAI.cs
++++ b/Assets/Scripts/Gameplay/ForestArcherAI.cs
+@@ -236,8 +236,9 @@
+         {
+             Bounds b = bodyCollider.bounds;
+             float foot = point.y + b.min.y - body.position.y;
+-            foreach (float side in new[] { -1f, 1f })
+-            {
++            for (int footIndex = 0; footIndex < 2; footIndex++)
++            {
++                float side = footIndex == 0 ? -1f : 1f;
+                 Vector2 origin = new Vector2(point.x + b.center.x - body.position.x + side * (b.extents.x - jumpClearance), foot + .08f);
+                 bool supported = false;
+                 foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, Vector2.down, Mathf.Min(groundProbeDistance, .18f), obstructionMask))

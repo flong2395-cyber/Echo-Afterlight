@@ -1,0 +1,26 @@
+FT03 START
+Echo scene object complete components=13 persistent=C:/Users/INDEX/AppData/LocalLow/DefaultCompany/Echo Afterlight Profiling Lab
+COMBAT | BasicEnemyAI/Melee/BasicEnemy | states=None,DetectionReaction,AlertedWithLineOfSight | maxMove=3,21 | echoHealth=5->2 | maxProjectiles=0 | exceptions=0
+DAMAGE | BasicEnemyAI/Melee/BasicEnemy | hitAccepted=True | lethalAccepted=True | dead=True | exists3s=True | active3s=True | revived3s=True | exceptions=0
+CASE | BasicEnemyMeleeAI/Melee/BasicEnemy_Melee | NOT_RUN lab controller differs from stable production
+CASE | BasicEnemyMeleeAI/Melee/BasicEnemy_Melee_Champes | NOT_RUN lab controller differs from stable production
+CASE | BasicEnemyMeleeAI/Melee/BasicEnemy_Plant | NOT_RUN lab controller differs from stable production
+COMBAT | BugCrawlerAI/Melee/BugCrawler | states=Moving | maxMove=5,41 | echoHealth=5->2 | maxProjectiles=0 | exceptions=0
+DAMAGE | BugCrawlerAI/Melee/BugCrawler | hitAccepted=True | lethalAccepted=True | dead=True | exists3s=True | active3s=True | revived3s=True | exceptions=0
+COMBAT | RangedEnemyAI/Ranged/RangedEnemy | states=None,Suspicious,DetectionReaction,AlertedWithLineOfSight | maxMove=1,81 | echoHealth=5->3 | maxProjectiles=1 | exceptions=0
+DAMAGE | RangedEnemyAI/Ranged/RangedEnemy | hitAccepted=True | lethalAccepted=True | dead=True | exists3s=True | active3s=True | revived3s=True | exceptions=0
+COMBAT | RangedEnemyAI/Ranged/RangedEnemy_Triple | states=None,Suspicious,DetectionReaction,AlertedWithLineOfSight | maxMove=2,08 | echoHealth=5->2 | maxProjectiles=2 | exceptions=0
+DAMAGE | RangedEnemyAI/Ranged/RangedEnemy_Triple | hitAccepted=True | lethalAccepted=True | dead=True | exists3s=True | active3s=True | revived3s=True | exceptions=0
+COMBAT | BurstTurretAI/Ranged/BurstTurret | states=Retracted,Deploying,Burst,Waiting | maxMove=0,00 | echoHealth=5->3 | maxProjectiles=3 | exceptions=0
+DAMAGE | BurstTurretAI/Ranged/BurstTurret | NOT_APPLICABLE no DamageableDummy
+COMBAT | FlyingEnemyAI/Flying/FlyingEnemy | states=None,AlertedWithLineOfSight | maxMove=2,03 | echoHealth=5->5 | maxProjectiles=0 | exceptions=0
+DAMAGE | FlyingEnemyAI/Flying/FlyingEnemy | hitAccepted=True | lethalAccepted=True | dead=True | exists3s=True | active3s=True | revived3s=True | exceptions=0
+COMBAT | FlyingEnemyAI/Flying/FlyingEnemy02 | states=None,AlertedWithLineOfSight | maxMove=2,03 | echoHealth=5->5 | maxProjectiles=0 | exceptions=0
+DAMAGE | FlyingEnemyAI/Flying/FlyingEnemy02 | hitAccepted=True | lethalAccepted=True | dead=True | exists3s=True | active3s=True | revived3s=True | exceptions=0
+COMBAT | FlyingEnemyAI/Flying/FlyingEnemy03 | states=None,AlertedWithLineOfSight | maxMove=2,03 | echoHealth=5->5 | maxProjectiles=0 | exceptions=0
+DAMAGE | FlyingEnemyAI/Flying/FlyingEnemy03 | hitAccepted=True | lethalAccepted=True | dead=True | exists3s=True | active3s=True | revived3s=True | exceptions=0
+CASE | ForestAssassinAI/Melee/BasicEnemy_ForestAssassin | NOT_RUN lab controller differs from stable production
+CASE | BlinkMeleeAI/Melee/BlinkMelee | NOT_RUN lab controller differs from stable production
+CASE | ForestArcherAI/Ranged/BasicEnemy_ForestArcher | NOT_RUN lab controller differs from stable production
+END
+EDIT MODE RESTORED

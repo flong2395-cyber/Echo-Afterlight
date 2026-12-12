@@ -1,0 +1,3 @@
+PASS | BugCrawlerAI / BugCrawler | movimiento terrestre, dirección y velocidad | velocidad horizontal=1,65, base=1,50, variación=0,12, muestra=0,40s, normal=(0.00, 1.00) | t=0,45s
+INCONCLUSIVE | aislamiento | objeto ambiguo o protegido en frontera de Play Mode; coordinador no solicita más destrucciones ni restauración
+NOT_RUN | escenarios pendientes | limpieza o aislamiento no demostrado

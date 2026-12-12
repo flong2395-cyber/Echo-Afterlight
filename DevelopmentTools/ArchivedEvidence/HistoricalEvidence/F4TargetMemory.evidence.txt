@@ -1,0 +1,7 @@
+TARGET MEMORY | Unity 6000.5.10f1
+PASS | BasicEnemyAI copia/persistencia/actualización/limpieza | primera=(3.25, 1.50), retenida=(3.25, 1.50), segunda=(8.00, 2.00), invalidada=True
+PASS | limpieza BasicEnemyAI | raíces=0
+PASS | RangedEnemyAI copia/persistencia/actualización/limpieza | primera=(3.25, 1.50), retenida=(3.25, 1.50), segunda=(8.00, 2.00), invalidada=True
+PASS | limpieza RangedEnemyAI | raíces=0
+PASS | restauración | rutas, carga y escena activa
+NOT_RUN | adquisición real, visión, ruido, pérdida y expiración en física, objetivo destruido y respawn | requieren Play Mode dirigido

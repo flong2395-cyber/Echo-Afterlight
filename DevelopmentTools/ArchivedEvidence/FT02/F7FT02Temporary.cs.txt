@@ -1,0 +1,64 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using EchoAfterlight.Gameplay;
+using EchoAfterlight.Player;
+
+[InitializeOnLoad] public static class F7FT02Bootstrap {
+ const string flag="F7_FT02_RUN.flag", output="F7_FT02_RESULTS.txt";
+ static F7FT02Bootstrap(){EditorApplication.delayCall+=Start; EditorApplication.playModeStateChanged+=State;}
+ static void Start(){if(!File.Exists(flag)||EditorApplication.isPlayingOrWillChangePlaymode)return;File.Delete(flag);File.WriteAllText(output,"FT02 entering play\n");EditorApplication.isPlaying=true;}
+ static void State(PlayModeStateChange s){if(s!=PlayModeStateChange.EnteredPlayMode||!File.Exists(output)||!File.ReadAllText(output).StartsWith("FT02 entering play"))return; var old=SceneManager.GetActiveScene(); var scene=SceneManager.CreateScene("FT02 Runtime");SceneManager.SetActiveScene(scene);SceneManager.UnloadSceneAsync(old);new GameObject("FT02 Runner").AddComponent<F7FT02Runner>();}
+}
+public class F7FT02Runner:MonoBehaviour {
+ const string output="F7_FT02_RESULTS.txt"; GameObject player,enemy; PlayerHealth health; Gamepad pad;
+ static BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+ static object Get(object o,string n)=>o.GetType().GetField(n,flags).GetValue(o);
+ static void Set(object o,string n,object v)=>o.GetType().GetField(n,flags).SetValue(o,v);
+ void Log(string s){File.AppendAllText(output,s+"\n");Debug.Log("FT02 "+s);}
+ void Input(float x){InputSystem.QueueStateEvent(pad,new GamepadState{leftStick=new Vector2(x,0)});}
+ IEnumerator Start(){
+  Application.runInBackground=true;
+  Log("Play Mode started; loading actual GameplayPersistent Player, no player prefab exists");
+  var load=SceneManager.LoadSceneAsync("GameplayPersistent",LoadSceneMode.Additive); if(load==null){Log("BLOCK scene load");EditorApplication.isPlaying=false;yield break;} while(!load.isDone)yield return null;
+  var src=SceneManager.GetSceneByName("GameplayPersistent"); foreach(var root in src.GetRootGameObjects()) if(root.CompareTag("Player"))player=root;
+  if(player==null){Log("BLOCK player missing");EditorApplication.isPlaying=false;yield break;}
+  health=player.GetComponent<PlayerHealth>(); var controller=player.GetComponent<PlayerController>();var combat=player.GetComponent<PlayerCombat>();
+  Log("Echo actual scene root: controller="+(controller!=null&&controller.enabled)+" combat="+(combat!=null&&combat.enabled)+" health="+(health!=null)+" components="+player.GetComponents<MonoBehaviour>().Length+" persistentPath="+Application.persistentDataPath);
+  if(controller==null||combat==null||health==null){Log("BLOCK incomplete Echo");EditorApplication.isPlaying=false;yield break;}
+  pad=InputSystem.AddDevice<Gamepad>(); Input(0);
+  var floor=new GameObject("FT02 ground");floor.transform.position=new Vector3(0,-.5f);floor.AddComponent<BoxCollider2D>().size=new Vector2(100,1);
+  player.transform.position=new Vector3(3,.62f);player.GetComponent<Rigidbody2D>().linearVelocity=Vector2.zero;Physics2D.SyncTransforms();yield return new WaitForSeconds(.3f);
+  yield return Champes();
+  if(player==null||health.IsDead){Log("BLOCK archer: player unavailable or dead");} else { yield return Archer(false); yield return Archer(true); }
+  Input(0);InputSystem.RemoveDevice(pad);Log("END");EditorApplication.isPlaying=false;
+ }
+ IEnumerator Champes(){
+  enemy=Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Melee/BasicEnemy_Melee_Champes.prefab"),new Vector3(0,.5f),Quaternion.identity);var ai=enemy.GetComponent<BasicEnemyMeleeAI>();Set(ai,"requireVisibleTargetToStartAttack",true);Set(ai,"useAttackSlots",false);
+  float t=Time.time; bool chase=false;float x=enemy.transform.position.x; while(Time.time-t<3&&ai.CurrentState!=BasicEnemyMeleeAI.MeleeState.Attack){chase|=ai.CurrentState==BasicEnemyMeleeAI.MeleeState.Chase;if(Vector2.Distance(player.transform.position,enemy.transform.position)<1.48f)break;yield return null;}
+  Log("Champes chase="+chase+" moved="+(enemy.transform.position.x-x).ToString("F2")+" distance="+Vector2.Distance(player.transform.position,enemy.transform.position).ToString("F2")+" state="+ai.CurrentState);
+  var wall=new GameObject("FT02 temporary wall");wall.transform.position=(enemy.transform.position+player.transform.position)*.5f;wall.AddComponent<BoxCollider2D>().size=new Vector2(.08f,1.5f);Physics2D.SyncTransforms();
+  bool blind=false;float d=Vector2.Distance(player.transform.position,enemy.transform.position);float min=d; Input(-1);t=Time.time;while(Time.time-t<.25f){blind|=ai.CurrentState==BasicEnemyMeleeAI.MeleeState.Attack; min=Mathf.Min(min,Vector2.Distance(player.transform.position,enemy.transform.position));yield return null;}Input(0);Log("Champes sight blocked start="+d.ToString("F2")+" minimum="+min.ToString("F2")+" attack="+blind+" state="+ai.CurrentState);
+  Destroy(wall);int before=health.CurrentHealth;bool attack=false,hitbox=false,recovery=false;int attacks=0;var last=ai.CurrentState;t=Time.time;while(Time.time-t<4f){var state=ai.CurrentState;if(state==BasicEnemyMeleeAI.MeleeState.Attack&&last!=state)attacks++;attack|=state==BasicEnemyMeleeAI.MeleeState.Attack;recovery|=state==BasicEnemyMeleeAI.MeleeState.Recovery;hitbox|=ai.IsSwordHitboxActive;last=state;yield return null;}
+  Log("Champes visible attack="+attack+" hitbox="+hitbox+" health="+before+"->"+health.CurrentHealth+" recovery="+recovery+" attackEntries="+attacks+" end="+ai.CurrentState+" Echo="+player.transform.position);Destroy(enemy);yield return null;
+ }
+ IEnumerator Archer(bool cooldownTrial){
+  player.transform.position=new Vector3(cooldownTrial?4.05f:4.4f,.62f);player.GetComponent<Rigidbody2D>().linearVelocity=Vector2.zero;Physics2D.SyncTransforms();yield return new WaitForSeconds(.3f);
+  enemy=Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Ranged/BasicEnemy_ForestArcher.prefab"),new Vector3(0,.44f),Quaternion.identity);var ai=enemy.GetComponent<ForestArcherAI>();Set(ai,"tacticalPilotEnabled",true);Set(ai,"target",player.transform);
+  float start=Time.time,px=player.transform.position.x;var last=ai.State;bool armed=(bool)Get(ai,"tacticalRetreatArmed"),shot=false;int shots=0;Log("Archer trial="+(cooldownTrial?"cooldown":"rearm")+" initial Echo="+player.transform.position+" cooldown="+Get(ai,"backJumpCooldown"));
+  while(Time.time-start<(cooldownTrial?3f:10f)){float t=Time.time-start; float input=cooldownTrial?(t<.05f?0:t<1.4f?-1:0):(t<.30f?0:t<.78f?-1:t<3.6f?0:t<4.2f?1:t<5.3f?0:t<6.7f?-1:0);Input(input);
+   bool a=(bool)Get(ai,"tacticalRetreatArmed");bool f=(bool)Get(ai,"shotFired");if(f&&!shot){shots++;Log("Archer shot t="+t.ToString("F2"));}shot=f;
+   if(ai.State!=last||a!=armed){Log("Archer t="+t.ToString("F2")+" state="+ai.State+" armed="+a+" dx="+Mathf.Abs(player.transform.position.x-enemy.transform.position.x).ToString("F2")+" EchoX="+player.transform.position.x.ToString("F2")+" enemy="+enemy.transform.position+" nextJump="+Get(ai,"nextJump"));last=ai.State;armed=a;}
+   yield return null;
+  }
+  Input(0);Log("Archer shots="+shots+" Echo displacement="+(player.transform.position.x-px).ToString("F2")+" health="+health.CurrentHealth+" final="+ai.State);Destroy(enemy);yield return null;
+ }
+}
+
+

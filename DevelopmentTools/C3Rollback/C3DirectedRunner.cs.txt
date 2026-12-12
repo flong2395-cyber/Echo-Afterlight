@@ -1,0 +1,83 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Reflection;
+using EchoAfterlight.Gameplay;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public static class C3DirectedRunner
+{
+    const string Result = "DevelopmentTools/C3Rollback/C3_directed_results.txt";
+    [MenuItem("Tools/Echo Afterlight/C3 Run Directed Checks")]
+    public static void Run()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) throw new Exception("Editor busy");
+        for (int i = 0; i < SceneManager.sceneCount; i++) if (SceneManager.GetSceneAt(i).isDirty) throw new Exception("Unsaved scene");
+        File.WriteAllText(Result, "C3 DIRECTED START\n");
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        EditorApplication.playModeStateChanged += State;
+        EditorApplication.isPlaying = true;
+    }
+    static void State(PlayModeStateChange change)
+    {
+        if (change == PlayModeStateChange.EnteredPlayMode) new GameObject("C3 isolated runner").AddComponent<C3DirectedBehaviour>();
+        if (change == PlayModeStateChange.EnteredEditMode) { EditorApplication.playModeStateChanged -= State; EditorSceneManager.OpenScene("Assets/Scenes/Boot.unity"); }
+    }
+}
+public sealed class C3DirectedBehaviour : MonoBehaviour
+{
+    const string Result = "DevelopmentTools/C3Rollback/C3_directed_results.txt";
+    static BindingFlags F = BindingFlags.Instance | BindingFlags.NonPublic;
+    static void Log(string s) { File.AppendAllText(Result,s+"\n"); Debug.Log("C3 " + s); }
+    static void Set(object o,string n,object v) { var f=o.GetType().GetField(n,F); if(f==null)throw new Exception("Missing field " + n); f.SetValue(o,v); }
+    static object Get(object o,string n) { var f=o.GetType().GetField(n,F); if(f==null)throw new Exception("Missing field " + n); return f.GetValue(o); }
+    static void Call(object o,string n,params object[] a) { var m=o.GetType().GetMethod(n,F); if(m==null)throw new Exception("Missing method " + n); m.Invoke(o,a); }
+    IEnumerator Start()
+    {
+        yield return Run();
+        Log("END"); EditorApplication.isPlaying=false;
+    }
+    IEnumerator Run()
+    {
+        var floor = new GameObject("C3 floor"); floor.transform.position=new Vector3(0,-.5f); floor.AddComponent<BoxCollider2D>().size=new Vector2(100,1);
+        var player = new GameObject("C3 player"); player.tag="Player"; player.transform.position=new Vector3(3,.6f); var rb=player.AddComponent<Rigidbody2D>(); rb.bodyType=RigidbodyType2D.Kinematic; rb.constraints=RigidbodyConstraints2D.FreezeAll; var pc=player.AddComponent<BoxCollider2D>(); pc.size=new Vector2(.4f,.9f); var health=player.AddComponent<PlayerHealth>();
+        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Melee/BasicEnemy_Melee_Champes.prefab");
+        if(prefab==null){Log("FAIL Champes missing prefab");yield break;}
+        var enemy=Instantiate(prefab,new Vector3(0,.5f),Quaternion.identity); var ai=enemy.GetComponent<BasicEnemyMeleeAI>(); Physics2D.SyncTransforms();
+        Log("Champes serializedEnabled="+Get(ai,"requireVisibleTargetToStartAttack")+" slots="+Get(ai,"useAttackSlots"));
+        float start=Time.time,x=enemy.transform.position.x; bool chased=false;
+        while(Time.time-start<2f && ai.CurrentState!=BasicEnemyMeleeAI.MeleeState.Attack){chased|=ai.CurrentState==BasicEnemyMeleeAI.MeleeState.Chase; if(Vector2.Distance(player.transform.position,enemy.transform.position)<1.45f)break;yield return null;}
+        Log("Champes chase="+chased+" moved="+(enemy.transform.position.x-x).ToString("F2"));
+        player.transform.position=enemy.transform.position+Vector3.right*.9f; Physics2D.SyncTransforms();
+        Call(ai,"EnterState",BasicEnemyMeleeAI.MeleeState.Chase); Call(ai,"UpdateChaseDecision");
+        Call(ai,"EnterState",BasicEnemyMeleeAI.MeleeState.Chase);
+        var wall=new GameObject("C3 wall");wall.transform.position=(enemy.transform.position+player.transform.position)*.5f;wall.AddComponent<BoxCollider2D>().size=new Vector2(.08f,1.5f);Physics2D.SyncTransforms();
+        Call(ai,"UpdateChaseDecision"); bool blocked=ai.CurrentState!=BasicEnemyMeleeAI.MeleeState.Attack; Log("Champes blocked="+blocked+" state="+ai.CurrentState);
+        Destroy(wall); yield return null; Physics2D.SyncTransforms(); Call(ai,"UpdateChaseDecision");bool visible=ai.CurrentState==BasicEnemyMeleeAI.MeleeState.Attack; int before=health.CurrentHealth;bool hit=false;start=Time.time;while(Time.time-start<1.6f){hit|=ai.IsSwordHitboxActive;yield return null;}Log("Champes visibleAttack="+visible+" hitbox="+hit+" health="+before+"->"+health.CurrentHealth);
+        Destroy(enemy); yield return null;
+        foreach (var name in new[]{"BasicEnemy_Melee", "BasicEnemy_Plant"})
+        {
+            player.transform.position=new Vector3(3,.6f); var p=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Melee/"+name+".prefab");
+            enemy=Instantiate(p,new Vector3(0,.5f),Quaternion.identity); ai=enemy.GetComponent<BasicEnemyMeleeAI>(); Physics2D.SyncTransforms();
+            bool chase=false; start=Time.time;x=enemy.transform.position.x; while(Time.time-start<1.6f){chase|=ai.CurrentState==BasicEnemyMeleeAI.MeleeState.Chase;yield return null;}
+            Log(name+" visibleOption="+Get(ai,"requireVisibleTargetToStartAttack")+" slots="+Get(ai,"useAttackSlots")+" chase="+chase+" moved="+(enemy.transform.position.x-x).ToString("F2"));
+            Destroy(enemy); yield return null;
+        }
+        player.transform.position=new Vector3(3,.6f); Physics2D.SyncTransforms();
+        var assassinPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Melee/BasicEnemy_ForestAssassin.prefab");
+        enemy=Instantiate(assassinPrefab,new Vector3(0,.5f),Quaternion.identity); var assassin=enemy.GetComponent<ForestAssassinAI>();
+        bool blink=false,attack=false,recovery=false; start=Time.time; Vector3 initial=enemy.transform.position;
+        while(Time.time-start<8f){blink|=assassin.CurrentState==ForestAssassinAI.AssassinState.Blink;attack|=assassin.CurrentState==ForestAssassinAI.AssassinState.Attack;recovery|=assassin.CurrentState==ForestAssassinAI.AssassinState.Recovery; if(blink&&attack&&recovery)break;yield return null;}
+        Log("Assassin blink="+blink+" attack="+attack+" recovery="+recovery+" destination="+assassin.LastBlinkDestination+" initial="+initial+" final="+enemy.transform.position);
+        Destroy(enemy); yield return null;
+        player.transform.position=new Vector3(10,.6f); Physics2D.SyncTransforms();
+        var archerPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Ranged/BasicEnemy_ForestArcher.prefab");
+        enemy=Instantiate(archerPrefab,new Vector3(0,.5f),Quaternion.identity);var archer=enemy.GetComponent<ForestArcherAI>();bool archerAttack=false; start=Time.time;
+        while(Time.time-start<2f){archerAttack|=archer.State==ForestArcherAI.ArcherState.Attack;yield return null;}
+        Log("Archer pilot="+Get(archer,"tacticalPilotEnabled")+" attack="+archerAttack);
+        Destroy(enemy); Destroy(player); Destroy(floor); yield return null;
+    }
+}

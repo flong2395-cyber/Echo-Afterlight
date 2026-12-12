@@ -1,0 +1,13 @@
+CLOCK PENDING | Unity 6000.5.10f1
+PREFLIGHT | escena=Assets/Scenes/Boot.unity; activa=True; raíces=3
+PREFLIGHT | raíz=Main Camera
+PREFLIGHT | raíz=Global Light 2D
+PREFLIGHT | raíz=Game Bootstrap
+PREFLIGHT | objetos persistentes existentes=0
+PASS | Blink escala 0 | real=0,313s; simNoEscalada=0,367s; local=0,000s; teletransportePendiente=True; duraciónLocal=0,150s; inicio por método existente
+PASS | Blink escala 0,5 | real=0,100s; simNoEscalada=0,110s; local=0,055s; pendiente=True; duraciónLocal=0,150s
+PASS | Blink restauración | real=0,106s; simNoEscalada=0,110s; local=0,110s; pendiente=False; posición=(2.00, 0.00)
+PASS | Melee recuperación escala 0 | real=0,309s; simNoEscalada=0,328s; local=0,000s; estado=Recovery; cooldown=1,500s; entrada por método existente
+PASS | Melee recuperación restaurada | real=1,516s; simNoEscalada=1,522s; local=1,522s; estado=Return; cooldown=1,500s
+PASS | aislamiento | raíces=0 y persistentes nuevos=0
+PASS | restauración | escenas, activa y background=False
